@@ -56,20 +56,38 @@
       "data": "2026-12-04",
       "verdetto": "incompleto",
       "verdetto_testo": "Entrambe incomplete",
-      "origine": {"tipo": "dibattito pubblico", "testata": "Comune di Bologna e stampa locale"},
+      "origine": {
+        "tipo": "dibattito pubblico",
+        "testata": "Comune di Bologna e stampa locale"
+      },
       "tema": "Bologna · sicurezza stradale",
       "affermazione": "«Con Città 30 i morti sono calati» oppure «morti e feriti sono aumentati»?",
       "intro": "Circolano tutte e due. Prima di scegliere, tre domande da fare a qualsiasi numero.",
       "domande": [
-        {"d": "Di quale territorio?", "r": "Il Comune parla del capoluogo. La Città metropolitana conta anche gli altri comuni della provincia e le strade extraurbane."},
-        {"d": "Di quale periodo?", "r": "Un anno intero o sei mesi? Con numeri piccoli, come i morti in una sola città, pochi casi spostano molto le percentuali."},
-        {"d": "Contro cosa?", "r": "Il Comune confronta il 2025 (12 morti) con la media 2022-2023 (19,5). Un confronto anno su anno, o su un altro periodo, può dare un risultato diverso."}
+        {
+          "d": "Di quale territorio?",
+          "r": "Il Comune parla del capoluogo. La Città metropolitana conta anche gli altri comuni della provincia e le strade extraurbane."
+        },
+        {
+          "d": "Di quale periodo?",
+          "r": "Un anno intero o sei mesi? Con numeri piccoli, come i morti in una sola città, pochi casi spostano molto le percentuali."
+        },
+        {
+          "d": "Contro cosa?",
+          "r": "Il Comune confronta il 2025 (12 morti) con la media 2022-2023 (19,5). Un confronto anno su anno, o su un altro periodo, può dare un risultato diverso."
+        }
       ],
       "conclusione": "Nel 1° semestre 2025 la Città metropolitana segnala più incidenti, feriti e morti nell'area metropolitana; nel capoluogo calano gli incidenti, ma non le persone coinvolte. Sull'intero 2025 il report del Comune indica 12 morti nel capoluogo. Quindi nel capoluogo il segnale è di miglioramento, ma un solo anno e numeri piccoli non bastano a dire quanto dipenda dal limite a 30 km/h. Servono più anni e il confronto con città simili.",
       "esperto": "Per confronti tra territori servono tassi (per esempio morti ogni 100.000 abitanti) e serie di più anni. Su eventi rari come le morti stradali in un solo comune, la variabilità casuale da un anno all'altro è grande.",
       "fonti": [
-        {"t": "Città metropolitana di Bologna, Anticipazione incidentalità 1° semestre 2025", "u": "https://www.cittametropolitana.bo.it/statistica/anticipazione_incidentalita_stradale_primo_semestre_2025/anticipazione_incidentalita_stradale_primo_semestre_2025"},
-        {"t": "Report Città 30 2025 del Comune di Bologna, come riportato da L'Adige", "u": "https://www.ladige.it/attualita/bologna-30-vittime-diminuite-del-43-6-e-709-incidenti-in-meno-hpm49gls"}
+        {
+          "t": "Città metropolitana di Bologna, Anticipazione incidentalità 1° semestre 2025",
+          "u": "https://www.cittametropolitana.bo.it/statistica/anticipazione_incidentalita_stradale_primo_semestre_2025/anticipazione_incidentalita_stradale_primo_semestre_2025"
+        },
+        {
+          "t": "Report Città 30 2025 del Comune di Bologna, come riportato da L'Adige",
+          "u": "https://www.ladige.it/attualita/bologna-30-vittime-diminuite-del-43-6-e-709-incidenti-in-meno-hpm49gls"
+        }
       ]
     },
     {
@@ -80,15 +98,28 @@
       "affermazione": "«Mai così tanti occupati» (affermazione tipo)",
       "intro": "Una frase che si sente spesso, da chiunque governi. Il sito non giudica chi la dice: mostra cosa il numero dice e cosa non dice.",
       "domande": [
-        {"d": "Cosa è vero", "r": "A settembre 2026 gli occupati sono 24,33 milioni, 198mila in più di un anno prima (Istat, dati provvisori)."},
-        {"d": "Cosa manca", "r": "Nello stesso anno le persone in cerca di lavoro sono aumentate di 117mila e gli inattivi sono calati di 293mila: molte persone sono tornate a cercare lavoro, non tutte l'hanno trovato."},
-        {"d": "Domanda da fare", "r": "Che lavori sono, quante ore, e i salari tengono il passo dei prezzi?"}
+        {
+          "d": "Cosa è vero",
+          "r": "A settembre 2026 gli occupati sono 24,33 milioni, 198mila in più di un anno prima (Istat, dati provvisori)."
+        },
+        {
+          "d": "Cosa manca",
+          "r": "Nello stesso anno le persone in cerca di lavoro sono aumentate di 117mila e gli inattivi sono calati di 293mila: molte persone sono tornate a cercare lavoro, non tutte l'hanno trovato."
+        },
+        {
+          "d": "Domanda da fare",
+          "r": "Che lavori sono, quante ore, e i salari tengono il passo dei prezzi?"
+        }
       ],
       "conclusione": "Il numero di occupati è un livello: cresce anche solo se cresce la popolazione in età da lavoro. Per giudicare servono i tassi (occupazione e disoccupazione) e il confronto con l'Europa, che trovi nella sezione Lavoro.",
       "esperto": "Tasso di occupazione 15-64 a settembre 2026: 63,0%, +0,4 punti in un anno; disoccupazione 6,3%. Dati mensili provvisori e destagionalizzati, soggetti a revisione.",
       "fonti": [
-        {"t": "Istat, Occupati e disoccupati, settembre 2026 (dati provvisori)", "u": "https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-settembre-2026/"}
+        {
+          "t": "Istat, Occupati e disoccupati, settembre 2026 (dati provvisori)",
+          "u": "https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-settembre-2026/"
+        }
       ]
     }
-  ]
+  ],
+  "promesse": []
 }

@@ -4,55 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%230F6E78%22/%3E%3C/svg%3E">
 <title>Bologna e Italia, in dati</title>
 <meta name="description" content="Dati pubblici ufficiali su Bologna e l'Italia, aggiornati ogni giorno e spiegati a due livelli di lettura. Ogni numero ha la sua fonte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 12%22%3E%3Crect width=%226%22 height=%2212%22 fill=%22%23009246%22/%3E%3Crect x=%226%22 width=%226%22 height=%2212%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 width=%226%22 height=%2212%22 fill=%22%23CE2B37%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-pagina="home">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testata">
-  <div class="contenitore testata-riga">
-    <div>
-      <h1><span class="marchio" aria-hidden="true"></span>Bologna e Italia, in dati</h1>
-      <p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. <span id="aggiornato"></span></p>
-    </div>
-    <div class="livello" role="group" aria-label="Livello di lettura">
-      <span class="livello-etichetta">Livello di lettura</span>
-      <div class="interruttore">
-        <button type="button" id="btn-base" aria-pressed="true">Base</button>
-        <button type="button" id="btn-esperto" aria-pressed="false">Esperto</button>
-      </div>
-    </div>
-  </div>
-  <nav class="contenitore menu" aria-label="Sezioni" id="menu"></nav>
-</header>
-
-<main id="contenuto" class="contenitore">
-  <div id="avviso-esperto" class="avviso-esperto solo-esperto">Modalità esperto: compaiono note di metodo, codici delle tabelle, stato dei dati (provvisorio, stimato) e collegamenti diretti alle interrogazioni.</div>
-  <div id="sezioni"><p class="caricamento">Caricamento dei dati…</p></div>
-
-  <section id="metodo" class="sezione">
-    <h2>Metodo e fonti</h2>
-    <div class="metodo">
-      <p><strong>Da dove vengono i numeri.</strong> I dati su Italia e Unione europea arrivano da <a href="https://ec.europa.eu/eurostat">Eurostat</a>, l'ufficio statistico dell'UE, che pubblica i dati trasmessi dall'Istat in forma armonizzata: così Italia e media UE sono confrontabili. Ogni scheda indica il codice della tabella e, in modalità esperto, il link all'interrogazione esatta. I dati su Bologna oggi sono inseriti a mano da documenti ufficiali, con fonte e data di verifica; il collegamento automatico al portale open data del Comune è in costruzione.</p>
-      <p><strong>Come si aggiorna.</strong> Ogni notte un programma scarica di nuovo tutte le tabelle. Quasi nessun dato cambia ogni giorno: i prezzi escono ogni mese, il PIL ogni trimestre, nascite, morti e reati ogni anno e con mesi di ritardo. Per questo ogni scheda dice a quale periodo si riferisce il dato.</p>
-      <p><strong>Quando qualcosa non funziona.</strong> Se una fonte non risponde, il sito non inventa nulla: mostra l'ultimo dato buono con l'etichetta «non aggiornato», oppure «non disponibile».</p>
-      <p><strong>Cosa il sito non fa.</strong> Non dà giudizi su partiti o persone. Le schede «Verifica il dato» mostrano cosa un numero dice e cosa non dice, con le fonti per controllare da soli.</p>
-      <p><strong>Come funziona «Verifica il dato».</strong> Si verificano affermazioni precise e controllabili con dati ufficiali: titoli e articoli di giornale, dichiarazioni pubbliche, numeri che circolano. Le affermazioni si scelgono da testate e parti politiche diverse, e si giudica l'affermazione, non chi la fa. Ogni scheda riporta l'origine (testata, data, link), riassume l'affermazione senza ricopiare l'articolo, mostra i dati e le fonti. Le schede non sono scritte da un programma automatico: ognuna è verificata prima della pubblicazione. Il verdetto usa sempre la stessa scala:</p>
-      <div class="scala"><span class="verdetto v-corretto">Corretto</span><span class="verdetto v-incompleto">Corretto ma incompleto</span><span class="verdetto v-fuorviante">Fuorviante</span><span class="verdetto v-falso">Falso</span><span class="verdetto v-non_verificabile">Non verificabile</span></div>
-      <p>«Corretto ma incompleto»: il numero è giusto ma manca un contesto che cambia il quadro. «Fuorviante»: il numero è giusto ma usato per sostenere una conclusione che i dati non reggono. «Falso»: il numero o il fatto non corrisponde ai dati ufficiali. «Non verificabile»: non esistono dati pubblici sufficienti per dirlo. Se una scheda contiene un errore, viene corretta e la correzione è indicata nella scheda con la data.</p>
-      <p><strong>Limiti da conoscere.</strong> Le definizioni europee a volte differiscono da quelle citate nei comunicati Istat (le note lo segnalano). I dati recenti sono spesso provvisori e vengono rivisti. I reati denunciati non sono tutti i reati commessi.</p>
-    </div>
-  </section>
-</main>
-
+<header class="testata" id="testata"></header>
+<main id="contenuto" class="contenitore"><p class="caricamento">Caricamento…</p></main>
 <footer class="piede">
   <div class="contenitore">
-    <p>Progetto indipendente e senza scopo di lucro. Dati: Eurostat, Istat, Città metropolitana e Comune di Bologna, secondo le rispettive licenze. Errori o suggerimenti: segnalali nella pagina del progetto su GitHub.</p>
+    <p>Progetto indipendente e senza scopo di lucro. Dati: Eurostat, Istat, Città metropolitana e Comune di Bologna, secondo le rispettive licenze. <a href="metodo.html">Metodo e fonti</a></p>
   </div>
 </footer>
 <script src="app.js"></script>

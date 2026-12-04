@@ -121,6 +121,38 @@ def test_risposta_ambigua_rifiutata():
         aggiorna.scarica_json = originale
 
 
+
+
+# ---------------------------------------------------------------- Bologna (risposte finte)
+import bologna  # noqa: E402
+
+
+def _rete_bologna(totale_ok=True):
+    quartieri = {"Navile": 70000, "Porto-Saragozza": 70000, "Reno": 60000, "San Donato": 66000,
+                 "Santo Stefano": 64000, "Savena": 60000}
+    fattore = 1 if totale_ok else 10  # con 10 il totale diventa non plausibile
+    def finta(url, **kw):
+        if url.endswith("/catalog/datasets/" + bologna.DATASET_POPOLAZIONE[0]):
+            return {"fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"},
+                               {"name": "eta", "type": "int"}, {"name": "residenti", "type": "int"}]}
+        if "/records?" in url and "group_by=anno" in url:
+            return {"results": [{"anno": 2023, "totale": 389000 * fattore}, {"anno": 2024, "totale": 390000 * fattore}]}
+        if "/records?" in url and "group_by=quartiere" in url:
+            return {"results": [{"quartiere": k, "totale": v * fattore} for k, v in quartieri.items()]}
+        raise RuntimeError("HTTP Error 404")
+    return finta
+
+
+def test_popolazione_plausibile():
+    r = bologna.popolazione(_rete_bologna(True))
+    assert r["stato"] == "ok" and r["anno"] == "2024" and len(r["per_quartiere"]) == 6, r
+
+
+def test_popolazione_non_plausibile_scartata():
+    r = bologna.popolazione(_rete_bologna(False))
+    assert r["stato"] == "non_disponibile", r
+
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("test_"):

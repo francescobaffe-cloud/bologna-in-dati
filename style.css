@@ -1,60 +1,124 @@
+/* Bologna e Italia, in dati — stile
+   Colori: Italia = verde/bianco/rosso del tricolore; Bologna = rosso della croce
+   comunale; UE = blu e giallo della bandiera europea.
+   Caratteri: --font-titolo, --font-sottotitolo, --font-testo (cambiali qui). */
 :root {
+  --font-titolo: "Fraunces", Georgia, serif;
+  --font-sottotitolo: "Outfit", Inter, system-ui, sans-serif;
+  --font-testo: Inter, system-ui, sans-serif;
+
+  --verde: #00703C;        /* verde tricolore, scurito per leggibilità */
+  --verde-vivo: #009246;
+  --rosso: #C8102E;        /* rosso di Bologna */
+  --rosso-tricolore: #CE2B37;
+  --ue-blu: #003399;
+  --ue-giallo: #FFCC00;
+
   --inchiostro: #15191E;
   --grigio: #5B6470;
   --bordo: #DDE2E8;
-  --fondo-tenue: #F6F8FA;
-  --accento: #0F6E78;
-  --accento-scuro: #0A4E55;
-  --accento-tenue: #E8F4F5;
-  --ue: #8A939E;
-  --attenzione: #9A5B00;
+  --fondo: #FBFCFD;
+  --fondo-tenue: #F4F6F8;
+  --carta: #FFFFFF;
+  --accento: var(--verde);
+  --accento-tenue: #E3F2EA;
+  --attenzione: #8A5200;
   --attenzione-fondo: #FFF4E0;
 }
+body[data-pagina="bologna"], body[data-pagina="mappa"], body[data-pagina="elezioni"] { --accento: var(--rosso); --accento-tenue: #FBE6E9; }
+
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--inchiostro); background: #fff; line-height: 1.5; }
+body { margin: 0; font-family: var(--font-testo); color: var(--inchiostro); background: var(--fondo); line-height: 1.55; }
 a { color: var(--accento); }
-a:hover { color: var(--accento-scuro); }
 .contenitore { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .salta { position: absolute; left: -9999px; }
 .salta:focus { left: 12px; top: 12px; background: #fff; padding: 8px; z-index: 10; }
+h1, .titolo-sito { font-family: var(--font-titolo); }
+h2, h3 { font-family: var(--font-sottotitolo); }
 
-.testata { border-bottom: 1px solid var(--bordo); background: #fff; position: sticky; top: 0; z-index: 5; }
-.testata-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 18px; padding-bottom: 10px; }
-h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; }
-h1 { margin: 0; font-size: 28px; }
-.sottotitolo { margin: 2px 0 0; color: var(--grigio); font-size: 14px; }
+/* ---------- testata */
+.testata { border-bottom: 1px solid var(--bordo); background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(8px); position: sticky; top: 0; z-index: 500; }
+.testata::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); }
+.testata-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 8px; }
+.titolo-sito { font-size: 26px; font-weight: 700; color: var(--inchiostro); text-decoration: none; letter-spacing: -0.01em; }
+.marchio { display: inline-block; width: 18px; height: 12px; margin-right: 10px; vertical-align: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); box-shadow: 0 0 0 1px var(--bordo); }
+.sottotitolo { margin: 2px 0 0; color: var(--grigio); font-size: 13px; }
 .livello { display: flex; align-items: center; gap: 10px; }
 .livello-etichetta { font-size: 13px; color: var(--grigio); }
 .interruttore { display: flex; background: #EEF1F4; border-radius: 999px; padding: 4px; }
-.interruttore button { border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font: 600 14px Inter, sans-serif; background: transparent; color: var(--inchiostro); cursor: pointer; }
-.interruttore button[aria-pressed="true"] { background: var(--accento); color: #fff; }
+.interruttore button { border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font: 600 14px var(--font-testo); background: transparent; color: var(--inchiostro); cursor: pointer; }
+.interruttore button[aria-pressed="true"] { background: var(--inchiostro); color: #fff; }
 .menu { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; }
-.menu a { font-size: 14px; text-decoration: none; padding: 6px 12px; border: 1px solid var(--bordo); border-radius: 999px; color: var(--inchiostro); }
+.menu a { font-size: 14px; text-decoration: none; padding: 6px 12px; border: 1px solid var(--bordo); border-radius: 999px; color: var(--inchiostro); background: var(--carta); }
 .menu a:hover { border-color: var(--accento); color: var(--accento); }
+.menu a[aria-current="page"] { background: var(--accento); border-color: var(--accento); color: #fff; }
 
+/* ---------- livelli di lettura */
 .solo-esperto { display: none; }
+.solo-esperto-inline { display: none; }
 body.esperto .solo-esperto { display: block; }
-.avviso-esperto { background: var(--accento-tenue); color: var(--accento-scuro); border-radius: 8px; padding: 12px 16px; font-size: 14px; margin-top: 20px; }
+body.esperto .solo-esperto-inline { display: inline; }
 
-.sezione { padding: 28px 0 8px; scroll-margin-top: 140px; }
-.sezione > h2 { margin: 0 0 14px; font-size: 24px; }
+/* ---------- impaginazione */
+.titolo-pagina { font-size: 34px; margin: 28px 0 6px; letter-spacing: -0.01em; }
+.intro-pagina { color: var(--grigio); max-width: 820px; margin: 0 0 18px; font-size: 16px; }
+.sezione { padding: 22px 0 8px; }
+.sezione-testa { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.sezione-testa h2 { margin: 0; font-size: 22px; }
+.sezione-testa p { margin: 2px 0 0; color: var(--grigio); font-size: 14px; max-width: 760px; }
+.icona { width: 40px; height: 40px; flex: none; padding: 8px; border-radius: 10px; background: var(--accento-tenue); color: var(--accento); }
 .griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.avviso { background: var(--attenzione-fondo); color: var(--attenzione); border-radius: 10px; padding: 14px 16px; max-width: 860px; }
+.avviso-tecnico { font-size: 12px; color: var(--grigio); }
+.caricamento { color: var(--grigio); padding: 40px 0; }
 
-.scheda { border: 1px solid var(--bordo); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.scheda h3 { margin: 0; font-size: 15px; font-family: Inter, sans-serif; font-weight: 600; color: var(--accento); }
-.valore { font-family: "Space Grotesk", Inter, sans-serif; font-size: 44px; font-weight: 600; line-height: 1; }
+/* ---------- home */
+.in-breve { margin-top: 22px; background: linear-gradient(160deg, #00703C, #00532D); color: #fff; border-radius: 16px; padding: 18px 20px 20px; }
+.in-breve-titolo { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #D2EEDD; margin-bottom: 12px; }
+.bandiera { display: inline-flex; width: 21px; height: 14px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+.bandiera i { flex: 1; } .bandiera i:nth-child(1) { background: var(--verde-vivo); } .bandiera i:nth-child(2) { background: #fff; } .bandiera i:nth-child(3) { background: var(--rosso-tricolore); }
+.tessere { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.tessera { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 12px 14px; color: #fff; text-decoration: none; }
+.tessera:hover { background: rgba(255,255,255,.17); color: #fff; }
+.tessera-nome { font-size: 13px; color: #D2EEDD; }
+.tessera-valore { font-family: var(--font-sottotitolo); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.tessera-valore small { font-size: 15px; font-weight: 500; margin-left: 2px; }
+.tessera-periodo { font-size: 12px; color: #D2EEDD; }
+.esplora { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.porta { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--bordo); border-radius: 14px; background: var(--carta); color: var(--inchiostro); text-decoration: none; transition: box-shadow .15s, border-color .15s, transform .15s; }
+.porta:hover { border-color: var(--accento); box-shadow: 0 8px 24px rgba(16,24,40,.08); transform: translateY(-2px); color: var(--inchiostro); }
+.porta b { font-family: var(--font-sottotitolo); font-size: 18px; }
+.porta span { font-size: 14px; color: var(--grigio); }
+.porta[href="bologna.html"] .icona, .porta[href="mappa.html"] .icona, .porta[href="elezioni.html"] .icona { background: #FBE6E9; color: var(--rosso); }
+
+/* ---------- schede argomento (Italia) */
+.schede-argomento { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--bordo); padding-bottom: 12px; }
+.schede-argomento a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 12px; text-decoration: none; color: var(--inchiostro); border: 1px solid var(--bordo); background: var(--carta); font-weight: 500; }
+.schede-argomento a .icona { width: 30px; height: 30px; padding: 5px; }
+.schede-argomento a[aria-selected="true"] { background: var(--accento); color: #fff; border-color: var(--accento); }
+.schede-argomento a[aria-selected="true"] .icona { background: rgba(255,255,255,.2); color: #fff; }
+
+/* ---------- scheda dato */
+.scheda { border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; background: var(--carta); box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.scheda:target { border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
+.scheda h3 { margin: 0; font-size: 16px; color: var(--accento); }
+.valore { font-family: var(--font-sottotitolo); font-size: 44px; font-weight: 600; line-height: 1; }
 .valore small { font-size: 16px; font-weight: 500; color: var(--grigio); margin-left: 4px; }
 .periodo { font-size: 13px; color: var(--grigio); }
 .frase { font-size: 15px; margin: 0; }
-.confronti { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.confronti { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .confronti span { color: var(--grigio); }
 .confronti strong { color: var(--inchiostro); }
+.confronti .ue { padding-left: 10px; border-left: 4px solid var(--ue-blu); position: relative; }
+.confronti .ue strong { color: var(--ue-blu); }
 .come { font-size: 14px; background: var(--fondo-tenue); border-radius: 8px; padding: 10px 12px; margin: 0; }
 .come b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); margin-bottom: 2px; }
+.chi { margin: 0; font-size: 13px; }
+.chi > span:first-child { color: var(--grigio); }
 .grafico svg { width: 100%; height: auto; display: block; }
 .legenda { display: flex; gap: 14px; font-size: 12px; color: var(--grigio); }
 .legenda i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; }
-.dettagli { font-size: 13px; border-top: 1px solid var(--bordo); padding-top: 10px; }
+.dettagli { font-size: 13px; border-top: 1px dashed var(--bordo); padding-top: 10px; }
 .dettagli table { width: 100%; border-collapse: collapse; margin: 6px 0; }
 .dettagli td, .dettagli th { text-align: left; padding: 3px 0; border-bottom: 1px solid #EEF1F4; font-weight: 400; }
 .dettagli th { color: var(--grigio); }
@@ -62,60 +126,31 @@ body.esperto .solo-esperto { display: block; }
 .fonte { font-size: 12px; color: var(--grigio); margin-top: auto; }
 .etichetta { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; background: var(--attenzione-fondo); color: var(--attenzione); }
 .non-disp .valore { color: var(--grigio); font-size: 22px; }
-.caricamento { color: var(--grigio); padding: 40px 0; }
+body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
 
-.verifica { background: var(--inchiostro); color: #F2F4F7; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
-.verifica .tema { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7FD4DB; }
-.verifica h3 { margin: 0; font-size: 26px; line-height: 1.2; color: #fff; font-family: "Space Grotesk", Inter, sans-serif; }
+/* ---------- collegamenti */
+.collegati { margin: 28px 0 8px; padding: 16px; border-radius: 14px; background: var(--fondo-tenue); }
+.collegati-titolo { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grigio); margin-bottom: 10px; }
+.collegati-voci { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.collegati-voci a { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: var(--carta); border: 1px solid var(--bordo); text-decoration: none; color: var(--inchiostro); }
+.collegati-voci a:hover { border-color: var(--accento); }
+.collegati-voci a .icona { width: 32px; height: 32px; padding: 6px; }
+.collegati-voci b { display: block; font-size: 14px; }
+.collegati-voci small { display: block; font-size: 12px; color: var(--grigio); }
+
+/* ---------- verifica */
+.verifica { background: #15191E; color: #F2F4F7; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+.verifica-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.verifica .tema { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9FD8B8; }
+.verifica h3 { margin: 0; font-size: 26px; line-height: 1.2; color: #fff; }
 .verifica p { margin: 0; color: #C8CED6; max-width: 880px; }
 .verifica .domande { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .verifica .domanda { background: #1F252D; border-radius: 10px; padding: 14px; }
-.verifica .domanda b { display: block; color: #7FD4DB; margin-bottom: 4px; }
-.verifica .conclusione { background: #1F252D; border-left: 0; border-radius: 10px; padding: 14px; color: #F2F4F7; }
-.verifica a { color: #7FD4DB; }
+.verifica .domanda b { display: block; color: #9FD8B8; margin-bottom: 4px; }
+.verifica .conclusione { background: #1F252D; border-radius: 10px; padding: 14px; color: #F2F4F7; }
+.verifica a { color: #9FD8B8; }
 .verifica .fonti { font-size: 12px; color: #9AA3AF; }
 .verifica .solo-esperto { color: #C8CED6; font-size: 14px; border-top: 1px solid #2E3640; padding-top: 10px; }
-
-.metodo { max-width: 860px; }
-.metodo p { margin: 0 0 12px; }
-.piede { border-top: 1px solid var(--bordo); margin-top: 40px; padding: 20px 0 40px; font-size: 13px; color: var(--grigio); }
-
-@media (max-width: 600px) {
-  h1 { font-size: 22px; }
-  .testata { position: static; }
-  .valore { font-size: 36px; }
-  .griglia { grid-template-columns: 1fr; }
-}
-
-/* ---------------------------------------------------------- abbellimento v2 */
-body { background: #FBFCFD; }
-.testata { background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(8px); }
-h1 { letter-spacing: -0.01em; }
-h1 .marchio { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--accento); margin-right: 10px; vertical-align: 3px; }
-.menu a { background: #fff; transition: border-color .15s, color .15s; }
-
-.in-breve { margin-top: 22px; background: linear-gradient(180deg, #0F6E78, #0B5A62); color: #fff; border-radius: 16px; padding: 18px 20px 20px; }
-.in-breve-titolo { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #BDE6EA; margin-bottom: 12px; }
-.tessere { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.tessera { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 12px 14px; color: #fff; text-decoration: none; transition: background .15s; }
-.tessera:hover { background: rgba(255,255,255,.16); color: #fff; }
-.tessera-nome { font-size: 13px; color: #D6F0F2; }
-.tessera-valore { font-family: "Space Grotesk", Inter, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1; }
-.tessera-valore small { font-size: 15px; font-weight: 500; margin-left: 2px; }
-.tessera-periodo { font-size: 12px; color: #BDE6EA; }
-
-.sezione-testa { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
-.sezione-testa h2 { margin: 0; font-size: 24px; }
-.sezione-testa p { margin: 2px 0 0; color: var(--grigio); font-size: 14px; max-width: 760px; }
-.icona { width: 40px; height: 40px; flex: none; padding: 8px; border-radius: 10px; background: var(--accento-tenue); color: var(--accento); }
-.sezione { border-top: 1px solid var(--bordo); margin-top: 18px; }
-.sezione:first-of-type { border-top: 0; }
-
-.scheda { background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: box-shadow .15s, border-color .15s; }
-.scheda:hover { box-shadow: 0 6px 20px rgba(16,24,40,.08); border-color: #C9D2DC; }
-.scheda:target { border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
-
-.verifica-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .verdetto { font-size: 13px; font-weight: 700; border-radius: 999px; padding: 6px 12px; }
 .v-corretto { background: #D7F3E3; color: #0F5132; }
 .v-incompleto { background: #FFF1C2; color: #6B4E00; }
@@ -123,17 +158,79 @@ h1 .marchio { display: inline-block; width: 12px; height: 12px; border-radius: 3
 .v-falso { background: #FFD3D3; color: #8A1C1C; }
 .v-non_verificabile { background: #E3E7EC; color: #303841; }
 .origine { font-size: 13px; color: #9AA3AF; }
+.metodo { max-width: 860px; }
+.metodo p { margin: 0 0 12px; }
 .metodo .scala { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
 
+/* ---------- chi decide */
+.livelli { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.livello-scheda { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; }
+.livello-scheda:nth-child(1), .livello-scheda:nth-child(2) { border-top: 4px solid var(--rosso); }
+.livello-scheda:nth-child(3) { border-top: 4px solid #6B7280; }
+.livello-scheda:nth-child(4) { border-top: 4px solid var(--verde); }
+.livello-scheda:nth-child(5), .livello-scheda:nth-child(6) { border-top: 4px solid var(--ue-blu); }
+.livello-scheda h2 { margin: 0; font-size: 22px; }
+.livello-scheda h3 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); }
+.livello-scheda ul { margin: 0; padding-left: 18px; }
+.livello-scheda p { margin: 0; }
+.livello-scheda .non { margin-top: 12px; font-size: 14px; background: var(--fondo-tenue); padding: 10px; border-radius: 8px; }
+.livello-scheda .non b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); }
+.tabella-scorre { overflow-x: auto; }
+.tabella { width: 100%; border-collapse: collapse; background: var(--carta); font-size: 14px; }
+.tabella th, .tabella td { text-align: left; padding: 10px; border-bottom: 1px solid var(--bordo); vertical-align: top; }
+.tabella th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); }
+.esempi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.esempi > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 14px; font-size: 14px; }
+
+/* ---------- Bologna */
+.barre { display: flex; flex-direction: column; gap: 8px; }
+.barra { display: grid; grid-template-columns: minmax(110px, 38%) 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+.barra-traccia { background: var(--fondo-tenue); border-radius: 4px; height: 12px; overflow: hidden; }
+.barra-traccia span { display: block; height: 100%; background: var(--rosso); border-radius: 4px; }
+.barra-valore { font-variant-numeric: tabular-nums; }
+
+/* ---------- mappa */
+.mappa-riquadro { display: grid; grid-template-columns: 1fr 280px; gap: 14px; }
+#mappa { height: 560px; border-radius: 14px; border: 1px solid var(--bordo); z-index: 0; }
+.mappa-pannello { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 16px; }
+.mappa-pannello h2 { margin: 0 0 8px; font-size: 20px; }
+.legenda-mappa { display: flex; height: 12px; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.legenda-mappa i { flex: 1; }
+
+/* ---------- calcolatrice */
+.calcolatrici { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.calcolo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.calcolo h2 { margin: 0 0 4px; font-size: 20px; }
+.calcolo label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--grigio); }
+.calcolo input, .calcolo select { font: 16px var(--font-testo); padding: 10px 12px; min-height: 44px; border: 1px solid var(--bordo); border-radius: 8px; background: var(--carta); color: var(--inchiostro); }
+.risultato { background: var(--accento-tenue); border-radius: 10px; padding: 14px; font-size: 16px; }
+
+/* ---------- elezioni */
+.domande-lista { max-width: 860px; padding-left: 22px; }
+.domande-lista li { margin-bottom: 10px; }
+
+.piede { border-top: 1px solid var(--bordo); margin-top: 40px; padding: 20px 0 40px; font-size: 13px; color: var(--grigio); }
+
+@media (max-width: 760px) {
+  .testata { position: static; }
+  .titolo-sito { font-size: 21px; }
+  .titolo-pagina { font-size: 27px; }
+  .valore { font-size: 36px; }
+  .griglia { grid-template-columns: 1fr; }
+  .mappa-riquadro { grid-template-columns: 1fr; }
+  #mappa { height: 420px; }
+}
+
 @media (prefers-color-scheme: dark) {
-  :root { --inchiostro: #E8ECF0; --grigio: #A3ADB8; --bordo: #2A323C; --fondo-tenue: #1A2029; --accento: #4FB8C2; --accento-scuro: #7FD4DB; --accento-tenue: #15333A; --attenzione: #FFC870; --attenzione-fondo: #3A2C12; }
-  body { background: #0F1318; }
-  .testata { background: rgba(15,19,24,.92); }
-  .menu a, .scheda { background: #151A21; }
+  :root { --inchiostro: #E8ECF0; --grigio: #A3ADB8; --bordo: #2A323C; --fondo: #0F1318; --fondo-tenue: #1A2029; --carta: #151A21; --verde: #3FBF7F; --rosso: #F0566B; --ue-blu: #7EA2FF; --accento-tenue: #15301F; --attenzione: #FFC870; --attenzione-fondo: #3A2C12; }
+  body[data-pagina="bologna"], body[data-pagina="mappa"], body[data-pagina="elezioni"] { --accento-tenue: #3A1A20; }
+  .testata { background: rgba(15,19,24,.94); }
   .interruttore { background: #1E252E; }
-  .interruttore button[aria-pressed="true"] { color: #0F1318; }
+  .interruttore button[aria-pressed="true"] { background: #E8ECF0; color: #0F1318; }
+  .menu a[aria-current="page"], .schede-argomento a[aria-selected="true"] { color: #0F1318; }
   .dettagli td, .dettagli th { border-bottom-color: #222A33; }
   .verifica { background: #1A2029; }
-  .in-breve { background: linear-gradient(180deg, #14555C, #0F444A); }
   .grafico text { fill: #A3ADB8; }
+  .porta[href="bologna.html"] .icona, .porta[href="mappa.html"] .icona, .porta[href="elezioni.html"] .icona { background: #3A1A20; }
+  body.esperto .scheda { border-top-color: #E8ECF0; }
 }

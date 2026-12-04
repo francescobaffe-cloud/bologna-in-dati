@@ -5,7 +5,8 @@
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
     "agosto", "settembre", "ottobre", "novembre", "dicembre"];
   var TRIM = ["I", "II", "III", "IV"];
-  var NOMI_PAESI = { IT: "Italia", EU27_2020: "Media UE", DE: "Germania" };
+  var NOMI_PAESI = { IT: "Italia", EU27_2020: "Media UE", DE: "Germania", BO: "Bologna" };
+  var COLORI = { IT: "var(--verde)", EU27_2020: "var(--ue-blu)", DE: "var(--grigio)", BO: "var(--rosso)" };
   var STATI = { p: "provvisorio", e: "stimato", b: "discontinuità nella serie", d: "definizione diversa", u: "bassa affidabilità", c: "riservato" };
   var ORDINE_SEZIONI = ["Prezzi", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
 
@@ -57,6 +58,7 @@
     var tutti = [];
     paesi.forEach(function (p) { ind.serie[p].forEach(function (r) { if (tempi.indexOf(r[0]) >= 0) tutti.push(r[1]); }); });
     var min = Math.min.apply(null, tutti), max = Math.max.apply(null, tutti);
+    ml = Math.max(34, 6 * numero(max, ind.decimali > 1 ? 1 : ind.decimali).length + 8);
     if (min > 0 && min / (max || 1) < 0.5) min = 0;
     if (max === min) { max += 1; min -= 1; }
     var pad = (max - min) * 0.08; min -= pad; max += pad;
@@ -67,12 +69,14 @@
       var pts = [];
       ind.serie[p].forEach(function (r) { var i = tempi.indexOf(r[0]); if (i >= 0) pts.push(x(i).toFixed(1) + "," + y(r[1]).toFixed(1)); });
       var principale = p === it;
+      var col = COLORI[p] || "var(--grigio)";
       if (principale && pts.length > 1) {
         var base = (H - mb).toFixed(1);
-        linee += '<polygon fill="#0F6E78" fill-opacity="0.08" points="' + pts[0].split(",")[0] + "," + base + " " + pts.join(" ") + " " + pts[pts.length - 1].split(",")[0] + "," + base + '"/>';
+        linee += '<polygon style="fill:' + col + '" fill-opacity="0.09" points="' + pts[0].split(",")[0] + "," + base + " " + pts.join(" ") + " " + pts[pts.length - 1].split(",")[0] + "," + base + '"/>';
       }
-      linee +='<polyline fill="none" stroke="' + (principale ? "#0F6E78" : "#8A939E") + '" stroke-width="' + (principale ? 2.2 : 1.6) + '"' +
-        (principale ? "" : ' stroke-dasharray="4 3"') + ' points="' + pts.join(" ") + '"/>';
+      linee += '<polyline fill="none" style="stroke:' + col + '" stroke-width="' + (principale ? 2.4 : 1.8) + '"' +
+        (principale ? "" : ' stroke-dasharray="5 3"') + ' points="' + pts.join(" ") + '"/>';
+      if (p === "EU27_2020" && pts.length) { var u = pts[pts.length - 1].split(","); linee += '<circle cx="' + u[0] + '" cy="' + u[1] + '" r="3.5" fill="#FFCC00" stroke="#003399" stroke-width="1.2"/>'; }
     });
     var zero = (min < 0 && max > 0) ? '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#C5CCD4"/>' : "";
     var assi = '<text x="' + (ml - 4) + '" y="' + (y(max - pad) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#5B6470">' + numero(max - pad, ind.decimali > 1 ? 1 : ind.decimali) + '</text>' +
@@ -81,7 +85,7 @@
       '<text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#5B6470">' + esc(periodo(tempi[tempi.length - 1])) + '</text>';
     var etichetta = ind.titolo + ": andamento da " + periodo(tempi[0]) + " a " + periodo(tempi[tempi.length - 1]);
     var legenda = paesi.map(function (p) {
-      return '<span><i style="background:' + (p === it ? "#0F6E78" : "#8A939E") + '"></i>' + esc(NOMI_PAESI[p] || p) + "</span>";
+      return '<span><i style="background:' + (COLORI[p] || "var(--grigio)") + '"></i>' + esc(NOMI_PAESI[p] || p) + "</span>";
     }).join("");
     return '<div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(etichetta) + '">' + zero + linee + assi + '</svg><div class="legenda">' + legenda + "</div></div>";
   }
@@ -110,10 +114,11 @@
     if (prima) confronti += "<span>Un anno prima: <strong>" + numero(prima[1], ind.decimali) + unitaBreve + "</strong></span>";
     altri.forEach(function (p) {
       var stesso = trova(ind.serie[p], t);
-      if (stesso) confronti += "<span>" + esc(NOMI_PAESI[p] || p) + ", stesso periodo: <strong>" + numero(stesso[1], ind.decimali) + unitaBreve + "</strong></span>";
+      var cls = p === "EU27_2020" ? ' class="ue"' : "";
+      if (stesso) confronti += "<span" + cls + ">" + esc(NOMI_PAESI[p] || p) + ", stesso periodo: <strong>" + numero(stesso[1], ind.decimali) + unitaBreve + "</strong></span>";
       else {
         var ult = ind.serie[p][ind.serie[p].length - 1];
-        if (ult) confronti += "<span>" + esc(NOMI_PAESI[p] || p) + " (" + esc(periodo(ult[0])) + "): <strong>" + numero(ult[1], ind.decimali) + unitaBreve + "</strong></span>";
+        if (ult) confronti += "<span" + cls + ">" + esc(NOMI_PAESI[p] || p) + " (" + esc(periodo(ult[0])) + "): <strong>" + numero(ult[1], ind.decimali) + unitaBreve + "</strong></span>";
       }
     });
     if (ind.spread && ind.spread.length) {
@@ -138,11 +143,12 @@
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
       '<div class="valore">' + numero(v, ind.decimali) + unitaBreve + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
-      '<div class="periodo">' + esc(periodo(t)) + (flag ? " · dato " + esc(statoTesto(flag)) : "") + "</div>" +
+      '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
       (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
-      grafico(ind) +
       '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>" +
+      (ind.chi_decide ? '<p class="chi"><span>Chi decide:</span> <b>' + esc(ind.chi_decide.chi) + '</b><span class="solo-esperto-inline"> — ' + esc(ind.chi_decide.testo) + "</span></p>" : "") +
+      '<div class="solo-esperto">' + grafico(ind) + "</div>" +
       '<div class="dettagli solo-esperto"><table><tr><th>Ultimi valori, Italia</th><th></th></tr>' + righe + "</table>" +
       "<p>" + esc(ind.nota_esperto) + "</p>" +
       "<p>Tabella Eurostat <code>" + esc(ind.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(ind.fonte.filtri)) + ". " +
@@ -236,56 +242,350 @@
       return '<a class="tessera" href="#' + esc(ind.id) + '"><span class="tessera-nome">' + esc(v[1]) + '</span><span class="tessera-valore">' + testo +
         '</span><span class="tessera-periodo">' + esc(periodo(ult[0])) + (delta ? " · " + esc(delta) : "") + "</span></a>";
     }).join("");
-    return tess ? '<section class="in-breve" aria-label="In breve"><div class="in-breve-titolo">In breve · Italia</div><div class="tessere">' + tess + "</div></section>" : "";
+    return tess ? '<section class="in-breve" aria-label="In breve"><div class="in-breve-titolo"><span class="bandiera" aria-hidden="true"><i></i><i></i><i></i></span>In breve · Italia</div><div class="tessere">' + tess + "</div></section>" : "";
   }
 
-  // ---------------------------------------------------------- pagina
-  function disegna(dati) {
+
+  ICONE.casa = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
+  ICONE.mappa = '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>';
+  ICONE.calcolatrice = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>';
+  ICONE.voto = '<path d="M4 12l5 5L20 6"/><rect x="3" y="3" width="18" height="18" rx="3"/>';
+  ICONE.bilancia = '<path d="M12 3v18M5 21h14M6 7h12"/><path d="M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/>';
+  ICONE.italia = '<path d="M4 17l4-4 3 3 5-6 4 4"/><path d="M3 21h18"/>';
+  ICONE.info = '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
+
+  // ---------------------------------------------------------- struttura comune
+  var PAGINE = [
+    ["index.html", "Home", "home"],
+    ["italia.html", "Italia in dati", "italia"],
+    ["bologna.html", "Bologna", "bologna"],
+    ["mappa.html", "Mappa dei quartieri", "mappa"],
+    ["casa.html", "Casa", "casa"],
+    ["verifica.html", "Verifica il dato", "verifica"],
+    ["chi-decide.html", "Chi decide cosa", "chi-decide"],
+    ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
+    ["elezioni.html", "Elezioni 2027", "elezioni"],
+    ["metodo.html", "Metodo e fonti", "metodo"]
+  ];
+  var PAGINA = document.body.getAttribute("data-pagina") || "home";
+  var DATI = null;
+
+  function testata() {
+    var nav = PAGINE.map(function (p) {
+      return '<a href="' + p[0] + '"' + (p[2] === PAGINA ? ' aria-current="page"' : "") + ">" + esc(p[1]) + "</a>";
+    }).join("");
+    document.getElementById("testata").innerHTML =
+      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="marchio" aria-hidden="true"></span>Bologna e Italia, in dati</a>' +
+      '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. <span id="aggiornato"></span></p></div>' +
+      '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
+      '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
+      '<nav class="contenitore menu" aria-label="Pagine del sito">' + nav + "</nav>";
+  }
+
+  function collegati(voci) {
+    if (!voci || !voci.length) return "";
+    return '<aside class="collegati"><div class="collegati-titolo">Argomenti collegati</div><div class="collegati-voci">' +
+      voci.map(function (v) {
+        return '<a href="' + v[0] + '">' + icona(v[2]) + "<span><b>" + esc(v[1]) + "</b>" + (v[3] ? "<small>" + esc(v[3]) + "</small>" : "") + "</span></a>";
+      }).join("") + "</div></aside>";
+  }
+
+  function grigliaIndicatori(lista) {
+    return '<div class="griglia">' + lista.map(function (i) { return scheda(i); }).join("") + "</div>";
+  }
+
+  function perId() {
+    var m = {};
+    (DATI.indicatori || []).forEach(function (i) { m[i.id] = i; });
+    return m;
+  }
+
+  // ---------------------------------------------------------- HOME
+  function paginaHome() {
+    var tess = [
+      ["italia.html", "Italia in dati", "italia", "Prezzi, crescita, lavoro, conti pubblici, società e sicurezza, confrontati con la media UE."],
+      ["bologna.html", "Bologna", "citta", "Residenti, quartieri, incidenti: la città nei numeri ufficiali."],
+      ["mappa.html", "Mappa dei quartieri", "mappa", "I sei quartieri di Bologna su una mappa interattiva."],
+      ["casa.html", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
+      ["verifica.html", "Verifica il dato", "lente", "Affermazioni e articoli messi a confronto con i dati ufficiali."],
+      ["chi-decide.html", "Chi decide cosa", "bilancia", "Comune, Regione, Stato, UE e BCE: chi ha davvero in mano ogni leva."],
+      ["calcolatrice.html", "Calcolatrice", "calcolatrice", "Quanto valgono oggi i soldi di ieri? Il tuo stipendio è cresciuto davvero?"],
+      ["elezioni.html", "Elezioni 2027", "voto", "Le promesse dei candidati a confronto con dati, competenze e costi."]
+    ];
+    var html = inBreve(perId());
+    html += '<section class="sezione"><div class="sezione-testa">' + icona("info") + "<div><h2>Esplora</h2><p>Ogni argomento ha la sua pagina. Scegli da dove partire.</p></div></div>" +
+      '<div class="esplora">' + tess.map(function (t) {
+        return '<a class="porta" href="' + t[0] + '">' + icona(t[2]) + "<b>" + esc(t[1]) + "</b><span>" + esc(t[3]) + "</span></a>";
+      }).join("") + "</div></section>";
+    var v = (DATI.manuale && DATI.manuale.verifica) || [];
+    if (v.length) {
+      html += '<section class="sezione">' + intestazione("Ultima verifica", "La scheda più recente di «Verifica il dato».", "lente") + schedaVerifica(v[0]) +
+        '<p><a href="verifica.html">Tutte le verifiche →</a></p></section>';
+    }
+    return html;
+  }
+
+  // ---------------------------------------------------------- ITALIA (a schede)
+  var COLLEGAMENTI = {
+    "Prezzi": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "quanto pesa l'inflazione sui tuoi soldi"], ["casa.html", "Casa", "casa", "affitti e prezzi delle case"], ["chi-decide.html", "Chi decide cosa", "bilancia", "perché il Comune non può fermare l'inflazione"]],
+    "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Verifica il dato", "lente", ""]],
+    "Lavoro": [["verifica.html#verifica-occupati", "«Mai così tanti occupati»", "lente", "come leggere i record"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
+    "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Elezioni 2027", "voto", "le promesse hanno un costo"]],
+    "Società": [["bologna.html", "Bologna", "citta", "residenti e quartieri"], ["chi-decide.html", "Chi decide cosa", "bilancia", "sanità e servizi sociali"]],
+    "Sicurezza": [["bologna.html#incidenti", "Incidenti a Bologna", "citta", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "chi comanda polizia e carabinieri"]]
+  };
+  function paginaItalia() {
     var gruppi = {};
-    (dati.indicatori || []).forEach(function (ind) { (gruppi[ind.sezione] = gruppi[ind.sezione] || []).push(ind); });
-    var man = dati.manuale || {};
-    var html = "", menu = [];
-    var perId = {};
-    (dati.indicatori || []).forEach(function (i) { perId[i.id] = i; });
-
-    html += inBreve(perId);
-
-    if (man.verifica && man.verifica.length) {
-      menu.push(["verifica", "Verifica il dato"]);
-      html += '<section class="sezione" id="verifica">' + intestazione("Verifica il dato", "Affermazioni, titoli e articoli messi a confronto con i dati ufficiali. Verdetti su una scala fissa, spiegata in «Metodo e fonti».", "lente") +
-        man.verifica.map(schedaVerifica).join("") + "</section>";
-    }
-    ORDINE_SEZIONI.concat(Object.keys(gruppi).filter(function (s) { return ORDINE_SEZIONI.indexOf(s) < 0; })).forEach(function (sez) {
-      if (!gruppi[sez]) return;
-      var id = slug(sez);
-      menu.push([id, sez]);
-      html += '<section class="sezione" id="' + id + '">' + intestazione(sez, DESCRIZIONI[sez] || "Italia e media UE", ICONE_SEZIONI[sez]) + '<div class="griglia">' +
-        gruppi[sez].map(function (i) { return scheda(i, dati.generato); }).join("") + "</div></section>";
+    (DATI.indicatori || []).forEach(function (i) {
+      if (i.nascosto || i.sezione === "Casa") return;
+      (gruppi[i.sezione] = gruppi[i.sezione] || []).push(i);
     });
-    if (man.bologna && man.bologna.length) {
-      menu.push(["bologna", "Bologna"]);
-      html += '<section class="sezione" id="bologna">' + intestazione("Bologna", "Dati inseriti a mano da fonti ufficiali, in attesa del collegamento automatico al portale open data del Comune.", "citta") + '<div class="griglia">' +
-        man.bologna.map(schedaManuale).join("") + "</div></section>";
-    }
-    menu.push(["metodo", "Metodo e fonti"]);
-
-    document.getElementById("sezioni").innerHTML = html;
-    document.getElementById("menu").innerHTML = menu.map(function (m) { return '<a href="#' + m[0] + '">' + esc(m[1]) + "</a>"; }).join("");
-    if (dati.generato) {
-      var d = new Date(dati.generato);
-      document.getElementById("aggiornato").textContent = "Ultimo controllo delle fonti: " +
-        d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) + ", " +
-        d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + ".";
-    }
+    var sezioni = ORDINE_SEZIONI.filter(function (s) { return gruppi[s]; });
+    var scelta = decodeURIComponent((location.hash || "").slice(1));
+    var attiva = sezioni.filter(function (s) { return slug(s) === scelta; })[0] || sezioni[0];
+    var schede = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + sezioni.map(function (s) {
+      return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s]) + esc(s) + "</a>";
+    }).join("") + "</div>";
+    return '<h1 class="titolo-pagina">Italia in dati</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' + schede +
+      '<section class="sezione pannello">' + intestazione(attiva, DESCRIZIONI[attiva] || "", ICONE_SEZIONI[attiva]) + grigliaIndicatori(gruppi[attiva]) + collegati(COLLEGAMENTI[attiva]) + "</section>";
   }
 
-  // ---------------------------------------------------------- livello di lettura
+  // ---------------------------------------------------------- VERIFICA
+  function paginaVerifica() {
+    var v = (DATI.manuale && DATI.manuale.verifica) || [];
+    return '<h1 class="titolo-pagina">Verifica il dato</h1><p class="intro-pagina">Affermazioni, titoli e articoli messi a confronto con i dati ufficiali. Verdetti su una scala fissa, spiegata in <a href="metodo.html#verdetti">Metodo e fonti</a>. Hai visto un numero che ti sembra strano? È il punto di partenza di una nuova scheda.</p>' +
+      v.map(schedaVerifica).join("") + collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#verdetti", "Come si assegna il verdetto", "info", ""]]);
+  }
+
+  // ---------------------------------------------------------- CHI DECIDE
+  var LIVELLI = [
+    { nome: "Comune", chi: "Sindaco, Giunta e Consiglio comunale (a Bologna anche i 6 Quartieri)", cosa: ["Trasporto pubblico urbano (con Città metropolitana e Regione)", "Raccolta rifiuti e pulizia (nell'ambito regionale)", "Nidi e scuole dell'infanzia comunali, servizi sociali", "Urbanistica: dove e quanto si costruisce", "Strade comunali, viabilità, limiti di velocità urbani", "Polizia locale: traffico, commercio, regolamenti comunali", "Case popolari (con ACER), cultura, sport, verde"], tasse: "IMU, TARI (rifiuti), addizionale comunale IRPEF entro i limiti di legge, imposta di soggiorno", non: "Non comanda Polizia di Stato e Carabinieri, non gestisce ospedali, non decide tasse nazionali, pensioni o regole del lavoro." },
+    { nome: "Città metropolitana", chi: "Sindaco metropolitano (è il sindaco di Bologna) e Consiglio metropolitano", cosa: ["Strade provinciali", "Edifici delle scuole superiori", "Pianificazione del territorio e della mobilità dell'area metropolitana"], tasse: "Alcuni tributi minori (es. su assicurazione auto e trascrizioni)", non: "Ha competenze limitate: molte scelte restano a Comuni e Regione." },
+    { nome: "Regione", chi: "Presidente, Giunta e Assemblea legislativa regionale", cosa: ["Sanità: ospedali, aziende sanitarie, prevenzione, liste d'attesa", "Treni regionali e finanziamento del trasporto pubblico locale", "Formazione professionale e centri per l'impiego", "Programmazione su ambiente e qualità dell'aria, politiche per la casa"], tasse: "Addizionale regionale IRPEF e IRAP, entro i limiti di legge; bollo auto", non: "Non decide pensioni, IRPEF nazionale, scuola statale, ordine pubblico." },
+    { nome: "Stato", chi: "Governo e Parlamento", cosa: ["Fisco nazionale: IRPEF, IVA, accise", "Pensioni, sussidi e regole del lavoro", "Ordine pubblico: Polizia di Stato, Carabinieri; giustizia", "Scuola statale e università", "Livelli essenziali e fondo per la sanità", "Immigrazione, difesa, politica estera", "Bilancio dello Stato: deficit e debito"], tasse: "IRPEF, IVA, IRES, accise e la maggior parte delle entrate", non: "Deve rispettare la Costituzione e le regole europee di bilancio; non decide i tassi d'interesse." },
+    { nome: "Unione europea", chi: "Commissione, Parlamento europeo e Consiglio (i governi)", cosa: ["Regole di bilancio per gli Stati", "Mercato unico e concorrenza, commercio con l'estero", "Fondi europei (es. PNRR, fondi di coesione), agricoltura", "Norme su ambiente e consumatori"], tasse: "Nessuna tassa diretta sui cittadini; regole comuni su IVA", non: "Non decide pensioni, scuola, sanità." },
+    { nome: "BCE", chi: "Banca centrale europea (indipendente dai governi)", cosa: ["Tassi d'interesse dell'area euro", "Obiettivo: inflazione al 2% nel medio periodo", "Vigilanza sulle grandi banche"], tasse: "Nessuna", non: "Non prende ordini dai governi e non decide spesa o tasse." }
+  ];
+  function paginaChiDecide() {
+    var html = '<h1 class="titolo-pagina">Chi decide cosa</h1><p class="intro-pagina">Prima di giudicare una promessa o una critica, la domanda da fare è: chi ha davvero il potere di cambiare questa cosa? Qui sotto i livelli di governo, dal più vicino al più lontano. È una sintesi: le competenze reali sono spesso condivise tra più livelli.</p>';
+    html += '<div class="livelli">' + LIVELLI.map(function (l) {
+      return '<article class="livello-scheda"><h2>' + esc(l.nome) + '</h2><p class="periodo">' + esc(l.chi) + "</p><h3>Decide o gestisce</h3><ul>" +
+        l.cosa.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul><h3>Tasse</h3><p>" + esc(l.tasse) + '</p><p class="non"><b>Cosa non può fare</b> ' + esc(l.non) + "</p></article>";
+    }).join("") + "</div>";
+    var righe = (DATI.indicatori || []).filter(function (i) { return i.chi_decide && !i.nascosto; }).map(function (i) {
+      return '<tr><td><a href="' + (i.sezione === "Casa" ? "casa.html#" : "italia.html#" + slug(i.sezione)) + '">' + esc(i.titolo) + "</a></td><td><b>" + esc(i.chi_decide.chi) + "</b></td><td>" + esc(i.chi_decide.testo) + "</td></tr>";
+    }).join("");
+    html += '<section class="sezione">' + intestazione("Gli indicatori del sito: chi ci può fare qualcosa", "La leva principale per ogni dato. Lo trovi anche in fondo a ogni scheda.", "bilancia") +
+      '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Dato</th><th>Chi decide</th><th>Perché</th></tr></thead><tbody>' + righe + "</tbody></table></div></section>";
+    html += '<section class="sezione">' + intestazione("Tre esempi di promesse", "Come usare questa pagina quando senti una promessa elettorale.", "voto") +
+      '<div class="esempi"><div><b>«Abbasseremo le bollette»</b> detto da un candidato sindaco: i prezzi dell\'energia dipendono dai mercati e dalle tasse nazionali. Il Comune può aiutare le famiglie in difficoltà con i servizi sociali, non abbassare le bollette di tutti.</div>' +
+      '<div><b>«Più sicurezza: più agenti in strada»</b>: polizia e carabinieri dipendono dal Ministero dell\'Interno. Il sindaco può chiederli al Governo e potenziare la Polizia locale, che però ha compiti diversi.</div>' +
+      '<div><b>«Più nidi e meno liste d\'attesa»</b>: qui il Comune ha la leva vera. La domanda giusta diventa: quanto costa e con quali fondi?</div></div></section>';
+    html += collegati([["elezioni.html", "Elezioni 2027", "voto", "le promesse a confronto"], ["italia.html", "Italia in dati", "italia", ""]]);
+    return html;
+  }
+
+  // ---------------------------------------------------------- BOLOGNA
+  function barre(per) {
+    var voci = Object.keys(per).map(function (k) { return [k, per[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var max = Math.max.apply(null, voci.map(function (v) { return v[1]; }));
+    return '<div class="barre">' + voci.map(function (v) {
+      return '<div class="barra"><span class="barra-nome">' + esc(v[0]) + '</span><span class="barra-traccia"><span style="width:' + (100 * v[1] / max).toFixed(1) + '%"></span></span><span class="barra-valore">' + numero(v[1], 0) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function serieSemplice(serie, titolo) {
+    return grafico({ titolo: titolo, decimali: 0, serie: { BO: serie } });
+  }
+  function paginaBologna() {
+    var b = DATI.bologna || {};
+    var pop = b.popolazione || {};
+    var html = '<h1 class="titolo-pagina">Bologna</h1><p class="intro-pagina">La città nei numeri ufficiali del Comune e della Città metropolitana. Per vedere i quartieri sulla mappa vai a <a href="mappa.html">Mappa dei quartieri</a>.</p>';
+    html += '<section class="sezione">' + intestazione("Residenti", "Quante persone vivono a Bologna e in quale quartiere.", "citta");
+    if (pop.serie_totale) {
+      var ult = pop.serie_totale[pop.serie_totale.length - 1];
+      var primo = pop.serie_totale[0];
+      html += '<div class="griglia"><article class="scheda"><h3>Residenti nel Comune</h3>' + (pop.stato === "non_aggiornato" ? '<div><span class="etichetta">Non aggiornato</span></div>' : "") +
+        '<div class="valore">' + numero(ult[1], 0) + '</div><div class="periodo">' + esc(ult[0]) + "</div>" +
+        '<p class="frase">Dal ' + esc(primo[0]) + " (" + numero(primo[1], 0) + " residenti) a oggi.</p>" + serieSemplice(pop.serie_totale, "Residenti a Bologna") +
+        '<p class="come"><b>Come leggerlo</b>Sono i residenti registrati all\'anagrafe. Bologna vive anche di chi non vi risiede: studenti fuori sede e pendolari usano la città ogni giorno senza comparire qui.</p>' +
+        '<div class="dettagli solo-esperto">Somma calcolata dalla tabella del Comune, campi usati: ' + esc(JSON.stringify(pop.campi_usati || {})) + ". Il totale è controllato: deve risultare tra 330mila e 450mila e coincidere con la somma dei quartieri.</div>" +
+        '<div class="fonte">Fonte: <a href="' + esc(pop.url) + '">Comune di Bologna, open data</a></div></article>' +
+        '<article class="scheda"><h3>Residenti per quartiere</h3><div class="periodo">' + esc(pop.anno) + "</div>" + barre(pop.per_quartiere) +
+        '<p class="come"><b>Come leggerlo</b>I quartieri hanno popolazioni simili perché sono stati disegnati così. Per confrontare servizi e problemi conviene guardare i dati per abitante.</p>' +
+        '<div class="fonte">Fonte: <a href="' + esc(pop.url) + '">Comune di Bologna, open data</a></div></article></div>';
+    } else {
+      html += '<p class="avviso">I dati sui residenti non sono ancora disponibili: il collegamento al portale del Comune è in verifica.</p>' +
+        '<div class="dettagli solo-esperto avviso-tecnico">' + esc((pop.note || []).join(" · ")) + "</div>";
+    }
+    html += "</section>";
+    var man = (DATI.manuale && DATI.manuale.bologna) || [];
+    if (man.length) {
+      html += '<section class="sezione" id="incidenti">' + intestazione("Sicurezza stradale", "Dati inseriti a mano da documenti ufficiali, con data di verifica.", "sicurezza") +
+        '<div class="griglia">' + man.map(schedaManuale).join("") + "</div></section>";
+    }
+    html += collegati([["mappa.html", "Mappa dei quartieri", "mappa", ""], ["casa.html", "Casa", "casa", ""], ["verifica.html#verifica-citta30", "Città 30: chi ha ragione?", "lente", ""], ["elezioni.html", "Elezioni 2027", "voto", ""]]);
+    return html;
+  }
+
+  // ---------------------------------------------------------- MAPPA
+  function paginaMappa() {
+    return '<h1 class="titolo-pagina">Mappa dei quartieri</h1><p class="intro-pagina">I sei quartieri di Bologna. Il colore indica il numero di residenti: clicca su un quartiere per i dettagli.</p>' +
+      '<div class="mappa-riquadro"><div id="mappa" role="region" aria-label="Mappa interattiva dei quartieri di Bologna"></div><aside id="mappa-pannello" class="mappa-pannello"><p class="periodo">Caricamento…</p></aside></div>' +
+      '<p class="fonte" id="mappa-fonte"></p>' + collegati([["bologna.html", "Bologna in numeri", "citta", ""], ["casa.html", "Casa", "casa", ""]]);
+  }
+  function avviaMappa() {
+    var b = DATI.bologna || {};
+    var pop = (b.popolazione && b.popolazione.per_quartiere) || null;
+    var pannello = document.getElementById("mappa-pannello");
+    if (typeof L === "undefined") { pannello.innerHTML = "<p>Non riesco a caricare la libreria della mappa.</p>"; return; }
+    var mappa = L.map("mappa", { scrollWheelZoom: false }).setView([44.494, 11.343], 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; contributori OpenStreetMap" }).addTo(mappa);
+    fetch("data/quartieri.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (gj) {
+      function valore(nome) {
+        if (!pop) return null;
+        var n = slug(nome);
+        for (var k in pop) if (slug(k) === n || slug(k).indexOf(n) === 0 || n.indexOf(slug(k)) === 0) return pop[k];
+        return null;
+      }
+      var vals = gj.features.map(function (f) { return valore(f.properties.nome); }).filter(function (v) { return v != null; });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      var scala = ["#D4EEF0", "#9FD6DC", "#5FB6C0", "#2A8F9B", "#0F6E78"];
+      function colore(v) { if (v == null || !vals.length) return "#C9D2DC"; var i = max === min ? 2 : Math.min(4, Math.floor(5 * (v - min) / (max - min + 1))); return scala[i]; }
+      var livello = L.geoJSON(gj, {
+        style: function (f) { return { color: "#15191E", weight: 1.5, fillOpacity: 0.65, fillColor: colore(valore(f.properties.nome)) }; },
+        onEachFeature: function (f, layer) {
+          var v = valore(f.properties.nome);
+          var testo = "<b>" + esc(f.properties.nome) + "</b><br>" + (v != null ? numero(v, 0) + " residenti (" + esc(b.popolazione.anno) + ")" : "dato non disponibile");
+          layer.bindPopup(testo);
+          layer.on("click", function () { pannello.innerHTML = '<h2>' + esc(f.properties.nome) + "</h2>" + (v != null ? '<div class="valore">' + numero(v, 0) + '</div><div class="periodo">residenti, ' + esc(b.popolazione.anno) + "</div>" : "<p>Dato sui residenti non disponibile.</p>"); });
+        }
+      }).addTo(mappa);
+      mappa.fitBounds(livello.getBounds());
+      pannello.innerHTML = "<h2>Residenti</h2>" + (vals.length ? '<div class="legenda-mappa">' + scala.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + '</div><p class="periodo">da ' + numero(min, 0) + " a " + numero(max, 0) + " residenti</p><p>Clicca un quartiere.</p>" : "<p>Confini disponibili, dati sui residenti in arrivo.</p>");
+      var q = b.quartieri || {};
+      document.getElementById("mappa-fonte").innerHTML = "Confini: " + (q.url ? '<a href="' + esc(q.url) + '">Comune di Bologna, open data</a>' : "Comune di Bologna") +
+        (b.popolazione && b.popolazione.url ? ' · Residenti: <a href="' + esc(b.popolazione.url) + '">Comune di Bologna, open data</a>' : "") + " · Sfondo: © contributori OpenStreetMap.";
+    }).catch(function () {
+      pannello.innerHTML = "<h2>Confini non ancora disponibili</h2><p>Il programma sta verificando la tabella dei confini dei quartieri sul portale del Comune. La mappa si completerà da sola quando il dato sarà verificato.</p>";
+    });
+  }
+
+  // ---------------------------------------------------------- CASA
+  function paginaCasa() {
+    var lista = (DATI.indicatori || []).filter(function (i) { return i.sezione === "Casa"; });
+    return '<h1 class="titolo-pagina">Casa</h1><p class="intro-pagina">Comprare o affittare casa: come cambiano i prezzi e chi può intervenire. Per ora i dati sono nazionali; i dati di Bologna per zona sono in preparazione.</p>' +
+      '<section class="sezione">' + intestazione("Italia", "Prezzi delle case e affitti, con il confronto con la media UE dove disponibile.", "casa") + grigliaIndicatori(lista) + "</section>" +
+      '<section class="sezione">' + intestazione("Bologna", "In preparazione.", "citta") +
+      '<p class="avviso">Stiamo verificando quali dati ufficiali su affitti, compravendite e case popolari pubblicano il Comune, la Città metropolitana e l\'Agenzia delle Entrate (Osservatorio del mercato immobiliare). Compariranno qui solo dopo la verifica.</p></section>' +
+      '<section class="sezione">' + intestazione("Chi decide sulla casa", "Le leve sono divise tra più livelli.", "bilancia") +
+      '<div class="esempi"><div><b>Comune</b>: urbanistica (dove e quanto costruire), IMU, case popolari con ACER, accordi locali per i canoni concordati.</div><div><b>Regione</b>: programmi e fondi per l\'edilizia sociale e il sostegno all\'affitto.</div><div><b>Stato</b>: fisco sugli immobili e sugli affitti, bonus edilizi, regole sui contratti e, in gran parte, sugli affitti brevi.</div></div></section>' +
+      collegati([["calcolatrice.html", "Calcolatrice", "calcolatrice", "affitto e stipendio di ieri e di oggi"], ["mappa.html", "Mappa dei quartieri", "mappa", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]]);
+  }
+
+  // ---------------------------------------------------------- CALCOLATRICE
+  function paginaCalcolatrice() {
+    var ind = perId().indice_prezzi;
+    if (!ind || !ind.serie || !ind.serie.IT) {
+      return '<h1 class="titolo-pagina">Calcolatrice</h1><p class="avviso">L\'indice dei prezzi non è ancora disponibile: la calcolatrice si attiverà da sola appena il dato sarà scaricato e verificato.</p>';
+    }
+    var serie = ind.serie.IT;
+    var opzioni = serie.map(function (r) { return '<option value="' + esc(r[0]) + '">' + esc(periodo(r[0])) + "</option>"; }).join("");
+    var ultimo = serie[serie.length - 1][0];
+    return '<h1 class="titolo-pagina">Calcolatrice</h1><p class="intro-pagina">Due strumenti per capire da soli che effetto ha l\'inflazione. Si usa l\'indice dei prezzi al consumo armonizzato (IPCA) per l\'Italia, aggiornato ogni mese. Ultimo dato: ' + esc(periodo(ultimo)) + ".</p>" +
+      '<div class="calcolatrici"><section class="calcolo"><h2>Quanto valgono oggi i soldi di ieri</h2>' +
+      '<label>Importo (€)<input id="c1-importo" type="number" min="0" step="any" value="1000"></label>' +
+      '<label>Data di partenza<select id="c1-da">' + opzioni + "</select></label>" +
+      '<label>Data di arrivo<select id="c1-a">' + opzioni + "</select></label>" +
+      '<div class="risultato" id="c1-out" aria-live="polite"></div></section>' +
+      '<section class="calcolo"><h2>Il mio stipendio è cresciuto davvero?</h2>' +
+      '<label>Stipendio netto mensile allora (€)<input id="c2-prima" type="number" min="0" step="any" value="1400"></label>' +
+      '<label>Mese<select id="c2-da">' + opzioni + "</select></label>" +
+      '<label>Stipendio netto mensile oggi (€)<input id="c2-dopo" type="number" min="0" step="any" value="1500"></label>' +
+      '<label>Mese<select id="c2-a">' + opzioni + "</select></label>" +
+      '<div class="risultato" id="c2-out" aria-live="polite"></div></section></div>' +
+      '<p class="come"><b>Come leggerlo</b>È una media nazionale: l\'inflazione di ciascuno dipende da cosa compra (chi paga un affitto alto o usa molto l\'auto ha un\'inflazione diversa). Per le rivalutazioni ufficiali (affitti, assegni) per legge si usa un altro indice Istat, il FOI, che dà risultati simili ma non identici.</p>' +
+      '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">Eurostat, tabella ' + esc(ind.fonte.dataset) + "</a> (indice armonizzato dei prezzi al consumo, Italia)</div>" +
+      collegati([["italia.html#prezzi", "Prezzi", "prezzi", "l'inflazione mese per mese"], ["casa.html", "Casa", "casa", ""]]);
+  }
+  function avviaCalcolatrice() {
+    var ind = perId().indice_prezzi;
+    if (!ind || !ind.serie || !ind.serie.IT) return;
+    var mappaIdx = {};
+    ind.serie.IT.forEach(function (r) { mappaIdx[r[0]] = r[1]; });
+    var tempi = ind.serie.IT.map(function (r) { return r[0]; });
+    var ultimo = tempi[tempi.length - 1];
+    var diecianni = annoPrima(ultimo); for (var k = 0; k < 9; k++) diecianni = annoPrima(diecianni);
+    function imposta(id, v) { var el = document.getElementById(id); if (mappaIdx[v] != null) el.value = v; else el.value = tempi[0]; }
+    imposta("c1-da", diecianni); imposta("c1-a", ultimo); imposta("c2-da", diecianni); imposta("c2-a", ultimo);
+    function euro(v) { return v.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }); }
+    function c1() {
+      var imp = parseFloat(document.getElementById("c1-importo").value), da = document.getElementById("c1-da").value, a = document.getElementById("c1-a").value;
+      var out = document.getElementById("c1-out");
+      if (!(imp >= 0)) { out.textContent = "Inserisci un importo."; return; }
+      var r = mappaIdx[a] / mappaIdx[da];
+      out.innerHTML = "<b>" + euro(imp) + "</b> di " + esc(periodo(da)) + " hanno lo stesso potere d'acquisto di <b>" + euro(imp * r) + "</b> a " + esc(periodo(a)) + ".<br><small>Prezzi " + (r >= 1 ? "aumentati" : "diminuiti") + " del " + numero(Math.abs(r - 1) * 100, 1) + "% nel periodo.</small>";
+    }
+    function c2() {
+      var p = parseFloat(document.getElementById("c2-prima").value), d = parseFloat(document.getElementById("c2-dopo").value);
+      var da = document.getElementById("c2-da").value, a = document.getElementById("c2-a").value;
+      var out = document.getElementById("c2-out");
+      if (!(p > 0) || !(d >= 0)) { out.textContent = "Inserisci i due stipendi."; return; }
+      var r = mappaIdx[a] / mappaIdx[da];
+      var nominale = (d / p - 1) * 100, reale = (d / (p * r) - 1) * 100;
+      out.innerHTML = "In euro il tuo stipendio è cambiato del <b>" + (nominale >= 0 ? "+" : "") + numero(nominale, 1) + "%</b>. I prezzi sono cambiati del " + (r >= 1 ? "+" : "") + numero((r - 1) * 100, 1) + "%.<br>" +
+        "Quindi il tuo <b>potere d'acquisto</b> è " + (reale >= 0 ? "aumentato" : "diminuito") + " del <b>" + numero(Math.abs(reale), 1) + "%</b>: per comprare oggi quello che compravi allora ti servirebbero " + euro(p * r) + " al mese.";
+    }
+    ["c1-importo", "c1-da", "c1-a"].forEach(function (id) { document.getElementById(id).addEventListener("input", c1); });
+    ["c2-prima", "c2-dopo", "c2-da", "c2-a"].forEach(function (id) { document.getElementById(id).addEventListener("input", c2); });
+    c1(); c2();
+  }
+
+  // ---------------------------------------------------------- ELEZIONI 2027
+  function paginaElezioni() {
+    var prom = (DATI.manuale && DATI.manuale.promesse) || [];
+    var html = '<h1 class="titolo-pagina">Elezioni comunali 2027</h1><p class="intro-pagina">Le promesse dei candidati sindaco di Bologna messe a confronto con i dati: com\'è la situazione oggi, chi ha il potere di cambiarla, quanto costa. Per tutti i candidati, con le stesse regole. Il sito non dice per chi votare.</p>';
+    if (!prom.length) {
+      html += '<p class="avviso">I programmi ufficiali dei candidati non sono ancora stati presentati. Questa pagina si riempirà quando lo saranno: ogni promessa misurabile avrà la sua scheda.</p>';
+    } else {
+      html += prom.map(function (p) {
+        return '<article class="verifica"><div class="verifica-testa"><div class="tema">' + esc(p.tema) + "</div></div><h3>" + esc(p.promessa) + '</h3><div class="origine">' + esc(p.chi) + (p.url ? ' · <a href="' + esc(p.url) + '">programma</a>' : "") + "</div>" +
+          '<div class="domande"><div class="domanda"><b>La situazione oggi</b>' + esc(p.oggi) + '</div><div class="domanda"><b>Chi decide</b>' + esc(p.competenza) + '</div><div class="domanda"><b>Quanto costa</b>' + esc(p.costo) + "</div></div></article>";
+      }).join("");
+    }
+    html += '<section class="sezione">' + intestazione("Le domande da fare a ogni promessa", "Valgono per qualsiasi candidato, anche fuori da questo sito.", "voto") +
+      '<ol class="domande-lista"><li><b>Si può misurare?</b> «Una città più vivibile» no; «mille posti in più nei nidi entro il 2030» sì.</li><li><b>Com\'è la situazione oggi?</b> Senza un punto di partenza non si può controllare dopo.</li><li><b>È competenza del Comune?</b> Se dipende da Stato o Regione, il sindaco può al massimo chiedere o fare pressione. Vedi <a href="chi-decide.html">Chi decide cosa</a>.</li><li><b>Quanto costa e chi paga?</b> Nuove tasse locali, tagli ad altro, fondi europei o statali?</li><li><b>In quanto tempo?</b> Un mandato dura cinque anni.</li></ol></section>';
+    html += collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["bologna.html", "Bologna", "citta", "la situazione di partenza"], ["verifica.html", "Verifica il dato", "lente", ""]]);
+    return html;
+  }
+
+  // ---------------------------------------------------------- METODO
+  function paginaMetodo() {
+    var m = document.getElementById("metodo-statico");
+    return m ? m.innerHTML : "";
+  }
+
+  // ---------------------------------------------------------- avvio
   function impostaLivello(esperto) {
     document.body.classList.toggle("esperto", esperto);
     document.getElementById("btn-base").setAttribute("aria-pressed", String(!esperto));
     document.getElementById("btn-esperto").setAttribute("aria-pressed", String(esperto));
     try { localStorage.setItem("livello", esperto ? "esperto" : "base"); } catch (e) { /* non disponibile */ }
   }
+
+  var RENDER = {
+    home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
+    mappa: paginaMappa, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, metodo: paginaMetodo
+  };
+  var DOPO = { mappa: avviaMappa, calcolatrice: avviaCalcolatrice };
+
+  function mostra() {
+    var main = document.getElementById("contenuto");
+    main.innerHTML = RENDER[PAGINA]();
+    if (DOPO[PAGINA]) DOPO[PAGINA]();
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el && PAGINA !== "italia") el.scrollIntoView(); }
+  }
+
+  testata();
   var salvato = null;
   try { salvato = localStorage.getItem("livello"); } catch (e) { /* non disponibile */ }
   impostaLivello(salvato === "esperto");
@@ -294,8 +594,19 @@
 
   fetch("data/indicatori.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(disegna)
-    .catch(function () {
-      document.getElementById("sezioni").innerHTML = '<p class="caricamento">Non riesco a leggere i dati. Se il sito è appena stato creato, il primo aggiornamento potrebbe non essere ancora finito: riprova tra qualche minuto.</p>';
+    .then(function (d) {
+      DATI = d;
+      if (d.generato) {
+        var dt = new Date(d.generato);
+        document.getElementById("aggiornato").textContent = "Ultimo controllo delle fonti: " +
+          dt.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) + ", " +
+          dt.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + ".";
+      }
+      mostra();
+      if (PAGINA === "italia") window.addEventListener("hashchange", mostra);
+    })
+    .catch(function (e) {
+      console.error(e);
+      document.getElementById("contenuto").innerHTML = '<p class="caricamento">Non riesco a leggere i dati. Se il sito è appena stato aggiornato, riprova tra qualche minuto.</p>';
     });
 })();

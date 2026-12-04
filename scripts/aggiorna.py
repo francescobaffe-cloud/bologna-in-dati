@@ -21,11 +21,13 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from indicatori import INDICATORI, PAESI  # noqa: E402
+import bologna  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
 FILE_MANUALE = os.path.join(RADICE, "data", "manuale.json")
 FILE_CATALOGO = os.path.join(RADICE, "data", "catalogo_bologna.json")
+FILE_QUARTIERI = os.path.join(RADICE, "data", "quartieri.geojson")
 
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=it"
@@ -212,28 +214,6 @@ def scarica_indicatore(ind):
     return risultato
 
 
-# ---------------------------------------------------------------- Bologna
-
-def catalogo_bologna():
-    """Elenca i dataset del portale open data del Comune per alcune parole chiave.
-    Serve a scegliere, con calma e a mano, quali collegare al sito."""
-    parole = ["incidenti", "popolazione", "nati", "morti", "reati",
-              "redditi", "rifiuti", "aria", "turismo", "elezioni", "PNRR"]
-    trovati = {}
-    for p in parole:
-        q = urllib.parse.urlencode({
-            "where": f'"{p}"',
-            "limit": 20,
-            "select": "dataset_id, metas.default.title, metas.default.modified",
-        })
-        try:
-            js = scarica_json(BOLOGNA_CATALOGO + "?" + q, tentativi=2, attesa=5)
-            trovati[p] = js.get("results", js)
-        except Exception as e:
-            trovati[p] = {"errore": str(e)}
-    return trovati
-
-
 # ---------------------------------------------------------------- main
 
 def carica(percorso, predefinito):
@@ -293,9 +273,29 @@ def main():
                 print(f"        codici disponibili nella tabella: {json.dumps(e.diagnostica)[:1500]}")
         usciti.append(voce)
 
+    # ---- Bologna dal portale open data del Comune
+    pop = bologna.popolazione(scarica_json)
+    print(f"Bologna popolazione: {pop['stato']}" + (f" ({pop['anno']}, dataset {pop['dataset']})" if pop["stato"] == "ok" else ""))
+    for n in pop.get("note", []):
+        print("        " + n[:800])
+    if pop["stato"] != "ok":
+        vecchio = precedente.get("bologna", {}).get("popolazione")
+        if vecchio and vecchio.get("stato") == "ok":
+            pop = dict(vecchio, stato="non_aggiornato", note=pop.get("note", []))
+    gj, info_q = bologna.confini_quartieri(scarica_json)
+    print(f"Bologna confini quartieri: {info_q['stato']}" + (f" ({info_q['dataset']})" if info_q["stato"] == "ok" else ""))
+    for n in info_q.get("note", []):
+        print("        " + n[:800])
+    if gj:
+        with open(FILE_QUARTIERI, "w", encoding="utf-8") as f:
+            json.dump(gj, f, ensure_ascii=False)
+    elif os.path.exists(FILE_QUARTIERI):
+        info_q["stato"] = "non_aggiornato"
+
     dati = {
         "generato": adesso,
         "indicatori": usciti,
+        "bologna": {"popolazione": pop, "quartieri": info_q},
         "manuale": carica(FILE_MANUALE, {}),
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }
@@ -304,7 +304,9 @@ def main():
         json.dump(dati, f, ensure_ascii=False, indent=1)
 
     with open(FILE_CATALOGO, "w", encoding="utf-8") as f:
-        json.dump({"generato": adesso, "risultati": catalogo_bologna()},
+        parole = ["quartieri", "popolazione", "incidenti", "nati", "redditi", "affitti", "abitazioni",
+                  "canoni", "casa", "edilizia", "rifiuti", "aria", "turismo", "elezioni", "bilancio", "PNRR"]
+        json.dump({"generato": adesso, "risultati": bologna.catalogo(scarica_json, parole)},
                   f, ensure_ascii=False, indent=1)
 
     print(f"\nIndicatori aggiornati: {ok}/{len(INDICATORI)}")

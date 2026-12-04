@@ -21,6 +21,7 @@ INDICATORI = [
     # ------------------------------------------------------------ PREZZI
     {
         "id": "inflazione",
+        "chi_decide": {"chi": 'BCE', "testo": "La BCE fissa i tassi d'interesse per tenere l'inflazione vicina al 2% nell'area euro. Il Governo può incidere su alcune voci (tasse sull'energia, IVA, bonus). Il Comune quasi nulla."},
         "sezione": "Prezzi",
         "titolo": "Inflazione",
         "dataset": "prc_hicp_minr",
@@ -39,6 +40,7 @@ INDICATORI = [
     },
     {
         "id": "inflazione_fondo",
+        "chi_decide": {"chi": 'BCE', "testo": 'Dipende soprattutto dalla politica monetaria della BCE e da salari e costi delle imprese.'},
         "sezione": "Prezzi",
         "titolo": "Inflazione di fondo",
         "dataset": "prc_hicp_minr",
@@ -56,6 +58,7 @@ INDICATORI = [
     },
     {
         "id": "inflazione_energia",
+        "chi_decide": {"chi": 'Mercati e Stato', "testo": "I prezzi all'ingrosso di gas e petrolio sono internazionali. Lo Stato decide accise, IVA e bonus sulle bollette."},
         "sezione": "Prezzi",
         "titolo": "Prezzi dell'energia",
         "dataset": "prc_hicp_minr",
@@ -74,6 +77,7 @@ INDICATORI = [
     # ------------------------------------------------------------ CRESCITA
     {
         "id": "pil_trimestre",
+        "chi_decide": {"chi": 'Nessuno da solo', "testo": "Dipende da imprese, famiglie, commercio mondiale. Lo Stato incide con tasse, spesa e riforme; l'UE con regole e fondi (PNRR); la BCE con i tassi."},
         "sezione": "Crescita",
         "titolo": "PIL, variazione sul trimestre",
         "dataset": "namq_10_gdp",
@@ -87,6 +91,7 @@ INDICATORI = [
     },
     {
         "id": "pil_anno",
+        "chi_decide": {"chi": 'Nessuno da solo', "testo": 'Come sopra: è il risultato di molti fattori, non di una sola decisione.'},
         "sezione": "Crescita",
         "titolo": "PIL, variazione sull'anno",
         "dataset": "namq_10_gdp",
@@ -100,6 +105,7 @@ INDICATORI = [
     },
     {
         "id": "pil_pro_capite",
+        "chi_decide": {"chi": 'Nessuno da solo', "testo": 'Riflette decenni di scelte e di andamento economico, non un singolo governo.'},
         "sezione": "Crescita",
         "titolo": "PIL pro capite (UE = 100)",
         "dataset": "tec00114",
@@ -117,6 +123,7 @@ INDICATORI = [
     # ------------------------------------------------------------ LAVORO
     {
         "id": "disoccupazione",
+        "chi_decide": {"chi": 'Stato', "testo": "Lo Stato decide regole dei contratti, ammortizzatori sociali e incentivi alle assunzioni. La Regione gestisce formazione e centri per l'impiego. Conta molto l'andamento dell'economia."},
         "sezione": "Lavoro",
         "titolo": "Disoccupazione",
         "dataset": "une_rt_m",
@@ -130,6 +137,7 @@ INDICATORI = [
     },
     {
         "id": "disoccupazione_giovani",
+        "chi_decide": {"chi": 'Stato e Regione', "testo": "Regole del lavoro e incentivi sono nazionali; formazione professionale e centri per l'impiego sono regionali; scuola e università statali."},
         "sezione": "Lavoro",
         "titolo": "Disoccupazione giovanile (under 25)",
         "dataset": "une_rt_m",
@@ -143,6 +151,7 @@ INDICATORI = [
     },
     {
         "id": "occupazione",
+        "chi_decide": {"chi": 'Stato', "testo": 'Regole del lavoro, fisco e servizi (come i nidi, comunali) che permettono di lavorare, soprattutto alle donne.'},
         "sezione": "Lavoro",
         "titolo": "Tasso di occupazione 20-64 anni",
         "dataset": "lfsi_emp_q",
@@ -157,6 +166,7 @@ INDICATORI = [
     # ------------------------------------------------------------ CONTI PUBBLICI E FINANZA
     {
         "id": "debito",
+        "chi_decide": {"chi": 'Stato', "testo": 'Il debito è soprattutto dello Stato centrale. Le regole di bilancio sono fissate in sede UE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Debito pubblico / PIL",
         "dataset": "gov_10dd_edpt1",
@@ -170,6 +180,7 @@ INDICATORI = [
     },
     {
         "id": "deficit",
+        "chi_decide": {"chi": 'Stato', "testo": 'Il Governo lo decide ogni anno con la legge di bilancio approvata dal Parlamento, dentro le regole UE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Saldo di bilancio / PIL",
         "dataset": "gov_10dd_edpt1",
@@ -183,6 +194,7 @@ INDICATORI = [
     },
     {
         "id": "btp10",
+        "chi_decide": {"chi": 'Mercati', "testo": 'Lo fissano gli investitori. Contano la credibilità dei conti pubblici (Stato) e la politica della BCE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Rendimento titoli di Stato a 10 anni",
         "dataset": "irt_lt_mcby_m",
@@ -199,6 +211,7 @@ INDICATORI = [
     # ------------------------------------------------------------ SOCIETÀ
     {
         "id": "natalita",
+        "chi_decide": {"chi": 'Stato e Comune', "testo": "Lo Stato decide assegni, congedi e fisco per le famiglie; il Comune offre nidi e servizi per l'infanzia; contano anche lavoro e casa."},
         "sezione": "Società",
         "titolo": "Natalità",
         "dataset": "demo_gind",
@@ -212,6 +225,7 @@ INDICATORI = [
     },
     {
         "id": "mortalita",
+        "chi_decide": {"chi": 'Regione', "testo": "La sanità è organizzata dalle Regioni con fondi e livelli minimi decisi dallo Stato. Contano anche l'età della popolazione e gli stili di vita."},
         "sezione": "Società",
         "titolo": "Mortalità",
         "dataset": "demo_gind",
@@ -225,6 +239,7 @@ INDICATORI = [
     },
     {
         "id": "speranza_vita",
+        "chi_decide": {"chi": 'Regione', "testo": "La sanità è regionale (ospedali, prevenzione, liste d'attesa) dentro regole e finanziamenti nazionali."},
         "sezione": "Società",
         "titolo": "Speranza di vita alla nascita",
         "dataset": "demo_mlexpec",
@@ -238,6 +253,7 @@ INDICATORI = [
     },
     {
         "id": "poverta",
+        "chi_decide": {"chi": 'Stato e Comune', "testo": 'Lo Stato decide le misure di sostegno al reddito e le pensioni; il Comune gestisce i servizi sociali sul territorio.'},
         "sezione": "Società",
         "titolo": "Rischio di povertà o esclusione sociale",
         "dataset": "ilc_peps01n",
@@ -252,6 +268,7 @@ INDICATORI = [
     # ------------------------------------------------------------ SICUREZZA
     {
         "id": "omicidi",
+        "chi_decide": {"chi": 'Stato', "testo": "Polizia di Stato, Carabinieri e giustizia sono statali. Il sindaco non comanda le forze dell'ordine: la Polizia locale si occupa soprattutto di traffico e controlli amministrativi."},
         "sezione": "Sicurezza",
         "titolo": "Omicidi volontari",
         "dataset": "crim_off_cat",
@@ -262,5 +279,58 @@ INDICATORI = [
         "frase": "omicidi volontari registrati dalla polizia ogni 100.000 abitanti",
         "come_leggerlo": "È il dato sul crimine più affidabile per i confronti, perché quasi tutti gli omicidi vengono scoperti e registrati. Per gli altri reati conta molto quanto la gente denuncia.",
         "nota_esperto": "Classificazione ICCS 0101, reati registrati dalle forze dell'ordine. Le definizioni nazionali non sono del tutto uniformi tra paesi.",
+    },
+    # ------------------------------------------------------------ CASA
+    {
+        "id": "prezzi_case",
+        "chi_decide": {"chi": "Mercato, Stato e Comune", "testo": "I prezzi li fa il mercato. Lo Stato incide con il fisco sulla casa e i bonus edilizi; il Comune con l'urbanistica (dove e quanto si può costruire) e l'IMU."},
+        "sezione": "Casa",
+        "titolo": "Prezzi delle case",
+        "dataset": "prc_hpi_q",
+        "filtri": {"purchase": "TOTAL", "unit": "RCH_A"},
+        "unita": "%",
+        "decimali": 1,
+        "da": "2015-Q1",
+        "frase": "variazione dei prezzi delle abitazioni rispetto allo stesso trimestre dell'anno prima",
+        "come_leggerlo": "Se i prezzi delle case crescono più dei redditi, comprare casa diventa più difficile, soprattutto per i giovani. È un dato nazionale: nelle città grandi l'andamento può essere molto diverso.",
+        "nota_esperto": "Indice dei prezzi delle abitazioni (HPI), case nuove ed esistenti, compilato dall'Istat secondo regole europee. Dato nazionale, trimestrale.",
+    },
+    {
+        "id": "affitti",
+        "chi_decide": {"chi": "Mercato, Stato e Comune", "testo": "Gli affitti li fa il mercato. Lo Stato decide il fisco sugli affitti (es. cedolare secca) e le regole generali, anche sugli affitti brevi; il Comune gestisce le case popolari con ACER e gli accordi per i canoni concordati."},
+        "sezione": "Casa",
+        "titolo": "Affitti",
+        "dataset": "prc_hicp_minr",
+        "filtri": {"coicop18": "CP041", "unit": "RCH_A"},
+        "alternative": [
+            {"dataset": "prc_hicp_minr", "filtri": {"coicop18": "CP0411", "unit": "RCH_A"}},
+            {"dataset": "prc_hicp_minr", "filtri": {"coicop": "CP041", "unit": "RCH_A"}},
+        ],
+        "unita": "%",
+        "decimali": 1,
+        "da": "2019-01",
+        "frase": "variazione annua degli affitti pagati dalle famiglie",
+        "come_leggerlo": "Misura quanto cambiano in media gli affitti di tutti i contratti in corso, non solo dei nuovi: per questo si muove lentamente anche quando i nuovi affitti salgono molto.",
+        "nota_esperto": "Componente «affitti effettivi per l'abitazione» dell'indice armonizzato dei prezzi (IPCA). Dato nazionale.",
+    },
+    # ------------------------------------------------------------ PER LA CALCOLATRICE (non mostrato come scheda)
+    {
+        "id": "indice_prezzi",
+        "nascosto": True,
+        "sezione": "Calcolatrice",
+        "titolo": "Indice dei prezzi al consumo (IPCA)",
+        "dataset": "prc_hicp_minr",
+        "filtri": {"coicop18": "TOTAL", "unit": "I25"},
+        "alternative": [
+            {"dataset": "prc_hicp_minr", "filtri": {"coicop18": "TOTAL", "unit": "I15"}},
+            {"dataset": "prc_hicp_minr", "filtri": {"coicop18": "CP00", "unit": "I25"}},
+        ],
+        "paesi": ["IT"],
+        "unita": "",
+        "decimali": 2,
+        "da": "1996-01",
+        "frase": "livello dei prezzi",
+        "come_leggerlo": "",
+        "nota_esperto": "",
     },
 ]
