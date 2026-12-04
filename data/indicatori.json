@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T16:01:47Z",
+ "generato": "2026-12-04T16:14:58Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -4552,6 +4552,554 @@
    },
    "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
   },
+  "stipendio_netto": {
+   "titolo": "Stipendio netto medio",
+   "sezione": "Redditi e bollette",
+   "unita": "euro l'anno",
+   "decimali": 0,
+   "frase": "stipendio netto annuo di un lavoratore a tempo pieno, single e senza figli, con un salario nella media",
+   "come_leggerlo": "È un caso tipo calcolato su un salario medio: serve a confrontare quanto resta in tasca nei vari paesi dopo tasse e contributi. Chi ha figli o un salario diverso ha un netto diverso.",
+   "valori": {
+    "AT": [
+     "2025",
+     42346.93,
+     null,
+     41158.94
+    ],
+    "BE": [
+     "2025",
+     36414.44,
+     null,
+     36110.94
+    ],
+    "BG": [
+     "2025",
+     14449.94,
+     null,
+     12759.75
+    ],
+    "CY": [
+     "2025",
+     28339.82,
+     null,
+     27582.72
+    ],
+    "CZ": [
+     "2025",
+     20900.93,
+     null,
+     19335.3
+    ],
+    "DE": [
+     "2025",
+     36534.77,
+     null,
+     35482.87
+    ],
+    "DK": [
+     "2025",
+     45429.63,
+     null,
+     43926.65
+    ],
+    "EE": [
+     "2025",
+     22537.46,
+     null,
+     21462.22
+    ],
+    "EL": [
+     "2025",
+     21498.27,
+     null,
+     20041.56
+    ],
+    "ES": [
+     "2025",
+     27040.72,
+     null,
+     26351.05
+    ],
+    "EU27_2020": [
+     "2025",
+     29953.62,
+     null,
+     28776.8
+    ],
+    "FI": [
+     "2025",
+     37689.65,
+     null,
+     36607.4
+    ],
+    "FR": [
+     "2025",
+     32346.04,
+     null,
+     31784.3
+    ],
+    "HR": [
+     "2025",
+     16891.93,
+     null,
+     15198.41
+    ],
+    "HU": [
+     "2025",
+     15431.99,
+     null,
+     14194.47
+    ],
+    "IE": [
+     "2025",
+     47026.77,
+     null,
+     44867.66
+    ],
+    "IT": [
+     "2025",
+     27787.67,
+     null,
+     26593.36
+    ],
+    "LT": [
+     "2025",
+     19092.56,
+     null,
+     17617.72
+    ],
+    "LU": [
+     "2025",
+     55876.57,
+     null,
+     53618.61
+    ],
+    "LV": [
+     "2025",
+     19035.44,
+     null,
+     17278.15
+    ],
+    "MT": [
+     "2025",
+     25272.86,
+     null,
+     24768.44
+    ],
+    "NL": [
+     "2025",
+     40793.43,
+     null,
+     38838.45
+    ],
+    "PL": [
+     "2025",
+     19086.3,
+     null,
+     17339.93
+    ],
+    "PT": [
+     "2025",
+     21449.05,
+     null,
+     20098.79
+    ],
+    "RO": [
+     "2025",
+     13877.39,
+     null,
+     12773.9
+    ],
+    "SE": [
+     "2025",
+     38949.55,
+     null,
+     36106.31
+    ],
+    "SI": [
+     "2025",
+     24278.77,
+     null,
+     22236.8
+    ],
+    "SK": [
+     "2025",
+     18096.61,
+     null,
+     16998.78
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "earn_nt_net",
+   "filtri": {
+    "ecase": "P1_NCH_AW100",
+    "estruct": "NET",
+    "currency": "EUR"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
+  },
+  "prezzo_luce": {
+   "titolo": "Prezzo dell'elettricità per le famiglie",
+   "sezione": "Redditi e bollette",
+   "unita": "€ per kWh",
+   "decimali": 3,
+   "frase": "prezzo medio pagato da una famiglia per 1 kWh di elettricità, tasse incluse",
+   "come_leggerlo": "Moltiplica per i tuoi consumi annui (li trovi in bolletta) per avere un ordine di grandezza della spesa. È una media semestrale nazionale per le famiglie con consumi medi.",
+   "valori": {
+    "AT": [
+     "2026-S1",
+     0.326,
+     null,
+     0.2905
+    ],
+    "BE": [
+     "2026-S1",
+     0.3575,
+     null,
+     0.3571
+    ],
+    "BG": [
+     "2026-S1",
+     0.1341,
+     null,
+     0.13
+    ],
+    "CY": [
+     "2026-S1",
+     0.2688,
+     null,
+     0.2932
+    ],
+    "CZ": [
+     "2026-S1",
+     0.2884,
+     null,
+     0.3179
+    ],
+    "DE": [
+     "2026-S1",
+     0.3618,
+     null,
+     0.3835
+    ],
+    "DK": [
+     "2026-S1",
+     0.2375,
+     null,
+     0.3485
+    ],
+    "EE": [
+     "2026-S1",
+     0.2118,
+     null,
+     0.2298
+    ],
+    "EL": [
+     "2026-S1",
+     0.2401,
+     null,
+     0.2305
+    ],
+    "ES": [
+     "2026-S1",
+     0.2509,
+     null,
+     0.2612
+    ],
+    "EU27_2020": [
+     "2026-S1",
+     0.2832,
+     null,
+     0.2879
+    ],
+    "FI": [
+     "2026-S1",
+     0.2694,
+     null,
+     0.2276
+    ],
+    "FR": [
+     "2026-S1",
+     0.2485,
+     null,
+     0.2671
+    ],
+    "HR": [
+     "2026-S1",
+     0.1816,
+     null,
+     0.1618
+    ],
+    "HU": [
+     "2026-S1",
+     0.1139,
+     null,
+     0.104
+    ],
+    "IE": [
+     "2026-S1",
+     0.3871,
+     null,
+     0.3231
+    ],
+    "IT": [
+     "2026-S1",
+     0.3142,
+     null,
+     0.3291
+    ],
+    "LT": [
+     "2026-S1",
+     0.2162,
+     null,
+     0.2109
+    ],
+    "LU": [
+     "2026-S1",
+     0.2023,
+     null,
+     0.2665
+    ],
+    "LV": [
+     "2026-S1",
+     0.2415,
+     null,
+     0.244
+    ],
+    "MT": [
+     "2026-S1",
+     0.1268,
+     "p",
+     0.1261
+    ],
+    "NL": [
+     "2026-S1",
+     0.244,
+     null,
+     0.2385
+    ],
+    "PL": [
+     "2026-S1",
+     0.2999,
+     "p",
+     0.2559
+    ],
+    "PT": [
+     "2026-S1",
+     0.2367,
+     null,
+     0.239
+    ],
+    "RO": [
+     "2026-S1",
+     0.2836,
+     null,
+     0.1918
+    ],
+    "SE": [
+     "2026-S1",
+     0.3062,
+     null,
+     0.2654
+    ],
+    "SI": [
+     "2026-S1",
+     0.2118,
+     null,
+     0.181
+    ],
+    "SK": [
+     "2026-S1",
+     0.1985,
+     null,
+     0.1887
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "nrg_pc_204",
+   "filtri": {
+    "nrg_cons": "KWH2500-4999",
+    "tax": "I_TAX",
+    "currency": "EUR"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
+  },
+  "prezzo_gas": {
+   "titolo": "Prezzo del gas per le famiglie",
+   "sezione": "Redditi e bollette",
+   "unita": "€ per kWh",
+   "decimali": 3,
+   "frase": "prezzo medio pagato da una famiglia per 1 kWh di gas, tasse incluse",
+   "come_leggerlo": "In bolletta il gas si misura in metri cubi: 1 metro cubo corrisponde a circa 10,5 kWh. È una media semestrale nazionale.",
+   "valori": {
+    "AT": [
+     "2026-S1",
+     0.124,
+     null,
+     0.122
+    ],
+    "BE": [
+     "2026-S1",
+     0.0846,
+     null,
+     0.0919
+    ],
+    "BG": [
+     "2026-S1",
+     0.0654,
+     null,
+     0.0765
+    ],
+    "CZ": [
+     "2026-S1",
+     0.0901,
+     null,
+     0.0967
+    ],
+    "DE": [
+     "2026-S1",
+     0.1156,
+     null,
+     0.1216
+    ],
+    "DK": [
+     "2026-S1",
+     0.1211,
+     null,
+     0.1306
+    ],
+    "EE": [
+     "2026-S1",
+     0.0796,
+     null,
+     0.0856
+    ],
+    "EL": [
+     "2026-S1",
+     0.0771,
+     null,
+     0.0869
+    ],
+    "ES": [
+     "2026-S1",
+     0.0787,
+     null,
+     0.0874
+    ],
+    "EU27_2020": [
+     "2026-S1",
+     0.1103,
+     null,
+     0.1143
+    ],
+    "FR": [
+     "2026-S1",
+     0.1347,
+     null,
+     0.1299
+    ],
+    "HR": [
+     "2026-S1",
+     0.0502,
+     null,
+     0.0461
+    ],
+    "HU": [
+     "2026-S1",
+     0.033,
+     null,
+     0.0306
+    ],
+    "IE": [
+     "2026-S1",
+     0.1183,
+     null,
+     0.1195
+    ],
+    "IT": [
+     "2026-S1",
+     0.1137,
+     null,
+     0.124
+    ],
+    "LT": [
+     "2026-S1",
+     0.0629,
+     null,
+     0.0667
+    ],
+    "LU": [
+     "2026-S1",
+     0.0859,
+     null,
+     0.0929
+    ],
+    "LV": [
+     "2026-S1",
+     0.0812,
+     null,
+     0.0804
+    ],
+    "NL": [
+     "2026-S1",
+     0.1622,
+     null,
+     0.1614
+    ],
+    "PL": [
+     "2023-S2",
+     0.073,
+     null,
+     0.0553
+    ],
+    "PT": [
+     "2026-S1",
+     0.1256,
+     null,
+     0.1265
+    ],
+    "RO": [
+     "2026-S1",
+     0.0594,
+     null,
+     0.0559
+    ],
+    "SE": [
+     "2026-S1",
+     0.2201,
+     null,
+     0.2128
+    ],
+    "SI": [
+     "2026-S1",
+     0.0859,
+     null,
+     0.0849
+    ],
+    "SK": [
+     "2026-S1",
+     0.0626,
+     null,
+     0.0587
+    ]
+   },
+   "mancanti": [
+    "CY",
+    "FI",
+    "MT"
+   ],
+   "assoluto": null,
+   "dataset": "nrg_pc_202",
+   "filtri": {
+    "nrg_cons": "GJ20-199",
+    "tax": "I_TAX",
+    "currency": "EUR",
+    "unit": "KWH"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
+  },
   "prezzi_case": {
    "titolo": "Prezzi delle case",
    "sezione": "Casa",
@@ -4929,6 +5477,10 @@
  "indicatori": [
   {
    "id": "inflazione",
+   "esempio_euro": {
+    "base": 100,
+    "testo": "una spesa che un anno fa costava 100 €"
+   },
    "chi_decide": {
     "chi": "BCE",
     "testo": "La BCE fissa i tassi d'interesse per tenere l'inflazione vicina al 2% nell'area euro. Il Governo può incidere su alcune voci (tasse sull'energia, IVA, bonus). Il Comune quasi nulla."
@@ -5909,7 +6461,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
@@ -6894,11 +7446,15 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
    "id": "inflazione_energia",
+   "esempio_euro": {
+    "base": 100,
+    "testo": "una bolletta che un anno fa era di 100 €"
+   },
    "chi_decide": {
     "chi": "Mercati e Stato",
     "testo": "I prezzi all'ingrosso di gas e petrolio sono internazionali. Lo Stato decide accise, IVA e bonus sulle bollette."
@@ -7879,7 +8435,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
@@ -8231,7 +8787,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -8596,7 +9152,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -8763,7 +9319,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -9759,7 +10315,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -10757,7 +11313,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -11117,7 +11673,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2026-Q2",
     "valore": 23337000,
@@ -11334,7 +11890,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -11549,7 +12105,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -12922,7 +13478,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
@@ -13170,7 +13726,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -13429,7 +13985,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -13682,7 +14238,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
@@ -13834,7 +14390,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -13960,7 +14516,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -13976,7 +14532,713 @@
    "stato": "ok"
   },
   {
+   "id": "reddito_mediano",
+   "chi_decide": {
+    "chi": "Stato e mercato",
+    "testo": "I redditi dipendono da salari, pensioni e lavoro; lo Stato incide con tasse e trasferimenti (pensioni, assegni, sostegni)."
+   },
+   "sezione": "Redditi e bollette",
+   "titolo": "Reddito mediano",
+   "dataset": "ilc_di03",
+   "unita": "euro l'anno",
+   "decimali": 0,
+   "frase": "reddito netto annuo della persona «a metà»: metà della popolazione ha di più, metà di meno",
+   "come_leggerlo": "È il reddito netto per persona, aggiustato per la dimensione della famiglia (reddito «equivalente»). Il valore mediano è più rappresentativo della media, che è tirata su dai redditi molto alti.",
+   "nota_esperto": "Indagine EU-SILC: i redditi si riferiscono all'anno precedente a quello indicato. Scala di equivalenza OCSE modificata.",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "ilc_di03",
+    "filtri": {
+     "age": "TOTAL",
+     "sex": "T",
+     "indic_il": "MED_E",
+     "unit": "EUR"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
+   },
+   "stato": "non_disponibile",
+   "errore": "ilc_di03 {'age': 'TOTAL', 'sex': 'T', 'indic_il': 'MED_E', 'unit': 'EUR'}: HTTPError: HTTP Error 400: Bad Request",
+   "diagnostica": {
+    "freq": [
+     "A"
+    ],
+    "age": [
+     "TOTAL",
+     "Y_LT6",
+     "Y6-10",
+     "Y6-11",
+     "Y11-15",
+     "Y12-17",
+     "Y_LT16",
+     "Y16-24",
+     "Y16-64",
+     "Y_GE16",
+     "Y_LT18",
+     "Y18-24",
+     "Y18-64",
+     "Y_GE18",
+     "Y25-49",
+     "Y25-54",
+     "Y50-64",
+     "Y55-64",
+     "Y_LT60",
+     "Y_GE60",
+     "Y_LT65",
+     "Y65-74",
+     "Y_GE65",
+     "Y_LT75",
+     "Y_GE75"
+    ],
+    "sex": [
+     "T",
+     "M",
+     "F"
+    ],
+    "statinfo": [
+     "MEAN_EI",
+     "MED_EI"
+    ],
+    "unit": [
+     "EUR",
+     "NAC",
+     "PPS"
+    ]
+   }
+  },
+  {
+   "id": "stipendio_netto",
+   "chi_decide": {
+    "chi": "Imprese, sindacati e Stato",
+    "testo": "I salari si decidono nei contratti di lavoro; lo Stato decide tasse e contributi che separano lo stipendio lordo dal netto."
+   },
+   "sezione": "Redditi e bollette",
+   "titolo": "Stipendio netto medio",
+   "dataset": "earn_nt_netft",
+   "unita": "euro l'anno",
+   "decimali": 0,
+   "frase": "stipendio netto annuo di un lavoratore a tempo pieno, single e senza figli, con un salario nella media",
+   "come_leggerlo": "È un caso tipo calcolato su un salario medio: serve a confrontare quanto resta in tasca nei vari paesi dopo tasse e contributi. Chi ha figli o un salario diverso ha un netto diverso.",
+   "nota_esperto": "Indicatore OCSE-Eurostat su un lavoratore tipo (100% del salario medio). Non è la media degli stipendi effettivamente pagati.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2013",
+      21323.68,
+      null
+     ],
+     [
+      "2014",
+      21608.28,
+      null
+     ],
+     [
+      "2015",
+      21953.76,
+      null
+     ],
+     [
+      "2016",
+      22239.91,
+      null
+     ],
+     [
+      "2017",
+      22597.24,
+      null
+     ],
+     [
+      "2018",
+      23166.71,
+      null
+     ],
+     [
+      "2019",
+      23849.6,
+      null
+     ],
+     [
+      "2020",
+      24047.22,
+      null
+     ],
+     [
+      "2021",
+      25104.11,
+      null
+     ],
+     [
+      "2022",
+      26653.72,
+      null
+     ],
+     [
+      "2023",
+      28323.92,
+      null
+     ],
+     [
+      "2024",
+      28776.8,
+      "b"
+     ],
+     [
+      "2025",
+      29953.62,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2010",
+      19705.17,
+      null
+     ],
+     [
+      "2011",
+      19983.62,
+      null
+     ],
+     [
+      "2012",
+      20327.68,
+      null
+     ],
+     [
+      "2013",
+      20656.6,
+      null
+     ],
+     [
+      "2014",
+      20930.61,
+      null
+     ],
+     [
+      "2015",
+      21051.62,
+      null
+     ],
+     [
+      "2016",
+      21092.75,
+      null
+     ],
+     [
+      "2017",
+      21138.65,
+      null
+     ],
+     [
+      "2018",
+      21294.82,
+      null
+     ],
+     [
+      "2019",
+      21500.18,
+      null
+     ],
+     [
+      "2020",
+      22507.69,
+      null
+     ],
+     [
+      "2021",
+      23511.64,
+      null
+     ],
+     [
+      "2022",
+      23839.29,
+      null
+     ],
+     [
+      "2023",
+      24592.51,
+      null
+     ],
+     [
+      "2024",
+      26593.36,
+      "b"
+     ],
+     [
+      "2025",
+      27787.67,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?lang=en&ecase=P1_NCH_AW100&estruct=NET&currency=EUR&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
+   "aggiornato_fonte": "2026-11-10T11:00:00+0100",
+   "dataset_usato": "earn_nt_net",
+   "filtri_usati": {
+    "ecase": "P1_NCH_AW100",
+    "estruct": "NET",
+    "currency": "EUR"
+   },
+   "da_usato": "2010",
+   "avvisi": [
+    "earn_nt_netft {'statinfo': 'VAL_A', 'unit': 'EUR'}: la risposta non contiene dati per IT (filtri o codici forse cambiati)"
+   ],
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "earn_nt_net",
+    "filtri": {
+     "ecase": "P1_NCH_AW100",
+     "estruct": "NET",
+     "currency": "EUR"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T16:14:58Z",
+   "stato": "ok"
+  },
+  {
+   "id": "prezzo_luce",
+   "chi_decide": {
+    "chi": "Mercati e Stato",
+    "testo": "Il costo dell'energia segue i mercati all'ingrosso (soprattutto il gas). Lo Stato decide oneri di sistema, accise, IVA e bonus sociali; l'autorità ARERA regola reti e tariffe."
+   },
+   "sezione": "Redditi e bollette",
+   "titolo": "Prezzo dell'elettricità per le famiglie",
+   "dataset": "nrg_pc_204",
+   "unita": "€ per kWh",
+   "decimali": 3,
+   "frase": "prezzo medio pagato da una famiglia per 1 kWh di elettricità, tasse incluse",
+   "come_leggerlo": "Moltiplica per i tuoi consumi annui (li trovi in bolletta) per avere un ordine di grandezza della spesa. È una media semestrale nazionale per le famiglie con consumi medi.",
+   "nota_esperto": "Fascia di consumo DC (2.500-5.000 kWh l'anno), tutte le tasse e gli oneri inclusi, dati semestrali.",
+   "esempio_consumo": {
+    "quantita": 2700,
+    "unita": "kWh l'anno",
+    "testo": "una famiglia che consuma 2.700 kWh l'anno"
+   },
+   "serie": {
+    "EU27_2020": [
+     [
+      "2018-S1",
+      0.2103,
+      null
+     ],
+     [
+      "2018-S2",
+      0.2152,
+      null
+     ],
+     [
+      "2019-S1",
+      0.2168,
+      null
+     ],
+     [
+      "2019-S2",
+      0.2169,
+      null
+     ],
+     [
+      "2020-S1",
+      0.2139,
+      null
+     ],
+     [
+      "2020-S2",
+      0.2153,
+      null
+     ],
+     [
+      "2021-S1",
+      0.2203,
+      null
+     ],
+     [
+      "2021-S2",
+      0.2415,
+      null
+     ],
+     [
+      "2022-S1",
+      0.249,
+      null
+     ],
+     [
+      "2022-S2",
+      0.2768,
+      null
+     ],
+     [
+      "2023-S1",
+      0.2887,
+      null
+     ],
+     [
+      "2023-S2",
+      0.2847,
+      null
+     ],
+     [
+      "2024-S1",
+      0.2916,
+      null
+     ],
+     [
+      "2024-S2",
+      0.2887,
+      null
+     ],
+     [
+      "2025-S1",
+      0.2879,
+      null
+     ],
+     [
+      "2025-S2",
+      0.2896,
+      null
+     ],
+     [
+      "2026-S1",
+      0.2832,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2018-S1",
+      0.2067,
+      null
+     ],
+     [
+      "2018-S2",
+      0.2161,
+      null
+     ],
+     [
+      "2019-S1",
+      0.2301,
+      null
+     ],
+     [
+      "2019-S2",
+      0.2341,
+      null
+     ],
+     [
+      "2020-S1",
+      0.2226,
+      null
+     ],
+     [
+      "2020-S2",
+      0.2153,
+      null
+     ],
+     [
+      "2021-S1",
+      0.2259,
+      null
+     ],
+     [
+      "2021-S2",
+      0.236,
+      null
+     ],
+     [
+      "2022-S1",
+      0.3115,
+      null
+     ],
+     [
+      "2022-S2",
+      0.3641,
+      null
+     ],
+     [
+      "2023-S1",
+      0.3782,
+      null
+     ],
+     [
+      "2023-S2",
+      0.3347,
+      null
+     ],
+     [
+      "2024-S1",
+      0.3274,
+      null
+     ],
+     [
+      "2024-S2",
+      0.3111,
+      null
+     ],
+     [
+      "2025-S1",
+      0.3291,
+      null
+     ],
+     [
+      "2025-S2",
+      0.2966,
+      null
+     ],
+     [
+      "2026-S1",
+      0.3142,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=en&nrg_cons=KWH2500-4999&tax=I_TAX&currency=EUR&geo=IT&geo=EU27_2020&sinceTimePeriod=2018-S1",
+   "aggiornato_fonte": "2026-10-19T23:00:00+0200",
+   "dataset_usato": "nrg_pc_204",
+   "filtri_usati": {
+    "nrg_cons": "KWH2500-4999",
+    "tax": "I_TAX",
+    "currency": "EUR"
+   },
+   "da_usato": "2018-S1",
+   "avvisi": [
+    "nrg_pc_204 {'product': '6000', 'nrg_cons': 'KWH2500-4999', 'tax': 'I_TAX', 'currency': 'EUR', 'unit': 'KWH'}: HTTPError: HTTP Error 400: Bad Request"
+   ],
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "nrg_pc_204",
+    "filtri": {
+     "nrg_cons": "KWH2500-4999",
+     "tax": "I_TAX",
+     "currency": "EUR"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T16:14:58Z",
+   "stato": "ok"
+  },
+  {
+   "id": "prezzo_gas",
+   "chi_decide": {
+    "chi": "Mercati e Stato",
+    "testo": "Il prezzo del gas dipende dai mercati internazionali; lo Stato decide accise, IVA e bonus."
+   },
+   "sezione": "Redditi e bollette",
+   "titolo": "Prezzo del gas per le famiglie",
+   "dataset": "nrg_pc_202",
+   "unita": "€ per kWh",
+   "decimali": 3,
+   "frase": "prezzo medio pagato da una famiglia per 1 kWh di gas, tasse incluse",
+   "come_leggerlo": "In bolletta il gas si misura in metri cubi: 1 metro cubo corrisponde a circa 10,5 kWh. È una media semestrale nazionale.",
+   "nota_esperto": "Fascia di consumo D2 (20-200 GJ l'anno), tutte le tasse incluse, dati semestrali.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2018-S1",
+      0.0631,
+      null
+     ],
+     [
+      "2018-S2",
+      0.0719,
+      null
+     ],
+     [
+      "2019-S1",
+      0.0674,
+      null
+     ],
+     [
+      "2019-S2",
+      0.0728,
+      null
+     ],
+     [
+      "2020-S1",
+      0.0646,
+      null
+     ],
+     [
+      "2020-S2",
+      0.0701,
+      null
+     ],
+     [
+      "2021-S1",
+      0.064,
+      null
+     ],
+     [
+      "2021-S2",
+      0.0784,
+      null
+     ],
+     [
+      "2022-S1",
+      0.0847,
+      null
+     ],
+     [
+      "2022-S2",
+      0.1125,
+      null
+     ],
+     [
+      "2023-S1",
+      0.1163,
+      null
+     ],
+     [
+      "2023-S2",
+      0.1141,
+      null
+     ],
+     [
+      "2024-S1",
+      0.1104,
+      null
+     ],
+     [
+      "2024-S2",
+      0.1244,
+      null
+     ],
+     [
+      "2025-S1",
+      0.1143,
+      null
+     ],
+     [
+      "2025-S2",
+      0.1228,
+      null
+     ],
+     [
+      "2026-S1",
+      0.1103,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2018-S1",
+      0.0714,
+      null
+     ],
+     [
+      "2018-S2",
+      0.0951,
+      null
+     ],
+     [
+      "2019-S1",
+      0.0769,
+      null
+     ],
+     [
+      "2019-S2",
+      0.0934,
+      null
+     ],
+     [
+      "2020-S1",
+      0.0728,
+      null
+     ],
+     [
+      "2020-S2",
+      0.0897,
+      null
+     ],
+     [
+      "2021-S1",
+      0.0703,
+      null
+     ],
+     [
+      "2021-S2",
+      0.1005,
+      null
+     ],
+     [
+      "2022-S1",
+      0.0986,
+      null
+     ],
+     [
+      "2022-S2",
+      0.131,
+      null
+     ],
+     [
+      "2023-S1",
+      0.0981,
+      null
+     ],
+     [
+      "2023-S2",
+      0.1347,
+      null
+     ],
+     [
+      "2024-S1",
+      0.114,
+      null
+     ],
+     [
+      "2024-S2",
+      0.1586,
+      null
+     ],
+     [
+      "2025-S1",
+      0.124,
+      null
+     ],
+     [
+      "2025-S2",
+      0.1481,
+      null
+     ],
+     [
+      "2026-S1",
+      0.1137,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?lang=en&nrg_cons=GJ20-199&tax=I_TAX&currency=EUR&unit=KWH&geo=IT&geo=EU27_2020&sinceTimePeriod=2018-S1",
+   "aggiornato_fonte": "2026-10-19T11:00:00+0200",
+   "dataset_usato": "nrg_pc_202",
+   "filtri_usati": {
+    "nrg_cons": "GJ20-199",
+    "tax": "I_TAX",
+    "currency": "EUR",
+    "unit": "KWH"
+   },
+   "da_usato": "2018-S1",
+   "avvisi": [
+    "nrg_pc_202 {'product': '4100', 'nrg_cons': 'GJ20-199', 'tax': 'I_TAX', 'currency': 'EUR', 'unit': 'KWH'}: HTTPError: HTTP Error 400: Bad Request",
+    "nrg_pc_202 {'product': 'G3000', 'nrg_cons': 'GJ20-199', 'tax': 'I_TAX', 'currency': 'EUR', 'unit': 'KWH'}: HTTPError: HTTP Error 400: Bad Request"
+   ],
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "nrg_pc_202",
+    "filtri": {
+     "nrg_cons": "GJ20-199",
+     "tax": "I_TAX",
+     "currency": "EUR",
+     "unit": "KWH"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T16:14:58Z",
+   "stato": "ok"
+  },
+  {
    "id": "prezzi_case",
+   "esempio_euro": {
+    "base": 200000,
+    "testo": "una casa che un anno fa valeva 200.000 €"
+   },
    "chi_decide": {
     "chi": "Mercato, Stato e Comune",
     "testo": "I prezzi li fa il mercato. Lo Stato incide con il fisco sulla casa e i bonus edilizi; il Comune con l'urbanistica (dove e quanto si può costruire) e l'IMU."
@@ -14472,11 +15734,15 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
    "id": "affitti",
+   "esempio_euro": {
+    "base": 800,
+    "testo": "un affitto che un anno fa era di 800 € al mese"
+   },
    "chi_decide": {
     "chi": "Mercato, Stato e Comune",
     "testo": "Gli affitti li fa il mercato. Lo Stato decide il fisco sugli affitti (es. cedolare secca) e le regole generali, anche sugli affitti brevi; il Comune gestisce le case popolari con ACER e gli accordi per i canoni concordati."
@@ -15452,7 +16718,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   },
   {
@@ -17345,7 +18611,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:01:47Z",
+   "scaricato": "2026-12-04T16:14:58Z",
    "stato": "ok"
   }
  ],
@@ -17585,7 +18851,57 @@
     "candidati: []",
     "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone-30kmh-bologna', 166), ('colonnine-elettriche', 129), ('aree-statistiche', 90), ('elenco-delle-scuole', 359), ('farmacie', 125), ('rastrelliere-per-biciclette', 827), ('zone_urbanistiche', 25), ('scuole-di-quartiere-interventi-puntuali', 36), ('patrimonio-abitativo', 100), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
     "ripiego sulle aree statistiche, candidati: [('aree-statistiche', 90)]"
-   ]
+   ],
+   "collegamento": {
+    "zone_tabella": [
+     "Barca",
+     "Bolognina",
+     "Borgo Panigale",
+     "Colli",
+     "Corticella",
+     "Costa Saragozza",
+     "Galvani",
+     "Irnerio",
+     "Lame",
+     "Malpighi",
+     "Marconi",
+     "Mazzini",
+     "Murri",
+     "None",
+     "Saffi",
+     "San Donato",
+     "San Ruffillo",
+     "San Vitale",
+     "Santa Viola",
+     "Senza fissa dimora"
+    ],
+    "zone_mappa": [
+     "Barca",
+     "Bolognina",
+     "Borgo Panigale",
+     "Colli",
+     "Corticella",
+     "Costa Saragozza",
+     "Galvani",
+     "Irnerio",
+     "Lame",
+     "Malpighi",
+     "Marconi",
+     "Mazzini",
+     "Murri",
+     "S. Ruffillo",
+     "S. Viola",
+     "S. Vitale",
+     "Saffi",
+     "San Donato"
+    ],
+    "zone_mappa_senza_dati": [],
+    "zone_tabella_senza_forma": [
+     "None",
+     "Senza fissa dimora"
+    ],
+    "quartieri_mappa_senza_dati": []
+   }
   },
   "abitazioni": {
    "stato": "non_disponibile",
@@ -17720,7 +19036,7 @@
   "promesse": []
  },
  "riepilogo": {
-  "ok": 20,
-  "totale": 20
+  "ok": 23,
+  "totale": 24
  }
 }
