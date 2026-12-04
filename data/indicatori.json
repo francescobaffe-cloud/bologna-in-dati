@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T14:02:54Z",
+ "generato": "2026-12-04T14:14:01Z",
  "indicatori": [
   {
    "id": "inflazione",
@@ -869,7 +869,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=en&coicop=CP00&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-02-06T23:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "inflazione_fondo",
@@ -1739,7 +1739,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=en&coicop=TOT_X_NRG_FOOD&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-02-06T23:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "inflazione_energia",
@@ -2609,7 +2609,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=en&coicop=NRG&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-02-06T23:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "pil_trimestre",
@@ -2950,7 +2950,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-Q1",
    "aggiornato_fonte": "2026-12-04T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "pil_anno",
@@ -3291,7 +3291,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-Q1",
    "aggiornato_fonte": "2026-12-04T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "pil_pro_capite",
@@ -4284,7 +4284,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&age=TOTAL&sex=T&unit=PC_ACT&s_adj=SA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-12-02T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "disoccupazione_giovani",
@@ -5256,7 +5256,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&age=Y_LT25&sex=T&unit=PC_ACT&s_adj=SA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-12-02T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "occupazione",
@@ -5589,7 +5589,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_q?lang=en&indic_em=EMP_LFS&age=Y20-64&sex=T&unit=PC_POP&s_adj=SA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-Q1",
    "aggiornato_fonte": "2026-11-06T23:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "debito",
@@ -5780,7 +5780,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=en&na_item=GD&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
    "aggiornato_fonte": "2026-10-21T11:00:00+0200",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "deficit",
@@ -5971,7 +5971,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=en&na_item=B9&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
    "aggiornato_fonte": "2026-10-21T11:00:00+0200",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "btp10",
@@ -7322,7 +7322,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m?lang=en&int_rt=MCBY&geo=IT&geo=DE&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-12-03T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "natalita",
@@ -7561,7 +7561,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=en&indic_de=GBIRTHRT&geo=IT&geo=EU27_2020&sinceTimePeriod=2005",
    "aggiornato_fonte": "2026-11-26T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "mortalita",
@@ -7800,7 +7800,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=en&indic_de=GDEATHRT&geo=IT&geo=EU27_2020&sinceTimePeriod=2005",
    "aggiornato_fonte": "2026-11-26T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "speranza_vita",
@@ -8031,7 +8031,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?lang=en&age=Y_LT1&sex=T&unit=YR&geo=IT&geo=EU27_2020&sinceTimePeriod=2005",
    "aggiornato_fonte": "2026-11-26T11:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "poverta",
@@ -8172,7 +8172,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?lang=en&age=TOTAL&sex=T&unit=PC&geo=IT&geo=EU27_2020&sinceTimePeriod=2015",
    "aggiornato_fonte": "2026-10-20T23:00:00+0200",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   },
   {
    "id": "omicidi",
@@ -8275,7 +8275,7 @@
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?lang=en&iccs=ICCS0101&unit=P_HTHAB&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
    "aggiornato_fonte": "2026-11-25T23:00:00+0100",
    "stato": "ok",
-   "scaricato": "2026-12-04T14:02:54Z"
+   "scaricato": "2026-12-04T14:14:01Z"
   }
  ],
  "manuale": {
