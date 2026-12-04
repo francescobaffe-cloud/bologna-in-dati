@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T17:48:26Z",
+ "generato": "2026-12-04T18:01:37Z",
  "risultati": {
   "quartieri": [
    {
@@ -83,6 +83,16 @@
     ]
    },
    {
+    "id": "navile-solidale",
+    "titolo": "Navile Solidale",
+    "modificato": "2020-07-14T13:41:58+00:00",
+    "righe": 18,
+    "campi": [
+     "negozio:text",
+     "via:text"
+    ]
+   },
+   {
     "id": "elezioni-amministrative-2016-consigli-circoscrizionali-quartiere-san-donato-san-",
     "titolo": "Elezioni amministrative 2016. Consigli Circoscrizionali - Quartiere San Donato - San Vitale",
     "modificato": "2016-06-20T11:31:30+00:00",
@@ -113,16 +123,6 @@
      "centro_destra_giulio_favalini:int",
      "centro_destra_valentina_lucia:int",
      "centro_destra_davide_lugli:int"
-    ]
-   },
-   {
-    "id": "navile-solidale",
-    "titolo": "Navile Solidale",
-    "modificato": "2020-07-14T13:41:58+00:00",
-    "righe": 18,
-    "campi": [
-     "negozio:text",
-     "via:text"
     ]
    },
    {
@@ -178,6 +178,50 @@
     ]
    },
    {
+    "id": "scuole-di-quartiere-interventi-puntuali",
+    "titolo": "Scuole di quartiere - interventi puntuali",
+    "modificato": "2021-01-06T10:05:59.243000+00:00",
+    "righe": 36,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "fid:text",
+     "codice_intervento:text",
+     "codice_progetto_pon:text",
+     "cup:text",
+     "titolo_breve_progetto_pon:text",
+     "titolo_intervento:text",
+     "quartieri_o_distretti:text",
+     "aree_bersaglio:text",
+     "ente_capofila:text",
+     "partenariato:text",
+     "risorse_assegnate:text",
+     "link_scuole_di_quartiere:text"
+    ]
+   },
+   {
+    "id": "aree-ortive",
+    "titolo": "Aree ortive",
+    "modificato": "2024-11-07T14:38:50.809000+00:00",
+    "righe": 21,
+    "campi": [
+     "denominazione_orto:text",
+     "indirizzo_orto:text",
+     "gestore_orto:text",
+     "indirizzo_gestore_orto:text",
+     "numero_orti:int",
+     "telefono_gestore:text",
+     "fax_gestore:text",
+     "mail_gestore:text",
+     "quartiere:text",
+     "lon:text",
+     "lat:text",
+     "geopoint:geo_point_2d",
+     "nomezona:text",
+     "area_stati:text"
+    ]
+   },
+   {
     "id": "scuole-di-quartiere-attivita",
     "titolo": "Scuole di quartiere - Attività",
     "modificato": "2024-09-23T13:04:31+00:00",
@@ -225,28 +269,6 @@
     ]
    },
    {
-    "id": "scuole-di-quartiere-interventi-puntuali",
-    "titolo": "Scuole di quartiere - interventi puntuali",
-    "modificato": "2021-01-06T10:05:59.243000+00:00",
-    "righe": 36,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "fid:text",
-     "codice_intervento:text",
-     "codice_progetto_pon:text",
-     "cup:text",
-     "titolo_breve_progetto_pon:text",
-     "titolo_intervento:text",
-     "quartieri_o_distretti:text",
-     "aree_bersaglio:text",
-     "ente_capofila:text",
-     "partenariato:text",
-     "risorse_assegnate:text",
-     "link_scuole_di_quartiere:text"
-    ]
-   },
-   {
     "id": "elezioni-politiche-2008-voti-liste-camera-dei-deputati",
     "titolo": "Elezioni politiche 2008 - Voti liste Camera dei Deputati",
     "modificato": "2021-12-07T16:46:50.161000+00:00",
@@ -277,28 +299,6 @@
      "percentuale8:double",
      "unione_democratica_consumatori:int",
      "percentuale9:double"
-    ]
-   },
-   {
-    "id": "aree-ortive",
-    "titolo": "Aree ortive",
-    "modificato": "2024-11-07T14:38:50.809000+00:00",
-    "righe": 21,
-    "campi": [
-     "denominazione_orto:text",
-     "indirizzo_orto:text",
-     "gestore_orto:text",
-     "indirizzo_gestore_orto:text",
-     "numero_orti:int",
-     "telefono_gestore:text",
-     "fax_gestore:text",
-     "mail_gestore:text",
-     "quartiere:text",
-     "lon:text",
-     "lat:text",
-     "geopoint:geo_point_2d",
-     "nomezona:text",
-     "area_stati:text"
     ]
    },
    {
@@ -451,22 +451,19 @@
     ]
    },
    {
-    "id": "elezioni-politiche-2006-voti-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2006 - Voti liste Senato della Repubblica",
-    "modificato": "2021-12-15T11:59:38.041000+00:00",
-    "righe": 8064,
+    "id": "zone-30kmh-bologna",
+    "titolo": "Zone limitazione velocità (30, 20, 10, 5 km/h)",
+    "modificato": "2023-04-20T14:55:28.506000+00:00",
+    "righe": 166,
     "campi": [
-     "sezione:int",
-     "numero_lista:int",
-     "nome_lista:text",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "quartiere:int",
-     "nome_quartiere:text",
-     "zona:text",
-     "nome_zona:text",
-     "collegio:int"
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "nome:text",
+     "tipo:text",
+     "limite:int",
+     "anno:text",
+     "ordinanza:text",
+     "stato:text"
     ]
    }
   ],
@@ -553,6 +550,18 @@
     ]
    },
    {
+    "id": "daily-returning-visitors",
+    "titolo": "Visitatori Bologna: Nuovi e Ricorrenti",
+    "modificato": "2022-12-15T23:00:37.357000+00:00",
+    "righe": 4690,
+    "campi": [
+     "date:date",
+     "region:text",
+     "new_visitors:int",
+     "returning_visitors:int"
+    ]
+   },
+   {
     "id": "indici-di-fragilita-dal-2021",
     "titolo": "Indici di fragilità - dal 2021",
     "modificato": "2023-12-31T10:43:18+00:00",
@@ -586,18 +595,6 @@
     ]
    },
    {
-    "id": "daily-returning-visitors",
-    "titolo": "Visitatori Bologna: Nuovi e Ricorrenti",
-    "modificato": "2022-12-15T23:00:37.357000+00:00",
-    "righe": 4690,
-    "campi": [
-     "date:date",
-     "region:text",
-     "new_visitors:int",
-     "returning_visitors:int"
-    ]
-   },
-   {
     "id": "sezioni-di-censimento-anno-2001",
     "titolo": "Sezioni di censimento - anno 2001",
     "modificato": "2001-12-31T22:59:59+00:00",
@@ -622,21 +619,6 @@
      "date:date",
      "region:text",
      "visitors:int"
-    ]
-   },
-   {
-    "id": "sportelli-sociali-utenti-annuali",
-    "titolo": "Sportelli Sociali - Utenti annuali",
-    "modificato": "2024-12-31T21:44:46+00:00",
-    "righe": 36,
-    "campi": [
-     "quartiere:text",
-     "anno:date",
-     "anziani:int",
-     "famiglie_e_minori:int",
-     "disagio_adulto:int",
-     "disabili:int",
-     "totale:int"
     ]
    },
    {
@@ -668,24 +650,18 @@
     ]
    },
    {
-    "id": "popolazione-universitaria",
-    "titolo": "Popolazione residente, popolazione universitaria (valori assoluti) e quartili delle distanze tra luogo di residenza e comune sede di Ateneo",
-    "modificato": "2023-12-31T11:05:31+00:00",
-    "righe": 8,
+    "id": "sportelli-sociali-utenti-annuali",
+    "titolo": "Sportelli Sociali - Utenti annuali",
+    "modificato": "2024-12-31T21:44:46+00:00",
+    "righe": 36,
     "campi": [
-     "anno_di_riferimento:date",
-     "codice_istat_comune_sede_di_ateneo:text",
-     "denominazione:text",
-     "denominazione_comune_sede_di_ateneo:text",
-     "popolazione_residente_anagrafica_al_01_01_dell_anno_successivo_all_anno_di_riferimento:int",
-     "studenti_universitari_iscritti_nel_comune_sede_di_ateneo:int",
-     "studenti_universitari_con_mobilita_all_interno_del_proprio_comune:int",
-     "mobilita_in_entrata_da_altro_comune_studenti_universitari:int",
-     "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q1:double",
-     "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q2:double",
-     "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q3:double",
-     "studenti_universitari_con_mobilita_in_uscita_dal_proprio_comune:int",
-     "nota_metodologica:text"
+     "quartiere:text",
+     "anno:date",
+     "anziani:int",
+     "famiglie_e_minori:int",
+     "disagio_adulto:int",
+     "disabili:int",
+     "totale:int"
     ]
    },
    {
@@ -714,6 +690,27 @@
      "yyyymm:text",
      "ts_created:date",
      "denominazione_continente_it:text"
+    ]
+   },
+   {
+    "id": "popolazione-universitaria",
+    "titolo": "Popolazione residente, popolazione universitaria (valori assoluti) e quartili delle distanze tra luogo di residenza e comune sede di Ateneo",
+    "modificato": "2023-12-31T11:05:31+00:00",
+    "righe": 8,
+    "campi": [
+     "anno_di_riferimento:date",
+     "codice_istat_comune_sede_di_ateneo:text",
+     "denominazione:text",
+     "denominazione_comune_sede_di_ateneo:text",
+     "popolazione_residente_anagrafica_al_01_01_dell_anno_successivo_all_anno_di_riferimento:int",
+     "studenti_universitari_iscritti_nel_comune_sede_di_ateneo:int",
+     "studenti_universitari_con_mobilita_all_interno_del_proprio_comune:int",
+     "mobilita_in_entrata_da_altro_comune_studenti_universitari:int",
+     "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q1:double",
+     "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q2:double",
+     "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q3:double",
+     "studenti_universitari_con_mobilita_in_uscita_dal_proprio_comune:int",
+     "nota_metodologica:text"
     ]
    },
    {
@@ -1149,24 +1146,6 @@
     ]
    },
    {
-    "id": "patrimonio-immobiliare",
-    "titolo": "Patrimonio fabbricati",
-    "modificato": "2025-12-31T15:53:26+00:00",
-    "righe": 10665,
-    "campi": [
-     "anno_di_riferimento_al_31_12:date",
-     "comune:text",
-     "quartiere:text",
-     "indirizzo:text",
-     "civico:text",
-     "destinazione:text",
-     "consistenza_fabbricato:text",
-     "comune0:text",
-     "foglio:text",
-     "mappale:text"
-    ]
-   },
-   {
     "id": "agibilita-e-schede-tecniche-descrittive-depositate",
     "titolo": "Agibilità",
     "modificato": "2025-12-31T11:41:30+00:00",
@@ -1200,6 +1179,24 @@
      "civico:int",
      "esponenteciv:text",
      "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "patrimonio-immobiliare",
+    "titolo": "Patrimonio fabbricati",
+    "modificato": "2025-12-31T15:53:26+00:00",
+    "righe": 10665,
+    "campi": [
+     "anno_di_riferimento_al_31_12:date",
+     "comune:text",
+     "quartiere:text",
+     "indirizzo:text",
+     "civico:text",
+     "destinazione:text",
+     "consistenza_fabbricato:text",
+     "comune0:text",
+     "foglio:text",
+     "mappale:text"
     ]
    },
    {
@@ -2016,32 +2013,6 @@
     ]
    },
    {
-    "id": "eventi-bologna-agenda-cultura",
-    "titolo": "Eventi - Bologna Agenda Cultura",
-    "modificato": "2026-12-04T02:15:52.197000+00:00",
-    "righe": 32763,
-    "campi": [
-     "id:text",
-     "title:text",
-     "description:text",
-     "url:text",
-     "coordinate:geo_point_2d",
-     "address:text",
-     "categories_1:text",
-     "categories_2:text",
-     "categories_3:text",
-     "online:text",
-     "start:date",
-     "end:date",
-     "date_multiple:text",
-     "bolognaestate:text",
-     "quartiere:text",
-     "area_metropolitana:text",
-     "zona_di_prossimita:text",
-     "area_statistica:text"
-    ]
-   },
-   {
     "id": "origini-di-bologna",
     "titolo": "Origini di Bologna - case del centro storico",
     "modificato": "2020-07-16T10:09:38+00:00",
@@ -2128,17 +2099,29 @@
     ]
    },
    {
-    "id": "origini-di-bologna-orti-e-prati",
-    "titolo": "Origini di Bologna - orti e prati",
-    "modificato": "2020-07-16T10:45:48+00:00",
-    "righe": 2839,
+    "id": "eventi-bologna-agenda-cultura",
+    "titolo": "Eventi - Bologna Agenda Cultura",
+    "modificato": "2026-12-04T02:15:52.197000+00:00",
+    "righe": 32763,
     "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "link1:text"
+     "id:text",
+     "title:text",
+     "description:text",
+     "url:text",
+     "coordinate:geo_point_2d",
+     "address:text",
+     "categories_1:text",
+     "categories_2:text",
+     "categories_3:text",
+     "online:text",
+     "start:date",
+     "end:date",
+     "date_multiple:text",
+     "bolognaestate:text",
+     "quartiere:text",
+     "area_metropolitana:text",
+     "zona_di_prossimita:text",
+     "area_statistica:text"
     ]
    },
    {
@@ -2172,6 +2155,20 @@
      "attivita_commerciali_produttive_3:text",
      "attivita_commerciali_produttive_4:text",
      "attivita_commerciali_produttive_5:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-orti-e-prati",
+    "titolo": "Origini di Bologna - orti e prati",
+    "modificato": "2020-07-16T10:45:48+00:00",
+    "righe": 2839,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "link1:text"
     ]
    },
    {
@@ -2682,21 +2679,6 @@
     ]
    },
    {
-    "id": "referendum-2009-risultati-quesito-02",
-    "titolo": "Referendum 2009 - risultati - Quesito 02",
-    "modificato": "2009-06-23T17:54:14+00:00",
-    "righe": 449,
-    "campi": [
-     "sezione:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text",
-     "si:int",
-     "no:int"
-    ]
-   },
-   {
     "id": "elezioni-amministrative-2016-preferenze-lista-giustizia-onore-liberta",
     "titolo": "Elezioni amministrative 2016 - Preferenze lista GIUSTIZIA ONORE LIBERTA'",
     "modificato": "2016-06-20T10:27:47+00:00",
@@ -2727,6 +2709,21 @@
      "ida_del_prete:int",
      "giulio_capone:int",
      "emanuela_corazzi:int"
+    ]
+   },
+   {
+    "id": "referendum-2009-risultati-quesito-02",
+    "titolo": "Referendum 2009 - risultati - Quesito 02",
+    "modificato": "2009-06-23T17:54:14+00:00",
+    "righe": 449,
+    "campi": [
+     "sezione:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text",
+     "si:int",
+     "no:int"
     ]
    },
    {

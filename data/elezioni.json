@@ -253,12 +253,22 @@
  },
  "affluenza_storica": [
   {
+   "anno": 2011,
+   "elettori": 301834,
+   "votanti": 215546,
+   "affluenza": 71.41,
+   "fonte": "https://opendata.comune.bologna.it/explore/dataset/elezioni-amministrative-2011-affluenza/",
+   "titolo": "Elezioni amministrative 2011 - Affluenza",
+   "ricostruito": true
+  },
+  {
    "anno": 2021,
    "elettori": 306240,
    "votanti": 156742,
    "affluenza": 51.18,
    "fonte": "https://opendata.comune.bologna.it/explore/dataset/elezioni-amministrative-2021-affluenza/",
-   "titolo": "Elezioni amministrative 2021 - Affluenza"
+   "titolo": "Elezioni amministrative 2021 - Affluenza",
+   "ricostruito": false
   }
  ],
  "note": [
@@ -266,16 +276,15 @@
   "liste: formato largo (19 colonne di voti)",
   "affluenza: elettori ['elettori'], votanti ['votanti']",
   "quartieri: dalla tabella dei risultati",
-  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'nome_quartiere', 'zona', 'nome_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
-  "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
-  "elezioni-amministrative-2004-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
-  "elezioni-amministrative-2009-affluenza: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli'])",
-  "elezioni-amministrative-2009-affluenza-consiglio: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli'])",
-  "elezioni-amministrative-2011-affluenza: scartato (affluenza: colonna dei votanti non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'elettrici_femmine', 'elettori_maschi', 'elettori', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle'])",
-  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
-  "elezioni-amministrative-1995-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
-  "elezioni-amministrative-1999-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
-  "storico affluenza: anni [2021]"
+  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-2004-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-2009-affluenza: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-2009-affluenza-consiglio: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-1995-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-1999-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "storico affluenza: anni [2011, 2021]"
  ],
- "generato": "2026-12-04T17:48:26Z"
+ "generato": "2026-12-04T18:01:37Z"
 }
