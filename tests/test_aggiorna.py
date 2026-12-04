@@ -361,6 +361,24 @@ def test_elezioni_formato_largo_e_quartieri_mancanti():
     assert "quartieri" not in c and c["affluenza"] > 50
 
 
+def test_affluenza_divisa_per_sesso():
+    import elezioni as el
+    f = [{"name": n, "type": t, "label": n} for n, t in (("sezione", "int"), ("quartiere", "text"), ("elettori_maschi", "int"),
+         ("elettrici_femmine", "int"), ("votanti_maschi", "int"), ("votanti_femmine", "int"), ("votanti", "int"))]
+    righe = [{"sezione": s, "quartiere": "Navile", "elettori_maschi": 330, "elettrici_femmine": 370, "votanti_maschi": 200,
+              "votanti_femmine": 250, "votanti": 450} for s in range(1, 451)]
+    a = el.votanti_per_sezione(righe, f, [])
+    assert a["1"] == (700, 450), a["1"]
+
+
+def test_solo_sindaco_escluso():
+    import elezioni as el
+    f = [{"name": n, "type": "int", "label": n} for n in ("sezione", "lepore", "battistini", "solo_sindaco", "differenza")]
+    righe = [{"sezione": 1, "lepore": 60, "battistini": 30, "solo_sindaco": 5, "differenza": 0}]
+    tot, _, _ = el.voti_per_nome(righe, f, r"candidat", [], "sindaci")
+    assert set(tot) == {"lepore", "battistini"}, tot
+
+
 def test_elezioni_non_plausibili():
     import elezioni as el
     rete = _rete_elezioni()

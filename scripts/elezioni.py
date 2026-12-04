@@ -34,7 +34,7 @@ QUARTIERI = [
 ]
 
 NON_CANDIDATI = re.compile(r"sezion|elettor|iscritt|votant|scheda|schede|bianc|null|contest|valid|totale|quartier|"
-                           r"\banno\b|codice|\bcod\b|\bid\b|perc|\bore\b|orario|maschi|femmin|aventi", re.I)
+                           r"\banno\b|codice|\bcod\b|\bid\b|perc|\bore\b|orario|maschi|femmin|aventi|differenz|solo sindac|\bsolo\b", re.I)
 
 
 def quartiere_canonico(v):
@@ -131,39 +131,69 @@ def voti_per_nome(righe, fields, regex_nome, note, etichetta):
     return tot, per_sez, sez
 
 
+SESSO = re.compile(r"(^|_| )(maschi|maschile|femmine|femminile|m|f)(?=_| |$)", re.I)
+
+
+def _gruppi(fields, regex, escludi=r"perc|%"):
+    """Colonne numeriche che misurano la stessa cosa, eventualmente divise per sesso
+    (es. elettori_maschi + elettrici_femmine): restituisce {gruppo: [colonne]}."""
+    g = {}
+    for f in fields:
+        l = _etichetta(f)
+        if f.get("type") not in NUMERICI or not re.search(regex, l) or re.search(escludi, l):
+            continue
+        chiave = SESSO.sub(" ", norm(f["name"]).replace(" ", "_")).replace("elettric", "elettor")
+        chiave = re.sub(r"[_ ]+", " ", chiave).strip()
+        g.setdefault(chiave, []).append(f["name"])
+    # se nel gruppo c'è già il totale (colonna senza indicazione del sesso) si usa solo quello
+    for k, cols in g.items():
+        totali = [c for c in cols if not SESSO.search(norm(c).replace(" ", "_"))]
+        if totali and len(totali) < len(cols):
+            g[k] = totali[:1]
+    return g
+
+
 def votanti_per_sezione(righe, fields, note):
     """Affluenza: elettori e votanti finali per sezione.
     Se ci sono più rilevazioni (ore 12, 19, 23, chiusura) si prende quella con più votanti,
-    cioè la chiusura dei seggi."""
+    cioè la chiusura dei seggi. Se elettori e votanti sono divisi per sesso, si sommano."""
+    nomi = [f["name"] for f in fields]
     sez = _campo(fields, r"sezion", escludi=r"quartier|indirizz|descr")
-    elet = _campo(fields, r"elettor|iscritt|aventi", tipi=NUMERICI, escludi=r"perc|maschi|femmin")
     righe = [r for r in righe if not _riga_totale(r, fields)]
-    if not elet:
-        raise RuntimeError(f"affluenza: colonna degli elettori non trovata ({[f['name'] for f in fields]})")
-    candidati = [f for f in fields if f.get("type") in NUMERICI and f["name"] != elet
-                 and re.search(r"votant|ore|affluen|rilev", _etichetta(f)) and not re.search(r"perc|%|maschi|femmin", _etichetta(f))]
+
+    def somma(r, cols):
+        return sum(_num(r.get(c)) or 0 for c in cols)
+
+    def migliore(gruppi):
+        return max(gruppi.values(), key=lambda cols: sum(somma(r, cols) for r in righe)) if gruppi else None
+
+    g_el = _gruppi(fields, r"elettor|elettric|iscritt|aventi")
+    el_cols = migliore(g_el)
+    if not el_cols:
+        raise RuntimeError(f"affluenza: colonna degli elettori non trovata {nomi}")
     tempo = _campo(fields, r"\bora\b|orario|rilevaz|\bore\b", tipi=("text", "date", "datetime"))
+    g_vo = _gruppi(fields, r"votant|\bore\b|affluen|rilev")
+    g_vo = {k: v for k, v in g_vo.items() if not set(v) & set(el_cols)}
+    if not g_vo:
+        raise RuntimeError(f"affluenza: colonna dei votanti non trovata {nomi}")
     per_sez = {}
-    if tempo and len(candidati) == 1:
-        # formato lungo: una riga per sezione e rilevazione
-        col = candidati[0]["name"]
+    if tempo and len(g_vo) == 1:
+        cols = list(g_vo.values())[0]
         per_ora = {}
         for r in righe:
             per_ora.setdefault(r.get(tempo), []).append(r)
-        finale = max(per_ora, key=lambda k: sum(_num(r.get(col)) or 0 for r in per_ora[k]))
+        finale = max(per_ora, key=lambda k: sum(somma(r, cols) for r in per_ora[k]))
         for r in per_ora[finale]:
-            per_sez[str(r.get(sez))] = (_num(r.get(elet)) or 0, _num(r.get(col)) or 0)
+            per_sez[str(r.get(sez))] = (somma(r, el_cols), somma(r, cols))
         note.append(f"affluenza: rilevazione finale «{finale}»")
-    elif candidati:
-        col = max(candidati, key=lambda f: sum(_num(r.get(f["name"])) or 0 for r in righe))["name"]
+    else:
+        vo_cols = migliore(g_vo)
         for r in righe:
-            e, v = _num(r.get(elet)) or 0, _num(r.get(col)) or 0
+            e, v = somma(r, el_cols), somma(r, vo_cols)
             k = str(r.get(sez)) if sez else str(len(per_sez))
             pe, pv = per_sez.get(k, (0, 0))
             per_sez[k] = (max(pe, e), max(pv, v))
-        note.append(f"affluenza: elettori «{elet}», votanti «{col}»")
-    else:
-        raise RuntimeError(f"affluenza: colonna dei votanti non trovata ({[f['name'] for f in fields]})")
+        note.append(f"affluenza: elettori {el_cols}, votanti {vo_cols}")
     return per_sez
 
 
@@ -292,7 +322,7 @@ def affluenza_storica(scarica_json):
             v = sum(y for _, y in aff.values())
             controlla_affluenza(e, v)
         except Exception as ex:
-            note.append(f"{d['id']}: scartato ({str(ex)[:150]})")
+            note.append(f"{d['id']}: scartato ({str(ex)[:700]})")
             continue
         prima = anni.get(anno)
         # se per lo stesso anno ci sono più tabelle si preferisce quella del Consiglio comunale
