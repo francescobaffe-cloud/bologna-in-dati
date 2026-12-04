@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T16:14:58Z",
+ "generato": "2026-12-04T16:32:18Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -4552,6 +4552,194 @@
    },
    "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
   },
+  "reddito_mediano": {
+   "titolo": "Reddito mediano",
+   "sezione": "Redditi e bollette",
+   "unita": "euro l'anno",
+   "decimali": 0,
+   "frase": "reddito netto annuo della persona «a metà»: metà della popolazione ha di più, metà di meno",
+   "come_leggerlo": "È il reddito netto per persona, aggiustato per la dimensione della famiglia (reddito «equivalente»). Il valore mediano è più rappresentativo della media, che è tirata su dai redditi molto alti.",
+   "valori": {
+    "AT": [
+     "2025",
+     36546,
+     null,
+     33210
+    ],
+    "BE": [
+     "2025",
+     31299,
+     null,
+     30446
+    ],
+    "BG": [
+     "2025",
+     8862,
+     null,
+     7811
+    ],
+    "CY": [
+     "2025",
+     22066,
+     null,
+     20666
+    ],
+    "CZ": [
+     "2025",
+     15199,
+     null,
+     15133
+    ],
+    "DE": [
+     "2025",
+     28891,
+     null,
+     27619
+    ],
+    "DK": [
+     "2025",
+     36192,
+     null,
+     34843
+    ],
+    "EE": [
+     "2025",
+     17146,
+     null,
+     16140
+    ],
+    "EL": [
+     "2025",
+     11700,
+     null,
+     10850
+    ],
+    "ES": [
+     "2025",
+     20367,
+     null,
+     19307
+    ],
+    "EU27_2020": [
+     "2025",
+     22939,
+     null,
+     21582
+    ],
+    "FI": [
+     "2025",
+     29740,
+     null,
+     28693
+    ],
+    "FR": [
+     "2025",
+     26459,
+     null,
+     25557
+    ],
+    "HR": [
+     "2025",
+     15057,
+     null,
+     12344
+    ],
+    "HU": [
+     "2025",
+     8792,
+     null,
+     8488
+    ],
+    "IE": [
+     "2025",
+     35138,
+     null,
+     33013
+    ],
+    "IT": [
+     "2025",
+     22062,
+     null,
+     20605
+    ],
+    "LT": [
+     "2025",
+     13982,
+     "p",
+     12325
+    ],
+    "LU": [
+     "2025",
+     50046,
+     "b",
+     50799
+    ],
+    "LV": [
+     "2025",
+     13983,
+     null,
+     12821
+    ],
+    "MT": [
+     "2025",
+     22034,
+     null,
+     19701
+    ],
+    "NL": [
+     "2025",
+     34466,
+     null,
+     31981
+    ],
+    "PL": [
+     "2025",
+     14394,
+     null,
+     11921
+    ],
+    "PT": [
+     "2025",
+     14465,
+     null,
+     12646
+    ],
+    "RO": [
+     "2025",
+     8187,
+     null,
+     7837
+    ],
+    "SE": [
+     "2025",
+     28574,
+     null,
+     26915
+    ],
+    "SI": [
+     "2025",
+     20416,
+     null,
+     19620
+    ],
+    "SK": [
+     "2025",
+     12990,
+     "b",
+     10171
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "ilc_di03",
+   "filtri": {
+    "age": "TOTAL",
+    "sex": "T",
+    "statinfo": "MED_EI",
+    "unit": "EUR"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
+  },
   "stipendio_netto": {
    "titolo": "Stipendio netto medio",
    "sezione": "Redditi e bollette",
@@ -6461,7 +6649,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -7446,7 +7634,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -8435,7 +8623,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -8787,7 +8975,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -9152,7 +9340,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -9319,7 +9507,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -10315,7 +10503,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -11313,7 +11501,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -11673,7 +11861,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2026-Q2",
     "valore": 23337000,
@@ -11890,7 +12078,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -12105,7 +12293,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -13478,7 +13666,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -13726,7 +13914,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -13985,7 +14173,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -14238,7 +14426,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -14390,7 +14578,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -14516,7 +14704,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -14545,65 +14733,195 @@
    "frase": "reddito netto annuo della persona «a metà»: metà della popolazione ha di più, metà di meno",
    "come_leggerlo": "È il reddito netto per persona, aggiustato per la dimensione della famiglia (reddito «equivalente»). Il valore mediano è più rappresentativo della media, che è tirata su dai redditi molto alti.",
    "nota_esperto": "Indagine EU-SILC: i redditi si riferiscono all'anno precedente a quello indicato. Scala di equivalenza OCSE modificata.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2010",
+      14521,
+      null
+     ],
+     [
+      "2011",
+      14652,
+      null
+     ],
+     [
+      "2012",
+      14924,
+      null
+     ],
+     [
+      "2013",
+      14962,
+      null
+     ],
+     [
+      "2014",
+      15101,
+      null
+     ],
+     [
+      "2015",
+      15422,
+      null
+     ],
+     [
+      "2016",
+      15847,
+      null
+     ],
+     [
+      "2017",
+      16281,
+      null
+     ],
+     [
+      "2018",
+      16832,
+      "e"
+     ],
+     [
+      "2019",
+      17325,
+      null
+     ],
+     [
+      "2020",
+      18291,
+      null
+     ],
+     [
+      "2021",
+      18381,
+      null
+     ],
+     [
+      "2022",
+      19092,
+      null
+     ],
+     [
+      "2023",
+      20290,
+      null
+     ],
+     [
+      "2024",
+      21582,
+      null
+     ],
+     [
+      "2025",
+      22939,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2010",
+      15964,
+      null
+     ],
+     [
+      "2011",
+      15971,
+      null
+     ],
+     [
+      "2012",
+      15979,
+      null
+     ],
+     [
+      "2013",
+      15733,
+      null
+     ],
+     [
+      "2014",
+      15759,
+      null
+     ],
+     [
+      "2015",
+      15846,
+      null
+     ],
+     [
+      "2016",
+      16247,
+      null
+     ],
+     [
+      "2017",
+      16542,
+      null
+     ],
+     [
+      "2018",
+      16844,
+      null
+     ],
+     [
+      "2019",
+      17165,
+      null
+     ],
+     [
+      "2020",
+      18067,
+      null
+     ],
+     [
+      "2021",
+      17532,
+      null
+     ],
+     [
+      "2022",
+      18592,
+      null
+     ],
+     [
+      "2023",
+      19819,
+      null
+     ],
+     [
+      "2024",
+      20605,
+      null
+     ],
+     [
+      "2025",
+      22062,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=en&age=TOTAL&sex=T&statinfo=MED_EI&unit=EUR&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
+   "aggiornato_fonte": "2026-10-20T11:00:00+0200",
+   "dataset_usato": "ilc_di03",
+   "filtri_usati": {
+    "age": "TOTAL",
+    "sex": "T",
+    "statinfo": "MED_EI",
+    "unit": "EUR"
+   },
+   "da_usato": "2010",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "ilc_di03",
     "filtri": {
      "age": "TOTAL",
      "sex": "T",
-     "indic_il": "MED_E",
+     "statinfo": "MED_EI",
      "unit": "EUR"
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "stato": "non_disponibile",
-   "errore": "ilc_di03 {'age': 'TOTAL', 'sex': 'T', 'indic_il': 'MED_E', 'unit': 'EUR'}: HTTPError: HTTP Error 400: Bad Request",
-   "diagnostica": {
-    "freq": [
-     "A"
-    ],
-    "age": [
-     "TOTAL",
-     "Y_LT6",
-     "Y6-10",
-     "Y6-11",
-     "Y11-15",
-     "Y12-17",
-     "Y_LT16",
-     "Y16-24",
-     "Y16-64",
-     "Y_GE16",
-     "Y_LT18",
-     "Y18-24",
-     "Y18-64",
-     "Y_GE18",
-     "Y25-49",
-     "Y25-54",
-     "Y50-64",
-     "Y55-64",
-     "Y_LT60",
-     "Y_GE60",
-     "Y_LT65",
-     "Y65-74",
-     "Y_GE65",
-     "Y_LT75",
-     "Y_GE75"
-    ],
-    "sex": [
-     "T",
-     "M",
-     "F"
-    ],
-    "statinfo": [
-     "MEAN_EI",
-     "MED_EI"
-    ],
-    "unit": [
-     "EUR",
-     "NAC",
-     "PPS"
-    ]
-   }
+   "scaricato": "2026-12-04T16:32:18Z",
+   "stato": "ok"
   },
   {
    "id": "stipendio_netto",
@@ -14792,7 +15110,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -15012,7 +15330,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -15230,7 +15548,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -15734,7 +16052,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -16718,7 +17036,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   },
   {
@@ -18611,7 +18929,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T16:14:58Z",
+   "scaricato": "2026-12-04T16:32:18Z",
    "stato": "ok"
   }
  ],
@@ -18647,163 +18965,215 @@
      "quartieri": [
       {
        "quartiere": "Borgo Panigale - Reno",
-       "residenti": 61582
+       "residenti": 61496,
+       "stranieri": 16.0,
+       "under18": 13.9,
+       "stranieri_n": 9832,
+       "under18_n": 8552
       },
       {
        "quartiere": "Navile",
-       "residenti": 70674
+       "residenti": 70608,
+       "stranieri": 21.3,
+       "under18": 13.8,
+       "stranieri_n": 15019,
+       "under18_n": 9739
       },
       {
        "quartiere": "Porto - Saragozza",
-       "residenti": 69708
+       "residenti": 69596,
+       "stranieri": 12.1,
+       "under18": 11.8,
+       "stranieri_n": 8403,
+       "under18_n": 8239
       },
       {
        "quartiere": "San Donato - San Vitale",
-       "residenti": 67933
+       "residenti": 67900,
+       "stranieri": 18.6,
+       "under18": 13.2,
+       "stranieri_n": 12619,
+       "under18_n": 8939
       },
       {
        "quartiere": "Santo Stefano",
-       "residenti": 64654
+       "residenti": 64586,
+       "stranieri": 12.1,
+       "under18": 12.2,
+       "stranieri_n": 7813,
+       "under18_n": 7908
       },
       {
        "quartiere": "Savena",
-       "residenti": 60048
-      },
-      {
-       "quartiere": "Senza fissa dimora",
-       "residenti": 847
+       "residenti": 60016,
+       "stranieri": 13.6,
+       "under18": 13.9,
+       "stranieri_n": 8178,
+       "under18_n": 8367
       }
      ],
      "zone": [
       {
        "quartiere": "Borgo Panigale - Reno",
        "zona": "Barca",
-       "residenti": 21075
+       "residenti": 21075,
+       "stranieri": 15.0,
+       "under18": 13.6,
+       "stranieri_n": 3158,
+       "under18_n": 2876
       },
       {
        "quartiere": "Borgo Panigale - Reno",
        "zona": "Borgo Panigale",
-       "residenti": 26997
-      },
-      {
-       "quartiere": "Borgo Panigale - Reno",
-       "zona": "None",
-       "residenti": 86
+       "residenti": 26997,
+       "stranieri": 17.2,
+       "under18": 14.3,
+       "stranieri_n": 4641,
+       "under18_n": 3849
       },
       {
        "quartiere": "Borgo Panigale - Reno",
        "zona": "Santa Viola",
-       "residenti": 13424
+       "residenti": 13424,
+       "stranieri": 15.1,
+       "under18": 13.6,
+       "stranieri_n": 2024,
+       "under18_n": 1819
       },
       {
        "quartiere": "Navile",
        "zona": "Bolognina",
-       "residenti": 37384
+       "residenti": 37384,
+       "stranieri": 24.8,
+       "under18": 14.2,
+       "stranieri_n": 9253,
+       "under18_n": 5324
       },
       {
        "quartiere": "Navile",
        "zona": "Corticella",
-       "residenti": 18416
+       "residenti": 18416,
+       "stranieri": 17.7,
+       "under18": 13.2,
+       "stranieri_n": 3253,
+       "under18_n": 2426
       },
       {
        "quartiere": "Navile",
        "zona": "Lame",
-       "residenti": 14808
-      },
-      {
-       "quartiere": "Navile",
-       "zona": "None",
-       "residenti": 66
+       "residenti": 14808,
+       "stranieri": 16.8,
+       "under18": 13.5,
+       "stranieri_n": 2495,
+       "under18_n": 1993
       },
       {
        "quartiere": "Porto - Saragozza",
        "zona": "Costa Saragozza",
-       "residenti": 24686
+       "residenti": 24686,
+       "stranieri": 10.4,
+       "under18": 13.0,
+       "stranieri_n": 2579,
+       "under18_n": 3214
       },
       {
        "quartiere": "Porto - Saragozza",
        "zona": "Malpighi",
-       "residenti": 11656
+       "residenti": 11656,
+       "stranieri": 13.1,
+       "under18": 9.9,
+       "stranieri_n": 1531,
+       "under18_n": 1152
       },
       {
        "quartiere": "Porto - Saragozza",
        "zona": "Marconi",
-       "residenti": 14775
-      },
-      {
-       "quartiere": "Porto - Saragozza",
-       "zona": "None",
-       "residenti": 112
+       "residenti": 14775,
+       "stranieri": 12.4,
+       "under18": 11.1,
+       "stranieri_n": 1830,
+       "under18_n": 1642
       },
       {
        "quartiere": "Porto - Saragozza",
        "zona": "Saffi",
-       "residenti": 18479
-      },
-      {
-       "quartiere": "San Donato - San Vitale",
-       "zona": "None",
-       "residenti": 33
+       "residenti": 18479,
+       "stranieri": 13.4,
+       "under18": 12.1,
+       "stranieri_n": 2474,
+       "under18_n": 2238
       },
       {
        "quartiere": "San Donato - San Vitale",
        "zona": "San Donato",
-       "residenti": 32249
+       "residenti": 32249,
+       "stranieri": 21.0,
+       "under18": 13.9,
+       "stranieri_n": 6759,
+       "under18_n": 4473
       },
       {
        "quartiere": "San Donato - San Vitale",
        "zona": "San Vitale",
-       "residenti": 35651
+       "residenti": 35651,
+       "stranieri": 16.4,
+       "under18": 12.5,
+       "stranieri_n": 5829,
+       "under18_n": 4472
       },
       {
        "quartiere": "Santo Stefano",
        "zona": "Colli",
-       "residenti": 8636
+       "residenti": 8636,
+       "stranieri": 10.2,
+       "under18": 14.4,
+       "stranieri_n": 880,
+       "under18_n": 1245
       },
       {
        "quartiere": "Santo Stefano",
        "zona": "Galvani",
-       "residenti": 13050
+       "residenti": 13050,
+       "stranieri": 12.7,
+       "under18": 11.0,
+       "stranieri_n": 1656,
+       "under18_n": 1442
       },
       {
        "quartiere": "Santo Stefano",
        "zona": "Irnerio",
-       "residenti": 13722
+       "residenti": 13722,
+       "stranieri": 15.9,
+       "under18": 9.4,
+       "stranieri_n": 2183,
+       "under18_n": 1287
       },
       {
        "quartiere": "Santo Stefano",
        "zona": "Murri",
-       "residenti": 29178
-      },
-      {
-       "quartiere": "Santo Stefano",
-       "zona": "None",
-       "residenti": 68
+       "residenti": 29178,
+       "stranieri": 10.6,
+       "under18": 13.5,
+       "stranieri_n": 3087,
+       "under18_n": 3939
       },
       {
        "quartiere": "Savena",
        "zona": "Mazzini",
-       "residenti": 38696
-      },
-      {
-       "quartiere": "Savena",
-       "zona": "None",
-       "residenti": 32
+       "residenti": 38696,
+       "stranieri": 13.2,
+       "under18": 13.8,
+       "stranieri_n": 5100,
+       "under18_n": 5329
       },
       {
        "quartiere": "Savena",
        "zona": "San Ruffillo",
-       "residenti": 21320
-      },
-      {
-       "quartiere": "Senza fissa dimora",
-       "zona": "None",
-       "residenti": 16
-      },
-      {
-       "quartiere": "Senza fissa dimora",
-       "zona": "Senza fissa dimora",
-       "residenti": 831
+       "residenti": 21320,
+       "stranieri": 14.4,
+       "under18": 14.2,
+       "stranieri_n": 3075,
+       "under18_n": 3026
       }
      ]
     },
@@ -18812,24 +19182,26 @@
      "eta": "eta",
      "cittadinanza": "cittadinanza"
     },
-    "misure": []
+    "misure": [
+     "stranieri",
+     "under18"
+    ]
    },
    "note": [
     "annuale_popolazione_residente_eta_quart_zonadal1986: HTTPError: HTTP Error 404: Not Found",
     "popolazione-residente-per-stato-civile-eta-sessocittadinanza-quartiere-e-zona-se: HTTPError: HTTP Error 404: Not Found",
-    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'patrimonio-abitativo', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'case-di-quartiere-di-bologna', 'sportelli-sociali', 'servizi-per-giovani', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
+    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'patrimonio-abitativo', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'sportelli-sociali', 'spesa-a-domicilio', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'segnalazioni-open-citizen-relationship-management-czrm']",
     "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: valido, ultimo anno 2025",
     "quartieri-statistiche-socio-demografiche: valido, ultimo anno 2019",
+    "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
     "sportelli-sociali-utenti-annuali: totali non plausibili per Bologna (es. [['2019', 16368], ['2020', 28327], ['2021', 17274]])",
-    "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
-    "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
     "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
-    "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
     "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']",
-    "età: valori non numerici (['00_17', '18 e oltre', 'None'])",
-    "stranieri: quote fuori dai limiti plausibili, non pubblicate"
+    "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
+    "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
+    "età: classi ['00_17', '18 e oltre'], quote calcolabili: ['under18']"
    ]
   },
   "quartieri": {
@@ -18849,7 +19221,7 @@
    ],
    "note": [
     "candidati: []",
-    "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone-30kmh-bologna', 166), ('colonnine-elettriche', 129), ('aree-statistiche', 90), ('elenco-delle-scuole', 359), ('farmacie', 125), ('rastrelliere-per-biciclette', 827), ('zone_urbanistiche', 25), ('scuole-di-quartiere-interventi-puntuali', 36), ('patrimonio-abitativo', 100), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
+    "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone-30kmh-bologna', 166), ('elenco-delle-scuole', 359), ('farmacie', 125), ('zone_urbanistiche', 25), ('patrimonio-abitativo', 100), ('aree-statistiche', 90), ('rastrelliere-per-biciclette', 827), ('colonnine-elettriche', 129), ('scuole-di-quartiere-interventi-puntuali', 36), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
     "ripiego sulle aree statistiche, candidati: [('aree-statistiche', 90)]"
    ],
    "collegamento": {
@@ -18867,13 +19239,11 @@
      "Marconi",
      "Mazzini",
      "Murri",
-     "None",
      "Saffi",
      "San Donato",
      "San Ruffillo",
      "San Vitale",
-     "Santa Viola",
-     "Senza fissa dimora"
+     "Santa Viola"
     ],
     "zone_mappa": [
      "Barca",
@@ -18896,18 +19266,24 @@
      "San Donato"
     ],
     "zone_mappa_senza_dati": [],
-    "zone_tabella_senza_forma": [
-     "None",
-     "Senza fissa dimora"
-    ],
+    "zone_tabella_senza_forma": [],
     "quartieri_mappa_senza_dati": []
    }
   },
   "abitazioni": {
-   "stato": "non_disponibile",
-   "note": [
-    "totale non plausibile (920302) o quartieri strani (['Borgo Panigale - Reno', 'Navile', 'Porto - Saragozza', 'San Donato - San Vitale', 'Santo Stefano', 'Savena'])"
-   ]
+   "stato": "ok",
+   "per_quartiere": {
+    "Borgo Panigale - Reno": 32591,
+    "Navile": 37766,
+    "Porto - Saragozza": 46509,
+    "San Donato - San Vitale": 38715,
+    "Santo Stefano": 43829,
+    "Savena": 32122
+   },
+   "totale": 231532,
+   "data": "2025-12-31",
+   "dataset": "patrimonio-abitativo",
+   "url": "https://opendata.comune.bologna.it/explore/dataset/patrimonio-abitativo/"
   }
  },
  "manuale": {
@@ -19036,7 +19412,7 @@
   "promesse": []
  },
  "riepilogo": {
-  "ok": 23,
+  "ok": 24,
   "totale": 24
  }
 }
