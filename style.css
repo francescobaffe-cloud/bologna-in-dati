@@ -315,3 +315,89 @@ body:not(.esperto) .solo-esperto-riga { display: none; } body.esperto .solo-base
   .porta[href="bologna.html"] .icona, .porta[href="mappa.html"] .icona, .porta[href="elezioni.html"] .icona { background: #3A1A20; }
   body.esperto .scheda { border-top-color: #E8ECF0; }
 }
+
+/* =====================================================================
+   TEMA «GIORNALE» (dicembre 2026)
+   Carta color avorio, titoli Fraunces, testo Source Serif 4, etichette IBM Plex Sans.
+   Colori delle bandiere: Italia verde/bianco/rosso, Bologna rosso/blu, UE blu/giallo.
+   ===================================================================== */
+:root {
+  --font-titolo: "Fraunces", Georgia, serif;
+  --font-testo: "Source Serif 4", Georgia, serif;
+  --font-sottotitolo: "IBM Plex Sans", system-ui, sans-serif;
+  --font-ui: "IBM Plex Sans", system-ui, sans-serif;
+  --blu-bologna: #1C3F94;
+  --inchiostro: #1A1A1A; --grigio: #6B6252; --bordo: #D9CFBD;
+  --fondo: #F6F1E7; --fondo-tenue: #EFE8DA; --carta: #FBF8F1;
+  --accento: var(--verde); --accento-2: var(--rosso-tricolore); --accento-tenue: #E2EDE3;
+  --striscia: linear-gradient(90deg, var(--rosso) 0 11.1%, var(--blu-bologna) 11.1% 22.2%, var(--verde-vivo) 22.2% 44.4%, #fff 44.4% 55.5%, var(--rosso-tricolore) 55.5% 77.7%, var(--ue-blu) 77.7% 88.8%, var(--ue-giallo) 88.8%);
+}
+body[data-pagina="italia"], body[data-pagina="casa"] { --striscia: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); }
+body[data-pagina="bologna"], body[data-pagina="mappa"], body[data-pagina="elezioni"] {
+  --accento: var(--rosso); --accento-2: var(--blu-bologna); --accento-tenue: #F6E2E2;
+  --striscia: linear-gradient(90deg, var(--rosso) 0 50%, var(--blu-bologna) 50%);
+}
+body[data-pagina="europa"] {
+  --accento: var(--ue-blu); --accento-2: var(--ue-giallo); --accento-tenue: #E3E8F5;
+  --striscia: linear-gradient(90deg, var(--ue-blu) 0 70%, var(--ue-giallo) 70%);
+}
+body { font-size: 17px; line-height: 1.6; }
+button, input, select, .menu, .tabella, .pill, .etichetta-stato, .livello, .sottotitolo, .periodo, .fonte-riga,
+.tessera, .barra-riga, .numeri-chiave span, .comandi-mappa, .dispersione figcaption, .collegati, .in-breve-titolo { font-family: var(--font-ui); }
+h2, h3, .sezione-testa h2 { font-family: var(--font-titolo); font-weight: 600; letter-spacing: -0.005em; }
+
+/* testata da giornale */
+.testata { background: rgba(246,241,231,.96); border-bottom: 1px solid var(--inchiostro); }
+.testata::before { height: 5px; background: var(--striscia); }
+.titolo-sito { font-size: 30px; font-weight: 600; display: inline-flex; align-items: center; gap: 12px; }
+.emblemi { display: inline-flex; gap: 5px; align-items: center; }
+.emblemi svg { display: block; height: 16px; width: auto; box-shadow: 0 0 0 1px rgba(0,0,0,.15); border-radius: 1px; }
+.marchio { display: none; }
+.sottotitolo { font-style: normal; letter-spacing: .02em; }
+.interruttore { background: #E9E1D1; border-radius: 3px; }
+.interruttore button { border-radius: 2px; font-family: var(--font-ui); }
+.menu { gap: 0; border-top: 1px solid var(--bordo); padding: 0; }
+.menu a { border: 0; border-radius: 0; background: transparent; padding: 10px 12px; font: 500 13px var(--font-ui); text-transform: uppercase; letter-spacing: .06em; border-bottom: 3px solid transparent; }
+.menu a:hover { color: var(--inchiostro); border-bottom-color: var(--bordo); }
+.menu a[aria-current="page"] { background: transparent; color: var(--inchiostro); border-bottom-color: var(--accento); }
+
+/* titoli di pagina */
+.titolo-pagina { font-size: 42px; font-weight: 600; border-bottom: 1px solid var(--inchiostro); padding-bottom: 8px; }
+.intro-pagina { font-size: 18px; font-style: italic; color: #4A4337; }
+.icona { border-radius: 2px; }
+
+/* schede: niente angoli tondi, filetto colorato in alto come nei giornali */
+.scheda, .porta, .candidato, .in-discussione, .analisi, .regole, .calcolo, .livello-scheda, .mappa-pannello,
+.numeri-chiave div, .esempi > div, .collegati-voci a, .data-voto, .schede-argomento a {
+  border-radius: 2px; box-shadow: none; background: var(--carta);
+}
+.scheda, .porta, .candidato, .analisi, .calcolo { border-top: 3px solid var(--accento); }
+.scheda h3 { color: var(--inchiostro); font-size: 19px; }
+.porta:hover { transform: none; box-shadow: none; border-color: var(--inchiostro); }
+.in-breve { background: var(--verde); border-radius: 2px; border-top: 5px solid; border-image: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%) 1; }
+.tessera { border-radius: 2px; }
+.avviso { border-radius: 2px; border-left: 3px solid var(--attenzione); }
+.collegati { border-radius: 2px; border-top: 1px solid var(--inchiostro); background: transparent; }
+.verifica, .verifica .domanda, .verifica .conclusione { border-radius: 2px; }
+
+/* tabelle: intestazione con i colori della sezione */
+.tabella { background: var(--carta); }
+.tabella thead th { border-bottom: 2px solid var(--accento); box-shadow: inset 0 -5px 0 -3px var(--accento-2); color: var(--inchiostro); }
+.tabella .riga-totale td { border-top: 2px solid var(--inchiostro); }
+.barra-traccia, #mappa, #mappa-ue, #mappa-el, .bottone-mappa, .pill, .etichetta-stato { border-radius: 2px; }
+.barra-traccia i { border-radius: 0; background: var(--accento); }
+.barra-riga:nth-child(2) .barra-traccia i { background: var(--accento-2); }
+.etichetta-stato.ok { background: var(--accento); }
+.barra-storico { fill: var(--accento); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --inchiostro: #EDE6D6; --grigio: #B3A88F; --bordo: #3A342A; --fondo: #17150F; --fondo-tenue: #201D16; --carta: #1E1B15; --accento-tenue: #23301F; --blu-bologna: #7E9BE8; }
+  .testata { background: rgba(23,21,15,.96); }
+  .interruttore { background: #2A251C; }
+  .intro-pagina { color: #CFC5AE; }
+}
+.menu { padding: 0 24px; }
+.come, select, .schede-argomento a, .schede-argomento a .icona, .esempi > div, .in-numeri, .tabella-scorre { border-radius: 2px; }
+#mappa-ue { background: var(--fondo-tenue); }
+.verdetto { border-radius: 2px; font-family: var(--font-ui); }
+.menu a { padding: 10px 9px; font-size: 12.5px; letter-spacing: .04em; }

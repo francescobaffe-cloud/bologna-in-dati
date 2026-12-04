@@ -371,6 +371,17 @@ def test_affluenza_divisa_per_sesso():
     assert a["1"] == (700, 450), a["1"]
 
 
+def test_votanti_ricostruiti():
+    import elezioni as el
+    f = [{"name": n, "type": t, "label": n} for n, t in (("sezione", "int"), ("elettrici_femmine", "int"), ("elettori_maschi", "int"),
+         ("elettori", "int"), ("voti_validi", "int"), ("voti_contestati", "int"), ("schede_bianche", "int"), ("schede_nulle", "int"))]
+    righe = [{"sezione": 1, "elettrici_femmine": 400, "elettori_maschi": 300, "elettori": 700, "voti_validi": 450,
+              "voti_contestati": 1, "schede_bianche": 10, "schede_nulle": 9}]
+    note = []
+    a = el.votanti_per_sezione(righe, f, note)
+    assert a["1"] == (700, 470), (a, note)
+
+
 def test_solo_sindaco_escluso():
     import elezioni as el
     f = [{"name": n, "type": "int", "label": n} for n in ("sezione", "lepore", "battistini", "solo_sindaco", "differenza")]

@@ -1,4 +1,4 @@
-/* Bologna e Italia, in dati — legge data/indicatori.json e disegna le schede. */
+/* Bologna, Italia e UE: un po' di dati — legge data/indicatori.json e disegna le schede. */
 (function () {
   "use strict";
 
@@ -303,13 +303,28 @@
   var PAGINA = document.body.getAttribute("data-pagina") || "home";
   var DATI = null;
 
+  // Emblemi: Due Torri in rossoblù (disegno originale, non lo stemma ufficiale del Comune), tricolore, bandiera UE
+  var EMBLEMI = (function () {
+    var torri = '<svg viewBox="0 0 24 16"><rect width="12" height="16" fill="#C8102E"/><rect x="12" width="12" height="16" fill="#1C3F94"/>' +
+      '<path d="M9 16V3.2h2.2V2h1V3.2h.8V16z" fill="#fff"/><path d="M13.6 16l.9-9.5h2.4l-.4 9.5z" fill="#fff"/></svg>';
+    var italia = '<svg viewBox="0 0 24 16"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>';
+    var stelle = "";
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6, cx = 12 + 4.6 * Math.sin(a), cy = 8 - 4.6 * Math.cos(a), p = [];
+      for (var k = 0; k < 10; k++) { var r = k % 2 ? 0.42 : 1.05, b = k * Math.PI / 5; p.push((cx + r * Math.sin(b)).toFixed(2) + "," + (cy - r * Math.cos(b)).toFixed(2)); }
+      stelle += '<polygon points="' + p.join(" ") + '" fill="#FFCC00"/>';
+    }
+    var ue = '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#003399"/>' + stelle + "</svg>";
+    return torri + italia + ue;
+  })();
+
   function testata() {
     var nav = PAGINE.map(function (p) {
       return '<a href="' + p[0] + '"' + (p[2] === PAGINA ? ' aria-current="page"' : "") + ">" + esc(p[1]) + "</a>";
     }).join("");
     document.getElementById("testata").innerHTML =
-      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="marchio" aria-hidden="true"></span>Bologna e Italia, in dati</a>' +
-      '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. <span id="aggiornato"></span></p></div>' +
+      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI + "</span><span>Bologna, Italia e UE: un po\' di dati</span></a>" +
+      '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. Sito personale, non ufficiale. <span id="aggiornato"></span></p></div>' +
       '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
       '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
       '<nav class="contenitore menu" aria-label="Pagine del sito">' + nav + "</nav>";
@@ -1026,8 +1041,8 @@
       });
       bs.innerHTML = svg + "</svg>" +
         '<div class="solo-esperto"><div class="tabella-scorre"><table class="tabella"><thead><tr><th>Anno</th><th>Elettori</th><th>Votanti</th><th>Affluenza</th><th>Fonte</th></tr></thead><tbody>' +
-        st.map(function (a) { return "<tr><td>" + a.anno + "</td><td>" + numero(a.elettori, 0) + "</td><td>" + numero(a.votanti, 0) + "</td><td>" + numero(a.affluenza, 2) + '%</td><td><a href="' + esc(a.fonte) + '" target="_blank" rel="noopener">' + esc(a.titolo || "dataset") + "</a></td></tr>"; }).join("") + "</tbody></table></div></div>" +
-        '<p class="periodo">Solo gli anni per cui il Comune pubblica la tabella dell\'affluenza per sezione. Primo turno; i ballottaggi sono esclusi. Votanti alla chiusura dei seggi.</p>';
+        st.map(function (a) { return "<tr><td>" + a.anno + "</td><td>" + numero(a.elettori, 0) + "</td><td>" + numero(a.votanti, 0) + "</td><td>" + numero(a.affluenza, 2) + "%" + (a.ricostruito ? " *" : "") + '</td><td><a href="' + esc(a.fonte) + '" target="_blank" rel="noopener">' + esc(a.titolo || "dataset") + "</a></td></tr>"; }).join("") + "</tbody></table></div></div>" +
+        '<p class="periodo">Solo gli anni per cui il Comune pubblica la tabella dell\'affluenza per sezione. Primo turno; i ballottaggi sono esclusi. Votanti alla chiusura dei seggi.' + (st.some(function (a) { return a.ricostruito; }) ? " * Per questi anni la tabella del Comune non riporta i votanti: sono ricostruiti come voti validi + schede bianche + schede nulle + voti contestati." : "") + " Per 1995, 1999, 2004 e 2009 le tabelle del Comune non riportano il numero degli elettori, quindi l\'affluenza non si può calcolare da quella fonte.</p>";
     }).catch(function () {
       ["el-2021", "el-quartieri", "el-storico"].forEach(function (id) { var b = document.getElementById(id); if (b) b.innerHTML = '<p class="avviso">Dati non ancora disponibili: arrivano con il prossimo aggiornamento notturno.</p>'; });
     });

@@ -175,7 +175,16 @@ def votanti_per_sezione(righe, fields, note):
     g_vo = _gruppi(fields, r"votant|\bore\b|affluen|rilev")
     g_vo = {k: v for k, v in g_vo.items() if not set(v) & set(el_cols)}
     if not g_vo:
-        raise RuntimeError(f"affluenza: colonna dei votanti non trovata {nomi}")
+        # Alcune tabelle (es. 2011) non hanno i votanti ma hanno le schede scrutinate:
+        # votanti = voti validi + schede bianche + schede nulle + voti contestati.
+        # Le «voti_nulli» NON si sommano: possono sovrapporsi alle schede nulle.
+        parti = [_campo(fields, r) for r in (r"\bvoti validi\b", r"schede bianche", r"schede nulle")]
+        if all(parti):
+            cont = _campo(fields, r"contestat")
+            g_vo = {"votanti ricostruiti": parti + ([cont] if cont else [])}
+            note.append("votanti ricostruiti: " + " + ".join(g_vo["votanti ricostruiti"]))
+        else:
+            raise RuntimeError(f"affluenza: colonna dei votanti non trovata {nomi}")
     per_sez = {}
     if tempo and len(g_vo) == 1:
         cols = list(g_vo.values())[0]
@@ -317,18 +326,23 @@ def affluenza_storica(scarica_json):
         anno = int(m.group(0))
         try:
             fields = d["fields"] or campi(scarica_json, d["id"])
-            aff = votanti_per_sezione(righe_tutte(scarica_json, d["id"]), fields, [])
+            nn = []
+            aff = votanti_per_sezione(righe_tutte(scarica_json, d["id"]), fields, nn)
             e = sum(x for x, _ in aff.values())
             v = sum(y for _, y in aff.values())
             controlla_affluenza(e, v)
         except Exception as ex:
-            note.append(f"{d['id']}: scartato ({str(ex)[:700]})")
+            msg = str(ex)
+            if "elettori non trovata" in msg:
+                msg = "la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare"
+            note.append(f"{d['id']}: scartato ({msg[:700]})")
             continue
         prima = anni.get(anno)
         # se per lo stesso anno ci sono più tabelle si preferisce quella del Consiglio comunale
         if prima is None or "consiglio" in testo.lower():
             anni[anno] = {"anno": anno, "elettori": int(e), "votanti": int(v), "affluenza": round(100 * v / e, 2),
-                          "fonte": PORTALE.format(d["id"]), "titolo": d["titolo"]}
+                          "fonte": PORTALE.format(d["id"]), "titolo": d["titolo"],
+                          "ricostruito": any(x.startswith("votanti ricostruiti") for x in nn)}
     note.append(f"storico affluenza: anni {sorted(anni)}")
     return [anni[a] for a in sorted(anni)], note
 
