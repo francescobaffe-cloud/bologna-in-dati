@@ -1,0 +1,38 @@
+{
+ "generato": "2026-12-04T14:02:54Z",
+ "risultati": {
+  "incidenti": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "popolazione": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "nati": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "morti": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "reati": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "redditi": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "rifiuti": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "aria": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "turismo": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "elezioni": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "PNRR": {
+   "errore": "HTTPError: HTTP Error 400: Bad Request"
+  }
+ }
+}
