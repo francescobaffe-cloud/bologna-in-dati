@@ -290,14 +290,15 @@
   // ---------------------------------------------------------- struttura comune
   var PAGINE = [
     ["index.html", "Home", "home"],
-    ["italia.html", "Italia in dati", "italia"],
+    ["italia.html", "Italia", "italia"],
     ["bologna.html", "Bologna", "bologna"],
     ["europa.html", "Europa", "europa"],
     ["analisi.html", "Analisi", "analisi"],
     ["verifica.html", "Verifica il dato", "verifica"],
     ["chi-decide.html", "Chi decide cosa", "chi-decide"],
     ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
-    ["elezioni.html", "Elezioni 2027", "elezioni"],
+    ["elezioni.html", "Sindaco Bo. 2027", "elezioni"],
+    ["governo.html", "Elezioni Gov. 2027", "governo"],
     ["metodo.html", "Metodo e fonti", "metodo"]
   ];
   var PAGINA = document.body.getAttribute("data-pagina") || "home";
@@ -315,15 +316,17 @@
       stelle += '<polygon points="' + p.join(" ") + '" fill="#FFCC00"/>';
     }
     var ue = '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#003399"/>' + stelle + "</svg>";
-    return torri + italia + ue;
+    return { bologna: torri, italia: italia, europa: ue };
   })();
+  var BANDIERA_PAGINA = { italia: "italia", casa: "italia", governo: "italia", bologna: "bologna", mappa: "bologna", elezioni: "bologna", europa: "europa" };
+  function bandierina(chi) { return EMBLEMI[chi] ? '<span class="bandierina" aria-hidden="true">' + EMBLEMI[chi] + "</span>" : ""; }
 
   function testata() {
     var nav = PAGINE.map(function (p) {
-      return '<a href="' + p[0] + '"' + (p[2] === PAGINA ? ' aria-current="page"' : "") + ">" + esc(p[1]) + "</a>";
+      return '<a href="' + p[0] + '"' + (p[2] === PAGINA ? ' aria-current="page"' : "") + ">" + (["italia", "bologna", "europa"].indexOf(p[2]) >= 0 ? bandierina(p[2]) : "") + esc(p[1]) + "</a>";
     }).join("");
     document.getElementById("testata").innerHTML =
-      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI + "</span><span>Bologna, Italia e UE: un po\' di dati</span></a>" +
+      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI.bologna + EMBLEMI.italia + EMBLEMI.europa + "</span><span>Bologna, Italia e UE: un po\' di dati</span></a>" +
       '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. Sito personale, non ufficiale. <span id="aggiornato"></span></p></div>' +
       '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
       '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
@@ -351,7 +354,7 @@
   // ---------------------------------------------------------- HOME
   function paginaHome() {
     var tess = [
-      ["italia.html", "Italia in dati", "italia", "Prezzi, crescita, lavoro, conti pubblici, società e sicurezza, confrontati con la media UE."],
+      ["italia.html", "Italia", "italia", "Prezzi, crescita, lavoro, conti pubblici, società e sicurezza, confrontati con la media UE."],
       ["bologna.html", "Bologna", "citta", "Quartieri e zone su una mappa interattiva, residenti, incidenti."],
       ["europa.html", "Europa", "europa", "L'Italia a confronto con i 27 paesi dell'Unione, su una mappa interattiva."],
       ["italia.html#casa", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
@@ -359,7 +362,8 @@
       ["verifica.html", "Verifica il dato", "lente", "Affermazioni e articoli messi a confronto con i dati ufficiali."],
       ["chi-decide.html", "Chi decide cosa", "bilancia", "Comune, Regione, Stato, UE e BCE: chi ha davvero in mano ogni leva."],
       ["calcolatrice.html", "Calcolatrice", "calcolatrice", "Quanto valgono oggi i soldi di ieri? Il tuo stipendio è cresciuto davvero?"],
-      ["elezioni.html", "Elezioni 2027", "voto", "Le promesse dei candidati a confronto con dati, competenze e costi."]
+      ["elezioni.html", "Sindaco Bo. 2027", "voto", "Chi si candida a sindaco di Bologna, chi lo sostiene, i dati ufficiali del 2021."],
+      ["governo.html", "Elezioni Gov. 2027", "voto", "Le elezioni politiche del 2027. Pagina in preparazione."]
     ];
     var html = inBreve(perId());
     html += '<section class="sezione"><div class="sezione-testa">' + icona("info") + "<div><h2>Esplora</h2><p>Ogni argomento ha la sua pagina. Scegli da dove partire.</p></div></div>" +
@@ -381,7 +385,7 @@
     "Casa": [["bologna.html#quartieri", "Abitazioni per quartiere a Bologna", "citta", "quante case e quanti residenti per casa"], ["calcolatrice.html", "Calcolatrice", "calcolatrice", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]],
     "Redditi e bollette": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "il tuo stipendio contro l'inflazione"], ["europa.html", "Europa", "europa", "redditi e bollette negli altri paesi"]],
     "Lavoro": [["verifica.html#verifica-occupati", "«Mai così tanti occupati»", "lente", "come leggere i record"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
-    "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Elezioni 2027", "voto", "le promesse hanno un costo"]],
+    "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Sindaco Bo. 2027", "voto", "le promesse hanno un costo"]],
     "Società": [["bologna.html", "Bologna", "citta", "residenti e quartieri"], ["chi-decide.html", "Chi decide cosa", "bilancia", "sanità e servizi sociali"]],
     "Sicurezza": [["bologna.html#incidenti", "Incidenti a Bologna", "citta", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "chi comanda polizia e carabinieri"]]
   };
@@ -397,7 +401,7 @@
     var schede = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + sezioni.map(function (s) {
       return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s]) + esc(s) + "</a>";
     }).join("") + "</div>";
-    return '<h1 class="titolo-pagina">Italia in dati</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' + schede +
+    return '<h1 class="titolo-pagina">Italia</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' + schede +
       '<section class="sezione pannello">' + intestazione(attiva, DESCRIZIONI[attiva] || "", ICONE_SEZIONI[attiva]) + grigliaIndicatori(gruppi[attiva]) +
       (attiva === "Casa" ? '<div class="sezione"><h3 class="sottotitolo-tabella">Chi decide sulla casa</h3><div class="esempi"><div><b>Comune</b>: urbanistica (dove e quanto costruire), IMU, case popolari con ACER, accordi locali per i canoni concordati.</div><div><b>Regione</b>: programmi e fondi per l\'edilizia sociale e il sostegno all\'affitto.</div><div><b>Stato</b>: fisco sugli immobili e sugli affitti, bonus edilizi, regole sui contratti e, in gran parte, sugli affitti brevi.</div></div>' +
         '<p class="periodo">Affitti medi e prezzi di compravendita in euro per zona: non sono pubblicati come dati aperti da Istat o Eurostat; i dati di Bologna sulle abitazioni per quartiere sono nella <a href="bologna.html#quartieri">pagina Bologna</a>.</p></div>' : "") +
@@ -435,7 +439,7 @@
       '<div class="esempi"><div><b>«Abbasseremo le bollette»</b> detto da un candidato sindaco: i prezzi dell\'energia dipendono dai mercati e dalle tasse nazionali. Il Comune può aiutare le famiglie in difficoltà con i servizi sociali, non abbassare le bollette di tutti.</div>' +
       '<div><b>«Più sicurezza: più agenti in strada»</b>: polizia e carabinieri dipendono dal Ministero dell\'Interno. Il sindaco può chiederli al Governo e potenziare la Polizia locale, che però ha compiti diversi.</div>' +
       '<div><b>«Più nidi e meno liste d\'attesa»</b>: qui il Comune ha la leva vera. La domanda giusta diventa: quanto costa e con quali fondi?</div></div></section>';
-    html += collegati([["elezioni.html", "Elezioni 2027", "voto", "le promesse a confronto"], ["italia.html", "Italia in dati", "italia", ""]]);
+    html += collegati([["elezioni.html", "Sindaco Bo. 2027", "voto", "le promesse a confronto"], ["italia.html", "Italia", "italia", ""]]);
     return html;
   }
 
@@ -545,7 +549,7 @@
       html += '<section class="sezione" id="incidenti">' + intestazione("Sicurezza stradale", "Dati inseriti a mano da documenti ufficiali, con data di verifica.", "sicurezza") +
         '<div class="griglia">' + man.map(schedaManuale).join("") + "</div></section>";
     }
-    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#verifica-citta30", "Città 30: chi ha ragione?", "lente", ""], ["elezioni.html", "Elezioni 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
+    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#verifica-citta30", "Città 30: chi ha ragione?", "lente", ""], ["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
     return html;
   }
 
@@ -675,13 +679,13 @@
       return '<a role="tab" href="#' + slug(x) + '" aria-selected="' + (x === st.attiva) + '">' + icona(ICONE_SEZIONI[x]) + esc(x) + "</a>";
     }).join("") + "</div>";
     var opzioni = st.gruppi[st.attiva].map(function (id) { return '<option value="' + esc(id) + '">' + esc(ue[id].titolo) + "</option>"; }).join("");
-    return '<h1 class="titolo-pagina">Europa</h1><p class="intro-pagina">I 27 paesi dell\'Unione europea a confronto, sugli stessi indicatori di «Italia in dati» e con la stessa fonte (Eurostat). Scegli un argomento; la mappa colora i paesi, le schede mostrano media UE, Italia e chi sta in cima e in fondo.</p>' + linguette +
+    return '<h1 class="titolo-pagina">Europa</h1><p class="intro-pagina">I 27 paesi dell\'Unione europea a confronto, sugli stessi indicatori della pagina «Italia» e con la stessa fonte (Eurostat). Scegli un argomento; la mappa colora i paesi, le schede mostrano media UE, Italia e chi sta in cima e in fondo.</p>' + linguette +
       '<section class="sezione">' + intestazione(st.attiva, (DESCRIZIONI[st.attiva] || "").replace("Italia e media UE.", "").trim() || "I paesi UE a confronto.", ICONE_SEZIONI[st.attiva]) +
       '<div class="comandi-mappa"><label>Indicatore sulla mappa<select id="ue-ind">' + opzioni + "</select></label></div>" +
       '<div class="mappa-riquadro ue"><div id="mappa-ue" role="region" aria-label="Mappa interattiva dei paesi UE"></div><aside id="ue-pannello" class="mappa-pannello"></aside></div>' +
       '<div class="griglia" style="margin-top:18px">' + st.gruppi[st.attiva].map(schedaUE).join("") + "</div>" +
       '<section class="sezione" id="ue-classifica"></section></section>' +
-      collegati([["italia.html#" + slug(st.attiva), "Italia in dati: " + st.attiva, "italia", "la serie storica italiana"], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide l'UE e cosa no"]]);
+      collegati([["italia.html#" + slug(st.attiva), "Italia: " + st.attiva, "italia", "la serie storica italiana"], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide l'UE e cosa no"]]);
   }
   function avviaEuropa() {
     var ue = DATI.europa || {};
@@ -1095,6 +1099,13 @@
     }).catch(function () { document.getElementById("mappa-el").style.display = "none"; });
   }
 
+  function paginaGoverno() {
+    return '<h1 class="titolo-pagina">Elezioni politiche 2027</h1><p class="intro-pagina">Camera e Senato: candidati premier, coalizioni, partiti e dati ufficiali delle elezioni del 2022. Stessa impostazione della pagina sul sindaco di Bologna.</p>' +
+      '<p class="avviso">Pagina in preparazione: la riempiamo nei prossimi giorni.</p>' +
+      '<div class="data-voto"><b>Per chi si vota.</b> Con le regole attuali si eleggono Camera e Senato; il presidente del Consiglio lo nomina poi il presidente della Repubblica e deve avere la fiducia delle Camere. La riforma che introdurrebbe l\'elezione diretta del presidente del Consiglio («premierato») non è in vigore: se cambiasse prima del voto, questa pagina lo dirà con la fonte.</div>' +
+      collegati([["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide il governo"], ["italia.html", "Italia", "italia", "la situazione di partenza"]]);
+  }
+
   // ---------------------------------------------------------- METODO
   function paginaMetodo() {
     var m = document.getElementById("metodo-statico");
@@ -1111,13 +1122,15 @@
 
   var RENDER = {
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
-    europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, metodo: paginaMetodo
+    europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno, metodo: paginaMetodo
   };
   var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");
     main.innerHTML = RENDER[PAGINA]();
+    var h1 = main.querySelector(".titolo-pagina");
+    if (h1 && BANDIERA_PAGINA[PAGINA] && PAGINA !== "governo") h1.insertAdjacentHTML("afterbegin", bandierina(BANDIERA_PAGINA[PAGINA]));
     if (DOPO[PAGINA]) DOPO[PAGINA]();
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el && PAGINA !== "italia") el.scrollIntoView(); }
   }

@@ -401,3 +401,9 @@ h2, h3, .sezione-testa h2 { font-family: var(--font-titolo); font-weight: 600; l
 #mappa-ue { background: var(--fondo-tenue); }
 .verdetto { border-radius: 2px; font-family: var(--font-ui); }
 .menu a { padding: 10px 9px; font-size: 12.5px; letter-spacing: .04em; }
+
+.bandierina { display: inline-flex; margin-right: 7px; vertical-align: -1px; }
+.bandierina svg { height: 11px; width: auto; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,.15); border-radius: 1px; }
+.titolo-pagina .bandierina { margin-right: 14px; vertical-align: 6px; } .titolo-pagina .bandierina svg { height: 26px; }
+body[data-pagina="governo"] { --striscia: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); }
+.menu a { padding: 10px 7px; font-size: 12px; letter-spacing: .03em; } .menu a .bandierina { margin-right: 5px; }
