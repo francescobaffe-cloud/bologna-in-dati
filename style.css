@@ -26,6 +26,7 @@
   --attenzione-fondo: #FFF4E0;
 }
 body[data-pagina="bologna"], body[data-pagina="mappa"], body[data-pagina="elezioni"] { --accento: var(--rosso); --accento-tenue: #FBE6E9; }
+body[data-pagina="europa"] { --accento: var(--ue-blu); --accento-tenue: #E6ECFA; }
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-testo); color: var(--inchiostro); background: var(--fondo); line-height: 1.55; }
@@ -90,6 +91,7 @@ body.esperto .solo-esperto-inline { display: inline; }
 .porta b { font-family: var(--font-sottotitolo); font-size: 18px; }
 .porta span { font-size: 14px; color: var(--grigio); }
 .porta[href="bologna.html"] .icona, .porta[href="mappa.html"] .icona, .porta[href="elezioni.html"] .icona { background: #FBE6E9; color: var(--rosso); }
+.porta[href="europa.html"] .icona { background: #E6ECFA; color: var(--ue-blu); box-shadow: inset 0 -3px 0 var(--ue-giallo); }
 
 /* ---------- schede argomento (Italia) */
 .schede-argomento { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--bordo); padding-bottom: 12px; }
@@ -197,6 +199,24 @@ body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
 .legenda-mappa { display: flex; height: 12px; border-radius: 4px; overflow: hidden; margin: 6px 0; }
 .legenda-mappa i { flex: 1; }
 
+.comandi-mappa { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.comandi-mappa label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--grigio); }
+.comandi-mappa select { font: 15px var(--font-testo); padding: 8px 10px; min-height: 44px; border: 1px solid var(--bordo); border-radius: 8px; background: var(--carta); color: var(--inchiostro); max-width: 100%; }
+.interruttore.piccolo button { padding: 8px 14px; }
+.interruttore button:disabled { opacity: .4; cursor: not-allowed; }
+#mappa-ue { height: 560px; border-radius: 14px; border: 1px solid var(--bordo); z-index: 0; background: #F4F6F8; }
+.riga-pannello { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--bordo); font-size: 14px; }
+.riga-pannello b { font-family: var(--font-sottotitolo); font-size: 18px; }
+.riga-pannello b.it { color: var(--verde); }
+.ue-valore { color: var(--ue-blu); }
+.posizione { font-size: 15px; margin: 10px 0 4px; }
+.ue-barre .barra-traccia span { background: var(--ue-blu); }
+.ue-barre .barra-it .barra-traccia span { background: var(--verde); }
+.ue-barre .barra-it { font-weight: 700; }
+.ue-barre .barra-it .barra-nome::after { content: " ●"; color: var(--verde); }
+.sottotitolo-tabella { margin: 18px 0 8px; font-size: 18px; }
+.tabella td:not(:first-child), .tabella th:not(:first-child) { font-variant-numeric: tabular-nums; }
+
 /* ---------- calcolatrice */
 .calcolatrici { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .calcolo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
@@ -218,7 +238,7 @@ body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
   .valore { font-size: 36px; }
   .griglia { grid-template-columns: 1fr; }
   .mappa-riquadro { grid-template-columns: 1fr; }
-  #mappa { height: 420px; }
+  #mappa, #mappa-ue { height: 420px; }
 }
 
 @media (prefers-color-scheme: dark) {

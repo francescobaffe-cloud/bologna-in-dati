@@ -198,6 +198,35 @@ def test_confini_da_aree_statistiche():
     assert info["stato"] == "ok" and info["tipo"] == "aree" and len(gj["features"]) == 90 and len(info["quartieri"]) == 6, info
 
 
+def test_statistiche_zone():
+    import urllib.parse as up
+    # popolazione finta: 2 quartieri x 2 zone, eta 10/40/70, cittadinanza Italiana/Straniera
+    righe = []
+    for q, zone in (("Navile", ("Bolognina", "Lame")), ("Savena", ("Mazzini", "San Ruffillo"))):
+        for z in zone:
+            for e, n in (("10", 8000), ("40", 20000), ("70", 9500)):
+                righe.append({"quartiere": q, "zona": z, "eta": e, "cittadinanza": "Italiana", "n": int(n * 0.85)})
+                righe.append({"quartiere": q, "zona": z, "eta": e, "cittadinanza": "Straniera", "n": n - int(n * 0.85)})
+    tot = sum(r["n"] for r in righe)
+    def finta(url, **kw):
+        par = dict(up.parse_qsl(url.split("?", 1)[1]))
+        gb = [g.strip("`") for g in par.get("group_by", "").split(", ") if g]
+        acc = {}
+        for r in righe:
+            k = tuple(r[g] for g in gb)
+            acc[k] = acc.get(k, 0) + r["n"]
+        alias = {"quartiere": "q", "zona": "z", "eta": "e", "cittadinanza": "c"}
+        return [dict({alias[g]: k[i] for i, g in enumerate(gb)}, n=v) for k, v in acc.items()]
+    pop = {"dataset": "d", "serie_totale": [["2025", tot]],
+           "campi_usati": {"anno": "colonne 2025", "quartiere": "quartiere", "valore": "2025", "filtro": None},
+           "_fields": [{"name": n, "type": "text"} for n in ("quartiere", "zona", "eta", "cittadinanza")]}
+    note = []
+    z = bologna.statistiche_zone(finta, pop, note)
+    assert z and len(z["livelli"]["zone"]) == 4 and len(z["livelli"]["quartieri"]) == 2, (z, note)
+    r = z["livelli"]["zone"][0]
+    assert abs(r["stranieri"] - 15.0) < 0.2 and abs(r["over65"] - 100 * 9500 / 37500) < 0.2, r
+
+
 def test_popolazione_non_plausibile_scartata():
     r = bologna.popolazione(_rete_bologna(False))
     assert r["stato"] == "non_disponibile", r

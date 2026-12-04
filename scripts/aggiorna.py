@@ -22,12 +22,14 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from indicatori import INDICATORI, PAESI  # noqa: E402
 import bologna  # noqa: E402
+import europa  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
 FILE_MANUALE = os.path.join(RADICE, "data", "manuale.json")
 FILE_CATALOGO = os.path.join(RADICE, "data", "catalogo_bologna.json")
 FILE_QUARTIERI = os.path.join(RADICE, "data", "quartieri.geojson")
+FILE_EUROPA = os.path.join(RADICE, "data", "europa.geojson")
 
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=it"
@@ -169,7 +171,7 @@ def prova_variante(dataset, filtri, paesi, da):
         raise RuntimeError("la risposta non contiene dati per " + paesi[0] +
                            " (filtri o codici forse cambiati)")
     return {"serie": serie, "api_url": url, "aggiornato_fonte": js.get("updated"),
-            "dataset_usato": dataset, "filtri_usati": filtri}
+            "dataset_usato": dataset, "filtri_usati": filtri, "da_usato": da}
 
 
 def scarica_indicatore(ind):
@@ -292,10 +294,27 @@ def main():
     elif os.path.exists(FILE_QUARTIERI):
         info_q["stato"] = "non_aggiornato"
 
+    # ---- Europa: tutti i paesi UE
+    ue, note_ue = europa.confronto(prova_variante, usciti)
+    print(f"Europa: {len(ue)} indicatori confrontati con i 27 paesi")
+    for n in note_ue:
+        print("        " + n)
+    if not ue:
+        ue = precedente.get("europa", {})
+    gj_ue, info_ue = europa.confini(scarica_json)
+    print(f"Europa confini: {info_ue['stato']}")
+    for n in info_ue.get("note", []):
+        print("        " + n)
+    if gj_ue:
+        with open(FILE_EUROPA, "w", encoding="utf-8") as f:
+            json.dump(gj_ue, f, ensure_ascii=False, separators=(",", ":"))
+
     dati = {
         "generato": adesso,
+        "europa": ue,
+        "europa_confini": info_ue,
         "indicatori": usciti,
-        "bologna": {"popolazione": pop, "quartieri": info_q},
+        "bologna": {"popolazione": pop, "quartieri": info_q, "patrimonio_abitativo": bologna.patrimonio_abitativo(scarica_json)},
         "manuale": carica(FILE_MANUALE, {}),
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }

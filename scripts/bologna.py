@@ -75,18 +75,61 @@ def _q(nome):
     return "`" + nome + "`"
 
 
+def aggrega(scarica_json, ds, select, group_by=None, where=None):
+    """Somme raggruppate sulla tabella del Comune. Usa l'esportazione (nessun limite di righe);
+    se non funziona ripiega sull'interrogazione normale (massimo 100 righe)."""
+    par = {"select": select}
+    if group_by:
+        par["group_by"] = group_by
+    if where:
+        par["where"] = where
+    try:
+        r = scarica_json(f"{BASE}/catalog/datasets/{ds}/exports/json?" + urllib.parse.urlencode(par), tentativi=2, attesa=5)
+        if isinstance(r, list):
+            return r
+    except Exception:
+        pass
+    par["limit"] = 100
+    return scarica_json(f"{BASE}/catalog/datasets/{ds}/records?" + urllib.parse.urlencode(par), tentativi=2, attesa=5).get("results", [])
+
+
+RIGHE_TOTALE = re.compile(r"^(tot|totale|tutt|bologna$|comune)", re.I)
+
+
+def filtro_senza_totali(scarica_json, ds, fields, valore):
+    """Alcune tabelle contengono righe di subtotale (es. eta = «Totale»): vanno escluse,
+    altrimenti le persone vengono contate due volte."""
+    condizioni = []
+    for f in fields:
+        if f.get("type") != "text":
+            continue
+        try:
+            vals = aggrega(scarica_json, ds, f"{_q(f['name'])} as v, sum({_q(valore)}) as n", group_by=_q(f["name"]))
+        except Exception:
+            continue
+        for r in vals:
+            v = r.get("v")
+            if isinstance(v, str) and RIGHE_TOTALE.match(v.strip()):
+                condizioni.append(f'{_q(f["name"])} != {json.dumps(v)}')
+    return " and ".join(condizioni) or None
+
+
 def _prova_popolazione(scarica_json, ds, fields, note):
     anno, quart, valore = scegli_campi(fields)
     colonne_anno = sorted(f["name"] for f in fields if re.fullmatch(r"(19|20)\d\d", f["name"]) and f.get("type") in NUMERICI)
     rec = f"{BASE}/catalog/datasets/{ds}/records"
     if quart and not anno and colonne_anno:
         # formato «largo»: una colonna per ogni anno (es. campo "2025")
-        sel = ", ".join(f"sum({_q(c)}) as y{c}" for c in colonne_anno)
-        tot = scarica_json(rec + "?" + urllib.parse.urlencode({"select": sel, "limit": 1}), tentativi=2, attesa=5).get("results", [{}])[0]
-        serie = [[c, tot.get("y" + c)] for c in colonne_anno if tot.get("y" + c)]
         ultimo = colonne_anno[-1]
-        q = urllib.parse.urlencode({"select": f"{_q(quart)} as quartiere, sum({_q(ultimo)}) as totale", "group_by": _q(quart), "limit": 50})
-        campi_usati = {"anno": "colonne " + ", ".join(colonne_anno), "quartiere": quart, "valore": ultimo}
+        dove = filtro_senza_totali(scarica_json, ds, fields, ultimo)
+        if dove:
+            note.append(f"{ds}: escluse righe di totale ({dove})")
+        sel = ", ".join(f"sum({_q(c)}) as y{c}" for c in colonne_anno)
+        tot = (aggrega(scarica_json, ds, sel, where=dove) or [{}])[0]
+        serie = [[c, tot.get("y" + c)] for c in colonne_anno if tot.get("y" + c)]
+        righe_q = aggrega(scarica_json, ds, f"{_q(quart)} as quartiere, sum({_q(ultimo)}) as totale", group_by=_q(quart), where=dove)
+        q = None
+        campi_usati = {"anno": "colonne " + ", ".join(colonne_anno), "quartiere": quart, "valore": ultimo, "filtro": dove}
     elif anno and quart and valore:
         q0 = urllib.parse.urlencode({"select": f"{_q(anno)} as anno, sum({_q(valore)}) as totale",
                                      "group_by": _q(anno), "order_by": _q(anno), "limit": 100})
@@ -100,6 +143,7 @@ def _prova_popolazione(scarica_json, ds, fields, note):
         q = urllib.parse.urlencode({"select": f"{_q(quart)} as quartiere, sum({_q(valore)}) as totale",
                                     "where": filtro, "group_by": _q(quart), "limit": 50})
         campi_usati = {"anno": anno, "quartiere": quart, "valore": valore}
+        righe_q = None
     else:
         note.append(f"{ds}: campi non riconosciuti (anno={anno}, quartiere={quart}, valore={valore}); "
                     f"campi: {[f['name'] + ':' + f.get('type', '') for f in fields][:20]}")
@@ -111,7 +155,7 @@ def _prova_popolazione(scarica_json, ds, fields, note):
     if fuori:
         note.append(f"{ds}: totali non plausibili per Bologna (es. {fuori[:3]})")
         return None
-    per_q = scarica_json(rec + "?" + q, tentativi=2, attesa=5).get("results", [])
+    per_q = righe_q if q is None else scarica_json(rec + "?" + q, tentativi=2, attesa=5).get("results", [])
     per_q = {str(r["quartiere"]): r["totale"] for r in per_q if r.get("quartiere") not in (None, "")}
     somma = sum(per_q.values())
     if abs(somma - serie[-1][1]) > 0.01 * serie[-1][1] or not (5 <= len(per_q) <= 9):
@@ -119,7 +163,110 @@ def _prova_popolazione(scarica_json, ds, fields, note):
                     f"o numero di quartieri strano ({len(per_q)}: {list(per_q)[:10]})")
         return None
     return {"stato": "ok", "anno": serie[-1][0], "serie_totale": serie, "per_quartiere": per_q,
-            "dataset": ds, "url": PORTALE.format(ds), "campi_usati": campi_usati}
+            "dataset": ds, "url": PORTALE.format(ds), "campi_usati": campi_usati, "_fields": fields}
+
+
+def _eta(v):
+    m = re.match(r"\s*(\d+)", str(v))
+    return int(m.group(1)) if m else None
+
+
+def statistiche_zone(scarica_json, pop, note):
+    """Per quartiere e per zona: residenti, % stranieri, % over 65, % under 15.
+    Ogni quota passa un controllo di plausibilità, altrimenti non viene pubblicata."""
+    fields = pop.get("_fields", [])
+    ds = pop["dataset"]
+    nomi = {f["name"]: norm(f["name"] + " " + f.get("label", "")) for f in fields}
+    quart = pop["campi_usati"]["quartiere"]
+    zona = next((n for n, l in nomi.items() if re.search(r"\bzona\b", l)), None)
+    eta = next((n for n, l in nomi.items() if re.search(r"\beta\b", l)), None)
+    citt = next((n for n, l in nomi.items() if "cittadinanza" in l), None)
+    val = pop["campi_usati"]["valore"]
+    dove = pop["campi_usati"].get("filtro")
+    if pop["campi_usati"]["anno"] and not str(pop["campi_usati"]["anno"]).startswith("colonne"):
+        return None   # formato «lungo»: per ora le statistiche per zona solo dal formato per colonne
+    chiavi = [_q(quart)] + ([_q(zona)] if zona else [])
+    sel_k = f"{_q(quart)} as q" + (f", {_q(zona)} as z" if zona else "")
+    base = aggrega(scarica_json, ds, f"{sel_k}, sum({_q(val)}) as n", group_by=", ".join(chiavi), where=dove)
+    out = {"livelli": {}, "campi": {"zona": zona, "eta": eta, "cittadinanza": citt}}
+
+    def accumula(righe, extra_key=None):
+        acc = {}
+        for r in righe:
+            k = (str(r.get("q")), str(r.get("z")) if zona else None)
+            acc.setdefault(k, {})
+            acc[k][r.get(extra_key) if extra_key else "_"] = acc[k].get(r.get(extra_key) if extra_key else "_", 0) + (r.get("n") or 0)
+        return acc
+
+    totali = {k: v["_"] for k, v in accumula(base).items()}
+    if abs(sum(totali.values()) - pop["serie_totale"][-1][1]) > 0.01 * pop["serie_totale"][-1][1]:
+        note.append("statistiche per zona: la somma delle zone non torna con il totale, non pubblicate")
+        return None
+    quote = {}
+    if citt:
+        r = aggrega(scarica_json, ds, f"{sel_k}, {_q(citt)} as c, sum({_q(val)}) as n", group_by=", ".join(chiavi + [_q(citt)]), where=dove)
+        valori = {str(x.get("c")) for x in r}
+        italia = [v for v in valori if re.match(r"\s*ital", v, re.I)]
+        if len(italia) == 1:
+            acc = accumula(r, "c")
+            quote["stranieri"] = {k: 1 - acc[k].get(italia[0], 0) / totali[k] for k in acc if totali.get(k)}
+        else:
+            note.append(f"cittadinanza: valori non riconosciuti ({sorted(valori)[:8]})")
+    if eta:
+        r = aggrega(scarica_json, ds, f"{sel_k}, {_q(eta)} as e, sum({_q(val)}) as n", group_by=", ".join(chiavi + [_q(eta)]), where=dove)
+        acc = accumula(r, "e")
+        if all(_eta(e) is not None for k in acc for e in acc[k]):
+            quote["over65"] = {k: sum(n for e, n in acc[k].items() if _eta(e) >= 65) / totali[k] for k in acc if totali.get(k)}
+            quote["under15"] = {k: sum(n for e, n in acc[k].items() if _eta(e) < 15) / totali[k] for k in acc if totali.get(k)}
+        else:
+            note.append(f"età: valori non numerici ({sorted({str(e) for k in acc for e in acc[k]})[:8]})")
+    limiti = {"stranieri": (0.02, 0.45), "over65": (0.08, 0.45), "under15": (0.04, 0.25)}
+    for nome, (lo, hi) in limiti.items():
+        if nome in quote and not all(lo <= v <= hi for v in quote[nome].values()):
+            note.append(f"{nome}: quote fuori dai limiti plausibili, non pubblicate")
+            quote.pop(nome)
+
+    def livello(per_zona):
+        righe = []
+        for (q, z), n in sorted(totali.items()):
+            if per_zona is False:
+                continue
+            righe.append({"quartiere": q, "zona": z, "residenti": n,
+                          **{m: round(100 * quote[m][(q, z)], 1) for m in quote if (q, z) in quote[m]}})
+        return righe
+    zone_righe = livello(True)
+    # aggregato per quartiere
+    per_q = {}
+    for r in zone_righe:
+        a = per_q.setdefault(r["quartiere"], {"quartiere": r["quartiere"], "residenti": 0, "_w": {}})
+        a["residenti"] += r["residenti"]
+        for m in quote:
+            if m in r:
+                a["_w"][m] = a["_w"].get(m, 0) + r[m] * r["residenti"]
+    quartieri = []
+    for a in per_q.values():
+        quartieri.append({"quartiere": a["quartiere"], "residenti": a["residenti"],
+                          **{m: round(w / a["residenti"], 1) for m, w in a["_w"].items()}})
+    out["livelli"]["quartieri"] = quartieri
+    if zona:
+        out["livelli"]["zone"] = zone_righe
+    out["misure"] = sorted(quote)
+    return out
+
+
+def patrimonio_abitativo(scarica_json):
+    """Solo diagnostica per ora: campi ed esempi della tabella del patrimonio abitativo,
+    per capire cosa contiene prima di pubblicarla."""
+    try:
+        meta = campi(scarica_json, "patrimonio-abitativo")
+        es = scarica_json(f"{BASE}/catalog/datasets/patrimonio-abitativo/records?limit=3", tentativi=2, attesa=5).get("results", [])
+        for e in es:
+            for k in list(e):
+                if isinstance(e[k], dict):
+                    e[k] = "(forma)"
+        return {"campi": [f"{f['name']}:{f.get('type')}" for f in meta], "esempi": es}
+    except Exception as e:
+        return {"errore": str(e)[:200]}
 
 
 def popolazione(scarica_json):
@@ -148,6 +295,15 @@ def popolazione(scarica_json):
         # vince la tabella con il dato più recente (a parità, quella con la serie più lunga)
         validi.sort(key=lambda r: (r["anno"], len(r["serie_totale"])), reverse=True)
         r = validi[0]
+        storica = max(validi, key=lambda x: len(x["serie_totale"]))
+        if len(storica["serie_totale"]) > len(r["serie_totale"]):
+            r["serie_storica"] = {"serie": storica["serie_totale"], "dataset": storica["dataset"], "url": storica["url"]}
+        try:
+            r["zone"] = statistiche_zone(scarica_json, r, note)
+        except Exception as e:
+            note.append(f"statistiche per zona: {e}")
+        for v in validi:
+            v.pop("_fields", None)
         r["note"] = note
         return r
     return {"stato": "non_disponibile", "note": note}
@@ -216,7 +372,8 @@ def aree_per_quartiere(scarica_json, trovati, note):
                 continue
             props = feats[0].get("properties", {})
             kq = next((k for k in props if "quartiere" in norm(k)), None)
-            ka = next((k for k in props if re.search(r"area|nome|denominaz", norm(k)) and k != kq), None)
+            kz = next((k for k in props if re.search(r"\bzona\b", norm(k)) and k != kq), None)
+            ka = next((k for k in props if re.search(r"area|nome|denominaz", norm(k)) and k not in (kq, kz)), None)
             if not kq:
                 note.append(f"{ds}: le aree non indicano il quartiere ({list(props)})")
                 continue
@@ -227,7 +384,8 @@ def aree_per_quartiere(scarica_json, trovati, note):
                 continue
             for f in feats:
                 p = f["properties"]
-                f["properties"] = {"nome": str(p.get(kq, "")), "area": str(p.get(ka, "")) if ka else ""}
+                f["properties"] = {"nome": str(p.get(kq, "")), "zona": str(p.get(kz, "")) if kz else "",
+                                   "area": str(p.get(ka, "")) if ka else ""}
             return ({"type": "FeatureCollection", "features": feats},
                     {"stato": "ok", "tipo": "aree", "dataset": ds, "url": PORTALE.format(ds),
                      "campo_nome": kq, "aree": len(feats), "quartieri": sorted(quartieri), "note": note})
