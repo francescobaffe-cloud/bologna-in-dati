@@ -25,7 +25,8 @@ def _un_anno_prima(t):
     return f"{int(m.group(1)) - 1}{m.group(2)}" if m else None
 
 
-def confronto(prova_variante, indicatori_scaricati):
+def confronto(prova_variante, indicatori_scaricati, assoluti=None):
+    assoluti = assoluti or {}
     """indicatori_scaricati: le voci già scaricate per l'Italia (con dataset e filtri usati)."""
     out, note = {}, []
     for voce in indicatori_scaricati:
@@ -44,10 +45,21 @@ def confronto(prova_variante, indicatori_scaricati):
             t, v, flag = serie[-1]
             prima = next((x[1] for x in serie if x[0] == _un_anno_prima(t)), None)
             valori[geo] = [t, v, flag, prima]
+        a = assoluti.get(voce["id"])
+        ass = None
+        if a:
+            try:
+                ra = prova_variante(a["dataset"], a["filtri"], ["IT"] + [p for p in UE27 if p != "IT"] + ["EU27_2020"], voce.get("da_usato"))
+                ass = {"etichetta": a["etichetta"], "valori": {}}
+                for geo, serie in ra["serie"].items():
+                    if serie:
+                        ass["valori"][geo] = [serie[-1][0], serie[-1][1] * a["fattore"]]
+            except Exception as e:
+                note.append(f"{voce['id']} (numeri assoluti): {str(e)[:150]}")
         mancanti = [p for p in UE27 if p not in valori]
         out[voce["id"]] = {"titolo": voce["titolo"], "sezione": voce["sezione"], "unita": voce.get("unita", ""),
                            "decimali": voce.get("decimali", 1), "frase": voce.get("frase", ""),
-                           "come_leggerlo": voce.get("come_leggerlo", ""), "valori": valori, "mancanti": mancanti,
+                           "come_leggerlo": voce.get("come_leggerlo", ""), "valori": valori, "mancanti": mancanti, "assoluto": ass,
                            "dataset": voce["dataset_usato"], "filtri": voce["filtri_usati"], "url": voce["fonte"]["url"]}
     return out, note
 

@@ -77,6 +77,7 @@ INDICATORI = [
     # ------------------------------------------------------------ CRESCITA
     {
         "id": "pil_trimestre",
+        "assoluto": {"dataset": 'namq_10_gdp', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_MEUR', 's_adj': 'SCA'}, "fattore": 1000000.0, "etichetta": 'euro di PIL nel trimestre (prezzi correnti)'},
         "chi_decide": {"chi": 'Nessuno da solo', "testo": "Dipende da imprese, famiglie, commercio mondiale. Lo Stato incide con tasse, spesa e riforme; l'UE con regole e fondi (PNRR); la BCE con i tassi."},
         "sezione": "Crescita",
         "titolo": "PIL, variazione sul trimestre",
@@ -91,6 +92,7 @@ INDICATORI = [
     },
     {
         "id": "pil_anno",
+        "assoluto": {"dataset": 'namq_10_gdp', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_MEUR', 's_adj': 'SCA'}, "fattore": 1000000.0, "etichetta": 'euro di PIL nel trimestre (prezzi correnti)'},
         "chi_decide": {"chi": 'Nessuno da solo', "testo": 'Come sopra: è il risultato di molti fattori, non di una sola decisione.'},
         "sezione": "Crescita",
         "titolo": "PIL, variazione sull'anno",
@@ -105,6 +107,7 @@ INDICATORI = [
     },
     {
         "id": "pil_pro_capite",
+        "assoluto": {"dataset": 'nama_10_pc', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_EUR_HAB'}, "fattore": 1, "etichetta": 'euro per abitante (prezzi correnti)'},
         "chi_decide": {"chi": 'Nessuno da solo', "testo": 'Riflette decenni di scelte e di andamento economico, non un singolo governo.'},
         "sezione": "Crescita",
         "titolo": "PIL pro capite (UE = 100)",
@@ -123,6 +126,7 @@ INDICATORI = [
     # ------------------------------------------------------------ LAVORO
     {
         "id": "disoccupazione",
+        "assoluto": {"dataset": 'une_rt_m', "filtri": {'age': 'TOTAL', 'sex': 'T', 'unit': 'THS_PER', 's_adj': 'SA'}, "fattore": 1000, "etichetta": 'persone disoccupate'},
         "chi_decide": {"chi": 'Stato', "testo": "Lo Stato decide regole dei contratti, ammortizzatori sociali e incentivi alle assunzioni. La Regione gestisce formazione e centri per l'impiego. Conta molto l'andamento dell'economia."},
         "sezione": "Lavoro",
         "titolo": "Disoccupazione",
@@ -137,6 +141,7 @@ INDICATORI = [
     },
     {
         "id": "disoccupazione_giovani",
+        "assoluto": {"dataset": 'une_rt_m', "filtri": {'age': 'Y_LT25', 'sex': 'T', 'unit': 'THS_PER', 's_adj': 'SA'}, "fattore": 1000, "etichetta": 'disoccupati sotto i 25 anni'},
         "chi_decide": {"chi": 'Stato e Regione', "testo": "Regole del lavoro e incentivi sono nazionali; formazione professionale e centri per l'impiego sono regionali; scuola e università statali."},
         "sezione": "Lavoro",
         "titolo": "Disoccupazione giovanile (under 25)",
@@ -151,6 +156,7 @@ INDICATORI = [
     },
     {
         "id": "occupazione",
+        "assoluto": {"dataset": 'lfsi_emp_q', "filtri": {'indic_em': 'EMP_LFS', 'age': 'Y20-64', 'sex': 'T', 'unit': 'THS_PER', 's_adj': 'SA'}, "fattore": 1000, "etichetta": 'occupati tra 20 e 64 anni'},
         "chi_decide": {"chi": 'Stato', "testo": 'Regole del lavoro, fisco e servizi (come i nidi, comunali) che permettono di lavorare, soprattutto alle donne.'},
         "sezione": "Lavoro",
         "titolo": "Tasso di occupazione 20-64 anni",
@@ -166,6 +172,7 @@ INDICATORI = [
     # ------------------------------------------------------------ CONTI PUBBLICI E FINANZA
     {
         "id": "debito",
+        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'GD', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di debito pubblico'},
         "chi_decide": {"chi": 'Stato', "testo": 'Il debito è soprattutto dello Stato centrale. Le regole di bilancio sono fissate in sede UE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Debito pubblico / PIL",
@@ -180,6 +187,7 @@ INDICATORI = [
     },
     {
         "id": "deficit",
+        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'B9', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di saldo di bilancio'},
         "chi_decide": {"chi": 'Stato', "testo": 'Il Governo lo decide ogni anno con la legge di bilancio approvata dal Parlamento, dentro le regole UE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Saldo di bilancio / PIL",
@@ -211,6 +219,7 @@ INDICATORI = [
     # ------------------------------------------------------------ SOCIETÀ
     {
         "id": "natalita",
+        "assoluto": {"dataset": 'demo_gind', "filtri": {'indic_de': 'LBIRTH'}, "fattore": 1, "etichetta": "nati vivi nell'anno"},
         "chi_decide": {"chi": 'Stato e Comune', "testo": "Lo Stato decide assegni, congedi e fisco per le famiglie; il Comune offre nidi e servizi per l'infanzia; contano anche lavoro e casa."},
         "sezione": "Società",
         "titolo": "Natalità",
@@ -225,6 +234,7 @@ INDICATORI = [
     },
     {
         "id": "mortalita",
+        "assoluto": {"dataset": 'demo_gind', "filtri": {'indic_de': 'DEATH'}, "fattore": 1, "etichetta": "decessi nell'anno"},
         "chi_decide": {"chi": 'Regione', "testo": "La sanità è organizzata dalle Regioni con fondi e livelli minimi decisi dallo Stato. Contano anche l'età della popolazione e gli stili di vita."},
         "sezione": "Società",
         "titolo": "Mortalità",
@@ -253,6 +263,7 @@ INDICATORI = [
     },
     {
         "id": "poverta",
+        "assoluto": {"dataset": 'ilc_peps01n', "filtri": {'age': 'TOTAL', 'sex': 'T', 'unit': 'THS_PER'}, "fattore": 1000, "etichetta": 'persone a rischio di povertà o esclusione'},
         "chi_decide": {"chi": 'Stato e Comune', "testo": 'Lo Stato decide le misure di sostegno al reddito e le pensioni; il Comune gestisce i servizi sociali sul territorio.'},
         "sezione": "Società",
         "titolo": "Rischio di povertà o esclusione sociale",
@@ -268,6 +279,7 @@ INDICATORI = [
     # ------------------------------------------------------------ SICUREZZA
     {
         "id": "omicidi",
+        "assoluto": {"dataset": 'crim_off_cat', "filtri": {'iccs': 'ICCS0101', 'unit': 'NR'}, "fattore": 1, "etichetta": 'omicidi volontari registrati'},
         "chi_decide": {"chi": 'Stato', "testo": "Polizia di Stato, Carabinieri e giustizia sono statali. Il sindaco non comanda le forze dell'ordine: la Polizia locale si occupa soprattutto di traffico e controlli amministrativi."},
         "sezione": "Sicurezza",
         "titolo": "Omicidi volontari",

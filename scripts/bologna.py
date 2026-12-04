@@ -232,7 +232,8 @@ def statistiche_zone(scarica_json, pop, note):
             if per_zona is False:
                 continue
             righe.append({"quartiere": q, "zona": z, "residenti": n,
-                          **{m: round(100 * quote[m][(q, z)], 1) for m in quote if (q, z) in quote[m]}})
+                          **{m: round(100 * quote[m][(q, z)], 1) for m in quote if (q, z) in quote[m]},
+                          **{m + "_n": round(quote[m][(q, z)] * n) for m in quote if (q, z) in quote[m]}})
         return righe
     zone_righe = livello(True)
     # aggregato per quartiere
@@ -246,7 +247,8 @@ def statistiche_zone(scarica_json, pop, note):
     quartieri = []
     for a in per_q.values():
         quartieri.append({"quartiere": a["quartiere"], "residenti": a["residenti"],
-                          **{m: round(w / a["residenti"], 1) for m, w in a["_w"].items()}})
+                          **{m: round(w / a["residenti"], 1) for m, w in a["_w"].items()},
+                          **{m + "_n": round(w / 100) for m, w in a["_w"].items()}})
     out["livelli"]["quartieri"] = quartieri
     if zona:
         out["livelli"]["zone"] = zone_righe

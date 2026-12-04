@@ -23,6 +23,21 @@
     return Number(v).toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
 
+  function numeroGrande(v) {
+    if (v == null || isNaN(v)) return "n.d.";
+    var a = Math.abs(v);
+    if (a >= 1e9) return numero(v / 1e9, a >= 1e11 ? 0 : 1) + " miliardi";
+    if (a >= 1e6) return numero(v / 1e6, 2) + " milioni";
+    return numero(Math.round(v), 0);
+  }
+  function simile(a, b) {
+    if (!a || !b) return false;
+    if (a === b || a.indexOf(b) === 0 || b.indexOf(a) === 0) return true;
+    var ta = a.split("-").filter(function (t) { return t.length > 3 && ["quartiere", "zona", "area"].indexOf(t) < 0; });
+    var tb = b.split("-");
+    return ta.some(function (t) { return tb.indexOf(t) >= 0; });
+  }
+
   // "2026-10" | "2026M10" | "2026-Q3" | "2026Q3" | "2025"
   function scomponi(t) {
     var m = /^(\d{4})(?:[-M]?(\d{1,2})|-?Q(\d))?$/.exec(t);
@@ -146,6 +161,8 @@
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
       (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
+      (ind.assoluto && ind.assoluto.valore != null ? '<p class="in-numeri"><b>In numeri</b> ' + esc(numeroGrande(ind.assoluto.valore)) + " " + esc(ind.assoluto.etichetta) + " (" + esc(periodo(ind.assoluto.periodo)) + ")" +
+        (ind.assoluto.anno_prima != null ? '<span class="periodo"> · un anno prima ' + esc(numeroGrande(ind.assoluto.anno_prima)) + "</span>" : "") + "</p>" : "") +
       '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>" +
       (ind.chi_decide ? '<p class="chi"><span>Chi decide:</span> <b>' + esc(ind.chi_decide.chi) + '</b><span class="solo-esperto-inline"> — ' + esc(ind.chi_decide.testo) + "</span></p>" : "") +
       '<div class="solo-esperto">' + grafico(ind) + "</div>" +
@@ -423,7 +440,7 @@
         return '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Quartiere</th>' + (conZona ? "<th>Zona</th>" : "") + "<th>Residenti</th>" +
           col.map(function (m) { return "<th>" + esc(MISURE[m][0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           righe.map(function (r) { return "<tr><td>" + esc(r.quartiere) + "</td>" + (conZona ? "<td>" + esc(r.zona) + "</td>" : "") + "<td>" + numero(r.residenti, 0) + "</td>" +
-            col.map(function (m) { return "<td>" + (r[m] != null ? numero(r[m], 1) + "%" : "–") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+            col.map(function (m) { return "<td>" + (r[m] != null ? numero(r[m], 1) + "%" + (r[m + "_n"] != null ? '<small class="conteggio">' + numero(r[m + "_n"], 0) + " persone</small>" : "") : "–") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
       };
       html += '<section class="sezione">' + intestazione("Quartieri a confronto", "Dati " + esc(pop.anno) + ". Le quote sono calcolate sui residenti di ogni quartiere o zona.", "citta") +
         tab(zone.livelli.quartieri, false) +
@@ -480,7 +497,6 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; contributori OpenStreetMap" }).addTo(mappa);
     var stato = { livello: "quartieri", misura: "residenti" };
     var SCALA = ["#FBE3E6", "#F4B3BC", "#E57A89", "#D2435A", "#A80F2A"];
-    function simile(a, b) { return a === b || a.indexOf(b) === 0 || b.indexOf(a) === 0; }
     function trovaRiga(f) {
       var n = slug(f.properties.nome || ""), zn = slug(f.properties.zona || "");
       if (stato.livello === "zone" && zone && zone.livelli.zone) {
@@ -495,7 +511,11 @@
       return null;
     }
     function fmt(v, m) { return numero(v, MISURE[m][2]) + MISURE[m][1]; }
-    function testoMisura(r, m) { if (!r || r[m] == null) return "dato non disponibile"; return fmt(r[m], m) + (m === "residenti" ? " residenti" : ""); }
+    function testoMisura(r, m) {
+      if (!r || r[m] == null) return "dato non disponibile";
+      if (m === "residenti") return fmt(r[m], m) + " residenti";
+      return fmt(r[m], m) + (r[m + "_n"] != null ? " · " + numero(r[m + "_n"], 0) + " persone" : "");
+    }
     fetch("data/quartieri.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (gj) {
       var aree = (b.quartieri || {}).tipo === "aree";
       var livello = null;
@@ -585,6 +605,8 @@
       var periodiDiversi = paesi.filter(function (p) { return it && d.valori[p][0] !== it[0]; });
       document.getElementById("ue-pannello").innerHTML = "<h2>" + esc(d.titolo) + "</h2>" +
         (it ? '<div class="riga-pannello"><span>Italia</span><b class="it">' + numero(it[1], d.decimali) + u + "</b></div>" : "") +
+        (d.assoluto && d.assoluto.valori.IT ? '<p class="in-numeri"><b>In numeri</b> Italia: ' + esc(numeroGrande(d.assoluto.valori.IT[1])) + " " + esc(d.assoluto.etichetta) + " (" + esc(periodo(d.assoluto.valori.IT[0])) + ")" +
+          (d.assoluto.valori.EU27_2020 ? "<br>Tutta l\'UE: " + esc(numeroGrande(d.assoluto.valori.EU27_2020[1])) : "") + "</p>" : "") +
         (media ? '<div class="riga-pannello"><span>Media UE</span><b class="ue-valore">' + numero(media[1], d.decimali) + u + "</b></div>" : "") +
         (posIt ? '<p class="posizione">L\'Italia è <b>' + posIt + "ª su " + paesi.length + "</b> (dal valore più alto al più basso)</p>" : "") +
         '<p class="periodo">Dato Italia: ' + esc(it ? periodo(it[0]) : "n.d.") + (unitaTxt(d) ? " · " + esc(unitaTxt(d)) : "") + "</p>" +
@@ -594,10 +616,13 @@
       document.getElementById("ue-classifica").innerHTML = intestazione("Classifica: " + d.titolo, d.frase ? d.frase.charAt(0).toUpperCase() + d.frase.slice(1) + "." : "", "europa") +
         '<div class="barre ue-barre">' + ord.map(function (p, i) {
           var v = d.valori[p];
-          return '<div class="barra' + (p === "IT" ? " barra-it" : "") + '"><span class="barra-nome">' + (i + 1) + ". " + esc(NOMI_UE[p] || p) + '</span><span class="barra-traccia"><span style="width:' + (max ? (100 * Math.abs(v[1]) / max).toFixed(1) : 0) + '%"></span></span><span class="barra-valore">' + numero(v[1], d.decimali) + u + '<span class="solo-esperto-inline"> · ' + esc(periodo(v[0])) + (v[2] ? " (" + esc(statoTesto(v[2])) + ")" : "") + "</span></span></div>";
+          var ab = d.assoluto && d.assoluto.valori[p];
+          return '<div class="barra' + (p === "IT" ? " barra-it" : "") + '"><span class="barra-nome">' + (i + 1) + ". " + esc(NOMI_UE[p] || p) + '</span><span class="barra-traccia"><span style="width:' + (max ? (100 * Math.abs(v[1]) / max).toFixed(1) : 0) + '%"></span></span><span class="barra-valore">' + numero(v[1], d.decimali) + u +
+            (ab ? '<small class="conteggio">' + esc(numeroGrande(ab[1])) + "</small>" : "") + '<span class="solo-esperto-inline"> · ' + esc(periodo(v[0])) + (v[2] ? " (" + esc(statoTesto(v[2])) + ")" : "") + "</span></span></div>";
         }).join("") + "</div>" +
         (media ? '<p class="frase">Media UE: <b class="ue-valore">' + numero(media[1], d.decimali) + u + "</b> (" + esc(periodo(media[0])) + ")</p>" : "") +
         '<div class="dettagli solo-esperto">' + (periodiDiversi.length ? "Attenzione: per " + periodiDiversi.length + " paesi l'ultimo dato disponibile si riferisce a un periodo diverso da quello italiano (indicato accanto al valore). " : "Tutti i paesi si riferiscono allo stesso periodo. ") +
+        (d.assoluto ? "Numeri assoluti: " + esc(d.assoluto.etichetta) + ", stessa fonte. " : "") +
         (d.mancanti && d.mancanti.length ? "Senza dato: " + esc(d.mancanti.map(function (p) { return NOMI_UE[p] || p; }).join(", ")) + ". " : "") +
         "Tabella Eurostat <code>" + esc(d.dataset) + "</code>, filtri " + esc(JSON.stringify(d.filtri)) + ".</div>" +
         '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a>. Confini dei paesi: Eurostat GISCO.</div>";
@@ -612,7 +637,8 @@
           onEachFeature: function (f, layer) {
             if (!f.properties.ue) return;
             var p = f.properties.id, v = d.valori[p];
-            layer.bindPopup("<b>" + esc(NOMI_UE[p] || f.properties.nome) + "</b><br>" + (v ? numero(v[1], d.decimali) + u + " · " + esc(periodo(v[0])) + "<br>posizione " + (ord.indexOf(p) + 1) + " su " + paesi.length : "dato non disponibile"));
+            var ab = d.assoluto && d.assoluto.valori[p];
+            layer.bindPopup("<b>" + esc(NOMI_UE[p] || f.properties.nome) + "</b><br>" + (v ? numero(v[1], d.decimali) + u + " · " + esc(periodo(v[0])) + (ab ? "<br>" + esc(numeroGrande(ab[1])) + " " + esc(d.assoluto.etichetta) : "") + "<br>posizione " + (ord.indexOf(p) + 1) + " su " + paesi.length : "dato non disponibile"));
           }
         }).addTo(mappa);
         livello.eachLayer(function (l) { if (l.feature.properties.id === "IT") l.bringToFront(); });

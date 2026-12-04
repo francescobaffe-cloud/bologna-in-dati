@@ -234,7 +234,7 @@ def main():
     usciti = []
     ok = 0
     for ind in INDICATORI:
-        voce = {k: v for k, v in ind.items() if k not in ("filtri", "da", "alternative")}
+        voce = {k: v for k, v in ind.items() if k not in ("filtri", "da", "alternative", "assoluto")}
         try:
             r = scarica_indicatore(ind)
             voce.update(r)
@@ -245,6 +245,18 @@ def main():
                 "url": EUROSTAT_BROWSER.format(r["dataset_usato"]),
             }
             voce["scaricato"] = adesso
+            if ind.get("assoluto"):
+                a = ind["assoluto"]
+                try:
+                    ra = prova_variante(a["dataset"], a["filtri"], ["IT"], ind.get("da"))
+                    sa = ra["serie"]["IT"]
+                    t_a, v_a = sa[-1][0], sa[-1][1]
+                    prima = next((x[1] for x in sa if chiave_tempo(x[0]) == (chiave_tempo(t_a)[0] - 1, chiave_tempo(t_a)[1])), None)
+                    voce["assoluto"] = {"periodo": t_a, "valore": v_a * a["fattore"], "anno_prima": prima * a["fattore"] if prima is not None else None,
+                                        "etichetta": a["etichetta"], "dataset": a["dataset"], "filtri": a["filtri"], "fattore": a["fattore"]}
+                except Exception as e:
+                    voce["assoluto"] = None
+                    print(f"        {ind['id']}: numero assoluto non disponibile ({str(e)[:150]})")
             if r.get("ferma"):
                 voce["stato"] = "ferma"
                 print(f"FERMA   {ind['id']}: ultimo dato {r['serie'][ind.get('paesi', PAESI)[0]][-1][0]}")
@@ -295,7 +307,8 @@ def main():
         info_q["stato"] = "non_aggiornato"
 
     # ---- Europa: tutti i paesi UE
-    ue, note_ue = europa.confronto(prova_variante, usciti)
+    ass_def = {i["id"]: i["assoluto"] for i in INDICATORI if i.get("assoluto")}
+    ue, note_ue = europa.confronto(prova_variante, usciti, ass_def)
     print(f"Europa: {len(ue)} indicatori confrontati con i 27 paesi")
     for n in note_ue:
         print("        " + n)

@@ -217,6 +217,11 @@ body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
 .sottotitolo-tabella { margin: 18px 0 8px; font-size: 18px; }
 .tabella td:not(:first-child), .tabella th:not(:first-child) { font-variant-numeric: tabular-nums; }
 
+.in-numeri { margin: 0; font-size: 14px; padding: 8px 10px; border-left: 3px solid var(--accento); background: var(--carta); }
+.in-numeri b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); margin-right: 4px; }
+.conteggio { display: block; font-size: 12px; color: var(--grigio); font-weight: 400; }
+.barra-valore .conteggio { display: inline; margin-left: 6px; }
+
 /* ---------- calcolatrice */
 .calcolatrici { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .calcolo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
