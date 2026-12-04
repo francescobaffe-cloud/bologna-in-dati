@@ -418,35 +418,58 @@
     residenti: ["Residenti", "", 0],
     stranieri: ["Residenti stranieri", "%", 1],
     over65: ["Over 65", "%", 1],
-    under15: ["Under 15", "%", 1]
+    under15: ["Under 15", "%", 1],
+    abitazioni: ["Abitazioni", "", 0],
+    res_abit: ["Residenti per abitazione", "", 2]
   };
+  function righeQuartieri() {
+    var b = DATI.bologna || {}, pop = b.popolazione || {}, ab = b.abitazioni || {};
+    var righe = (pop.zone && pop.zone.livelli && pop.zone.livelli.quartieri) ? pop.zone.livelli.quartieri.map(function (r) { return Object.assign({}, r); }) :
+      Object.keys(pop.per_quartiere || {}).map(function (k) { return { quartiere: k, residenti: pop.per_quartiere[k] }; });
+    if (ab.per_quartiere) {
+      Object.keys(ab.per_quartiere).forEach(function (k) {
+        var r = righe.filter(function (x) { return simile(slug(x.quartiere), slug(k)); })[0];
+        if (!r) { r = { quartiere: k }; righe.push(r); }
+        r.abitazioni = ab.per_quartiere[k];
+        if (r.residenti) r.res_abit = r.residenti / r.abitazioni;
+      });
+    }
+    return righe;
+  }
   function paginaBologna() {
     var b = DATI.bologna || {};
     var pop = b.popolazione || {};
     var zone = pop.zone || null;
     var html = '<h1 class="titolo-pagina">Bologna</h1><p class="intro-pagina">La città nei numeri ufficiali del Comune e della Città metropolitana: quartieri e zone sulla mappa, residenti, sicurezza stradale.</p>';
 
-    var misure = ["residenti"].concat((zone && zone.misure) || []);
+    var misure = ["residenti"].concat((zone && zone.misure) || []).concat(b.abitazioni && b.abitazioni.per_quartiere ? ["abitazioni", "res_abit"] : []);
     var hasZone = !!(zone && zone.livelli && zone.livelli.zone);
+    var rq = righeQuartieri();
     html += '<section class="sezione" id="quartieri">' + intestazione("Quartieri e zone sulla mappa", "Scegli cosa colorare. Clicca un quartiere o una zona per i dettagli.", "mappa") +
       '<div class="comandi-mappa"><label>Mostra<select id="m-misura">' + misure.map(function (m) { return '<option value="' + m + '">' + esc(MISURE[m][0]) + "</option>"; }).join("") + "</select></label>" +
       (hasZone ? '<div class="interruttore piccolo" role="group" aria-label="Livello della mappa"><button type="button" id="m-quartieri" aria-pressed="true">Quartieri</button><button type="button" id="m-zone" aria-pressed="false">Zone</button></div>' : "") + "</div>" +
       '<div class="mappa-riquadro"><div id="mappa" role="region" aria-label="Mappa interattiva di Bologna"></div><aside id="mappa-pannello" class="mappa-pannello"><p class="periodo">Caricamento…</p></aside></div>' +
       '<p class="fonte" id="mappa-fonte"></p></section>';
 
-    if (zone && zone.livelli) {
+    if (rq.length) {
       var col = misure.filter(function (m) { return m !== "residenti"; });
       var tab = function (righe, conZona) {
+        var cz = conZona ? col.filter(function (m) { return m !== "abitazioni" && m !== "res_abit"; }) : col;
         return '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Quartiere</th>' + (conZona ? "<th>Zona</th>" : "") + "<th>Residenti</th>" +
-          col.map(function (m) { return "<th>" + esc(MISURE[m][0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          righe.map(function (r) { return "<tr><td>" + esc(r.quartiere) + "</td>" + (conZona ? "<td>" + esc(r.zona) + "</td>" : "") + "<td>" + numero(r.residenti, 0) + "</td>" +
-            col.map(function (m) { return "<td>" + (r[m] != null ? numero(r[m], 1) + "%" + (r[m + "_n"] != null ? '<small class="conteggio">' + numero(r[m + "_n"], 0) + " persone</small>" : "") : "–") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+          cz.map(function (m) { return "<th>" + esc(MISURE[m][0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          righe.map(function (r) { return "<tr><td>" + esc(r.quartiere) + "</td>" + (conZona ? "<td>" + esc(r.zona) + "</td>" : "") + "<td>" + (r.residenti != null ? numero(r.residenti, 0) : "–") + "</td>" +
+            cz.map(function (m) {
+              if (r[m] == null) return "<td>–</td>";
+              if (MISURE[m][1] !== "%") return "<td>" + numero(r[m], MISURE[m][2]) + "</td>";
+              return "<td>" + numero(r[m], 1) + "%" + (r[m + "_n"] != null ? '<small class="conteggio">' + numero(r[m + "_n"], 0) + " persone</small>" : "") + "</td>";
+            }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
       };
       html += '<section class="sezione">' + intestazione("Quartieri a confronto", "Dati " + esc(pop.anno) + ". Le quote sono calcolate sui residenti di ogni quartiere o zona.", "citta") +
-        tab(zone.livelli.quartieri, false) +
+        tab(rq, false) +
         (hasZone ? '<div class="solo-esperto"><h3 class="sottotitolo-tabella">Zone</h3>' + tab(zone.livelli.zone, true) + "</div>" : "") +
-        '<p class="come"><b>Come leggerlo</b>Stranieri: residenti senza cittadinanza italiana (chi l\'ha acquisita conta come italiano). Over 65 e under 15: quota sulla popolazione residente. In modalità Esperto trovi la tabella per zona.</p>' +
-        '<div class="fonte">Fonte: <a href="' + esc(pop.url) + '">Comune di Bologna, open data</a></div></section>';
+        '<p class="come"><b>Come leggerlo</b>Stranieri: residenti senza cittadinanza italiana (chi l\'ha acquisita conta come italiano). Over 65 e under 15: quota sulla popolazione residente. In modalità Esperto trovi la tabella per zona.' +
+        (b.abitazioni && b.abitazioni.per_quartiere ? ' Abitazioni: unità immobiliari a uso abitativo registrate nel quartiere' + (b.abitazioni.data ? " (rilevazione " + esc(b.abitazioni.data) + ")" : "") + '; «residenti per abitazione» è un indicatore approssimato di quanto sono affollate le case, perché le abitazioni vuote o usate da non residenti abbassano il numero.' : "") + "</p>" +
+        '<div class="fonte">Fonte: <a href="' + esc(pop.url) + '">Comune di Bologna, open data</a>' + (b.abitazioni && b.abitazioni.url ? ' · Abitazioni: <a href="' + esc(b.abitazioni.url) + '">Comune di Bologna, patrimonio abitativo</a>' : "") + "</div></section>";
     }
 
     html += '<section class="sezione">' + intestazione("Residenti", "Quante persone vivono a Bologna.", "citta");
@@ -496,24 +519,21 @@
     var mappa = L.map("mappa", { scrollWheelZoom: false }).setView([44.494, 11.343], 12);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; contributori OpenStreetMap" }).addTo(mappa);
     var stato = { livello: "quartieri", misura: "residenti" };
+    var RQ = righeQuartieri();
     var SCALA = ["#FBE3E6", "#F4B3BC", "#E57A89", "#D2435A", "#A80F2A"];
     function trovaRiga(f) {
       var n = slug(f.properties.nome || ""), zn = slug(f.properties.zona || "");
       if (stato.livello === "zone" && zone && zone.livelli.zone) {
         return zone.livelli.zone.filter(function (r) { return zn && simile(slug(r.zona), zn); })[0] || null;
       }
-      if (zone && zone.livelli.quartieri) {
-        var r = zone.livelli.quartieri.filter(function (r) { return simile(slug(r.quartiere), n); })[0];
-        if (r) return r;
-      }
-      var per = pop.per_quartiere || {};
-      for (var k in per) { if (simile(slug(k), n)) return { quartiere: k, residenti: per[k] }; }
-      return null;
+      return RQ.filter(function (r) { return simile(slug(r.quartiere), n); })[0] || null;
     }
     function fmt(v, m) { return numero(v, MISURE[m][2]) + MISURE[m][1]; }
     function testoMisura(r, m) {
       if (!r || r[m] == null) return "dato non disponibile";
       if (m === "residenti") return fmt(r[m], m) + " residenti";
+      if (m === "abitazioni") return fmt(r[m], m) + " abitazioni";
+      if (m === "res_abit") return fmt(r[m], m) + " residenti per abitazione";
       return fmt(r[m], m) + (r[m + "_n"] != null ? " · " + numero(r[m + "_n"], 0) + " persone" : "");
     }
     fetch("data/quartieri.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (gj) {
@@ -662,11 +682,27 @@
     var lista = (DATI.indicatori || []).filter(function (i) { return i.sezione === "Casa"; });
     return '<h1 class="titolo-pagina">Casa</h1><p class="intro-pagina">Comprare o affittare casa: come cambiano i prezzi e chi può intervenire. Per ora i dati sono nazionali; i dati di Bologna per zona sono in preparazione.</p>' +
       '<section class="sezione">' + intestazione("Italia", "Prezzi delle case e affitti, con il confronto con la media UE dove disponibile.", "casa") + grigliaIndicatori(lista) + "</section>" +
-      '<section class="sezione">' + intestazione("Bologna", "In preparazione.", "citta") +
-      '<p class="avviso">Stiamo verificando quali dati ufficiali su affitti, compravendite e case popolari pubblicano il Comune, la Città metropolitana e l\'Agenzia delle Entrate (Osservatorio del mercato immobiliare). Compariranno qui solo dopo la verifica.</p></section>' +
+      casaBologna() +
       '<section class="sezione">' + intestazione("Chi decide sulla casa", "Le leve sono divise tra più livelli.", "bilancia") +
       '<div class="esempi"><div><b>Comune</b>: urbanistica (dove e quanto costruire), IMU, case popolari con ACER, accordi locali per i canoni concordati.</div><div><b>Regione</b>: programmi e fondi per l\'edilizia sociale e il sostegno all\'affitto.</div><div><b>Stato</b>: fisco sugli immobili e sugli affitti, bonus edilizi, regole sui contratti e, in gran parte, sugli affitti brevi.</div></div></section>' +
       collegati([["calcolatrice.html", "Calcolatrice", "calcolatrice", "affitto e stipendio di ieri e di oggi"], ["bologna.html#quartieri", "Mappa dei quartieri", "mappa", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]]);
+  }
+
+  function casaBologna() {
+    var ab = (DATI.bologna || {}).abitazioni || {};
+    var html = '<section class="sezione">' + intestazione("Bologna, quartiere per quartiere", "Quante abitazioni ci sono e quanti residenti per abitazione.", "citta");
+    if (ab.per_quartiere) {
+      var rq = righeQuartieri().filter(function (r) { return r.abitazioni; });
+      html += '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Quartiere</th><th>Abitazioni</th><th>Residenti</th><th>Residenti per abitazione</th></tr></thead><tbody>' +
+        rq.map(function (r) { return "<tr><td>" + esc(r.quartiere) + "</td><td>" + numero(r.abitazioni, 0) + "</td><td>" + (r.residenti ? numero(r.residenti, 0) : "–") + "</td><td>" + (r.res_abit ? numero(r.res_abit, 2) : "–") + "</td></tr>"; }).join("") +
+        '<tr><td><b>Totale</b></td><td><b>' + numero(ab.totale, 0) + "</b></td><td></td><td></td></tr></tbody></table></div>" +
+        '<p class="come"><b>Come leggerlo</b>Le abitazioni sono le unità immobiliari a uso abitativo registrate' + (ab.data ? " (rilevazione " + esc(ab.data) + ")" : "") + '. Un numero basso di residenti per abitazione può voler dire case più grandi, più persone che vivono sole, ma anche case vuote o affittate a chi non ha la residenza (per esempio studenti o affitti brevi).</p>' +
+        '<div class="fonte">Fonte: <a href="' + esc(ab.url) + '">Comune di Bologna, patrimonio abitativo</a>. Vedi anche la <a href="bologna.html#quartieri">mappa dei quartieri</a>.</div>';
+    } else {
+      html += '<p class="avviso">I dati sulle abitazioni per quartiere non sono ancora disponibili.</p>';
+    }
+    html += '<p class="periodo">Affitti e prezzi di compravendita per zona: in preparazione, servono fonti ufficiali verificabili (Agenzia delle Entrate, Osservatorio del mercato immobiliare).</p></section>';
+    return html;
   }
 
   // ---------------------------------------------------------- CALCOLATRICE

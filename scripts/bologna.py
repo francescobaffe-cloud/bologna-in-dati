@@ -71,8 +71,9 @@ def cerca(scarica_json, frasi, limite=50):
 
 
 def _q(nome):
-    """Nome di campo protetto per le interrogazioni (serve se inizia con una cifra)."""
-    return "`" + nome + "`"
+    """Nome di campo per le interrogazioni: i nomi normali vanno scritti così come sono,
+    quelli che iniziano con una cifra (es. «2025») vanno tra apici inversi."""
+    return nome if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", nome) else "`" + nome + "`"
 
 
 def aggrega(scarica_json, ds, select, group_by=None, where=None):
@@ -85,7 +86,7 @@ def aggrega(scarica_json, ds, select, group_by=None, where=None):
         par["where"] = where
     try:
         r = scarica_json(f"{BASE}/catalog/datasets/{ds}/exports/json?" + urllib.parse.urlencode(par), tentativi=2, attesa=5)
-        if isinstance(r, list):
+        if isinstance(r, list) and r:
             return r
     except Exception:
         pass
@@ -127,21 +128,23 @@ def _prova_popolazione(scarica_json, ds, fields, note):
         sel = ", ".join(f"sum({_q(c)}) as y{c}" for c in colonne_anno)
         tot = (aggrega(scarica_json, ds, sel, where=dove) or [{}])[0]
         serie = [[c, tot.get("y" + c)] for c in colonne_anno if tot.get("y" + c)]
-        righe_q = aggrega(scarica_json, ds, f"{_q(quart)} as quartiere, sum({_q(ultimo)}) as totale", group_by=_q(quart), where=dove)
+        righe_q = aggrega(scarica_json, ds, f"{_q(quart)} as nome_q, sum({_q(ultimo)}) as totale", group_by=_q(quart), where=dove)
+        righe_q = [{"quartiere": r.get("nome_q"), "totale": r.get("totale")} for r in righe_q]
         q = None
         campi_usati = {"anno": "colonne " + ", ".join(colonne_anno), "quartiere": quart, "valore": ultimo, "filtro": dove}
     elif anno and quart and valore:
         q0 = urllib.parse.urlencode({"select": f"{_q(anno)} as anno, sum({_q(valore)}) as totale",
-                                     "group_by": _q(anno), "order_by": _q(anno), "limit": 100})
+                                     "group_by": _q(anno), "limit": 100})
         righe = scarica_json(rec + "?" + q0, tentativi=2, attesa=5).get("results", [])
-        serie = [[str(r["anno"])[:4], r["totale"]] for r in righe if r.get("totale")]
+        righe = sorted(righe, key=lambda r: str(r.get("anno")))
+        serie = [[str(r["anno"])[:4], r["totale"]] for r in righe if r.get("totale") and r.get("anno") is not None]
         if not serie:
             note.append(f"{ds}: nessun totale per anno")
             return None
         va = righe[-1]["anno"]
         filtro = f"{_q(anno)}={json.dumps(va)}" if isinstance(va, str) else f"{_q(anno)}={va}"
         q = urllib.parse.urlencode({"select": f"{_q(quart)} as quartiere, sum({_q(valore)}) as totale",
-                                    "where": filtro, "group_by": _q(quart), "limit": 50})
+                                    "where": filtro, "group_by": _q(quart), "limit": 100})
         campi_usati = {"anno": anno, "quartiere": quart, "valore": valore}
         righe_q = None
     else:
@@ -254,6 +257,28 @@ def statistiche_zone(scarica_json, pop, note):
         out["livelli"]["zone"] = zone_righe
     out["misure"] = sorted(quote)
     return out
+
+
+def abitazioni(scarica_json):
+    """Numero di abitazioni (unità immobiliari a uso abitativo, campo uiu_abitaz) per quartiere,
+    dalla tabella «patrimonio-abitativo» del Comune. Controllo: il totale deve essere
+    credibile per Bologna (tra 150 e 320 mila abitazioni) e i quartieri tra 5 e 9."""
+    ds = "patrimonio-abitativo"
+    try:
+        fields = {f["name"] for f in campi(scarica_json, ds)}
+        if not {"nomequart", "uiu_abitaz"} <= fields:
+            return {"stato": "non_disponibile", "note": [f"campi cambiati: {sorted(fields)}"]}
+        sel = "nomequart as nome_q, sum(uiu_abitaz) as n" + (", max(data_ril) as data" if "data_ril" in fields else "")
+        righe = aggrega(scarica_json, ds, sel, group_by="nomequart")
+        per_q = {str(r["nome_q"]): r["n"] for r in righe if r.get("nome_q") and r.get("n")}
+        tot = sum(per_q.values())
+        if not (150_000 <= tot <= 320_000) or not (5 <= len(per_q) <= 9):
+            return {"stato": "non_disponibile", "note": [f"totale non plausibile ({tot}) o quartieri strani ({list(per_q)})"]}
+        date = [str(r.get("data"))[:10] for r in righe if r.get("data")]
+        return {"stato": "ok", "per_quartiere": per_q, "totale": tot, "data": max(date) if date else None,
+                "dataset": ds, "url": PORTALE.format(ds)}
+    except Exception as e:
+        return {"stato": "non_disponibile", "note": [str(e)[:200]]}
 
 
 def patrimonio_abitativo(scarica_json):

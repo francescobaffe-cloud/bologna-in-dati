@@ -272,7 +272,7 @@ def main():
                 "url": EUROSTAT_BROWSER.format(ind["dataset"]),
             }
             vecchio = vecchi.get(ind["id"])
-            if vecchio and vecchio.get("serie") and vecchio.get("stato") == "ok":
+            if vecchio and vecchio.get("serie") and vecchio.get("stato") in ("ok", "non_aggiornato"):
                 voce.update({k: vecchio[k] for k in
                              ("serie", "spread", "api_url", "aggiornato_fonte", "scaricato")
                              if k in vecchio})
@@ -294,8 +294,16 @@ def main():
         print("        " + n[:800])
     if pop["stato"] != "ok":
         vecchio = precedente.get("bologna", {}).get("popolazione")
-        if vecchio and vecchio.get("stato") == "ok":
+        if vecchio and vecchio.get("stato") in ("ok", "non_aggiornato") and vecchio.get("per_quartiere"):
             pop = dict(vecchio, stato="non_aggiornato", note=pop.get("note", []))
+    abit = bologna.abitazioni(scarica_json)
+    print(f"Bologna abitazioni: {abit['stato']}" + (f" ({abit['totale']} abitazioni, dati {abit.get('data')})" if abit["stato"] == "ok" else ""))
+    for n in abit.get("note", []):
+        print("        " + n)
+    if abit["stato"] != "ok":
+        va = precedente.get("bologna", {}).get("abitazioni")
+        if va and va.get("per_quartiere"):
+            abit = dict(va, stato="non_aggiornato")
     gj, info_q = bologna.confini_quartieri(scarica_json)
     print(f"Bologna confini quartieri: {info_q['stato']}" + (f" ({info_q['dataset']})" if info_q["stato"] == "ok" else ""))
     for n in info_q.get("note", []):
@@ -327,7 +335,7 @@ def main():
         "europa": ue,
         "europa_confini": info_ue,
         "indicatori": usciti,
-        "bologna": {"popolazione": pop, "quartieri": info_q, "patrimonio_abitativo": bologna.patrimonio_abitativo(scarica_json)},
+        "bologna": {"popolazione": pop, "quartieri": info_q, "abitazioni": abit},
         "manuale": carica(FILE_MANUALE, {}),
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }

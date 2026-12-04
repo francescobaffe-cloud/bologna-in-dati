@@ -136,9 +136,9 @@ def _rete_bologna(totale_ok=True):
             return {"results": [{"dataset_id": "pop-nuova", "metas": {"default": {"title": "Popolazione residente per quartiere"}},
                                  "fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"},
                                             {"name": "eta", "type": "int"}, {"name": "residenti", "type": "int"}]}]}
-        if "/records?" in url and "group_by=%60anno%60" in url:
+        if "/records?" in url and "group_by=anno" in url:
             return {"results": [{"anno": 2023, "totale": 389000 * fattore}, {"anno": 2024, "totale": 390000 * fattore}]}
-        if "/records?" in url and "group_by=%60quartiere%60" in url:
+        if "/records?" in url and "group_by=quartiere" in url:
             return {"results": [{"quartiere": k, "totale": v * fattore} for k, v in quartieri.items()]}
         raise RuntimeError("HTTP Error 404")
     return finta
@@ -172,14 +172,15 @@ def test_popolazione_formato_largo_e_piu_recente():
                  "fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"}, {"name": "residenti", "type": "int"}]},
                 {"dataset_id": "020_pop", "metas": {"default": {"title": "Popolazione per quartiere"}},
                  "fields": [{"name": "quartiere", "type": "text"}, {"name": "eta", "type": "text"}, {"name": "2025", "type": "int"}]}]}
-        if "vecchia-2019/records" in url and "group_by=%60anno%60" in url:
+        if "vecchia-2019/records" in url and "group_by=anno" in url:
             return {"results": [{"anno": 2019, "totale": 390000}]}
         if "vecchia-2019/records" in url:
             return {"results": [{"quartiere": k, "totale": v} for k, v in quartieri.items()]}
         if "020_pop/records" in url and "group_by" not in url:
             return {"results": [{"y2025": 390000}]}
         if "020_pop/records" in url:
-            return {"results": [{"quartiere": k, "totale": v} for k, v in quartieri.items()]}
+            chiave = "nome_q" if "nome_q" in url else "quartiere"   # il portale rispetta l'alias richiesto
+            return {"results": [{chiave: k, "totale": v} for k, v in quartieri.items()]}
         raise RuntimeError("HTTP Error 404")
     r = bologna.popolazione(finta)
     assert r["stato"] == "ok" and r["dataset"] == "020_pop" and r["anno"] == "2025", (r.get("dataset"), r.get("anno"), r.get("note"))
@@ -225,6 +226,17 @@ def test_statistiche_zone():
     assert z and len(z["livelli"]["zone"]) == 4 and len(z["livelli"]["quartieri"]) == 2, (z, note)
     r = z["livelli"]["zone"][0]
     assert abs(r["stranieri"] - 15.0) < 0.2 and abs(r["over65"] - 100 * 9500 / 37500) < 0.2, r
+
+
+def test_abitazioni():
+    def finta(url, **kw):
+        if url.endswith("/catalog/datasets/patrimonio-abitativo"):
+            return {"fields": [{"name": n, "type": "text"} for n in ("nomequart", "uiu_abitaz", "data_ril", "zona_fiu")]}
+        if "patrimonio-abitativo/exports/json" in url:
+            return [{"nome_q": q, "n": 36000, "data": "2024-12-31"} for q in ("Navile", "Savena", "Reno", "Porto", "San Donato", "Santo Stefano")]
+        raise RuntimeError("404")
+    a = bologna.abitazioni(finta)
+    assert a["stato"] == "ok" and a["totale"] == 216000 and a["data"] == "2024-12-31", a
 
 
 def test_popolazione_non_plausibile_scartata():
