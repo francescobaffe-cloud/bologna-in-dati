@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T15:41:31Z",
+ "generato": "2026-12-04T15:51:01Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -179,6 +179,7 @@
     ]
    },
    "mancanti": [],
+   "assoluto": null,
    "dataset": "prc_hicp_minr",
    "filtri": {
     "coicop18": "TOTAL",
@@ -364,6 +365,7 @@
     ]
    },
    "mancanti": [],
+   "assoluto": null,
    "dataset": "prc_hicp_minr",
    "filtri": {
     "coicop18": "TOT_X_NRG_FOOD",
@@ -549,6 +551,7 @@
     ]
    },
    "mancanti": [],
+   "assoluto": null,
    "dataset": "prc_hicp_minr",
    "filtri": {
     "coicop18": "NRG",
@@ -734,6 +737,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "euro di PIL nel trimestre (prezzi correnti)",
+    "valori": {
+     "AT": [
+      "2026-Q3",
+      133907700000.00002
+     ],
+     "BE": [
+      "2026-Q3",
+      168019800000.0
+     ],
+     "BG": [
+      "2026-Q3",
+      33017100000.0
+     ],
+     "CY": [
+      "2026-Q3",
+      10171000000.0
+     ],
+     "CZ": [
+      "2026-Q3",
+      93118100000.0
+     ],
+     "DE": [
+      "2026-Q3",
+      1187374000000.0
+     ],
+     "DK": [
+      "2026-Q3",
+      108912900000.0
+     ],
+     "EE": [
+      "2026-Q3",
+      11244200000.0
+     ],
+     "EL": [
+      "2026-Q2",
+      65169400000.0
+     ],
+     "ES": [
+      "2026-Q3",
+      448442000000.0
+     ],
+     "EU27_2020": [
+      "2026-Q2",
+      4891018300000.0
+     ],
+     "FI": [
+      "2026-Q3",
+      72876000000.0
+     ],
+     "FR": [
+      "2026-Q3",
+      764798000000.0
+     ],
+     "HR": [
+      "2026-Q3",
+      25538200000.0
+     ],
+     "HU": [
+      "2026-Q3",
+      63183400000.0
+     ],
+     "IE": [
+      "2026-Q2",
+      153620100000.0
+     ],
+     "IT": [
+      "2026-Q3",
+      586453400000.0
+     ],
+     "LT": [
+      "2026-Q3",
+      23512500000.0
+     ],
+     "LU": [
+      "2026-Q2",
+      24037700000.0
+     ],
+     "LV": [
+      "2026-Q3",
+      11551700000.0
+     ],
+     "MT": [
+      "2026-Q3",
+      6699200000.0
+     ],
+     "NL": [
+      "2026-Q3",
+      310073000000.0
+     ],
+     "PL": [
+      "2026-Q3",
+      241935500000.0
+     ],
+     "PT": [
+      "2026-Q3",
+      82811400000.0
+     ],
+     "RO": [
+      "2026-Q3",
+      103906100000.0
+     ],
+     "SE": [
+      "2026-Q3",
+      157814800000.0
+     ],
+     "SI": [
+      "2026-Q3",
+      19249600000.0
+     ],
+     "SK": [
+      "2026-Q3",
+      36736500000.0
+     ]
+    }
+   },
    "dataset": "namq_10_gdp",
    "filtri": {
     "na_item": "B1GQ",
@@ -920,6 +1040,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "euro di PIL nel trimestre (prezzi correnti)",
+    "valori": {
+     "AT": [
+      "2026-Q3",
+      133907700000.00002
+     ],
+     "BE": [
+      "2026-Q3",
+      168019800000.0
+     ],
+     "BG": [
+      "2026-Q3",
+      33017100000.0
+     ],
+     "CY": [
+      "2026-Q3",
+      10171000000.0
+     ],
+     "CZ": [
+      "2026-Q3",
+      93118100000.0
+     ],
+     "DE": [
+      "2026-Q3",
+      1187374000000.0
+     ],
+     "DK": [
+      "2026-Q3",
+      108912900000.0
+     ],
+     "EE": [
+      "2026-Q3",
+      11244200000.0
+     ],
+     "EL": [
+      "2026-Q2",
+      65169400000.0
+     ],
+     "ES": [
+      "2026-Q3",
+      448442000000.0
+     ],
+     "EU27_2020": [
+      "2026-Q2",
+      4891018300000.0
+     ],
+     "FI": [
+      "2026-Q3",
+      72876000000.0
+     ],
+     "FR": [
+      "2026-Q3",
+      764798000000.0
+     ],
+     "HR": [
+      "2026-Q3",
+      25538200000.0
+     ],
+     "HU": [
+      "2026-Q3",
+      63183400000.0
+     ],
+     "IE": [
+      "2026-Q2",
+      153620100000.0
+     ],
+     "IT": [
+      "2026-Q3",
+      586453400000.0
+     ],
+     "LT": [
+      "2026-Q3",
+      23512500000.0
+     ],
+     "LU": [
+      "2026-Q2",
+      24037700000.0
+     ],
+     "LV": [
+      "2026-Q3",
+      11551700000.0
+     ],
+     "MT": [
+      "2026-Q3",
+      6699200000.0
+     ],
+     "NL": [
+      "2026-Q3",
+      310073000000.0
+     ],
+     "PL": [
+      "2026-Q3",
+      241935500000.0
+     ],
+     "PT": [
+      "2026-Q3",
+      82811400000.0
+     ],
+     "RO": [
+      "2026-Q3",
+      103906100000.0
+     ],
+     "SE": [
+      "2026-Q3",
+      157814800000.0
+     ],
+     "SI": [
+      "2026-Q3",
+      19249600000.0
+     ],
+     "SK": [
+      "2026-Q3",
+      36736500000.0
+     ]
+    }
+   },
    "dataset": "namq_10_gdp",
    "filtri": {
     "na_item": "B1GQ",
@@ -1106,6 +1343,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "euro per abitante (prezzi correnti)",
+    "valori": {
+     "AT": [
+      "2025",
+      56300
+     ],
+     "BE": [
+      "2025",
+      53840
+     ],
+     "BG": [
+      "2025",
+      18120
+     ],
+     "CY": [
+      "2025",
+      38700
+     ],
+     "CZ": [
+      "2025",
+      31880
+     ],
+     "DE": [
+      "2025",
+      54240
+     ],
+     "DK": [
+      "2025",
+      69550
+     ],
+     "EE": [
+      "2025",
+      30570
+     ],
+     "EL": [
+      "2025",
+      24080
+     ],
+     "ES": [
+      "2025",
+      34240
+     ],
+     "EU27_2020": [
+      "2025",
+      41770
+     ],
+     "FI": [
+      "2025",
+      49870
+     ],
+     "FR": [
+      "2025",
+      43350
+     ],
+     "HR": [
+      "2025",
+      24220
+     ],
+     "HU": [
+      "2025",
+      23070
+     ],
+     "IE": [
+      "2025",
+      110150
+     ],
+     "IT": [
+      "2025",
+      38430
+     ],
+     "LT": [
+      "2025",
+      29460
+     ],
+     "LU": [
+      "2025",
+      132950
+     ],
+     "LV": [
+      "2025",
+      23560
+     ],
+     "MT": [
+      "2025",
+      42440
+     ],
+     "NL": [
+      "2025",
+      64710
+     ],
+     "PL": [
+      "2025",
+      24710
+     ],
+     "PT": [
+      "2025",
+      28560
+     ],
+     "RO": [
+      "2025",
+      20100
+     ],
+     "SE": [
+      "2025",
+      56310
+     ],
+     "SI": [
+      "2025",
+      33380
+     ],
+     "SK": [
+      "2025",
+      25470
+     ]
+    }
+   },
    "dataset": "tec00114",
    "filtri": {},
    "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
@@ -1288,6 +1642,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "persone disoccupate",
+    "valori": {
+     "AT": [
+      "2026-10",
+      313000
+     ],
+     "BE": [
+      "2026-10",
+      366000
+     ],
+     "BG": [
+      "2026-10",
+      100000
+     ],
+     "CY": [
+      "2026-10",
+      22000
+     ],
+     "CZ": [
+      "2026-10",
+      165000
+     ],
+     "DE": [
+      "2026-10",
+      1781000
+     ],
+     "DK": [
+      "2026-10",
+      218000
+     ],
+     "EE": [
+      "2026-10",
+      60000
+     ],
+     "EL": [
+      "2026-10",
+      367000
+     ],
+     "ES": [
+      "2026-10",
+      2621000
+     ],
+     "EU27_2020": [
+      "2026-10",
+      13870000
+     ],
+     "FI": [
+      "2026-10",
+      305000
+     ],
+     "FR": [
+      "2026-10",
+      2668000
+     ],
+     "HR": [
+      "2026-10",
+      78000
+     ],
+     "HU": [
+      "2026-10",
+      217000
+     ],
+     "IE": [
+      "2026-10",
+      144000
+     ],
+     "IT": [
+      "2026-10",
+      1673000
+     ],
+     "LT": [
+      "2026-10",
+      105000
+     ],
+     "LU": [
+      "2026-10",
+      26000
+     ],
+     "LV": [
+      "2026-10",
+      65000
+     ],
+     "MT": [
+      "2026-09",
+      12000
+     ],
+     "NL": [
+      "2026-10",
+      414000
+     ],
+     "PL": [
+      "2026-10",
+      638000
+     ],
+     "PT": [
+      "2026-10",
+      319000
+     ],
+     "RO": [
+      "2026-10",
+      524000
+     ],
+     "SE": [
+      "2026-10",
+      476000
+     ],
+     "SI": [
+      "2026-10",
+      41000
+     ],
+     "SK": [
+      "2026-10",
+      154000
+     ]
+    }
+   },
    "dataset": "une_rt_m",
    "filtri": {
     "age": "TOTAL",
@@ -1475,6 +1946,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "disoccupati sotto i 25 anni",
+    "valori": {
+     "AT": [
+      "2026-10",
+      68000
+     ],
+     "BE": [
+      "2026-09",
+      107000
+     ],
+     "BG": [
+      "2026-10",
+      17000
+     ],
+     "CY": [
+      "2026-09",
+      3000
+     ],
+     "CZ": [
+      "2026-10",
+      34000
+     ],
+     "DE": [
+      "2026-10",
+      343000
+     ],
+     "DK": [
+      "2026-10",
+      71000
+     ],
+     "EE": [
+      "2026-10",
+      14000
+     ],
+     "EL": [
+      "2026-10",
+      39000
+     ],
+     "ES": [
+      "2026-10",
+      468000
+     ],
+     "EU27_2020": [
+      "2026-10",
+      3122000
+     ],
+     "FI": [
+      "2026-10",
+      89000
+     ],
+     "FR": [
+      "2026-10",
+      736000
+     ],
+     "HR": [
+      "2026-09",
+      19000
+     ],
+     "HU": [
+      "2026-10",
+      36000
+     ],
+     "IE": [
+      "2026-10",
+      43000
+     ],
+     "IT": [
+      "2026-10",
+      272000
+     ],
+     "LT": [
+      "2026-10",
+      16000
+     ],
+     "LU": [
+      "2026-10",
+      6000
+     ],
+     "LV": [
+      "2026-10",
+      13000
+     ],
+     "MT": [
+      "2026-09",
+      3000
+     ],
+     "NL": [
+      "2026-10",
+      165000
+     ],
+     "PL": [
+      "2026-10",
+      142000
+     ],
+     "PT": [
+      "2026-10",
+      69000
+     ],
+     "RO": [
+      "2026-09",
+      124000
+     ],
+     "SE": [
+      "2026-10",
+      169000
+     ],
+     "SI": [
+      "2026-09",
+      13000
+     ],
+     "SK": [
+      "2026-10",
+      21000
+     ]
+    }
+   },
    "dataset": "une_rt_m",
    "filtri": {
     "age": "Y_LT25",
@@ -1662,6 +2250,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "occupati tra 20 e 64 anni",
+    "valori": {
+     "AT": [
+      "2026-Q2",
+      4241000
+     ],
+     "BE": [
+      "2026-Q2",
+      4949000
+     ],
+     "BG": [
+      "2026-Q2",
+      2780000
+     ],
+     "CY": [
+      "2026-Q2",
+      491000
+     ],
+     "CZ": [
+      "2026-Q2",
+      5081000
+     ],
+     "DE": [
+      "2026-Q2",
+      39152000
+     ],
+     "DK": [
+      "2026-Q2",
+      2761000
+     ],
+     "EE": [
+      "2026-Q2",
+      637000
+     ],
+     "EL": [
+      "2026-Q2",
+      4199000
+     ],
+     "ES": [
+      "2026-Q2",
+      21986000
+     ],
+     "EU27_2020": [
+      "2026-Q2",
+      198140000
+     ],
+     "FI": [
+      "2026-Q2",
+      2385000
+     ],
+     "FR": [
+      "2026-Q2",
+      28232000
+     ],
+     "HR": [
+      "2026-Q2",
+      1670000
+     ],
+     "HU": [
+      "2026-Q2",
+      4477000
+     ],
+     "IE": [
+      "2026-Q2",
+      2607000
+     ],
+     "IT": [
+      "2026-Q2",
+      23337000
+     ],
+     "LT": [
+      "2026-Q2",
+      1378000
+     ],
+     "LU": [
+      "2026-Q2",
+      317000
+     ],
+     "LV": [
+      "2026-Q2",
+      813000
+     ],
+     "MT": [
+      "2026-Q2",
+      326000
+     ],
+     "NL": [
+      "2026-Q2",
+      8685000
+     ],
+     "PL": [
+      "2026-Q2",
+      16637000
+     ],
+     "PT": [
+      "2026-Q2",
+      5089000
+     ],
+     "RO": [
+      "2026-Q2",
+      7537000
+     ],
+     "SE": [
+      "2026-Q2",
+      4883000
+     ],
+     "SI": [
+      "2026-Q2",
+      970000
+     ],
+     "SK": [
+      "2026-Q2",
+      2520000
+     ]
+    }
+   },
    "dataset": "lfsi_emp_q",
    "filtri": {
     "indic_em": "EMP_LFS",
@@ -1850,6 +2555,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "euro di debito pubblico",
+    "valori": {
+     "AT": [
+      "2025",
+      418373500000.0
+     ],
+     "BE": [
+      "2025",
+      692831900000.0
+     ],
+     "BG": [
+      "2025",
+      34797000000.0
+     ],
+     "CY": [
+      "2025",
+      20053200000.0
+     ],
+     "CZ": [
+      "2025",
+      156259200000.0
+     ],
+     "DE": [
+      "2025",
+      2845970100000.0
+     ],
+     "DK": [
+      "2025",
+      113491100000.0
+     ],
+     "EE": [
+      "2025",
+      10046500000.0
+     ],
+     "EL": [
+      "2025",
+      362995000000.0
+     ],
+     "ES": [
+      "2025",
+      1698354800000.0
+     ],
+     "EU27_2020": [
+      "2025",
+      15386675500000.0
+     ],
+     "FI": [
+      "2025",
+      249225000000.0
+     ],
+     "FR": [
+      "2025",
+      3460111000000.0
+     ],
+     "HR": [
+      "2025",
+      52371300000.0
+     ],
+     "HU": [
+      "2025",
+      168565700000.0
+     ],
+     "IE": [
+      "2025",
+      209922600000.0
+     ],
+     "IT": [
+      "2025",
+      3097093300000.0
+     ],
+     "LT": [
+      "2025",
+      33455100000.0
+     ],
+     "LU": [
+      "2025",
+      23748900000.0
+     ],
+     "LV": [
+      "2025",
+      20153400000.0
+     ],
+     "MT": [
+      "2025",
+      11410100000.0
+     ],
+     "NL": [
+      "2025",
+      523720000000.0
+     ],
+     "PL": [
+      "2025",
+      553218900000.0
+     ],
+     "PT": [
+      "2025",
+      275075100000.0
+     ],
+     "RO": [
+      "2025",
+      223196400000.0
+     ],
+     "SE": [
+      "2025",
+      215382600000.0
+     ],
+     "SI": [
+      "2025",
+      46332000000.0
+     ],
+     "SK": [
+      "2025",
+      83957000000.0
+     ]
+    }
+   },
    "dataset": "gov_10dd_edpt1",
    "filtri": {
     "na_item": "GD",
@@ -2036,6 +2858,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "euro di saldo di bilancio",
+    "valori": {
+     "AT": [
+      "2025",
+      -21372400000.0
+     ],
+     "BE": [
+      "2025",
+      -33422600000.0
+     ],
+     "BG": [
+      "2025",
+      -4664300000.0
+     ],
+     "CY": [
+      "2025",
+      1360200000.0
+     ],
+     "CZ": [
+      "2025",
+      -7512500000.0
+     ],
+     "DE": [
+      "2025",
+      -132104000000.0
+     ],
+     "DK": [
+      "2025",
+      12088900000.0
+     ],
+     "EE": [
+      "2025",
+      -839300000.0
+     ],
+     "EL": [
+      "2025",
+      4935000000.0
+     ],
+     "ES": [
+      "2025",
+      -40641000000.0
+     ],
+     "EU27_2020": [
+      "2025",
+      -592232500000.0
+     ],
+     "FI": [
+      "2025",
+      -10745000000.0
+     ],
+     "FR": [
+      "2025",
+      -151592000000.0
+     ],
+     "HR": [
+      "2025",
+      -2827300000.0
+     ],
+     "HU": [
+      "2025",
+      -10420600000.0
+     ],
+     "IE": [
+      "2025",
+      10666900000.0
+     ],
+     "IT": [
+      "2025",
+      -69736000000.0
+     ],
+     "LT": [
+      "2025",
+      -1498200000.0
+     ],
+     "LU": [
+      "2025",
+      -1604100000.0
+     ],
+     "LV": [
+      "2025",
+      -1085300000.0
+     ],
+     "MT": [
+      "2025",
+      -505700000.0
+     ],
+     "NL": [
+      "2025",
+      -18895000000.0
+     ],
+     "PL": [
+      "2025",
+      -66895100000.00001
+     ],
+     "PT": [
+      "2025",
+      2045400000.0
+     ],
+     "RO": [
+      "2025",
+      -29694300000.0
+     ],
+     "SE": [
+      "2025",
+      -9316500000.0
+     ],
+     "SI": [
+      "2025",
+      -1812000000.0
+     ],
+     "SK": [
+      "2025",
+      -6145900000.0
+     ]
+    }
+   },
    "dataset": "gov_10dd_edpt1",
    "filtri": {
     "na_item": "B9",
@@ -2222,6 +3161,7 @@
     ]
    },
    "mancanti": [],
+   "assoluto": null,
    "dataset": "irt_lt_mcby_m",
    "filtri": {
     "int_rt": "MCBY"
@@ -2406,6 +3346,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "nati vivi nell'anno",
+    "valori": {
+     "AT": [
+      "2025",
+      76067
+     ],
+     "BE": [
+      "2025",
+      109095
+     ],
+     "BG": [
+      "2025",
+      50241
+     ],
+     "CY": [
+      "2025",
+      9230
+     ],
+     "CZ": [
+      "2025",
+      77636
+     ],
+     "DE": [
+      "2025",
+      654241
+     ],
+     "DK": [
+      "2025",
+      59443
+     ],
+     "EE": [
+      "2025",
+      9240
+     ],
+     "EL": [
+      "2025",
+      65439
+     ],
+     "ES": [
+      "2025",
+      321442
+     ],
+     "EU27_2020": [
+      "2025",
+      3459677
+     ],
+     "FI": [
+      "2025",
+      45832
+     ],
+     "FR": [
+      "2025",
+      644343
+     ],
+     "HR": [
+      "2025",
+      32479
+     ],
+     "HU": [
+      "2025",
+      73264
+     ],
+     "IE": [
+      "2025",
+      54293
+     ],
+     "IT": [
+      "2025",
+      355435
+     ],
+     "LT": [
+      "2025",
+      17642
+     ],
+     "LU": [
+      "2025",
+      6439
+     ],
+     "LV": [
+      "2025",
+      11931
+     ],
+     "MT": [
+      "2025",
+      4338
+     ],
+     "NL": [
+      "2025",
+      164870
+     ],
+     "PL": [
+      "2025",
+      238264
+     ],
+     "PT": [
+      "2025",
+      87764
+     ],
+     "RO": [
+      "2025",
+      134238
+     ],
+     "SE": [
+      "2025",
+      97491
+     ],
+     "SI": [
+      "2025",
+      16961
+     ],
+     "SK": [
+      "2025",
+      42019
+     ]
+    }
+   },
    "dataset": "demo_gind",
    "filtri": {
     "indic_de": "GBIRTHRT"
@@ -2590,6 +3647,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "decessi nell'anno",
+    "valori": {
+     "AT": [
+      "2025",
+      87902
+     ],
+     "BE": [
+      "2025",
+      112984
+     ],
+     "BG": [
+      "2025",
+      99479
+     ],
+     "CY": [
+      "2025",
+      6804
+     ],
+     "CZ": [
+      "2025",
+      113337
+     ],
+     "DE": [
+      "2025",
+      1006588
+     ],
+     "DK": [
+      "2025",
+      58185
+     ],
+     "EE": [
+      "2025",
+      15688
+     ],
+     "EL": [
+      "2025",
+      120825
+     ],
+     "ES": [
+      "2025",
+      442536
+     ],
+     "EU27_2020": [
+      "2025",
+      4812382
+     ],
+     "FI": [
+      "2025",
+      59209
+     ],
+     "FR": [
+      "2025",
+      647963
+     ],
+     "HR": [
+      "2025",
+      50007
+     ],
+     "HU": [
+      "2025",
+      124831
+     ],
+     "IE": [
+      "2025",
+      35649
+     ],
+     "IT": [
+      "2025",
+      651830
+     ],
+     "LT": [
+      "2025",
+      37491
+     ],
+     "LU": [
+      "2025",
+      4396
+     ],
+     "LV": [
+      "2025",
+      26109
+     ],
+     "MT": [
+      "2025",
+      4240
+     ],
+     "NL": [
+      "2025",
+      173494
+     ],
+     "PL": [
+      "2025",
+      405747
+     ],
+     "PT": [
+      "2025",
+      121817
+     ],
+     "RO": [
+      "2025",
+      238316
+     ],
+     "SE": [
+      "2025",
+      92212
+     ],
+     "SI": [
+      "2025",
+      21223
+     ],
+     "SK": [
+      "2025",
+      53520
+     ]
+    }
+   },
    "dataset": "demo_gind",
    "filtri": {
     "indic_de": "GDEATHRT"
@@ -2774,6 +3948,7 @@
     ]
    },
    "mancanti": [],
+   "assoluto": null,
    "dataset": "demo_mlexpec",
    "filtri": {
     "age": "Y_LT1",
@@ -2960,6 +4135,123 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "persone a rischio di povertà o esclusione",
+    "valori": {
+     "AT": [
+      "2025",
+      1686000
+     ],
+     "BE": [
+      "2025",
+      1925000
+     ],
+     "BG": [
+      "2025",
+      1869000
+     ],
+     "CY": [
+      "2025",
+      167000
+     ],
+     "CZ": [
+      "2025",
+      1213000
+     ],
+     "DE": [
+      "2025",
+      17522000
+     ],
+     "DK": [
+      "2025",
+      1064000
+     ],
+     "EE": [
+      "2025",
+      296000
+     ],
+     "EL": [
+      "2025",
+      2797000
+     ],
+     "ES": [
+      "2025",
+      12500000
+     ],
+     "EU27_2020": [
+      "2025",
+      92732000
+     ],
+     "FI": [
+      "2025",
+      952000
+     ],
+     "FR": [
+      "2025",
+      13863000
+     ],
+     "HR": [
+      "2025",
+      777000
+     ],
+     "HU": [
+      "2025",
+      1827000
+     ],
+     "IE": [
+      "2025",
+      1007000
+     ],
+     "IT": [
+      "2025",
+      13265000
+     ],
+     "LT": [
+      "2025",
+      762000
+     ],
+     "LU": [
+      "2025",
+      123000
+     ],
+     "LV": [
+      "2025",
+      454000
+     ],
+     "MT": [
+      "2025",
+      109000
+     ],
+     "NL": [
+      "2025",
+      2806000
+     ],
+     "PL": [
+      "2025",
+      5396000
+     ],
+     "PT": [
+      "2025",
+      1995000
+     ],
+     "RO": [
+      "2025",
+      5169000
+     ],
+     "SE": [
+      "2025",
+      1970000
+     ],
+     "SI": [
+      "2025",
+      324000
+     ],
+     "SK": [
+      "2025",
+      895000
+     ]
+    }
+   },
    "dataset": "ilc_peps01n",
    "filtri": {
     "age": "TOTAL",
@@ -3140,6 +4432,119 @@
     ]
    },
    "mancanti": [],
+   "assoluto": {
+    "etichetta": "omicidi volontari registrati",
+    "valori": {
+     "AT": [
+      "2024",
+      78
+     ],
+     "BE": [
+      "2024",
+      166
+     ],
+     "BG": [
+      "2024",
+      79
+     ],
+     "CY": [
+      "2024",
+      9
+     ],
+     "CZ": [
+      "2024",
+      69
+     ],
+     "DE": [
+      "2024",
+      694
+     ],
+     "DK": [
+      "2024",
+      52
+     ],
+     "EE": [
+      "2024",
+      25
+     ],
+     "EL": [
+      "2024",
+      81
+     ],
+     "ES": [
+      "2024",
+      349
+     ],
+     "FI": [
+      "2024",
+      100
+     ],
+     "FR": [
+      "2024",
+      882
+     ],
+     "HR": [
+      "2024",
+      39
+     ],
+     "HU": [
+      "2024",
+      66
+     ],
+     "IE": [
+      "2024",
+      37
+     ],
+     "IT": [
+      "2024",
+      336
+     ],
+     "LT": [
+      "2024",
+      76
+     ],
+     "LU": [
+      "2024",
+      2
+     ],
+     "LV": [
+      "2024",
+      45
+     ],
+     "MT": [
+      "2024",
+      5
+     ],
+     "NL": [
+      "2024",
+      120
+     ],
+     "PL": [
+      "2024",
+      254
+     ],
+     "PT": [
+      "2024",
+      72
+     ],
+     "RO": [
+      "2024",
+      151
+     ],
+     "SE": [
+      "2024",
+      92
+     ],
+     "SI": [
+      "2024",
+      15
+     ],
+     "SK": [
+      "2024",
+      59
+     ]
+    }
+   },
    "dataset": "crim_off_cat",
    "filtri": {
     "iccs": "ICCS0101",
@@ -3321,6 +4726,7 @@
    "mancanti": [
     "EL"
    ],
+   "assoluto": null,
    "dataset": "prc_hpi_q",
    "filtri": {
     "purchase": "TOTAL",
@@ -3506,6 +4912,7 @@
     ]
    },
    "mancanti": [],
+   "assoluto": null,
    "dataset": "prc_hicp_minr",
    "filtri": {
     "coicop18": "CP041",
@@ -4502,7 +5909,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -5487,7 +6894,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -6472,7 +7879,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -6824,7 +8231,20 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2026-Q3",
+    "valore": 586453400000.0,
+    "anno_prima": 567468300000.0,
+    "etichetta": "euro di PIL nel trimestre (prezzi correnti)",
+    "dataset": "namq_10_gdp",
+    "filtri": {
+     "na_item": "B1GQ",
+     "unit": "CP_MEUR",
+     "s_adj": "SCA"
+    },
+    "fattore": 1000000.0
+   },
    "stato": "ok"
   },
   {
@@ -7176,7 +8596,20 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2026-Q3",
+    "valore": 586453400000.0,
+    "anno_prima": 567468300000.0,
+    "etichetta": "euro di PIL nel trimestre (prezzi correnti)",
+    "dataset": "namq_10_gdp",
+    "filtri": {
+     "na_item": "B1GQ",
+     "unit": "CP_MEUR",
+     "s_adj": "SCA"
+    },
+    "fattore": 1000000.0
+   },
    "stato": "ok"
   },
   {
@@ -7330,7 +8763,19 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 38430,
+    "anno_prima": 37490,
+    "etichetta": "euro per abitante (prezzi correnti)",
+    "dataset": "nama_10_pc",
+    "filtri": {
+     "na_item": "B1GQ",
+     "unit": "CP_EUR_HAB"
+    },
+    "fattore": 1
+   },
    "stato": "ok"
   },
   {
@@ -8314,7 +9759,21 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2026-10",
+    "valore": 1673000,
+    "anno_prima": 1466000,
+    "etichetta": "persone disoccupate",
+    "dataset": "une_rt_m",
+    "filtri": {
+     "age": "TOTAL",
+     "sex": "T",
+     "unit": "THS_PER",
+     "s_adj": "SA"
+    },
+    "fattore": 1000
+   },
    "stato": "ok"
   },
   {
@@ -9298,7 +10757,21 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2026-10",
+    "valore": 272000,
+    "anno_prima": 243000,
+    "etichetta": "disoccupati sotto i 25 anni",
+    "dataset": "une_rt_m",
+    "filtri": {
+     "age": "Y_LT25",
+     "sex": "T",
+     "unit": "THS_PER",
+     "s_adj": "SA"
+    },
+    "fattore": 1000
+   },
    "stato": "ok"
   },
   {
@@ -9644,7 +11117,22 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2026-Q2",
+    "valore": 23337000,
+    "anno_prima": 23112000,
+    "etichetta": "occupati tra 20 e 64 anni",
+    "dataset": "lfsi_emp_q",
+    "filtri": {
+     "indic_em": "EMP_LFS",
+     "age": "Y20-64",
+     "sex": "T",
+     "unit": "THS_PER",
+     "s_adj": "SA"
+    },
+    "fattore": 1000
+   },
    "stato": "ok"
   },
   {
@@ -9846,7 +11334,20 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 3097093300000.0,
+    "anno_prima": 2967832900000.0,
+    "etichetta": "euro di debito pubblico",
+    "dataset": "gov_10dd_edpt1",
+    "filtri": {
+     "na_item": "GD",
+     "sector": "S13",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0
+   },
    "stato": "ok"
   },
   {
@@ -10048,7 +11549,20 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": -69736000000.0,
+    "anno_prima": -74835000000.0,
+    "etichetta": "euro di saldo di bilancio",
+    "dataset": "gov_10dd_edpt1",
+    "filtri": {
+     "na_item": "B9",
+     "sector": "S13",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0
+   },
    "stato": "ok"
   },
   {
@@ -11408,7 +12922,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -11656,7 +13170,18 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 355435,
+    "anno_prima": 369944,
+    "etichetta": "nati vivi nell'anno",
+    "dataset": "demo_gind",
+    "filtri": {
+     "indic_de": "LBIRTH"
+    },
+    "fattore": 1
+   },
    "stato": "ok"
   },
   {
@@ -11904,7 +13429,18 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 651830,
+    "anno_prima": 653109,
+    "etichetta": "decessi nell'anno",
+    "dataset": "demo_gind",
+    "filtri": {
+     "indic_de": "DEATH"
+    },
+    "fattore": 1
+   },
    "stato": "ok"
   },
   {
@@ -12146,7 +13682,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -12298,7 +13834,20 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 13265000,
+    "anno_prima": 13525000,
+    "etichetta": "persone a rischio di povertà o esclusione",
+    "dataset": "ilc_peps01n",
+    "filtri": {
+     "age": "TOTAL",
+     "sex": "T",
+     "unit": "THS_PER"
+    },
+    "fattore": 1000
+   },
    "stato": "ok"
   },
   {
@@ -12411,7 +13960,19 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
+   "assoluto": {
+    "periodo": "2024",
+    "valore": 336,
+    "anno_prima": 338,
+    "etichetta": "omicidi volontari registrati",
+    "dataset": "crim_off_cat",
+    "filtri": {
+     "iccs": "ICCS0101",
+     "unit": "NR"
+    },
+    "fattore": 1
+   },
    "stato": "ok"
   },
   {
@@ -12911,7 +14472,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -13891,7 +15452,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   },
   {
@@ -15784,7 +17345,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:41:31Z",
+   "scaricato": "2026-12-04T15:51:01Z",
    "stato": "ok"
   }
  ],
@@ -15824,7 +17385,7 @@
    ],
    "note": [
     "candidati: []",
-    "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone-30kmh-bologna', 166), ('colonnine-elettriche', 129), ('aree-statistiche', 90), ('elenco-delle-scuole', 359), ('farmacie', 125), ('zone_urbanistiche', 25), ('rastrelliere-per-biciclette', 827), ('scuole-di-quartiere-interventi-puntuali', 36), ('patrimonio-abitativo', 100), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
+    "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone-30kmh-bologna', 166), ('colonnine-elettriche', 129), ('aree-statistiche', 90), ('elenco-delle-scuole', 359), ('farmacie', 125), ('rastrelliere-per-biciclette', 827), ('zone_urbanistiche', 25), ('scuole-di-quartiere-interventi-puntuali', 36), ('patrimonio-abitativo', 100), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
     "ripiego sulle aree statistiche, candidati: [('aree-statistiche', 90)]"
    ]
   },
