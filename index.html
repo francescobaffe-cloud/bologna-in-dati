@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bologna e Italia, in dati</title>
+<meta name="description" content="Dati pubblici ufficiali su Bologna e l'Italia, aggiornati ogni giorno e spiegati a due livelli di lettura. Ogni numero ha la sua fonte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="contenitore testata-riga">
+    <div>
+      <h1>Bologna e Italia, in dati</h1>
+      <p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. <span id="aggiornato"></span></p>
+    </div>
+    <div class="livello" role="group" aria-label="Livello di lettura">
+      <span class="livello-etichetta">Livello di lettura</span>
+      <div class="interruttore">
+        <button type="button" id="btn-base" aria-pressed="true">Base</button>
+        <button type="button" id="btn-esperto" aria-pressed="false">Esperto</button>
+      </div>
+    </div>
+  </div>
+  <nav class="contenitore menu" aria-label="Sezioni" id="menu"></nav>
+</header>
+
+<main id="contenuto" class="contenitore">
+  <div id="avviso-esperto" class="avviso-esperto solo-esperto">Modalità esperto: compaiono note di metodo, codici delle tabelle, stato dei dati (provvisorio, stimato) e collegamenti diretti alle interrogazioni.</div>
+  <div id="sezioni"><p class="caricamento">Caricamento dei dati…</p></div>
+
+  <section id="metodo" class="sezione">
+    <h2>Metodo e fonti</h2>
+    <div class="metodo">
+      <p><strong>Da dove vengono i numeri.</strong> I dati su Italia e Unione europea arrivano da <a href="https://ec.europa.eu/eurostat">Eurostat</a>, l'ufficio statistico dell'UE, che pubblica i dati trasmessi dall'Istat in forma armonizzata: così Italia e media UE sono confrontabili. Ogni scheda indica il codice della tabella e, in modalità esperto, il link all'interrogazione esatta. I dati su Bologna oggi sono inseriti a mano da documenti ufficiali, con fonte e data di verifica; il collegamento automatico al portale open data del Comune è in costruzione.</p>
+      <p><strong>Come si aggiorna.</strong> Ogni notte un programma scarica di nuovo tutte le tabelle. Quasi nessun dato cambia ogni giorno: i prezzi escono ogni mese, il PIL ogni trimestre, nascite, morti e reati ogni anno e con mesi di ritardo. Per questo ogni scheda dice a quale periodo si riferisce il dato.</p>
+      <p><strong>Quando qualcosa non funziona.</strong> Se una fonte non risponde, il sito non inventa nulla: mostra l'ultimo dato buono con l'etichetta «non aggiornato», oppure «non disponibile».</p>
+      <p><strong>Cosa il sito non fa.</strong> Non dà giudizi su partiti o persone. Le schede «Verifica il dato» mostrano cosa un numero dice e cosa non dice, con le fonti per controllare da soli.</p>
+      <p><strong>Limiti da conoscere.</strong> Le definizioni europee a volte differiscono da quelle citate nei comunicati Istat (le note lo segnalano). I dati recenti sono spesso provvisori e vengono rivisti. I reati denunciati non sono tutti i reati commessi.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <p>Progetto indipendente e senza scopo di lucro. Dati: Eurostat, Istat, Città metropolitana e Comune di Bologna, secondo le rispettive licenze. Errori o suggerimenti: segnalali nella pagina del progetto su GitHub.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
