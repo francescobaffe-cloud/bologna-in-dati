@@ -1,5 +1,3524 @@
 {
- "generato": "2026-12-04T15:18:33Z",
+ "generato": "2026-12-04T15:41:31Z",
+ "europa": {
+  "inflazione": {
+   "titolo": "Inflazione",
+   "sezione": "Prezzi",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "variazione dei prezzi al consumo rispetto allo stesso mese dell'anno prima",
+   "come_leggerlo": "Dice di quanto i prezzi sono più alti di un anno fa. Un'inflazione che scende non vuol dire prezzi che scendono: vuol dire che salgono più piano.",
+   "valori": {
+    "AT": [
+     "2026-11",
+     3.1,
+     "e",
+     4.0
+    ],
+    "BE": [
+     "2026-11",
+     5.1,
+     "e",
+     2.6
+    ],
+    "BG": [
+     "2026-11",
+     6.0,
+     "e",
+     3.7
+    ],
+    "CY": [
+     "2026-11",
+     4.6,
+     "e",
+     0.1
+    ],
+    "CZ": [
+     "2026-10",
+     2.1,
+     null,
+     2.3
+    ],
+    "DE": [
+     "2026-11",
+     2.7,
+     "e",
+     2.5
+    ],
+    "DK": [
+     "2026-10",
+     2.1,
+     null,
+     2.1
+    ],
+    "EE": [
+     "2026-11",
+     4.3,
+     "e",
+     4.7
+    ],
+    "EL": [
+     "2026-11",
+     4.5,
+     "e",
+     2.8
+    ],
+    "ES": [
+     "2026-11",
+     4.1,
+     "e",
+     3.2
+    ],
+    "EU27_2020": [
+     "2026-10",
+     4.0,
+     null,
+     2.5
+    ],
+    "FI": [
+     "2026-11",
+     3.1,
+     "e",
+     1.5
+    ],
+    "FR": [
+     "2026-11",
+     3.2,
+     "e",
+     0.8
+    ],
+    "HR": [
+     "2026-11",
+     3.8,
+     "e",
+     4.3
+    ],
+    "HU": [
+     "2026-10",
+     2.4,
+     null,
+     4.2
+    ],
+    "IE": [
+     "2026-11",
+     4.0,
+     "e",
+     3.1
+    ],
+    "IT": [
+     "2026-11",
+     5.6,
+     "e",
+     1.1
+    ],
+    "LT": [
+     "2026-11",
+     6.1,
+     "e",
+     3.6
+    ],
+    "LU": [
+     "2026-11",
+     3.7,
+     "e",
+     3.5
+    ],
+    "LV": [
+     "2026-11",
+     3.2,
+     "e",
+     3.8
+    ],
+    "MT": [
+     "2026-11",
+     2.5,
+     "e",
+     2.4
+    ],
+    "NL": [
+     "2026-11",
+     3.0,
+     "e",
+     2.6
+    ],
+    "PL": [
+     "2026-10",
+     3.7,
+     null,
+     2.8
+    ],
+    "PT": [
+     "2026-11",
+     3.4,
+     "e",
+     2.1
+    ],
+    "RO": [
+     "2026-10",
+     7.0,
+     null,
+     8.4
+    ],
+    "SE": [
+     "2026-10",
+     0.6,
+     null,
+     3.1
+    ],
+    "SI": [
+     "2026-11",
+     3.7,
+     null,
+     2.4
+    ],
+    "SK": [
+     "2026-11",
+     2.2,
+     "e",
+     3.9
+    ]
+   },
+   "mancanti": [],
+   "dataset": "prc_hicp_minr",
+   "filtri": {
+    "coicop18": "TOTAL",
+    "unit": "RCH_A"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+  },
+  "inflazione_fondo": {
+   "titolo": "Inflazione di fondo",
+   "sezione": "Prezzi",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "inflazione esclusi energia e alimentari",
+   "come_leggerlo": "Toglie le voci più ballerine (energia e cibo). Se l'inflazione generale è molto sopra quella di fondo, il rincaro è concentrato su quelle voci e non diffuso a tutto.",
+   "valori": {
+    "AT": [
+     "2026-11",
+     2.9,
+     "e",
+     3.2
+    ],
+    "BE": [
+     "2026-11",
+     2.8,
+     "e",
+     2.7
+    ],
+    "BG": [
+     "2026-11",
+     4.7,
+     "e",
+     3.0
+    ],
+    "CY": [
+     "2026-11",
+     1.6,
+     "e",
+     1.2
+    ],
+    "CZ": [
+     "2026-10",
+     3.1,
+     null,
+     2.8
+    ],
+    "DE": [
+     "2026-11",
+     2.3,
+     "e",
+     3.0
+    ],
+    "DK": [
+     "2026-10",
+     2.0,
+     null,
+     2.1
+    ],
+    "EE": [
+     "2026-11",
+     2.6,
+     "e",
+     5.1
+    ],
+    "EL": [
+     "2026-11",
+     3.1,
+     "e",
+     3.2
+    ],
+    "ES": [
+     "2026-11",
+     3.0,
+     "e",
+     3.0
+    ],
+    "EU27_2020": [
+     "2026-10",
+     2.7,
+     null,
+     2.6
+    ],
+    "FI": [
+     "2026-11",
+     1.7,
+     "e",
+     1.6
+    ],
+    "FR": [
+     "2026-11",
+     1.7,
+     "e",
+     1.2
+    ],
+    "HR": [
+     "2026-11",
+     3.2,
+     "e",
+     4.1
+    ],
+    "HU": [
+     "2026-10",
+     3.6,
+     null,
+     5.4
+    ],
+    "IE": [
+     "2026-11",
+     3.0,
+     "e",
+     3.0
+    ],
+    "IT": [
+     "2026-11",
+     2.0,
+     "e",
+     1.8
+    ],
+    "LT": [
+     "2026-11",
+     3.5,
+     "e",
+     3.1
+    ],
+    "LU": [
+     "2026-11",
+     1.6,
+     "e",
+     2.1
+    ],
+    "LV": [
+     "2026-11",
+     3.2,
+     "e",
+     3.0
+    ],
+    "MT": [
+     "2026-11",
+     2.7,
+     "e",
+     2.5
+    ],
+    "NL": [
+     "2026-11",
+     3.0,
+     "e",
+     2.7
+    ],
+    "PL": [
+     "2026-10",
+     2.8,
+     null,
+     2.4
+    ],
+    "PT": [
+     "2026-11",
+     2.5,
+     "e",
+     2.1
+    ],
+    "RO": [
+     "2026-10",
+     7.3,
+     null,
+     8.0
+    ],
+    "SE": [
+     "2026-10",
+     0.5,
+     null,
+     2.5
+    ],
+    "SI": [
+     "2026-11",
+     1.9,
+     null,
+     1.9
+    ],
+    "SK": [
+     "2026-11",
+     2.2,
+     "e",
+     5.7
+    ]
+   },
+   "mancanti": [],
+   "dataset": "prc_hicp_minr",
+   "filtri": {
+    "coicop18": "TOT_X_NRG_FOOD",
+    "unit": "RCH_A"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+  },
+  "inflazione_energia": {
+   "titolo": "Prezzi dell'energia",
+   "sezione": "Prezzi",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "variazione annua dei prezzi di elettricità, gas e carburanti",
+   "come_leggerlo": "È la voce che più spesso spinge su o giù l'inflazione generale. Pesa di più sulle famiglie con redditi bassi, che spendono in energia una quota maggiore del reddito.",
+   "valori": {
+    "AT": [
+     "2026-11",
+     12.1,
+     "e",
+     13.4
+    ],
+    "BE": [
+     "2026-11",
+     36.1,
+     "e",
+     1.0
+    ],
+    "BG": [
+     "2026-11",
+     19.8,
+     "e",
+     2.6
+    ],
+    "CY": [
+     "2026-11",
+     25.7,
+     "e",
+     -4.7
+    ],
+    "CZ": [
+     "2026-10",
+     5.5,
+     null,
+     -3.4
+    ],
+    "DE": [
+     "2026-11",
+     7.9,
+     "e",
+     -0.1
+    ],
+    "DK": [
+     "2026-10",
+     11.8,
+     null,
+     -2.1
+    ],
+    "EE": [
+     "2026-11",
+     18.7,
+     "e",
+     0.4
+    ],
+    "EL": [
+     "2026-11",
+     22.2,
+     "e",
+     0.3
+    ],
+    "ES": [
+     "2026-11",
+     17.3,
+     "e",
+     4.6
+    ],
+    "EU27_2020": [
+     "2026-10",
+     19.1,
+     null,
+     0.0
+    ],
+    "FI": [
+     "2026-11",
+     13.3,
+     "e",
+     0.2
+    ],
+    "FR": [
+     "2026-11",
+     19.0,
+     "e",
+     -4.4
+    ],
+    "HR": [
+     "2026-11",
+     13.7,
+     "e",
+     5.0
+    ],
+    "HU": [
+     "2026-10",
+     7.8,
+     null,
+     -0.1
+    ],
+    "IE": [
+     "2026-11",
+     15.6,
+     "e",
+     3.3
+    ],
+    "IT": [
+     "2026-11",
+     32.4,
+     "e",
+     -4.1
+    ],
+    "LT": [
+     "2026-11",
+     29.3,
+     "e",
+     1.5
+    ],
+    "LU": [
+     "2026-11",
+     17.0,
+     "e",
+     8.1
+    ],
+    "LV": [
+     "2026-11",
+     14.9,
+     "e",
+     4.6
+    ],
+    "MT": [
+     "2026-11",
+     0.0,
+     "e",
+     0.0
+    ],
+    "NL": [
+     "2026-11",
+     11.4,
+     "e",
+     0.8
+    ],
+    "PL": [
+     "2026-10",
+     11.4,
+     null,
+     1.3
+    ],
+    "PT": [
+     "2026-11",
+     15.5,
+     "e",
+     -0.7
+    ],
+    "RO": [
+     "2026-10",
+     16.7,
+     null,
+     15.0
+    ],
+    "SE": [
+     "2026-10",
+     16.3,
+     null,
+     9.3
+    ],
+    "SI": [
+     "2026-11",
+     17.1,
+     null,
+     0.7
+    ],
+    "SK": [
+     "2026-11",
+     11.6,
+     "e",
+     1.4
+    ]
+   },
+   "mancanti": [],
+   "dataset": "prc_hicp_minr",
+   "filtri": {
+    "coicop18": "NRG",
+    "unit": "RCH_A"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+  },
+  "pil_trimestre": {
+   "titolo": "PIL, variazione sul trimestre",
+   "sezione": "Crescita",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "crescita dell'economia rispetto ai tre mesi precedenti",
+   "come_leggerlo": "Misura quanto è cresciuta (o calata) l'economia in un trimestre. Due trimestri negativi di fila sono la definizione giornalistica di recessione.",
+   "valori": {
+    "AT": [
+     "2026-Q3",
+     0.2,
+     null,
+     0.5
+    ],
+    "BE": [
+     "2026-Q3",
+     0.3,
+     "p",
+     0.3
+    ],
+    "BG": [
+     "2026-Q3",
+     0.6,
+     "p",
+     0.7
+    ],
+    "CY": [
+     "2026-Q3",
+     0.5,
+     null,
+     0.7
+    ],
+    "CZ": [
+     "2026-Q3",
+     0.6,
+     null,
+     0.7
+    ],
+    "DE": [
+     "2026-Q3",
+     0.1,
+     "p",
+     0.0
+    ],
+    "DK": [
+     "2026-Q3",
+     0.8,
+     null,
+     2.4
+    ],
+    "EE": [
+     "2026-Q3",
+     0.9,
+     null,
+     0.1
+    ],
+    "EL": [
+     "2026-Q2",
+     0.3,
+     "p",
+     0.5
+    ],
+    "ES": [
+     "2026-Q3",
+     0.6,
+     "p",
+     0.6
+    ],
+    "EU27_2020": [
+     "2026-Q3",
+     0.5,
+     null,
+     0.4
+    ],
+    "FI": [
+     "2026-Q3",
+     0.3,
+     null,
+     0.0
+    ],
+    "FR": [
+     "2026-Q3",
+     -0.2,
+     null,
+     0.5
+    ],
+    "HR": [
+     "2026-Q3",
+     1.2,
+     "p",
+     0.0
+    ],
+    "HU": [
+     "2026-Q3",
+     0.4,
+     "p",
+     0.2
+    ],
+    "IE": [
+     "2026-Q3",
+     5.5,
+     "e",
+     1.4
+    ],
+    "IT": [
+     "2026-Q3",
+     0.1,
+     null,
+     0.2
+    ],
+    "LT": [
+     "2026-Q3",
+     -0.8,
+     null,
+     0.6
+    ],
+    "LU": [
+     "2026-Q2",
+     -0.9,
+     "p",
+     0.6
+    ],
+    "LV": [
+     "2026-Q3",
+     0.5,
+     null,
+     1.1
+    ],
+    "MT": [
+     "2026-Q3",
+     1.6,
+     null,
+     1.5
+    ],
+    "NL": [
+     "2026-Q3",
+     0.6,
+     "p",
+     0.4
+    ],
+    "PL": [
+     "2026-Q3",
+     0.8,
+     null,
+     1.2
+    ],
+    "PT": [
+     "2026-Q3",
+     0.3,
+     "p",
+     0.5
+    ],
+    "RO": [
+     "2026-Q3",
+     2.1,
+     "p",
+     -0.1
+    ],
+    "SE": [
+     "2026-Q3",
+     0.5,
+     null,
+     0.9
+    ],
+    "SI": [
+     "2026-Q3",
+     0.3,
+     null,
+     1.5
+    ],
+    "SK": [
+     "2026-Q3",
+     0.1,
+     null,
+     0.3
+    ]
+   },
+   "mancanti": [],
+   "dataset": "namq_10_gdp",
+   "filtri": {
+    "na_item": "B1GQ",
+    "unit": "CLV_PCH_PRE",
+    "s_adj": "SCA"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
+  },
+  "pil_anno": {
+   "titolo": "PIL, variazione sull'anno",
+   "sezione": "Crescita",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "crescita rispetto allo stesso trimestre dell'anno prima",
+   "come_leggerlo": "Confronta il trimestre con lo stesso trimestre di un anno fa: è meno «nervoso» della variazione congiunturale e dà la tendenza.",
+   "valori": {
+    "AT": [
+     "2026-Q3",
+     0.4,
+     null,
+     1.0
+    ],
+    "BE": [
+     "2026-Q3",
+     0.8,
+     "p",
+     1.0
+    ],
+    "BG": [
+     "2026-Q3",
+     2.5,
+     "p",
+     3.1
+    ],
+    "CY": [
+     "2026-Q3",
+     3.1,
+     null,
+     4.2
+    ],
+    "CZ": [
+     "2026-Q3",
+     1.7,
+     null,
+     2.8
+    ],
+    "DE": [
+     "2026-Q3",
+     1.1,
+     "p",
+     0.3
+    ],
+    "DK": [
+     "2026-Q3",
+     3.2,
+     null,
+     4.5
+    ],
+    "EE": [
+     "2026-Q3",
+     2.9,
+     null,
+     1.4
+    ],
+    "EL": [
+     "2026-Q2",
+     1.9,
+     "p",
+     1.8
+    ],
+    "ES": [
+     "2026-Q3",
+     2.7,
+     "p",
+     2.4
+    ],
+    "EU27_2020": [
+     "2026-Q3",
+     1.5,
+     null,
+     1.4
+    ],
+    "FI": [
+     "2026-Q3",
+     1.5,
+     null,
+     0.3
+    ],
+    "FR": [
+     "2026-Q3",
+     -0.2,
+     null,
+     0.8
+    ],
+    "HR": [
+     "2026-Q3",
+     2.9,
+     "p",
+     3.2
+    ],
+    "HU": [
+     "2026-Q3",
+     1.4,
+     "p",
+     1.2
+    ],
+    "IE": [
+     "2026-Q3",
+     3.6,
+     "e",
+     5.1
+    ],
+    "IT": [
+     "2026-Q3",
+     0.9,
+     null,
+     0.7
+    ],
+    "LT": [
+     "2026-Q3",
+     2.4,
+     null,
+     2.7
+    ],
+    "LU": [
+     "2026-Q2",
+     1.3,
+     "p",
+     0.1
+    ],
+    "LV": [
+     "2026-Q3",
+     2.6,
+     null,
+     2.5
+    ],
+    "MT": [
+     "2026-Q3",
+     5.5,
+     null,
+     4.6
+    ],
+    "NL": [
+     "2026-Q3",
+     2.1,
+     "p",
+     1.3
+    ],
+    "PL": [
+     "2026-Q3",
+     3.6,
+     null,
+     4.3
+    ],
+    "PT": [
+     "2026-Q3",
+     2.4,
+     "p",
+     2.1
+    ],
+    "RO": [
+     "2026-Q3",
+     0.3,
+     "p",
+     1.5
+    ],
+    "SE": [
+     "2026-Q3",
+     2.8,
+     null,
+     2.4
+    ],
+    "SI": [
+     "2026-Q3",
+     3.4,
+     null,
+     2.3
+    ],
+    "SK": [
+     "2026-Q3",
+     0.5,
+     null,
+     0.9
+    ]
+   },
+   "mancanti": [],
+   "dataset": "namq_10_gdp",
+   "filtri": {
+    "na_item": "B1GQ",
+    "unit": "CLV_PCH_SM",
+    "s_adj": "SCA"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
+  },
+  "pil_pro_capite": {
+   "titolo": "PIL pro capite (UE = 100)",
+   "sezione": "Crescita",
+   "unita": "",
+   "decimali": 0,
+   "frase": "ricchezza prodotta per abitante, a parità di potere d'acquisto, con la media UE fatta 100",
+   "come_leggerlo": "Sopra 100 vuol dire più ricchi della media UE, sotto 100 meno. Tiene conto del fatto che con 1 euro in Italia si compra una quantità diversa di cose che altrove.",
+   "valori": {
+    "AT": [
+     "2025",
+     118,
+     null,
+     119
+    ],
+    "BE": [
+     "2025",
+     114,
+     "p",
+     117
+    ],
+    "BG": [
+     "2025",
+     68,
+     "p",
+     66
+    ],
+    "CY": [
+     "2025",
+     98,
+     "p",
+     99
+    ],
+    "CZ": [
+     "2025",
+     92,
+     null,
+     90
+    ],
+    "DE": [
+     "2025",
+     115,
+     "p",
+     116
+    ],
+    "DK": [
+     "2025",
+     127,
+     null,
+     127
+    ],
+    "EE": [
+     "2025",
+     79,
+     null,
+     79
+    ],
+    "EL": [
+     "2025",
+     68,
+     "p",
+     68
+    ],
+    "ES": [
+     "2025",
+     92,
+     "p",
+     91
+    ],
+    "EU27_2020": [
+     "2025",
+     100,
+     null,
+     100
+    ],
+    "FI": [
+     "2025",
+     101,
+     null,
+     102
+    ],
+    "FR": [
+     "2025",
+     98,
+     "p",
+     98
+    ],
+    "HR": [
+     "2025",
+     78,
+     "p",
+     78
+    ],
+    "HU": [
+     "2025",
+     76,
+     "p",
+     76
+    ],
+    "IE": [
+     "2025",
+     238,
+     null,
+     221
+    ],
+    "IT": [
+     "2025",
+     96,
+     null,
+     98
+    ],
+    "LT": [
+     "2025",
+     87,
+     null,
+     87
+    ],
+    "LU": [
+     "2025",
+     239,
+     "p",
+     244
+    ],
+    "LV": [
+     "2025",
+     71,
+     null,
+     69
+    ],
+    "MT": [
+     "2025",
+     110,
+     null,
+     110
+    ],
+    "NL": [
+     "2025",
+     133,
+     null,
+     134
+    ],
+    "PL": [
+     "2025",
+     81,
+     null,
+     79
+    ],
+    "PT": [
+     "2025",
+     81,
+     "p",
+     82
+    ],
+    "RO": [
+     "2025",
+     78,
+     "p",
+     77
+    ],
+    "SE": [
+     "2025",
+     111,
+     null,
+     112
+    ],
+    "SI": [
+     "2025",
+     90,
+     null,
+     90
+    ],
+    "SK": [
+     "2025",
+     75,
+     null,
+     75
+    ]
+   },
+   "mancanti": [],
+   "dataset": "tec00114",
+   "filtri": {},
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
+  },
+  "disoccupazione": {
+   "titolo": "Disoccupazione",
+   "sezione": "Lavoro",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "persone che cercano lavoro senza trovarlo, su chi lavora o lo cerca",
+   "come_leggerlo": "Attenzione: chi smette di cercare lavoro esce dal conto. Per questo la disoccupazione può scendere anche senza nuovi posti di lavoro, e salire quando più persone tornano a cercarlo.",
+   "valori": {
+    "AT": [
+     "2026-10",
+     6.6,
+     null,
+     5.8
+    ],
+    "BE": [
+     "2026-10",
+     6.6,
+     null,
+     6.4
+    ],
+    "BG": [
+     "2026-10",
+     3.4,
+     null,
+     3.5
+    ],
+    "CY": [
+     "2026-10",
+     4.0,
+     null,
+     4.1
+    ],
+    "CZ": [
+     "2026-10",
+     3.0,
+     null,
+     3.2
+    ],
+    "DE": [
+     "2026-10",
+     4.1,
+     null,
+     3.8
+    ],
+    "DK": [
+     "2026-10",
+     6.6,
+     null,
+     6.8
+    ],
+    "EE": [
+     "2026-10",
+     8.2,
+     null,
+     6.8
+    ],
+    "EL": [
+     "2026-10",
+     7.7,
+     null,
+     8.9
+    ],
+    "ES": [
+     "2026-10",
+     10.3,
+     null,
+     10.2
+    ],
+    "EU27_2020": [
+     "2026-10",
+     6.2,
+     null,
+     6.0
+    ],
+    "FI": [
+     "2026-10",
+     10.6,
+     null,
+     10.2
+    ],
+    "FR": [
+     "2026-10",
+     8.3,
+     null,
+     8.0
+    ],
+    "HR": [
+     "2026-10",
+     4.4,
+     null,
+     4.9
+    ],
+    "HU": [
+     "2026-10",
+     4.4,
+     null,
+     4.5
+    ],
+    "IE": [
+     "2026-10",
+     4.8,
+     null,
+     4.7
+    ],
+    "IT": [
+     "2026-10",
+     6.5,
+     null,
+     5.7
+    ],
+    "LT": [
+     "2026-10",
+     6.6,
+     null,
+     6.7
+    ],
+    "LU": [
+     "2026-10",
+     7.4,
+     null,
+     6.6
+    ],
+    "LV": [
+     "2026-10",
+     6.8,
+     null,
+     6.9
+    ],
+    "MT": [
+     "2026-09",
+     3.4,
+     null,
+     2.7
+    ],
+    "NL": [
+     "2026-10",
+     4.0,
+     null,
+     4.0
+    ],
+    "PL": [
+     "2026-10",
+     3.6,
+     null,
+     3.2
+    ],
+    "PT": [
+     "2026-10",
+     5.7,
+     null,
+     5.8
+    ],
+    "RO": [
+     "2026-10",
+     6.3,
+     null,
+     6.1
+    ],
+    "SE": [
+     "2026-10",
+     8.2,
+     null,
+     9.4
+    ],
+    "SI": [
+     "2026-10",
+     3.9,
+     null,
+     4.2
+    ],
+    "SK": [
+     "2026-10",
+     5.7,
+     null,
+     5.5
+    ]
+   },
+   "mancanti": [],
+   "dataset": "une_rt_m",
+   "filtri": {
+    "age": "TOTAL",
+    "sex": "T",
+    "unit": "PC_ACT",
+    "s_adj": "SA"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
+  },
+  "disoccupazione_giovani": {
+   "titolo": "Disoccupazione giovanile (under 25)",
+   "sezione": "Lavoro",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "disoccupati tra i 15 e i 24 anni, su chi in quella fascia lavora o cerca lavoro",
+   "come_leggerlo": "Non significa che un giovane su cinque è disoccupato: il conto esclude chi studia e non cerca lavoro, che a quell'età sono la maggioranza.",
+   "valori": {
+    "AT": [
+     "2026-10",
+     13.2,
+     null,
+     12.2
+    ],
+    "BE": [
+     "2026-09",
+     21.1,
+     null,
+     18.5
+    ],
+    "BG": [
+     "2026-10",
+     13.9,
+     null,
+     13.3
+    ],
+    "CY": [
+     "2026-09",
+     11.2,
+     null,
+     13.2
+    ],
+    "CZ": [
+     "2026-10",
+     10.9,
+     null,
+     10.5
+    ],
+    "DE": [
+     "2026-10",
+     7.6,
+     null,
+     7.2
+    ],
+    "DK": [
+     "2026-10",
+     13.8,
+     null,
+     14.3
+    ],
+    "EE": [
+     "2026-10",
+     23.2,
+     null,
+     19.6
+    ],
+    "EL": [
+     "2026-10",
+     14.7,
+     null,
+     19.5
+    ],
+    "ES": [
+     "2026-10",
+     23.3,
+     null,
+     24.1
+    ],
+    "EU27_2020": [
+     "2026-10",
+     15.9,
+     null,
+     15.5
+    ],
+    "FI": [
+     "2026-10",
+     26.0,
+     null,
+     23.6
+    ],
+    "FR": [
+     "2026-10",
+     21.5,
+     null,
+     21.3
+    ],
+    "HR": [
+     "2026-09",
+     16.5,
+     null,
+     18.4
+    ],
+    "HU": [
+     "2026-10",
+     12.6,
+     null,
+     14.1
+    ],
+    "IE": [
+     "2026-10",
+     11.5,
+     null,
+     11.4
+    ],
+    "IT": [
+     "2026-10",
+     21.8,
+     null,
+     19.1
+    ],
+    "LT": [
+     "2026-10",
+     15.9,
+     null,
+     14.2
+    ],
+    "LU": [
+     "2026-10",
+     22.3,
+     null,
+     19.0
+    ],
+    "LV": [
+     "2026-10",
+     16.3,
+     null,
+     14.5
+    ],
+    "MT": [
+     "2026-09",
+     9.6,
+     null,
+     8.4
+    ],
+    "NL": [
+     "2026-10",
+     9.2,
+     null,
+     9.0
+    ],
+    "PL": [
+     "2026-10",
+     12.3,
+     null,
+     11.5
+    ],
+    "PT": [
+     "2026-10",
+     19.3,
+     null,
+     18.9
+    ],
+    "RO": [
+     "2026-09",
+     26.1,
+     null,
+     25.9
+    ],
+    "SE": [
+     "2026-10",
+     23.6,
+     null,
+     24.6
+    ],
+    "SI": [
+     "2026-09",
+     15.3,
+     null,
+     13.4
+    ],
+    "SK": [
+     "2026-10",
+     18.4,
+     null,
+     15.3
+    ]
+   },
+   "mancanti": [],
+   "dataset": "une_rt_m",
+   "filtri": {
+    "age": "Y_LT25",
+    "sex": "T",
+    "unit": "PC_ACT",
+    "s_adj": "SA"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
+  },
+  "occupazione": {
+   "titolo": "Tasso di occupazione 20-64 anni",
+   "sezione": "Lavoro",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "quota di persone tra 20 e 64 anni che lavorano",
+   "come_leggerlo": "È l'indicatore più pulito sul lavoro: non dipende da chi cerca o non cerca. Il «numero di occupati» invece cresce anche solo se cresce la popolazione.",
+   "valori": {
+    "AT": [
+     "2026-Q2",
+     77.6,
+     null,
+     77.6
+    ],
+    "BE": [
+     "2026-Q2",
+     72.9,
+     null,
+     73.4
+    ],
+    "BG": [
+     "2026-Q2",
+     76.8,
+     null,
+     77.1
+    ],
+    "CY": [
+     "2026-Q2",
+     82.3,
+     null,
+     81.1
+    ],
+    "CZ": [
+     "2026-Q2",
+     83.1,
+     null,
+     82.9
+    ],
+    "DE": [
+     "2026-Q2",
+     81.5,
+     null,
+     81.1
+    ],
+    "DK": [
+     "2026-Q2",
+     79.5,
+     null,
+     80.0
+    ],
+    "EE": [
+     "2026-Q2",
+     81.9,
+     null,
+     81.6
+    ],
+    "EL": [
+     "2026-Q2",
+     72.2,
+     null,
+     70.9
+    ],
+    "ES": [
+     "2026-Q2",
+     73.0,
+     "d",
+     72.3
+    ],
+    "EU27_2020": [
+     "2026-Q2",
+     76.4,
+     null,
+     76.1
+    ],
+    "FI": [
+     "2026-Q2",
+     75.6,
+     null,
+     76.5
+    ],
+    "FR": [
+     "2026-Q2",
+     75.1,
+     "d",
+     75.5
+    ],
+    "HR": [
+     "2026-Q2",
+     74.8,
+     null,
+     74.1
+    ],
+    "HU": [
+     "2026-Q2",
+     81.1,
+     null,
+     80.9
+    ],
+    "IE": [
+     "2026-Q2",
+     79.8,
+     null,
+     80.2
+    ],
+    "IT": [
+     "2026-Q2",
+     68.2,
+     null,
+     67.4
+    ],
+    "LT": [
+     "2026-Q2",
+     80.3,
+     null,
+     79.7
+    ],
+    "LU": [
+     "2026-Q2",
+     72.8,
+     null,
+     74.1
+    ],
+    "LV": [
+     "2026-Q2",
+     78.3,
+     null,
+     78.5
+    ],
+    "MT": [
+     "2026-Q2",
+     84.0,
+     null,
+     83.4
+    ],
+    "NL": [
+     "2026-Q2",
+     83.2,
+     null,
+     83.4
+    ],
+    "PL": [
+     "2026-Q2",
+     79.4,
+     null,
+     78.8
+    ],
+    "PT": [
+     "2026-Q2",
+     80.7,
+     null,
+     79.4
+    ],
+    "RO": [
+     "2026-Q2",
+     68.4,
+     null,
+     68.8
+    ],
+    "SE": [
+     "2026-Q2",
+     81.9,
+     null,
+     81.9
+    ],
+    "SI": [
+     "2026-Q2",
+     78.6,
+     null,
+     78.0
+    ],
+    "SK": [
+     "2026-Q2",
+     78.2,
+     null,
+     78.1
+    ]
+   },
+   "mancanti": [],
+   "dataset": "lfsi_emp_q",
+   "filtri": {
+    "indic_em": "EMP_LFS",
+    "age": "Y20-64",
+    "sex": "T",
+    "unit": "PC_POP",
+    "s_adj": "SA"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
+  },
+  "debito": {
+   "titolo": "Debito pubblico / PIL",
+   "sezione": "Conti pubblici e finanza",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "debito delle amministrazioni pubbliche in rapporto al PIL",
+   "come_leggerlo": "Il rapporto scende se il debito cresce meno del PIL nominale. Quindi anche l'inflazione, gonfiando il PIL nominale, lo fa calare: non sempre un calo vuol dire che si è risparmiato.",
+   "valori": {
+    "AT": [
+     "2025",
+     80.7,
+     null,
+     79.0
+    ],
+    "BE": [
+     "2025",
+     108.1,
+     null,
+     104.0
+    ],
+    "BG": [
+     "2025",
+     29.9,
+     null,
+     23.7
+    ],
+    "CY": [
+     "2025",
+     52.3,
+     null,
+     60.1
+    ],
+    "CZ": [
+     "2025",
+     44.2,
+     null,
+     43.2
+    ],
+    "DE": [
+     "2025",
+     62.8,
+     null,
+     61.4
+    ],
+    "DK": [
+     "2025",
+     27.2,
+     null,
+     29.9
+    ],
+    "EE": [
+     "2025",
+     24.0,
+     null,
+     23.5
+    ],
+    "EL": [
+     "2025",
+     145.4,
+     null,
+     153.5
+    ],
+    "ES": [
+     "2025",
+     100.5,
+     null,
+     101.4
+    ],
+    "EU27_2020": [
+     "2025",
+     81.5,
+     null,
+     80.3
+    ],
+    "FI": [
+     "2025",
+     88.4,
+     null,
+     82.5
+    ],
+    "FR": [
+     "2025",
+     115.7,
+     null,
+     112.6
+    ],
+    "HR": [
+     "2025",
+     55.7,
+     null,
+     56.5
+    ],
+    "HU": [
+     "2025",
+     74.4,
+     null,
+     73.5
+    ],
+    "IE": [
+     "2025",
+     34.8,
+     null,
+     38.4
+    ],
+    "IT": [
+     "2025",
+     136.7,
+     null,
+     134.3
+    ],
+    "LT": [
+     "2025",
+     39.3,
+     null,
+     37.8
+    ],
+    "LU": [
+     "2025",
+     26.0,
+     null,
+     25.9
+    ],
+    "LV": [
+     "2025",
+     46.2,
+     null,
+     45.7
+    ],
+    "MT": [
+     "2025",
+     46.3,
+     null,
+     46.0
+    ],
+    "NL": [
+     "2025",
+     44.7,
+     null,
+     44.0
+    ],
+    "PL": [
+     "2025",
+     59.6,
+     null,
+     54.8
+    ],
+    "PT": [
+     "2025",
+     89.2,
+     null,
+     93.0
+    ],
+    "RO": [
+     "2025",
+     58.9,
+     null,
+     54.6
+    ],
+    "SE": [
+     "2025",
+     35.1,
+     null,
+     34.0
+    ],
+    "SI": [
+     "2025",
+     65.1,
+     null,
+     66.3
+    ],
+    "SK": [
+     "2025",
+     60.5,
+     null,
+     58.9
+    ]
+   },
+   "mancanti": [],
+   "dataset": "gov_10dd_edpt1",
+   "filtri": {
+    "na_item": "GD",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
+  },
+  "deficit": {
+   "titolo": "Saldo di bilancio / PIL",
+   "sezione": "Conti pubblici e finanza",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "differenza tra entrate e spese pubbliche (negativo = deficit)",
+   "come_leggerlo": "Un valore negativo è un deficit: lo Stato spende più di quanto incassa. La regola UE guarda alla soglia del -3%.",
+   "valori": {
+    "AT": [
+     "2025",
+     -4.1,
+     null,
+     -4.6
+    ],
+    "BE": [
+     "2025",
+     -5.2,
+     null,
+     -4.4
+    ],
+    "BG": [
+     "2025",
+     -4.0,
+     null,
+     -3.0
+    ],
+    "CY": [
+     "2025",
+     3.6,
+     null,
+     4.0
+    ],
+    "CZ": [
+     "2025",
+     -2.2,
+     null,
+     -2.0
+    ],
+    "DE": [
+     "2025",
+     -2.9,
+     null,
+     -2.7
+    ],
+    "DK": [
+     "2025",
+     2.9,
+     null,
+     4.1
+    ],
+    "EE": [
+     "2025",
+     -2.0,
+     null,
+     -1.6
+    ],
+    "EL": [
+     "2025",
+     2.0,
+     null,
+     1.4
+    ],
+    "ES": [
+     "2025",
+     -2.4,
+     null,
+     -3.2
+    ],
+    "EU27_2020": [
+     "2025",
+     -3.1,
+     null,
+     -3.1
+    ],
+    "FI": [
+     "2025",
+     -3.8,
+     null,
+     -4.4
+    ],
+    "FR": [
+     "2025",
+     -5.1,
+     null,
+     -5.8
+    ],
+    "HR": [
+     "2025",
+     -3.0,
+     null,
+     -2.5
+    ],
+    "HU": [
+     "2025",
+     -4.7,
+     null,
+     -5.1
+    ],
+    "IE": [
+     "2025",
+     1.8,
+     null,
+     4.2
+    ],
+    "IT": [
+     "2025",
+     -3.1,
+     null,
+     -3.4
+    ],
+    "LT": [
+     "2025",
+     -1.8,
+     null,
+     -1.3
+    ],
+    "LU": [
+     "2025",
+     -1.8,
+     null,
+     0.6
+    ],
+    "LV": [
+     "2025",
+     -2.5,
+     null,
+     -1.8
+    ],
+    "MT": [
+     "2025",
+     -2.1,
+     null,
+     -3.5
+    ],
+    "NL": [
+     "2025",
+     -1.6,
+     null,
+     -0.7
+    ],
+    "PL": [
+     "2025",
+     -7.2,
+     null,
+     -6.4
+    ],
+    "PT": [
+     "2025",
+     0.7,
+     null,
+     0.7
+    ],
+    "RO": [
+     "2025",
+     -7.8,
+     null,
+     -9.2
+    ],
+    "SE": [
+     "2025",
+     -1.6,
+     null,
+     -1.6
+    ],
+    "SI": [
+     "2025",
+     -2.5,
+     null,
+     -0.8
+    ],
+    "SK": [
+     "2025",
+     -4.4,
+     null,
+     -5.4
+    ]
+   },
+   "mancanti": [],
+   "dataset": "gov_10dd_edpt1",
+   "filtri": {
+    "na_item": "B9",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
+  },
+  "btp10": {
+   "titolo": "Rendimento titoli di Stato a 10 anni",
+   "sezione": "Conti pubblici e finanza",
+   "unita": "%",
+   "decimali": 2,
+   "frase": "interesse medio mensile pagato dallo Stato sui titoli a 10 anni",
+   "come_leggerlo": "Più è alto, più costa allo Stato indebitarsi. Il confronto è con la Germania, considerata il debitore più sicuro dell'area euro.",
+   "valori": {
+    "AT": [
+     "2026-10",
+     3.6898,
+     null,
+     2.9352
+    ],
+    "BE": [
+     "2026-10",
+     4.38,
+     null,
+     3.19
+    ],
+    "BG": [
+     "2026-10",
+     4.09,
+     null,
+     3.93
+    ],
+    "CY": [
+     "2026-10",
+     4.04,
+     null,
+     2.86
+    ],
+    "CZ": [
+     "2026-10",
+     5.37,
+     null,
+     4.46
+    ],
+    "DE": [
+     "2026-10",
+     3.416,
+     null,
+     2.617
+    ],
+    "DK": [
+     "2026-10",
+     3.228,
+     null,
+     2.499
+    ],
+    "EE": [
+     "2026-10",
+     4.27,
+     null,
+     3.24
+    ],
+    "EL": [
+     "2026-10",
+     4.41,
+     null,
+     3.3
+    ],
+    "ES": [
+     "2026-10",
+     4.066,
+     null,
+     3.147
+    ],
+    "EU27_2020": [
+     "2026-10",
+     4.33137,
+     null,
+     3.42436
+    ],
+    "FI": [
+     "2026-10",
+     3.821,
+     null,
+     3.013
+    ],
+    "FR": [
+     "2026-10",
+     4.89,
+     null,
+     3.44
+    ],
+    "HR": [
+     "2026-10",
+     3.59,
+     null,
+     2.92
+    ],
+    "HU": [
+     "2026-10",
+     5.57,
+     null,
+     6.789
+    ],
+    "IE": [
+     "2026-10",
+     3.5525,
+     null,
+     2.8707
+    ],
+    "IT": [
+     "2026-10",
+     4.68,
+     null,
+     3.442
+    ],
+    "LT": [
+     "2026-10",
+     2.88,
+     null,
+     2.88
+    ],
+    "LU": [
+     "2026-10",
+     3.695,
+     null,
+     2.892
+    ],
+    "LV": [
+     "2026-10",
+     4.28,
+     null,
+     3.29
+    ],
+    "MT": [
+     "2026-10",
+     4.39,
+     null,
+     3.44
+    ],
+    "NL": [
+     "2026-10",
+     3.535,
+     null,
+     2.794
+    ],
+    "PL": [
+     "2026-10",
+     6.32,
+     null,
+     5.41
+    ],
+    "PT": [
+     "2026-10",
+     3.917,
+     null,
+     3.021
+    ],
+    "RO": [
+     "2026-10",
+     6.77,
+     null,
+     7.07
+    ],
+    "SE": [
+     "2026-10",
+     3.17,
+     null,
+     2.58
+    ],
+    "SI": [
+     "2026-10",
+     3.99,
+     "e",
+     3.11
+    ],
+    "SK": [
+     "2026-10",
+     4.31004,
+     null,
+     3.39457
+    ]
+   },
+   "mancanti": [],
+   "dataset": "irt_lt_mcby_m",
+   "filtri": {
+    "int_rt": "MCBY"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
+  },
+  "natalita": {
+   "titolo": "Natalità",
+   "sezione": "Società",
+   "unita": "nati ogni 1.000 abitanti",
+   "decimali": 1,
+   "frase": "nati vivi nell'anno ogni 1.000 abitanti",
+   "come_leggerlo": "Dipende sia da quanti figli fa ogni donna sia da quante donne in età fertile ci sono: con una popolazione che invecchia, le nascite calano anche a parità di figli per donna.",
+   "valori": {
+    "AT": [
+     "2025",
+     8.3,
+     null,
+     8.4
+    ],
+    "BE": [
+     "2025",
+     9.2,
+     "p",
+     9.2
+    ],
+    "BG": [
+     "2025",
+     7.8,
+     null,
+     8.3
+    ],
+    "CY": [
+     "2025",
+     9.3,
+     "p",
+     10.0
+    ],
+    "CZ": [
+     "2025",
+     7.1,
+     null,
+     7.7
+    ],
+    "DE": [
+     "2025",
+     7.8,
+     null,
+     8.1
+    ],
+    "DK": [
+     "2025",
+     9.9,
+     null,
+     9.5
+    ],
+    "EE": [
+     "2025",
+     6.8,
+     null,
+     7.1
+    ],
+    "EL": [
+     "2025",
+     6.3,
+     "ep",
+     6.6
+    ],
+    "ES": [
+     "2025",
+     6.5,
+     "p",
+     6.5
+    ],
+    "EU27_2020": [
+     "2025",
+     7.7,
+     "ep",
+     7.9
+    ],
+    "FI": [
+     "2025",
+     8.1,
+     null,
+     7.8
+    ],
+    "FR": [
+     "2025",
+     9.3,
+     "p",
+     9.6
+    ],
+    "HR": [
+     "2025",
+     8.4,
+     null,
+     8.3
+    ],
+    "HU": [
+     "2025",
+     7.7,
+     null,
+     8.2
+    ],
+    "IE": [
+     "2025",
+     9.9,
+     null,
+     9.9
+    ],
+    "IT": [
+     "2025",
+     6.0,
+     "p",
+     6.3
+    ],
+    "LT": [
+     "2025",
+     6.1,
+     null,
+     6.6
+    ],
+    "LU": [
+     "2025",
+     9.4,
+     null,
+     9.5
+    ],
+    "LV": [
+     "2025",
+     6.4,
+     null,
+     6.9
+    ],
+    "MT": [
+     "2025",
+     7.5,
+     null,
+     7.7
+    ],
+    "NL": [
+     "2025",
+     9.1,
+     "p",
+     9.2
+    ],
+    "PL": [
+     "2025",
+     6.5,
+     null,
+     6.9
+    ],
+    "PT": [
+     "2025",
+     7.7,
+     null,
+     7.5
+    ],
+    "RO": [
+     "2025",
+     7.0,
+     "ep",
+     7.5
+    ],
+    "SE": [
+     "2025",
+     9.2,
+     null,
+     9.3
+    ],
+    "SI": [
+     "2025",
+     8.0,
+     null,
+     7.9
+    ],
+    "SK": [
+     "2025",
+     7.8,
+     null,
+     8.5
+    ]
+   },
+   "mancanti": [],
+   "dataset": "demo_gind",
+   "filtri": {
+    "indic_de": "GBIRTHRT"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
+  },
+  "mortalita": {
+   "titolo": "Mortalità",
+   "sezione": "Società",
+   "unita": "morti ogni 1.000 abitanti",
+   "decimali": 1,
+   "frase": "decessi nell'anno ogni 1.000 abitanti",
+   "come_leggerlo": "Un paese anziano ha più morti per abitante anche se la salute migliora. Per giudicare la salute conta di più la speranza di vita.",
+   "valori": {
+    "AT": [
+     "2025",
+     9.5,
+     null,
+     9.6
+    ],
+    "BE": [
+     "2025",
+     9.5,
+     "p",
+     9.5
+    ],
+    "BG": [
+     "2025",
+     15.5,
+     null,
+     15.6
+    ],
+    "CY": [
+     "2025",
+     6.9,
+     "p",
+     6.9
+    ],
+    "CZ": [
+     "2025",
+     10.4,
+     null,
+     10.3
+    ],
+    "DE": [
+     "2025",
+     12.1,
+     null,
+     12.1
+    ],
+    "DK": [
+     "2025",
+     9.7,
+     null,
+     9.5
+    ],
+    "EE": [
+     "2025",
+     11.5,
+     null,
+     11.5
+    ],
+    "EL": [
+     "2025",
+     11.7,
+     "ep",
+     12.1
+    ],
+    "ES": [
+     "2025",
+     9.0,
+     "p",
+     8.9
+    ],
+    "EU27_2020": [
+     "2025",
+     10.7,
+     "ep",
+     10.7
+    ],
+    "FI": [
+     "2025",
+     10.5,
+     null,
+     10.4
+    ],
+    "FR": [
+     "2025",
+     9.4,
+     "p",
+     9.4
+    ],
+    "HR": [
+     "2025",
+     12.9,
+     null,
+     13.2
+    ],
+    "HU": [
+     "2025",
+     13.1,
+     null,
+     13.4
+    ],
+    "IE": [
+     "2025",
+     6.5,
+     null,
+     6.5
+    ],
+    "IT": [
+     "2025",
+     11.1,
+     "p",
+     11.1
+    ],
+    "LT": [
+     "2025",
+     13.0,
+     null,
+     13.0
+    ],
+    "LU": [
+     "2025",
+     6.4,
+     null,
+     6.6
+    ],
+    "LV": [
+     "2025",
+     14.1,
+     null,
+     14.3
+    ],
+    "MT": [
+     "2025",
+     7.3,
+     null,
+     7.3
+    ],
+    "NL": [
+     "2025",
+     9.6,
+     "p",
+     9.6
+    ],
+    "PL": [
+     "2025",
+     11.1,
+     null,
+     11.2
+    ],
+    "PT": [
+     "2025",
+     10.7,
+     null,
+     10.5
+    ],
+    "RO": [
+     "2025",
+     12.5,
+     "ep",
+     12.8
+    ],
+    "SE": [
+     "2025",
+     8.7,
+     null,
+     8.6
+    ],
+    "SI": [
+     "2025",
+     9.9,
+     null,
+     10.1
+    ],
+    "SK": [
+     "2025",
+     9.9,
+     null,
+     9.9
+    ]
+   },
+   "mancanti": [],
+   "dataset": "demo_gind",
+   "filtri": {
+    "indic_de": "GDEATHRT"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
+  },
+  "speranza_vita": {
+   "titolo": "Speranza di vita alla nascita",
+   "sezione": "Società",
+   "unita": "anni",
+   "decimali": 1,
+   "frase": "anni che vivrebbe in media un neonato con la mortalità di oggi",
+   "come_leggerlo": "Non è una previsione su quanto vivranno i bambini nati oggi, ma una fotografia della mortalità di quest'anno a tutte le età.",
+   "valori": {
+    "AT": [
+     "2024",
+     82.1,
+     null,
+     81.9
+    ],
+    "BE": [
+     "2024",
+     82.4,
+     null,
+     82.3
+    ],
+    "BG": [
+     "2024",
+     75.8,
+     null,
+     75.7
+    ],
+    "CY": [
+     "2024",
+     83.5,
+     null,
+     83.0
+    ],
+    "CZ": [
+     "2024",
+     80.1,
+     null,
+     79.8
+    ],
+    "DE": [
+     "2024",
+     81.2,
+     null,
+     80.9
+    ],
+    "DK": [
+     "2024",
+     82.0,
+     null,
+     81.7
+    ],
+    "EE": [
+     "2024",
+     79.4,
+     null,
+     78.9
+    ],
+    "EL": [
+     "2024",
+     81.9,
+     null,
+     81.7
+    ],
+    "ES": [
+     "2024",
+     84.0,
+     null,
+     83.8
+    ],
+    "EU27_2020": [
+     "2024",
+     81.5,
+     "ep",
+     81.2
+    ],
+    "FI": [
+     "2024",
+     82.2,
+     null,
+     81.6
+    ],
+    "FR": [
+     "2024",
+     83.0,
+     "p",
+     82.9
+    ],
+    "HR": [
+     "2024",
+     78.9,
+     null,
+     78.5
+    ],
+    "HU": [
+     "2024",
+     76.8,
+     null,
+     76.7
+    ],
+    "IE": [
+     "2024",
+     83.1,
+     null,
+     82.7
+    ],
+    "IT": [
+     "2024",
+     83.7,
+     null,
+     83.3
+    ],
+    "LT": [
+     "2024",
+     77.5,
+     null,
+     77.4
+    ],
+    "LU": [
+     "2024",
+     83.2,
+     null,
+     83.1
+    ],
+    "LV": [
+     "2024",
+     76.4,
+     null,
+     75.6
+    ],
+    "MT": [
+     "2024",
+     83.0,
+     null,
+     83.1
+    ],
+    "NL": [
+     "2024",
+     81.9,
+     null,
+     81.8
+    ],
+    "PL": [
+     "2024",
+     78.5,
+     "ep",
+     78.2
+    ],
+    "PT": [
+     "2024",
+     82.8,
+     null,
+     82.4
+    ],
+    "RO": [
+     "2024",
+     76.5,
+     "e",
+     76.3
+    ],
+    "SE": [
+     "2024",
+     83.8,
+     null,
+     83.2
+    ],
+    "SI": [
+     "2024",
+     82.1,
+     null,
+     81.8
+    ],
+    "SK": [
+     "2024",
+     78.4,
+     null,
+     78.1
+    ]
+   },
+   "mancanti": [],
+   "dataset": "demo_mlexpec",
+   "filtri": {
+    "age": "Y_LT1",
+    "sex": "T",
+    "unit": "YR"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
+  },
+  "poverta": {
+   "titolo": "Rischio di povertà o esclusione sociale",
+   "sezione": "Società",
+   "unita": "% della popolazione",
+   "decimali": 1,
+   "frase": "persone a rischio di povertà o in grave deprivazione o in famiglie con bassissima intensità di lavoro",
+   "come_leggerlo": "È un indicatore «largo»: somma tre condizioni diverse. Non coincide con la povertà assoluta misurata dall'Istat, che conta chi non può permettersi un paniere minimo di beni.",
+   "valori": {
+    "AT": [
+     "2025",
+     18.6,
+     null,
+     16.9
+    ],
+    "BE": [
+     "2025",
+     16.5,
+     null,
+     18.3
+    ],
+    "BG": [
+     "2025",
+     29.0,
+     null,
+     30.3
+    ],
+    "CY": [
+     "2025",
+     17.1,
+     null,
+     17.1
+    ],
+    "CZ": [
+     "2025",
+     11.5,
+     null,
+     11.3
+    ],
+    "DE": [
+     "2025",
+     21.2,
+     null,
+     21.1
+    ],
+    "DK": [
+     "2025",
+     17.9,
+     null,
+     18.0
+    ],
+    "EE": [
+     "2025",
+     21.8,
+     null,
+     22.2
+    ],
+    "EL": [
+     "2025",
+     27.5,
+     null,
+     26.9
+    ],
+    "ES": [
+     "2025",
+     25.7,
+     null,
+     25.8
+    ],
+    "EU27_2020": [
+     "2025",
+     20.9,
+     null,
+     21.0
+    ],
+    "FI": [
+     "2025",
+     17.2,
+     null,
+     16.8
+    ],
+    "FR": [
+     "2025",
+     20.8,
+     null,
+     20.5
+    ],
+    "HR": [
+     "2025",
+     20.7,
+     null,
+     21.7
+    ],
+    "HU": [
+     "2025",
+     19.5,
+     null,
+     19.3
+    ],
+    "IE": [
+     "2025",
+     18.8,
+     null,
+     17.1
+    ],
+    "IT": [
+     "2025",
+     22.6,
+     null,
+     23.1
+    ],
+    "LT": [
+     "2025",
+     26.3,
+     "p",
+     25.8
+    ],
+    "LU": [
+     "2025",
+     18.2,
+     "b",
+     20.0
+    ],
+    "LV": [
+     "2025",
+     24.7,
+     null,
+     24.3
+    ],
+    "MT": [
+     "2025",
+     19.4,
+     null,
+     19.6
+    ],
+    "NL": [
+     "2025",
+     15.8,
+     null,
+     15.4
+    ],
+    "PL": [
+     "2025",
+     15.0,
+     null,
+     16.0
+    ],
+    "PT": [
+     "2025",
+     18.6,
+     null,
+     19.7
+    ],
+    "RO": [
+     "2025",
+     27.4,
+     null,
+     27.9
+    ],
+    "SE": [
+     "2025",
+     18.6,
+     null,
+     17.5
+    ],
+    "SI": [
+     "2025",
+     15.5,
+     null,
+     14.4
+    ],
+    "SK": [
+     "2025",
+     16.7,
+     "b",
+     18.3
+    ]
+   },
+   "mancanti": [],
+   "dataset": "ilc_peps01n",
+   "filtri": {
+    "age": "TOTAL",
+    "sex": "T",
+    "unit": "PC"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
+  },
+  "omicidi": {
+   "titolo": "Omicidi volontari",
+   "sezione": "Sicurezza",
+   "unita": "ogni 100.000 abitanti",
+   "decimali": 2,
+   "frase": "omicidi volontari registrati dalla polizia ogni 100.000 abitanti",
+   "come_leggerlo": "È il dato sul crimine più affidabile per i confronti, perché quasi tutti gli omicidi vengono scoperti e registrati. Per gli altri reati conta molto quanto la gente denuncia.",
+   "valori": {
+    "AT": [
+     "2024",
+     0.85,
+     null,
+     0.82
+    ],
+    "BE": [
+     "2024",
+     1.4,
+     null,
+     1.41
+    ],
+    "BG": [
+     "2024",
+     1.23,
+     null,
+     1.15
+    ],
+    "CY": [
+     "2024",
+     0.93,
+     null,
+     1.05
+    ],
+    "CZ": [
+     "2024",
+     0.63,
+     null,
+     0.63
+    ],
+    "DE": [
+     "2024",
+     0.83,
+     null,
+     0.8
+    ],
+    "DK": [
+     "2024",
+     0.87,
+     null,
+     0.89
+    ],
+    "EE": [
+     "2024",
+     1.82,
+     null,
+     1.32
+    ],
+    "EL": [
+     "2024",
+     0.78,
+     null,
+     0.73
+    ],
+    "ES": [
+     "2024",
+     0.72,
+     null,
+     0.69
+    ],
+    "FI": [
+     "2024",
+     1.78,
+     null,
+     1.15
+    ],
+    "FR": [
+     "2024",
+     1.28,
+     null,
+     1.3
+    ],
+    "HR": [
+     "2024",
+     1.01,
+     null,
+     0.68
+    ],
+    "HU": [
+     "2024",
+     0.69,
+     null,
+     0.72
+    ],
+    "IE": [
+     "2024",
+     0.69,
+     null,
+     0.63
+    ],
+    "IT": [
+     "2024",
+     0.57,
+     null,
+     0.57
+    ],
+    "LT": [
+     "2024",
+     2.63,
+     null,
+     2.41
+    ],
+    "LU": [
+     "2024",
+     0.3,
+     null,
+     0.61
+    ],
+    "LV": [
+     "2024",
+     2.4,
+     null,
+     2.32
+    ],
+    "MT": [
+     "2024",
+     0.89,
+     null,
+     0.37
+    ],
+    "NL": [
+     "2024",
+     0.67,
+     null,
+     0.7
+    ],
+    "PL": [
+     "2024",
+     0.69,
+     null,
+     0.8
+    ],
+    "PT": [
+     "2024",
+     0.68,
+     null,
+     0.7
+    ],
+    "RO": [
+     "2024",
+     0.79,
+     null,
+     0.73
+    ],
+    "SE": [
+     "2024",
+     0.87,
+     null,
+     1.15
+    ],
+    "SI": [
+     "2024",
+     0.71,
+     null,
+     0.61
+    ],
+    "SK": [
+     "2024",
+     1.09,
+     null,
+     1.14
+    ]
+   },
+   "mancanti": [],
+   "dataset": "crim_off_cat",
+   "filtri": {
+    "iccs": "ICCS0101",
+    "unit": "P_HTHAB"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
+  },
+  "prezzi_case": {
+   "titolo": "Prezzi delle case",
+   "sezione": "Casa",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "variazione dei prezzi delle abitazioni rispetto allo stesso trimestre dell'anno prima",
+   "come_leggerlo": "Se i prezzi delle case crescono più dei redditi, comprare casa diventa più difficile, soprattutto per i giovani. È un dato nazionale: nelle città grandi l'andamento può essere molto diverso.",
+   "valori": {
+    "AT": [
+     "2026-Q2",
+     5.1,
+     "p",
+     1.6
+    ],
+    "BE": [
+     "2026-Q2",
+     2.1,
+     "p",
+     2.9
+    ],
+    "BG": [
+     "2026-Q2",
+     15.5,
+     "p",
+     15.5
+    ],
+    "CY": [
+     "2026-Q2",
+     7.9,
+     null,
+     2.9
+    ],
+    "CZ": [
+     "2026-Q2",
+     8.6,
+     null,
+     10.5
+    ],
+    "DE": [
+     "2026-Q2",
+     0.6,
+     "p",
+     3.3
+    ],
+    "DK": [
+     "2026-Q2",
+     9.4,
+     null,
+     7.3
+    ],
+    "EE": [
+     "2026-Q2",
+     5.8,
+     null,
+     5.5
+    ],
+    "ES": [
+     "2026-Q2",
+     12.1,
+     null,
+     12.8
+    ],
+    "EU27_2020": [
+     "2026-Q2",
+     4.7,
+     null,
+     5.4
+    ],
+    "FI": [
+     "2026-Q2",
+     -2.7,
+     "p",
+     -1.6
+    ],
+    "FR": [
+     "2026-Q2",
+     -0.8,
+     "p",
+     0.7
+    ],
+    "HR": [
+     "2026-Q2",
+     12.7,
+     "p",
+     12.8
+    ],
+    "HU": [
+     "2026-Q2",
+     10.2,
+     "p",
+     15.4
+    ],
+    "IE": [
+     "2026-Q2",
+     6.0,
+     "p",
+     7.8
+    ],
+    "IT": [
+     "2026-Q2",
+     4.0,
+     "p",
+     3.9
+    ],
+    "LT": [
+     "2026-Q2",
+     14.3,
+     null,
+     8.8
+    ],
+    "LU": [
+     "2026-Q2",
+     -2.2,
+     "p",
+     4.6
+    ],
+    "LV": [
+     "2026-Q2",
+     11.4,
+     "p",
+     6.5
+    ],
+    "MT": [
+     "2026-Q2",
+     6.9,
+     "p",
+     5.6
+    ],
+    "NL": [
+     "2026-Q2",
+     4.3,
+     "p",
+     9.5
+    ],
+    "PL": [
+     "2026-Q2",
+     6.3,
+     null,
+     4.7
+    ],
+    "PT": [
+     "2026-Q2",
+     16.5,
+     null,
+     17.2
+    ],
+    "RO": [
+     "2026-Q2",
+     12.1,
+     null,
+     4.7
+    ],
+    "SE": [
+     "2026-Q2",
+     4.8,
+     null,
+     0.6
+    ],
+    "SI": [
+     "2026-Q2",
+     9.1,
+     "p",
+     8.2
+    ],
+    "SK": [
+     "2026-Q2",
+     13.6,
+     null,
+     11.3
+    ]
+   },
+   "mancanti": [
+    "EL"
+   ],
+   "dataset": "prc_hpi_q",
+   "filtri": {
+    "purchase": "TOTAL",
+    "unit": "RCH_A"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
+  },
+  "affitti": {
+   "titolo": "Affitti",
+   "sezione": "Casa",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "variazione annua degli affitti pagati dalle famiglie",
+   "come_leggerlo": "Misura quanto cambiano in media gli affitti di tutti i contratti in corso, non solo dei nuovi: per questo si muove lentamente anche quando i nuovi affitti salgono molto.",
+   "valori": {
+    "AT": [
+     "2026-10",
+     3.6,
+     null,
+     5.1
+    ],
+    "BE": [
+     "2026-10",
+     3.1,
+     null,
+     4.0
+    ],
+    "BG": [
+     "2026-10",
+     6.7,
+     null,
+     11.8
+    ],
+    "CY": [
+     "2026-10",
+     4.7,
+     null,
+     2.6
+    ],
+    "CZ": [
+     "2026-10",
+     6.4,
+     null,
+     5.9
+    ],
+    "DE": [
+     "2026-10",
+     2.2,
+     null,
+     2.1
+    ],
+    "DK": [
+     "2026-10",
+     2.5,
+     null,
+     2.2
+    ],
+    "EE": [
+     "2026-10",
+     4.2,
+     null,
+     1.8
+    ],
+    "EL": [
+     "2026-10",
+     6.8,
+     null,
+     8.9
+    ],
+    "ES": [
+     "2026-10",
+     2.6,
+     null,
+     2.4
+    ],
+    "EU27_2020": [
+     "2026-10",
+     2.9,
+     null,
+     3.1
+    ],
+    "FI": [
+     "2026-10",
+     0.2,
+     null,
+     0.5
+    ],
+    "FR": [
+     "2026-10",
+     1.6,
+     null,
+     2.1
+    ],
+    "HR": [
+     "2026-10",
+     3.7,
+     null,
+     37.7
+    ],
+    "HU": [
+     "2026-10",
+     3.1,
+     null,
+     8.9
+    ],
+    "IE": [
+     "2026-10",
+     7.0,
+     null,
+     3.7
+    ],
+    "IT": [
+     "2026-10",
+     3.4,
+     null,
+     4.0
+    ],
+    "LT": [
+     "2026-10",
+     8.8,
+     null,
+     6.8
+    ],
+    "LU": [
+     "2026-10",
+     1.3,
+     null,
+     1.5
+    ],
+    "LV": [
+     "2026-10",
+     0.7,
+     null,
+     6.7
+    ],
+    "MT": [
+     "2026-10",
+     3.8,
+     null,
+     1.6
+    ],
+    "NL": [
+     "2026-10",
+     4.4,
+     null,
+     4.9
+    ],
+    "PL": [
+     "2026-10",
+     3.6,
+     null,
+     4.3
+    ],
+    "PT": [
+     "2026-10",
+     5.1,
+     null,
+     5.0
+    ],
+    "RO": [
+     "2026-10",
+     38.5,
+     null,
+     8.9
+    ],
+    "SE": [
+     "2026-10",
+     3.3,
+     null,
+     4.7
+    ],
+    "SI": [
+     "2026-10",
+     11.7,
+     null,
+     0.1
+    ],
+    "SK": [
+     "2026-10",
+     4.7,
+     null,
+     3.4
+    ]
+   },
+   "mancanti": [],
+   "dataset": "prc_hicp_minr",
+   "filtri": {
+    "coicop18": "CP041",
+    "unit": "RCH_A"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+  }
+ },
+ "europa_confini": {
+  "stato": "ok",
+  "fonte": "https://gisco-services.ec.europa.eu/distribution/v2/countries/geojson/CNTR_RG_20M_2024_4326.geojson",
+  "note": []
+ },
  "indicatori": [
   {
    "id": "inflazione",
@@ -973,6 +4492,7 @@
     "coicop18": "TOTAL",
     "unit": "RCH_A"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "prc_hicp_minr",
@@ -982,7 +4502,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -1957,6 +5477,7 @@
     "coicop18": "TOT_X_NRG_FOOD",
     "unit": "RCH_A"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "prc_hicp_minr",
@@ -1966,7 +5487,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -2941,6 +6462,7 @@
     "coicop18": "NRG",
     "unit": "RCH_A"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "prc_hicp_minr",
@@ -2950,7 +6472,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -3291,6 +6813,7 @@
     "unit": "CLV_PCH_PRE",
     "s_adj": "SCA"
    },
+   "da_usato": "2019-Q1",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "namq_10_gdp",
@@ -3301,7 +6824,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -3642,6 +7165,7 @@
     "unit": "CLV_PCH_SM",
     "s_adj": "SCA"
    },
+   "da_usato": "2019-Q1",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "namq_10_gdp",
@@ -3652,7 +7176,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -3799,13 +7323,14 @@
    "aggiornato_fonte": "2026-07-09T23:00:00+0200",
    "dataset_usato": "tec00114",
    "filtri_usati": {},
+   "da_usato": "2010",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "tec00114",
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -4777,6 +8302,7 @@
     "unit": "PC_ACT",
     "s_adj": "SA"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "une_rt_m",
@@ -4788,7 +8314,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -5760,6 +9286,7 @@
     "unit": "PC_ACT",
     "s_adj": "SA"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "une_rt_m",
@@ -5771,7 +9298,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -6104,6 +9631,7 @@
     "unit": "PC_POP",
     "s_adj": "SA"
    },
+   "da_usato": "2019-Q1",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "lfsi_emp_q",
@@ -6116,7 +9644,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -6307,6 +9835,7 @@
     "sector": "S13",
     "unit": "PC_GDP"
    },
+   "da_usato": "2010",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "gov_10dd_edpt1",
@@ -6317,7 +9846,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -6508,6 +10037,7 @@
     "sector": "S13",
     "unit": "PC_GDP"
    },
+   "da_usato": "2010",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "gov_10dd_edpt1",
@@ -6518,7 +10048,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -7869,6 +11399,7 @@
    "filtri_usati": {
     "int_rt": "MCBY"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "irt_lt_mcby_m",
@@ -7877,7 +11408,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -8116,6 +11647,7 @@
    "filtri_usati": {
     "indic_de": "GBIRTHRT"
    },
+   "da_usato": "2005",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "demo_gind",
@@ -8124,7 +11656,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -8363,6 +11895,7 @@
    "filtri_usati": {
     "indic_de": "GDEATHRT"
    },
+   "da_usato": "2005",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "demo_gind",
@@ -8371,7 +11904,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -8602,6 +12135,7 @@
     "sex": "T",
     "unit": "YR"
    },
+   "da_usato": "2005",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "demo_mlexpec",
@@ -8612,7 +12146,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -8753,6 +12287,7 @@
     "sex": "T",
     "unit": "PC"
    },
+   "da_usato": "2015",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "ilc_peps01n",
@@ -8763,7 +12298,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -8866,6 +12401,7 @@
     "iccs": "ICCS0101",
     "unit": "P_HTHAB"
    },
+   "da_usato": "2010",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "crim_off_cat",
@@ -8875,7 +12411,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -9365,6 +12901,7 @@
     "purchase": "TOTAL",
     "unit": "RCH_A"
    },
+   "da_usato": "2015-Q1",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "prc_hpi_q",
@@ -9374,7 +12911,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -10344,6 +13881,7 @@
     "coicop18": "CP041",
     "unit": "RCH_A"
    },
+   "da_usato": "2019-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "prc_hicp_minr",
@@ -10353,7 +13891,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   },
   {
@@ -12236,6 +15774,7 @@
     "coicop18": "TOTAL",
     "unit": "I25"
    },
+   "da_usato": "1996-01",
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "prc_hicp_minr",
@@ -12245,49 +15784,26 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:18:33Z",
+   "scaricato": "2026-12-04T15:41:31Z",
    "stato": "ok"
   }
  ],
  "bologna": {
   "popolazione": {
-   "stato": "non_aggiornato",
-   "anno": "2019",
-   "serie_totale": [
-    [
-     "2019",
-     391984
-    ]
-   ],
-   "per_quartiere": {
-    "Borgo Panigale - Reno": 61359,
-    "Navile": 69525,
-    "Porto - Saragozza": 69595,
-    "San Donato - San Vitale": 66320,
-    "Santo Stefano": 64510,
-    "Savena": 60142,
-    "Senza fissa dimora": 533
-   },
-   "dataset": "quartieri-statistiche-socio-demografiche",
-   "url": "https://opendata.comune.bologna.it/explore/dataset/quartieri-statistiche-socio-demografiche/",
-   "campi_usati": {
-    "anno": "anno",
-    "quartiere": "quartiere",
-    "valore": "popolazione_residente"
-   },
+   "stato": "non_disponibile",
    "note": [
     "annuale_popolazione_residente_eta_quart_zonadal1986: HTTPError: HTTP Error 404: Not Found",
     "popolazione-residente-per-stato-civile-eta-sessocittadinanza-quartiere-e-zona-se: HTTPError: HTTP Error 404: Not Found",
-    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'patrimonio-abitativo', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'sportelli-sociali', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
+    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'patrimonio-abitativo', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'case-di-quartiere-di-bologna', 'sportelli-sociali', 'servizi-per-giovani', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
     "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: somma dei quartieri (0) diversa dal totale (395446) o numero di quartieri strano (0: [])",
     "quartieri-statistiche-socio-demografiche: HTTPError: HTTP Error 400: Bad Request",
     "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
     "sportelli-sociali-utenti-annuali: totali non plausibili per Bologna (es. [['None', 16368], ['None', 28327], ['None', 17274]])",
     "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
-    "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
     "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
     "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
+    "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
     "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']"
    ]
   },
@@ -12308,8 +15824,52 @@
    ],
    "note": [
     "candidati: []",
-    "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone_urbanistiche', 25), ('zone-30kmh-bologna', 166), ('scuole-di-quartiere-interventi-puntuali', 36), ('colonnine-elettriche', 129), ('patrimonio-abitativo', 100), ('aree-statistiche', 90), ('elenco-delle-scuole', 359), ('farmacie', 125), ('rastrelliere-per-biciclette', 827), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
+    "tabelle con forme trovate ma con un numero di elementi diverso da 5-9: [('zone-30kmh-bologna', 166), ('colonnine-elettriche', 129), ('aree-statistiche', 90), ('elenco-delle-scuole', 359), ('farmacie', 125), ('zone_urbanistiche', 25), ('rastrelliere-per-biciclette', 827), ('scuole-di-quartiere-interventi-puntuali', 36), ('patrimonio-abitativo', 100), ('proposte-di-quartiere-tipologie-puntuali', 107)]",
     "ripiego sulle aree statistiche, candidati: [('aree-statistiche', 90)]"
+   ]
+  },
+  "patrimonio_abitativo": {
+   "campi": [
+    "geo_point_2d:geo_point_2d",
+    "geo_shape:geo_shape",
+    "zona_fiu:text",
+    "numquart:double",
+    "nomequart:text",
+    "shape_area:double",
+    "uiu_abitaz:int",
+    "data_ril:date"
+   ],
+   "esempi": [
+    {
+     "geo_point_2d": "(forma)",
+     "geo_shape": "(forma)",
+     "zona_fiu": "BORGO PANIGALE",
+     "numquart": 11.0,
+     "nomequart": "Borgo Panigale - Reno",
+     "shape_area": 11006385.6601,
+     "uiu_abitaz": 6458,
+     "data_ril": "2024-12-31"
+    },
+    {
+     "geo_point_2d": "(forma)",
+     "geo_shape": "(forma)",
+     "zona_fiu": "CIRENAICA - MASSARENTI - SCANDELLARA",
+     "numquart": 14.0,
+     "nomequart": "San Donato - San Vitale",
+     "shape_area": 4470740.54241,
+     "uiu_abitaz": 18386,
+     "data_ril": "2024-12-31"
+    },
+    {
+     "geo_point_2d": "(forma)",
+     "geo_shape": "(forma)",
+     "zona_fiu": "IRNERIO",
+     "numquart": 15.0,
+     "nomequart": "Santo Stefano",
+     "shape_area": 1375567.40917,
+     "uiu_abitaz": 12074,
+     "data_ril": "2024-12-31"
+    }
    ]
   }
  },
