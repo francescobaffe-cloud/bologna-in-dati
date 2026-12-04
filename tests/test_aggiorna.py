@@ -136,9 +136,9 @@ def _rete_bologna(totale_ok=True):
             return {"results": [{"dataset_id": "pop-nuova", "metas": {"default": {"title": "Popolazione residente per quartiere"}},
                                  "fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"},
                                             {"name": "eta", "type": "int"}, {"name": "residenti", "type": "int"}]}]}
-        if "/records?" in url and "group_by=anno" in url:
+        if "/records?" in url and "group_by=%60anno%60" in url:
             return {"results": [{"anno": 2023, "totale": 389000 * fattore}, {"anno": 2024, "totale": 390000 * fattore}]}
-        if "/records?" in url and "group_by=quartiere" in url:
+        if "/records?" in url and "group_by=%60quartiere%60" in url:
             return {"results": [{"quartiere": k, "totale": v * fattore} for k, v in quartieri.items()]}
         raise RuntimeError("HTTP Error 404")
     return finta
@@ -161,6 +161,41 @@ def test_confini_trovati_per_contenuto():
         raise RuntimeError("404")
     gj, info = bologna.confini_quartieri(finta)
     assert info["stato"] == "ok" and info["dataset"] == "confini-amministrativi" and len(gj["features"]) == 6, info
+
+
+def test_popolazione_formato_largo_e_piu_recente():
+    quartieri = {"Navile": 70000, "Porto-Saragozza": 70000, "Reno": 60000, "San Donato": 66000, "Santo Stefano": 64000, "Savena": 60000}
+    def finta(url, **kw):
+        if "/catalog/datasets?" in url:
+            return {"results": [
+                {"dataset_id": "vecchia-2019", "metas": {"default": {"title": "Quartieri statistiche"}},
+                 "fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"}, {"name": "residenti", "type": "int"}]},
+                {"dataset_id": "020_pop", "metas": {"default": {"title": "Popolazione per quartiere"}},
+                 "fields": [{"name": "quartiere", "type": "text"}, {"name": "eta", "type": "text"}, {"name": "2025", "type": "int"}]}]}
+        if "vecchia-2019/records" in url and "group_by=%60anno%60" in url:
+            return {"results": [{"anno": 2019, "totale": 390000}]}
+        if "vecchia-2019/records" in url:
+            return {"results": [{"quartiere": k, "totale": v} for k, v in quartieri.items()]}
+        if "020_pop/records" in url and "group_by" not in url:
+            return {"results": [{"y2025": 390000}]}
+        if "020_pop/records" in url:
+            return {"results": [{"quartiere": k, "totale": v} for k, v in quartieri.items()]}
+        raise RuntimeError("HTTP Error 404")
+    r = bologna.popolazione(finta)
+    assert r["stato"] == "ok" and r["dataset"] == "020_pop" and r["anno"] == "2025", (r.get("dataset"), r.get("anno"), r.get("note"))
+
+
+def test_confini_da_aree_statistiche():
+    quadrato = {"type": "Polygon", "coordinates": [[[11.3, 44.5], [11.31, 44.5], [11.31, 44.51], [11.3, 44.5]]]}
+    def finta(url, **kw):
+        if "/catalog/datasets?" in url:
+            return {"results": [{"dataset_id": "aree-statistiche", "metas": {"default": {"title": "Aree statistiche", "records_count": 90}},
+                                 "fields": [{"name": "geo", "type": "geo_shape"}]}]}
+        if "aree-statistiche/exports/geojson" in url:
+            return {"features": [{"geometry": quadrato, "properties": {"area_statistica": "A%d" % i, "quartiere": "Q%d" % (i % 6)}} for i in range(90)]}
+        raise RuntimeError("404")
+    gj, info = bologna.confini_quartieri(finta)
+    assert info["stato"] == "ok" and info["tipo"] == "aree" and len(gj["features"]) == 90 and len(info["quartieri"]) == 6, info
 
 
 def test_popolazione_non_plausibile_scartata():

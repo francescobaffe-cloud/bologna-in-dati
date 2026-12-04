@@ -70,28 +70,47 @@ def cerca(scarica_json, frasi, limite=50):
     return out
 
 
+def _q(nome):
+    """Nome di campo protetto per le interrogazioni (serve se inizia con una cifra)."""
+    return "`" + nome + "`"
+
+
 def _prova_popolazione(scarica_json, ds, fields, note):
     anno, quart, valore = scegli_campi(fields)
-    if not (anno and quart and valore):
+    colonne_anno = sorted(f["name"] for f in fields if re.fullmatch(r"(19|20)\d\d", f["name"]) and f.get("type") in NUMERICI)
+    rec = f"{BASE}/catalog/datasets/{ds}/records"
+    if quart and not anno and colonne_anno:
+        # formato «largo»: una colonna per ogni anno (es. campo "2025")
+        sel = ", ".join(f"sum({_q(c)}) as y{c}" for c in colonne_anno)
+        tot = scarica_json(rec + "?" + urllib.parse.urlencode({"select": sel, "limit": 1}), tentativi=2, attesa=5).get("results", [{}])[0]
+        serie = [[c, tot.get("y" + c)] for c in colonne_anno if tot.get("y" + c)]
+        ultimo = colonne_anno[-1]
+        q = urllib.parse.urlencode({"select": f"{_q(quart)} as quartiere, sum({_q(ultimo)}) as totale", "group_by": _q(quart), "limit": 50})
+        campi_usati = {"anno": "colonne " + ", ".join(colonne_anno), "quartiere": quart, "valore": ultimo}
+    elif anno and quart and valore:
+        q0 = urllib.parse.urlencode({"select": f"{_q(anno)} as anno, sum({_q(valore)}) as totale",
+                                     "group_by": _q(anno), "order_by": _q(anno), "limit": 100})
+        righe = scarica_json(rec + "?" + q0, tentativi=2, attesa=5).get("results", [])
+        serie = [[str(r["anno"])[:4], r["totale"]] for r in righe if r.get("totale")]
+        if not serie:
+            note.append(f"{ds}: nessun totale per anno")
+            return None
+        va = righe[-1]["anno"]
+        filtro = f"{_q(anno)}={json.dumps(va)}" if isinstance(va, str) else f"{_q(anno)}={va}"
+        q = urllib.parse.urlencode({"select": f"{_q(quart)} as quartiere, sum({_q(valore)}) as totale",
+                                    "where": filtro, "group_by": _q(quart), "limit": 50})
+        campi_usati = {"anno": anno, "quartiere": quart, "valore": valore}
+    else:
         note.append(f"{ds}: campi non riconosciuti (anno={anno}, quartiere={quart}, valore={valore}); "
                     f"campi: {[f['name'] + ':' + f.get('type', '') for f in fields][:20]}")
         return None
-    rec = f"{BASE}/catalog/datasets/{ds}/records"
-    q = urllib.parse.urlencode({"select": f"{anno} as anno, sum({valore}) as totale",
-                                "group_by": anno, "order_by": anno, "limit": 100})
-    righe = scarica_json(rec + "?" + q, tentativi=2, attesa=5).get("results", [])
-    serie = [[str(r["anno"])[:4], r["totale"]] for r in righe if r.get("totale")]
     if not serie:
-        note.append(f"{ds}: nessun totale per anno")
+        note.append(f"{ds}: nessun totale")
         return None
     fuori = [x for x in serie if not (POP_MIN <= x[1] <= POP_MAX)]
     if fuori:
-        note.append(f"{ds}: totali non plausibili per Bologna (es. {fuori[:3]}), campo {valore}")
+        note.append(f"{ds}: totali non plausibili per Bologna (es. {fuori[:3]})")
         return None
-    valore_anno = righe[-1]["anno"]
-    filtro = f"{anno}={json.dumps(valore_anno)}" if isinstance(valore_anno, str) else f"{anno}={valore_anno}"
-    q = urllib.parse.urlencode({"select": f"{quart} as quartiere, sum({valore}) as totale",
-                                "where": filtro, "group_by": quart, "limit": 50})
     per_q = scarica_json(rec + "?" + q, tentativi=2, attesa=5).get("results", [])
     per_q = {str(r["quartiere"]): r["totale"] for r in per_q if r.get("quartiere") not in (None, "")}
     somma = sum(per_q.values())
@@ -100,8 +119,7 @@ def _prova_popolazione(scarica_json, ds, fields, note):
                     f"o numero di quartieri strano ({len(per_q)}: {list(per_q)[:10]})")
         return None
     return {"stato": "ok", "anno": serie[-1][0], "serie_totale": serie, "per_quartiere": per_q,
-            "dataset": ds, "url": PORTALE.format(ds),
-            "campi_usati": {"anno": anno, "quartiere": quart, "valore": valore}}
+            "dataset": ds, "url": PORTALE.format(ds), "campi_usati": campi_usati}
 
 
 def popolazione(scarica_json):
@@ -117,18 +135,21 @@ def popolazione(scarica_json):
     trovati.sort(key=lambda d: (0 if "popolazione" in norm(d["titolo"]) else 1, 0 if "eta" in norm(d["titolo"]) else 1))
     note.append(f"candidati dal catalogo: {[d['id'] for d in trovati][:12]}")
     candidati += trovati
-    provati = 0
-    for d in candidati:
-        if provati >= 8:
-            break
-        provati += 1
+    validi = []
+    for d in candidati[:10]:
         try:
             r = _prova_popolazione(scarica_json, d["id"], d["fields"], note)
             if r:
-                r["note"] = note
-                return r
+                validi.append(r)
+                note.append(f"{d['id']}: valido, ultimo anno {r['anno']}")
         except Exception as e:
             note.append(f"{d['id']}: {e}")
+    if validi:
+        # vince la tabella con il dato più recente (a parità, quella con la serie più lunga)
+        validi.sort(key=lambda r: (r["anno"], len(r["serie_totale"])), reverse=True)
+        r = validi[0]
+        r["note"] = note
+        return r
     return {"stato": "non_disponibile", "note": note}
 
 
@@ -146,6 +167,8 @@ def confini_quartieri(scarica_json):
     if not candidati:
         forme = [(d["id"], d["righe"]) for d in trovati if any(f.get("type") == "geo_shape" for f in d["fields"])]
         note.append(f"tabelle con forme trovate ma con un numero di elementi diverso da 5-9: {forme[:15]}")
+    if not candidati:
+        return aree_per_quartiere(scarica_json, trovati, note)
     for d in candidati[:6]:
         ds = d["id"]
         try:
@@ -168,6 +191,46 @@ def confini_quartieri(scarica_json):
                 f["properties"] = {"nome": str(f["properties"].get(nome, ""))}
             return ({"type": "FeatureCollection", "features": feats},
                     {"stato": "ok", "dataset": ds, "url": PORTALE.format(ds), "campo_nome": nome, "note": note})
+        except Exception as e:
+            note.append(f"{ds}: {e}")
+    return None, {"stato": "non_disponibile", "note": note}
+
+
+def aree_per_quartiere(scarica_json, trovati, note):
+    """Ripiego: il Comune divide la città in aree statistiche, ognuna dentro un quartiere.
+    Si scaricano le aree e si etichetta ciascuna con il suo quartiere: sulla mappa
+    vengono colorate come il quartiere, così i 6 quartieri si vedono comunque."""
+    extra = cerca(scarica_json, ["aree statistiche", "zone statistiche"])
+    tutti = {d["id"]: d for d in trovati + extra}
+    candidati = [d for d in tutti.values()
+                 if any(f.get("type") == "geo_shape" for f in d["fields"])
+                 and re.search(r"aree statistiche|zone statistiche", norm(d["titolo"] + " " + d["id"]))]
+    note.append(f"ripiego sulle aree statistiche, candidati: {[(d['id'], d['righe']) for d in candidati]}")
+    for d in candidati[:3]:
+        ds = d["id"]
+        try:
+            gj = scarica_json(f"{BASE}/catalog/datasets/{ds}/exports/geojson", tentativi=2, attesa=5)
+            feats = [f for f in gj.get("features", []) if (f.get("geometry") or {}).get("type") in ("Polygon", "MultiPolygon")]
+            if not feats:
+                note.append(f"{ds}: nessun poligono")
+                continue
+            props = feats[0].get("properties", {})
+            kq = next((k for k in props if "quartiere" in norm(k)), None)
+            ka = next((k for k in props if re.search(r"area|nome|denominaz", norm(k)) and k != kq), None)
+            if not kq:
+                note.append(f"{ds}: le aree non indicano il quartiere ({list(props)})")
+                continue
+            quartieri = {str(f["properties"].get(kq, "")) for f in feats}
+            quartieri.discard("")
+            if not (5 <= len(quartieri) <= 9):
+                note.append(f"{ds}: {len(quartieri)} quartieri diversi nelle aree, non plausibile")
+                continue
+            for f in feats:
+                p = f["properties"]
+                f["properties"] = {"nome": str(p.get(kq, "")), "area": str(p.get(ka, "")) if ka else ""}
+            return ({"type": "FeatureCollection", "features": feats},
+                    {"stato": "ok", "tipo": "aree", "dataset": ds, "url": PORTALE.format(ds),
+                     "campo_nome": kq, "aree": len(feats), "quartieri": sorted(quartieri), "note": note})
         except Exception as e:
             note.append(f"{ds}: {e}")
     return None, {"stato": "non_disponibile", "note": note}

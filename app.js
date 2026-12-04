@@ -452,18 +452,24 @@
       var scala = ["#D4EEF0", "#9FD6DC", "#5FB6C0", "#2A8F9B", "#0F6E78"];
       function colore(v) { if (v == null || !vals.length) return "#C9D2DC"; var i = max === min ? 2 : Math.min(4, Math.floor(5 * (v - min) / (max - min + 1))); return scala[i]; }
       var livello = L.geoJSON(gj, {
-        style: function (f) { return { color: "#15191E", weight: 1.5, fillOpacity: 0.65, fillColor: colore(valore(f.properties.nome)) }; },
+        style: function (f) {
+          var c = colore(valore(f.properties.nome));
+          var aree = (b.quartieri || {}).tipo === "aree";
+          var esperto = document.body.classList.contains("esperto");
+          return aree ? { color: esperto ? "#15191E" : c, weight: esperto ? 0.6 : 0.8, fillOpacity: 0.7, fillColor: c } : { color: "#15191E", weight: 1.5, fillOpacity: 0.65, fillColor: c };
+        },
         onEachFeature: function (f, layer) {
           var v = valore(f.properties.nome);
-          var testo = "<b>" + esc(f.properties.nome) + "</b><br>" + (v != null ? numero(v, 0) + " residenti (" + esc(b.popolazione.anno) + ")" : "dato non disponibile");
+          var testo = "<b>" + esc(f.properties.nome) + "</b>" + (f.properties.area ? '<br><span class="periodo">area statistica: ' + esc(f.properties.area) + "</span>" : "") + "<br>" + (v != null ? numero(v, 0) + " residenti nel quartiere (" + esc(b.popolazione.anno) + ")" : "dato non disponibile");
           layer.bindPopup(testo);
           layer.on("click", function () { pannello.innerHTML = '<h2>' + esc(f.properties.nome) + "</h2>" + (v != null ? '<div class="valore">' + numero(v, 0) + '</div><div class="periodo">residenti, ' + esc(b.popolazione.anno) + "</div>" : "<p>Dato sui residenti non disponibile.</p>"); });
         }
       }).addTo(mappa);
       mappa.fitBounds(livello.getBounds());
+      ["btn-base", "btn-esperto"].forEach(function (id) { document.getElementById(id).addEventListener("click", function () { livello.setStyle(livello.options.style); }); });
       pannello.innerHTML = "<h2>Residenti</h2>" + (vals.length ? '<div class="legenda-mappa">' + scala.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + '</div><p class="periodo">da ' + numero(min, 0) + " a " + numero(max, 0) + " residenti</p><p>Clicca un quartiere.</p>" : "<p>Confini disponibili, dati sui residenti in arrivo.</p>");
       var q = b.quartieri || {};
-      document.getElementById("mappa-fonte").innerHTML = "Confini: " + (q.url ? '<a href="' + esc(q.url) + '">Comune di Bologna, open data</a>' : "Comune di Bologna") +
+      document.getElementById("mappa-fonte").innerHTML = ((b.quartieri || {}).tipo === "aree" ? "I quartieri sono disegnati unendo le " + esc(b.quartieri.aree) + " aree statistiche del Comune, ciascuna colorata come il suo quartiere (in modalità Esperto si vedono i bordi delle aree). " : "") + "Confini: " + (q.url ? '<a href="' + esc(q.url) + '">Comune di Bologna, open data</a>' : "Comune di Bologna") +
         (b.popolazione && b.popolazione.url ? ' · Residenti: <a href="' + esc(b.popolazione.url) + '">Comune di Bologna, open data</a>' : "") + " · Sfondo: © contributori OpenStreetMap.";
     }).catch(function () {
       pannello.innerHTML = "<h2>Confini non ancora disponibili</h2><p>Il programma sta verificando la tabella dei confini dei quartieri sul portale del Comune. La mappa si completerà da sola quando il dato sarà verificato.</p>";
