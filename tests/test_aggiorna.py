@@ -44,8 +44,81 @@ def test_ordine_tempo():
 
 def test_url():
     ind = aggiorna.INDICATORI[0]
-    u = aggiorna.url_eurostat(ind, ["IT", "EU27_2020"])
-    assert "prc_hicp_manr" in u and "geo=IT" in u and "geo=EU27_2020" in u and "coicop=CP00" in u
+    u = aggiorna.url_eurostat(ind["dataset"], ind["filtri"], ["IT", "EU27_2020"], da="2019-01")
+    assert "prc_hicp_minr" in u and "geo=IT" in u and "geo=EU27_2020" in u and "sinceTimePeriod=2019-01" in u
+
+
+def test_serie_ferma():
+    from datetime import datetime, timezone
+    oggi = datetime(2026, 12, 4, tzinfo=timezone.utc)
+    assert aggiorna.serie_ferma("2025-12", oggi)          # mensile ferma da 12 mesi
+    assert not aggiorna.serie_ferma("2026-10", oggi)
+    assert not aggiorna.serie_ferma("2026-Q2", oggi)
+    assert aggiorna.serie_ferma("2025-Q1", oggi)
+    assert not aggiorna.serie_ferma("2024", oggi)          # annuale con 2 anni di ritardo: normale
+    assert aggiorna.serie_ferma("2022", oggi)
+
+
+def _finta_rete(risposte):
+    """Sostituisce lo scarico con risposte finte, scelte in base al dataset nell'URL."""
+    def finta(url, **kw):
+        for chiave, js in risposte.items():
+            if "/data/" + chiave + "?" in url:
+                if isinstance(js, Exception):
+                    raise js
+                return js
+        raise RuntimeError("HTTP Error 400")
+    return finta
+
+
+def _jsonstat(tempi_valori):
+    tempi = [t for t, _ in tempi_valori]
+    return {
+        "id": ["geo", "time"], "size": [1, len(tempi)],
+        "dimension": {"geo": {"category": {"index": {"IT": 0}}},
+                      "time": {"category": {"index": {t: i for i, t in enumerate(tempi)}}}},
+        "value": {str(i): v for i, (_, v) in enumerate(tempi_valori)},
+    }
+
+
+def test_alternativa_se_principale_ferma():
+    originale = aggiorna.scarica_json
+    try:
+        aggiorna.scarica_json = _finta_rete({
+            "vecchia": _jsonstat([("2025-11", 1.1), ("2025-12", 1.2)]),
+            "nuova": _jsonstat([("2026-09", 4.0), ("2026-10", 5.0)]),
+        })
+        ind = {"id": "x", "dataset": "vecchia", "filtri": {}, "paesi": ["IT"],
+               "alternative": [{"dataset": "nuova", "filtri": {}}]}
+        r = aggiorna.scarica_indicatore(ind)
+        assert r["dataset_usato"] == "nuova" and r["serie"]["IT"][-1][1] == 5.0, r
+        assert not r.get("ferma")
+        # se esiste solo la tabella ferma, il dato resta ma è segnato come fermo
+        ind2 = {"id": "y", "dataset": "vecchia", "filtri": {}, "paesi": ["IT"]}
+        r2 = aggiorna.scarica_indicatore(ind2)
+        assert r2["ferma"] is True
+    finally:
+        aggiorna.scarica_json = originale
+
+
+def test_risposta_ambigua_rifiutata():
+    js = {
+        "id": ["unit", "geo", "time"], "size": [2, 1, 1],
+        "dimension": {"unit": {"category": {"index": {"A": 0, "B": 1}}},
+                      "geo": {"category": {"index": {"IT": 0}}},
+                      "time": {"category": {"index": {"2026": 0}}}},
+        "value": {"0": 1.0, "1": 99.0},
+    }
+    originale = aggiorna.scarica_json
+    try:
+        aggiorna.scarica_json = _finta_rete({"amb": js})
+        try:
+            aggiorna.scarica_indicatore({"id": "z", "dataset": "amb", "filtri": {}, "paesi": ["IT"]})
+            assert False, "doveva rifiutare"
+        except RuntimeError as e:
+            assert "ambigua" in str(e)
+    finally:
+        aggiorna.scarica_json = originale
 
 
 if __name__ == "__main__":

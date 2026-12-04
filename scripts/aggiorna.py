@@ -104,20 +104,46 @@ def chiave_tempo(t):
     return (anno, 12)
 
 
-def url_eurostat(ind, paesi):
+def url_eurostat(dataset, filtri, paesi, da=None, ultimi=None):
     parametri = [("lang", "en")]
-    for k, v in ind["filtri"].items():
+    for k, v in filtri.items():
         parametri.append((k, v))
     for p in paesi:
         parametri.append(("geo", p))
-    if ind.get("da"):
-        parametri.append(("sinceTimePeriod", ind["da"]))
-    return EUROSTAT_API + ind["dataset"] + "?" + urllib.parse.urlencode(parametri)
+    if da:
+        parametri.append(("sinceTimePeriod", da))
+    if ultimi:
+        parametri.append(("lastTimePeriod", ultimi))
+    return EUROSTAT_API + dataset + "?" + urllib.parse.urlencode(parametri)
 
 
-def scarica_indicatore(ind):
-    paesi = ind.get("paesi", PAESI)
-    url = url_eurostat(ind, paesi)
+def serie_ferma(ultimo_periodo, oggi=None):
+    """True se l'ultimo dato è troppo vecchio per la sua frequenza:
+    mensile > 5 mesi, trimestrale > 9 mesi, annuale > 3 anni.
+    Serve a scoprire tabelle dismesse che restano online ma non si aggiornano."""
+    oggi = oggi or datetime.now(timezone.utc)
+    anno, mese = chiave_tempo(ultimo_periodo)
+    mesi_fa = (oggi.year - anno) * 12 + (oggi.month - mese)
+    if re.search(r"Q\d$", ultimo_periodo):
+        return mesi_fa > 9
+    if re.match(r"^\d{4}$", ultimo_periodo):
+        return oggi.year - anno > 3
+    return mesi_fa > 5
+
+
+def diagnostica(dataset, paesi):
+    """Se nessuna variante funziona, scarica l'ultimo periodo senza filtri e
+    annota quali dimensioni e codici offre la tabella: serve per correggere i filtri."""
+    try:
+        js = scarica_json(url_eurostat(dataset, {}, paesi[:1], ultimi=1), tentativi=1)
+        return {d: list(js["dimension"][d]["category"]["index"])[:60]
+                for d in js["id"] if d not in ("geo", "time")}
+    except Exception as e:
+        return {"errore": str(e)[:200]}
+
+
+def prova_variante(dataset, filtri, paesi, da):
+    url = url_eurostat(dataset, filtri, paesi, da=da)
     js = scarica_json(url)
     record = leggi_jsonstat(js)
 
@@ -130,16 +156,52 @@ def scarica_indicatore(ind):
         serie.setdefault(geo, []).append([tempo, rec["value"], rec["status"]])
     for geo in serie:
         serie[geo].sort(key=lambda x: chiave_tempo(x[0]))
+        tempi = [r[0] for r in serie[geo]]
+        if len(tempi) != len(set(tempi)):
+            # più valori per lo stesso periodo: i filtri non bastano a
+            # individuare una sola serie. Meglio nessun dato che uno sbagliato.
+            raise RuntimeError("risposta ambigua: più serie per " + geo +
+                               " (servono filtri più precisi)")
 
     if not serie.get(paesi[0]):
         raise RuntimeError("la risposta non contiene dati per " + paesi[0] +
                            " (filtri o codici forse cambiati)")
+    return {"serie": serie, "api_url": url, "aggiornato_fonte": js.get("updated"),
+            "dataset_usato": dataset, "filtri_usati": filtri}
 
-    risultato = {
-        "serie": serie,
-        "api_url": url,
-        "aggiornato_fonte": js.get("updated"),
-    }
+
+def scarica_indicatore(ind):
+    """Prova la fonte principale e poi le alternative, in ordine.
+    Vince la prima che risponde con una serie non ferma."""
+    paesi = ind.get("paesi", PAESI)
+    varianti = [{"dataset": ind["dataset"], "filtri": ind["filtri"], "da": ind.get("da")}]
+    varianti += ind.get("alternative", [])
+    errori, ripiego = [], None
+    for v in varianti:
+        try:
+            r = prova_variante(v["dataset"], v["filtri"], paesi, v.get("da", ind.get("da")))
+        except Exception as e:
+            errori.append(f"{v['dataset']} {v['filtri']}: {e}")
+            continue
+        ultimo = r["serie"][paesi[0]][-1][0]
+        if serie_ferma(ultimo):
+            errori.append(f"{v['dataset']}: serie ferma a {ultimo}")
+            ripiego = ripiego or r
+            continue
+        risultato = r
+        break
+    else:
+        if ripiego:
+            ripiego["ferma"] = True
+            ripiego["avvisi"] = errori
+            risultato = ripiego
+        else:
+            err = RuntimeError(" | ".join(errori))
+            err.diagnostica = diagnostica(ind["dataset"], paesi)
+            raise err
+    if errori and "avvisi" not in risultato:
+        risultato["avvisi"] = errori
+    serie = risultato["serie"]
 
     if ind.get("spread"):
         s = ind["spread"]
@@ -190,30 +252,45 @@ def main():
     usciti = []
     ok = 0
     for ind in INDICATORI:
-        voce = {k: v for k, v in ind.items() if k not in ("filtri", "da")}
-        voce["fonte"] = {
-            "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-            "dataset": ind["dataset"],
-            "filtri": ind["filtri"],
-            "url": EUROSTAT_BROWSER.format(ind["dataset"]),
-        }
+        voce = {k: v for k, v in ind.items() if k not in ("filtri", "da", "alternative")}
         try:
-            voce.update(scarica_indicatore(ind))
-            voce["stato"] = "ok"
+            r = scarica_indicatore(ind)
+            voce.update(r)
+            voce["fonte"] = {
+                "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+                "dataset": r["dataset_usato"],
+                "filtri": r["filtri_usati"],
+                "url": EUROSTAT_BROWSER.format(r["dataset_usato"]),
+            }
             voce["scaricato"] = adesso
-            ok += 1
-            print(f"OK      {ind['id']}")
+            if r.get("ferma"):
+                voce["stato"] = "ferma"
+                print(f"FERMA   {ind['id']}: ultimo dato {r['serie'][ind.get('paesi', PAESI)[0]][-1][0]}")
+            else:
+                voce["stato"] = "ok"
+                ok += 1
+                print(f"OK      {ind['id']}  ({r['dataset_usato']})")
         except Exception as e:
+            voce["fonte"] = {
+                "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+                "dataset": ind["dataset"],
+                "filtri": ind["filtri"],
+                "url": EUROSTAT_BROWSER.format(ind["dataset"]),
+            }
             vecchio = vecchi.get(ind["id"])
-            if vecchio and vecchio.get("serie"):
+            if vecchio and vecchio.get("serie") and vecchio.get("stato") == "ok":
                 voce.update({k: vecchio[k] for k in
                              ("serie", "spread", "api_url", "aggiornato_fonte", "scaricato")
                              if k in vecchio})
                 voce["stato"] = "non_aggiornato"
             else:
                 voce["stato"] = "non_disponibile"
-            voce["errore"] = str(e)[:300]
+            voce["errore"] = str(e)[:600]
+            if getattr(e, "diagnostica", None):
+                voce["diagnostica"] = e.diagnostica
             print(f"ERRORE  {ind['id']}: {e}")
+            if getattr(e, "diagnostica", None):
+                print(f"        codici disponibili nella tabella: {json.dumps(e.diagnostica)[:1500]}")
         usciti.append(voce)
 
     dati = {

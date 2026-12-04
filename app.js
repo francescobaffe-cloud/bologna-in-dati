@@ -9,6 +9,7 @@
   var STATI = { p: "provvisorio", e: "stimato", b: "discontinuità nella serie", d: "definizione diversa", u: "bassa affidabilità", c: "riservato" };
   var ORDINE_SEZIONI = ["Prezzi", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
 
+  function statoTesto(f) { return String(f).split("").map(function (c) { return STATI[c] || c; }).join(", "); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -119,18 +120,21 @@
     }
 
     var avviso = "";
+    if (ind.stato === "ferma") {
+      avviso = '<div><span class="etichetta">Serie ferma</span> <span class="periodo">la fonte non aggiorna più questa tabella: il dato qui sotto è vecchio, non usarlo come dato attuale</span></div>';
+    }
     if (ind.stato === "non_aggiornato") {
       avviso = '<div><span class="etichetta">Non aggiornato</span> <span class="periodo">ultimo scarico riuscito: ' + esc((ind.scaricato || "").slice(0, 10)) + "</span></div>";
     }
 
     var righe = it.slice(-6).reverse().map(function (r) {
-      return "<tr><td>" + esc(periodo(r[0])) + (r[2] ? ' <span class="etichetta">' + esc(STATI[r[2]] || r[2]) + "</span>" : "") + "</td><td>" + numero(r[1], ind.decimali) + unitaBreve + "</td></tr>";
+      return "<tr><td>" + esc(periodo(r[0])) + (r[2] ? ' <span class="etichetta">' + esc(statoTesto(r[2])) + "</span>" : "") + "</td><td>" + numero(r[1], ind.decimali) + unitaBreve + "</td></tr>";
     }).join("");
 
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
       '<div class="valore">' + numero(v, ind.decimali) + unitaBreve + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
-      '<div class="periodo">' + esc(periodo(t)) + (flag ? " · dato " + esc(STATI[flag] || flag) : "") + "</div>" +
+      '<div class="periodo">' + esc(periodo(t)) + (flag ? " · dato " + esc(statoTesto(flag)) : "") + "</div>" +
       '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
       (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
       grafico(ind) +
@@ -139,7 +143,8 @@
       "<p>" + esc(ind.nota_esperto) + "</p>" +
       "<p>Tabella Eurostat <code>" + esc(ind.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(ind.fonte.filtri)) + ". " +
       (ind.aggiornato_fonte ? "Tabella aggiornata dalla fonte il " + esc(String(ind.aggiornato_fonte).slice(0, 10)) + ". " : "") +
-      (ind.api_url ? '<a href="' + esc(ind.api_url) + '">Interrogazione esatta (JSON)</a>' : "") + "</p></div>" +
+      (ind.api_url ? '<a href="' + esc(ind.api_url) + '">Interrogazione esatta (JSON)</a>' : "") + "</p>" +
+      (ind.avvisi && ind.avvisi.length ? "<p>Note tecniche: " + esc(ind.avvisi.join(" · ")) + "</p>" : "") + "</div>" +
       fonte + "</article>";
   }
 
