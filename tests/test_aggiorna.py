@@ -132,9 +132,10 @@ def _rete_bologna(totale_ok=True):
                  "Santo Stefano": 64000, "Savena": 60000}
     fattore = 1 if totale_ok else 10  # con 10 il totale diventa non plausibile
     def finta(url, **kw):
-        if url.endswith("/catalog/datasets/" + bologna.DATASET_POPOLAZIONE[0]):
-            return {"fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"},
-                               {"name": "eta", "type": "int"}, {"name": "residenti", "type": "int"}]}
+        if "/catalog/datasets?" in url:
+            return {"results": [{"dataset_id": "pop-nuova", "metas": {"default": {"title": "Popolazione residente per quartiere"}},
+                                 "fields": [{"name": "anno", "type": "int"}, {"name": "quartiere", "type": "text"},
+                                            {"name": "eta", "type": "int"}, {"name": "residenti", "type": "int"}]}]}
         if "/records?" in url and "group_by=anno" in url:
             return {"results": [{"anno": 2023, "totale": 389000 * fattore}, {"anno": 2024, "totale": 390000 * fattore}]}
         if "/records?" in url and "group_by=quartiere" in url:
@@ -145,7 +146,21 @@ def _rete_bologna(totale_ok=True):
 
 def test_popolazione_plausibile():
     r = bologna.popolazione(_rete_bologna(True))
-    assert r["stato"] == "ok" and r["anno"] == "2024" and len(r["per_quartiere"]) == 6, r
+    assert r["stato"] == "ok" and r["anno"] == "2024" and len(r["per_quartiere"]) == 6 and r["dataset"] == "pop-nuova", r
+
+
+def test_confini_trovati_per_contenuto():
+    quadrato = {"type": "Polygon", "coordinates": [[[11.3, 44.5], [11.31, 44.5], [11.31, 44.51], [11.3, 44.5]]]}
+    def finta(url, **kw):
+        if "/catalog/datasets?" in url:
+            return {"results": [
+                {"dataset_id": "scuole-di-quartiere", "metas": {"default": {"title": "Scuole", "records_count": 36}}, "fields": [{"name": "geo", "type": "geo_shape"}]},
+                {"dataset_id": "confini-amministrativi", "metas": {"default": {"title": "Quartieri", "records_count": 6}}, "fields": [{"name": "geo", "type": "geo_shape"}]}]}
+        if "confini-amministrativi/exports/geojson" in url:
+            return {"features": [{"geometry": quadrato, "properties": {"nomequart": "Q%d" % i}} for i in range(6)]}
+        raise RuntimeError("404")
+    gj, info = bologna.confini_quartieri(finta)
+    assert info["stato"] == "ok" and info["dataset"] == "confini-amministrativi" and len(gj["features"]) == 6, info
 
 
 def test_popolazione_non_plausibile_scartata():
