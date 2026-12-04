@@ -97,6 +97,9 @@ def leggi_jsonstat(js):
 
 def chiave_tempo(t):
     """Ordina periodi come '2026-10', '2026M10', '2026-Q3', '2026Q3', '2025'."""
+    sem = re.match(r"^(\d{4})-?S(\d)$", t)
+    if sem:
+        return (int(sem.group(1)), int(sem.group(2)) * 6)
     m = re.match(r"^(\d{4})(?:[-M]?(\d{1,2})|-?Q(\d))?$", t)
     if not m:
         return (0, 0)
@@ -130,6 +133,8 @@ def serie_ferma(ultimo_periodo, oggi=None):
     mesi_fa = (oggi.year - anno) * 12 + (oggi.month - mese)
     if re.search(r"Q\d$", ultimo_periodo):
         return mesi_fa > 9
+    if re.search(r"S\d$", ultimo_periodo):
+        return mesi_fa > 15
     if re.match(r"^\d{4}$", ultimo_periodo):
         return oggi.year - anno > 3
     return mesi_fa > 5
@@ -309,6 +314,13 @@ def main():
     for n in info_q.get("note", []):
         print("        " + n[:800])
     if gj:
+        rapporto = bologna.collega_zone(gj, pop)
+        info_q["collegamento"] = rapporto
+        print(f"        zone nella tabella dei residenti: {rapporto['zone_tabella']}")
+        print(f"        zone nella mappa: {rapporto['zone_mappa']}")
+        print(f"        zone della mappa senza dati: {rapporto['zone_mappa_senza_dati']}")
+        print(f"        zone della tabella senza forma: {rapporto['zone_tabella_senza_forma']}")
+        print(f"        quartieri della mappa senza dati: {rapporto['quartieri_mappa_senza_dati']}")
         with open(FILE_QUARTIERI, "w", encoding="utf-8") as f:
             json.dump(gj, f, ensure_ascii=False)
     elif os.path.exists(FILE_QUARTIERI):

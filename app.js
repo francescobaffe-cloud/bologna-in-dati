@@ -8,7 +8,7 @@
   var NOMI_PAESI = { IT: "Italia", EU27_2020: "Media UE", DE: "Germania", BO: "Bologna" };
   var COLORI = { IT: "var(--verde)", EU27_2020: "var(--ue-blu)", DE: "var(--grigio)", BO: "var(--rosso)" };
   var STATI = { p: "provvisorio", e: "stimato", b: "discontinuità nella serie", d: "definizione diversa", u: "bassa affidabilità", c: "riservato" };
-  var ORDINE_SEZIONI = ["Prezzi", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
+  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
 
   function statoTesto(f) { return String(f).split("").map(function (c) { return STATI[c] || c; }).join(", "); }
   function esc(s) {
@@ -40,13 +40,23 @@
 
   // "2026-10" | "2026M10" | "2026-Q3" | "2026Q3" | "2025"
   function scomponi(t) {
+    var sm = /^(\d{4})-?S(\d)$/.exec(t);
+    if (sm) return { anno: +sm[1], mese: null, trim: null, sem: +sm[2] };
     var m = /^(\d{4})(?:[-M]?(\d{1,2})|-?Q(\d))?$/.exec(t);
     if (!m) return null;
     return { anno: +m[1], mese: m[2] ? +m[2] : null, trim: m[3] ? +m[3] : null };
   }
+  function suffisso(unita) {
+    if (unita === "%") return "%";
+    if (/€ per kWh/.test(unita || "")) return " €/kWh";
+    if (/^euro/.test(unita || "")) return " €";
+    return "";
+  }
+  function euro(v) { return v.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: v >= 1000 ? 0 : 2 }); }
   function periodo(t) {
     var p = scomponi(t);
     if (!p) return t;
+    if (p.sem) return p.sem + "° semestre " + p.anno;
     if (p.mese) return MESI[p.mese - 1] + " " + p.anno;
     if (p.trim) return TRIM[p.trim - 1] + " trimestre " + p.anno;
     return String(p.anno);
@@ -161,6 +171,8 @@
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
       (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
+      (ind.esempio_euro && v != null && ind.unita === "%" ? '<p class="in-numeri"><b>In euro</b> Con una variazione del ' + numero(v, ind.decimali) + "% in un anno, " + esc(ind.esempio_euro.testo) + " oggi " + (v >= 0 ? "costerebbe" : "costerebbe invece") + " in media <strong>" + esc(euro(ind.esempio_euro.base * (1 + v / 100))) + "</strong>" + ' <span class="periodo">(' + (v >= 0 ? "+" : "−") + esc(euro(Math.abs(ind.esempio_euro.base * v / 100))) + "). Esempio di calcolo: non è un prezzo medio rilevato.</span></p>" : "") +
+      (ind.esempio_consumo && v != null ? '<p class="in-numeri"><b>In euro</b> Per ' + esc(ind.esempio_consumo.testo) + ": circa <strong>" + esc(euro(v * ind.esempio_consumo.quantita)) + "</strong> l'anno di elettricità, tasse incluse " + '<span class="periodo">(prezzo medio × consumo: esempio di calcolo)</span></p>' : "") +
       (ind.assoluto && ind.assoluto.valore != null ? '<p class="in-numeri"><b>In numeri</b> ' + esc(numeroGrande(ind.assoluto.valore)) + " " + esc(ind.assoluto.etichetta) + " (" + esc(periodo(ind.assoluto.periodo)) + ")" +
         (ind.assoluto.anno_prima != null ? '<span class="periodo"> · un anno prima ' + esc(numeroGrande(ind.assoluto.anno_prima)) + "</span>" : "") + "</p>" : "") +
       '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>" +
@@ -221,10 +233,11 @@
     lente: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     citta: '<path d="M3 21V10l5-3v14M8 21V5l7-2v18M15 21V9l6 3v9M3 21h18"/>'
   };
-  var ICONE_SEZIONI = { "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza" };
+  var ICONE_SEZIONI = { "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza" };
   var DESCRIZIONI = {
     "Prezzi": "Quanto aumenta il costo della vita, e da dove viene l'aumento. Italia e media UE.",
     "Crescita": "Quanto produce l'economia e come si confronta con il resto d'Europa.",
+    "Redditi e bollette": "Quanto si guadagna e quanto costa l'energia, in euro.",
     "Lavoro": "Chi lavora, chi cerca lavoro e chi è fuori dal mercato. Italia e media UE.",
     "Conti pubblici e finanza": "Debito, deficit e quanto costa allo Stato indebitarsi.",
     "Società": "Nascite, morti, salute e povertà: i cambiamenti lenti che contano di più.",
@@ -347,6 +360,7 @@
   var COLLEGAMENTI = {
     "Prezzi": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "quanto pesa l'inflazione sui tuoi soldi"], ["casa.html", "Casa", "casa", "affitti e prezzi delle case"], ["chi-decide.html", "Chi decide cosa", "bilancia", "perché il Comune non può fermare l'inflazione"]],
     "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Verifica il dato", "lente", ""]],
+    "Redditi e bollette": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "il tuo stipendio contro l'inflazione"], ["europa.html", "Europa", "europa", "redditi e bollette negli altri paesi"]],
     "Lavoro": [["verifica.html#verifica-occupati", "«Mai così tanti occupati»", "lente", "come leggere i record"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
     "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Elezioni 2027", "voto", "le promesse hanno un costo"]],
     "Società": [["bologna.html", "Bologna", "citta", "residenti e quartieri"], ["chi-decide.html", "Chi decide cosa", "bilancia", "sanità e servizi sociali"]],
@@ -422,6 +436,17 @@
     abitazioni: ["Abitazioni", "", 0],
     res_abit: ["Residenti per abitazione", "", 2]
   };
+  function rigaBologna(righe, col) {
+    var t = { quartiere: "Bologna (totale e media)", totale: true, residenti: 0 };
+    righe.forEach(function (r) { t.residenti += r.residenti || 0; });
+    col.forEach(function (m) {
+      if (m === "abitazioni") { t.abitazioni = righe.reduce(function (a, r) { return a + (r.abitazioni || 0); }, 0); return; }
+      if (m === "res_abit") { if (t.abitazioni) t.res_abit = t.residenti / t.abitazioni; return; }
+      var n = righe.reduce(function (a, r) { return a + (r[m + "_n"] || 0); }, 0);
+      if (n && t.residenti) { t[m + "_n"] = n; t[m] = 100 * n / t.residenti; }
+    });
+    return t;
+  }
   function righeQuartieri() {
     var b = DATI.bologna || {}, pop = b.popolazione || {}, ab = b.abitazioni || {};
     var righe = (pop.zone && pop.zone.livelli && pop.zone.livelli.quartieri) ? pop.zone.livelli.quartieri.map(function (r) { return Object.assign({}, r); }) :
@@ -457,7 +482,7 @@
         var cz = conZona ? col.filter(function (m) { return m !== "abitazioni" && m !== "res_abit"; }) : col;
         return '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Quartiere</th>' + (conZona ? "<th>Zona</th>" : "") + "<th>Residenti</th>" +
           cz.map(function (m) { return "<th>" + esc(MISURE[m][0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          righe.map(function (r) { return "<tr><td>" + esc(r.quartiere) + "</td>" + (conZona ? "<td>" + esc(r.zona) + "</td>" : "") + "<td>" + (r.residenti != null ? numero(r.residenti, 0) : "–") + "</td>" +
+          righe.concat(conZona ? [] : [rigaBologna(righe, cz)]).map(function (r) { return "<tr" + (r.totale ? ' class="riga-totale"' : "") + "><td>" + esc(r.quartiere) + "</td>" + (conZona ? "<td>" + esc(r.zona) + "</td>" : "") + "<td>" + (r.residenti != null ? numero(r.residenti, 0) : "–") + "</td>" +
             cz.map(function (m) {
               if (r[m] == null) return "<td>–</td>";
               if (MISURE[m][1] !== "%") return "<td>" + numero(r[m], MISURE[m][2]) + "</td>";
@@ -524,7 +549,12 @@
     function trovaRiga(f) {
       var n = slug(f.properties.nome || ""), zn = slug(f.properties.zona || "");
       if (stato.livello === "zone" && zone && zone.livelli.zone) {
+        if ("zona_dati" in f.properties) return f.properties.zona_dati ? zone.livelli.zone.filter(function (r) { return r.zona === f.properties.zona_dati; })[0] || null : null;
         return zone.livelli.zone.filter(function (r) { return zn && simile(slug(r.zona), zn); })[0] || null;
+      }
+      if (f.properties.quartiere_dati) {
+        var esatto = RQ.filter(function (r) { return r.quartiere === f.properties.quartiere_dati; })[0];
+        if (esatto) return esatto;
       }
       return RQ.filter(function (r) { return simile(slug(r.quartiere), n); })[0] || null;
     }
@@ -615,7 +645,7 @@
     function unitaTxt(d) { return d.unita && d.unita !== "%" ? d.unita : ""; }
     function mostraInd(id) {
       var d = ue[id];
-      var u = d.unita === "%" ? "%" : "";
+      var u = suffisso(d.unita);
       var paesi = Object.keys(d.valori).filter(function (p) { return p !== "EU27_2020"; });
       var ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
       var posIt = ord.indexOf("IT") + 1;

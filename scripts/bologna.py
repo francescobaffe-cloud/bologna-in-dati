@@ -399,7 +399,8 @@ def aree_per_quartiere(scarica_json, trovati, note):
                 continue
             props = feats[0].get("properties", {})
             kq = next((k for k in props if "quartiere" in norm(k)), None)
-            kz = next((k for k in props if re.search(r"\bzona\b", norm(k)) and k != kq), None)
+            kz = next((k for k in props if norm(k) == "zona"), None) or \
+                next((k for k in props if re.search(r"\bzona\b", norm(k)) and "fiu" not in norm(k) and k != kq), None)
             ka = next((k for k in props if re.search(r"area|nome|denominaz", norm(k)) and k not in (kq, kz)), None)
             if not kq:
                 note.append(f"{ds}: le aree non indicano il quartiere ({list(props)})")
@@ -419,6 +420,39 @@ def aree_per_quartiere(scarica_json, trovati, note):
         except Exception as e:
             note.append(f"{ds}: {e}")
     return None, {"stato": "non_disponibile", "note": note}
+
+
+def _token(s):
+    return {t for t in norm(s).split() if len(t) > 3 and t not in ("quartiere", "zona", "area")}
+
+
+def _simile(a, b):
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    return na == nb or na.startswith(nb) or nb.startswith(na) or bool(_token(a) & _token(b))
+
+
+def collega_zone(gj, pop):
+    """Collega ogni area della mappa alla zona (e al quartiere) della tabella dei residenti.
+    Scrive nel registro i nomi che non trovano corrispondenza, per poterli correggere."""
+    zone = ((pop or {}).get("zone") or {}).get("livelli", {}).get("zone") or []
+    quartieri = list(((pop or {}).get("per_quartiere") or {}).keys())
+    nomi_zone = sorted({r["zona"] for r in zone if r.get("zona")})
+    geo_zone = sorted({f["properties"].get("zona", "") for f in gj["features"]} - {""})
+    geo_q = sorted({f["properties"].get("nome", "") for f in gj["features"]} - {""})
+    mappa_z = {g: next((z for z in nomi_zone if norm(z) == norm(g)), None) or next((z for z in nomi_zone if _simile(z, g)), None) for g in geo_zone}
+    mappa_q = {g: next((q for q in quartieri if norm(q) == norm(g)), None) or next((q for q in quartieri if _simile(q, g)), None) for g in geo_q}
+    for f in gj["features"]:
+        p = f["properties"]
+        p["zona_dati"] = mappa_z.get(p.get("zona", ""))
+        p["quartiere_dati"] = mappa_q.get(p.get("nome", ""))
+    return {
+        "zone_tabella": nomi_zone, "zone_mappa": geo_zone,
+        "zone_mappa_senza_dati": [g for g, z in mappa_z.items() if not z],
+        "zone_tabella_senza_forma": [z for z in nomi_zone if z not in mappa_z.values()],
+        "quartieri_mappa_senza_dati": [g for g, q in mappa_q.items() if not q],
+    }
 
 
 def catalogo(scarica_json, parole):
