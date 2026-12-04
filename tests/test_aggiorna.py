@@ -228,6 +228,11 @@ def test_statistiche_zone():
     assert abs(r["stranieri"] - 15.0) < 0.2 and abs(r["over65"] - 100 * 9500 / 37500) < 0.2, r
 
 
+def test_classi_eta():
+    assert bologna._classe_eta("00_17") == (0, 17) and bologna._classe_eta("18 e oltre") == (18, 200)
+    assert bologna._classe_eta("45") == (45, 45) and bologna._classe_eta("100+") == (100, 200)
+
+
 def test_abitazioni():
     def finta(url, **kw):
         if url.endswith("/catalog/datasets/patrimonio-abitativo"):

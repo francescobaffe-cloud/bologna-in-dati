@@ -8,7 +8,7 @@
   var NOMI_PAESI = { IT: "Italia", EU27_2020: "Media UE", DE: "Germania", BO: "Bologna" };
   var COLORI = { IT: "var(--verde)", EU27_2020: "var(--ue-blu)", DE: "var(--grigio)", BO: "var(--rosso)" };
   var STATI = { p: "provvisorio", e: "stimato", b: "discontinuità nella serie", d: "definizione diversa", u: "bassa affidabilità", c: "riservato" };
-  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
+  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Casa", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
 
   function statoTesto(f) { return String(f).split("").map(function (c) { return STATI[c] || c; }).join(", "); }
   function esc(s) {
@@ -233,11 +233,12 @@
     lente: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     citta: '<path d="M3 21V10l5-3v14M8 21V5l7-2v18M15 21V9l6 3v9M3 21h18"/>'
   };
-  var ICONE_SEZIONI = { "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza" };
+  var ICONE_SEZIONI = { "Casa": "casa", "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza" };
   var DESCRIZIONI = {
     "Prezzi": "Quanto aumenta il costo della vita, e da dove viene l'aumento. Italia e media UE.",
     "Crescita": "Quanto produce l'economia e come si confronta con il resto d'Europa.",
     "Redditi e bollette": "Quanto si guadagna e quanto costa l'energia, in euro.",
+    "Casa": "Prezzi delle case e affitti: come cambiano e chi può intervenire.",
     "Lavoro": "Chi lavora, chi cerca lavoro e chi è fuori dal mercato. Italia e media UE.",
     "Conti pubblici e finanza": "Debito, deficit e quanto costa allo Stato indebitarsi.",
     "Società": "Nascite, morti, salute e povertà: i cambiamenti lenti che contano di più.",
@@ -291,7 +292,6 @@
     ["italia.html", "Italia in dati", "italia"],
     ["bologna.html", "Bologna", "bologna"],
     ["europa.html", "Europa", "europa"],
-    ["casa.html", "Casa", "casa"],
     ["verifica.html", "Verifica il dato", "verifica"],
     ["chi-decide.html", "Chi decide cosa", "chi-decide"],
     ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
@@ -337,7 +337,7 @@
       ["italia.html", "Italia in dati", "italia", "Prezzi, crescita, lavoro, conti pubblici, società e sicurezza, confrontati con la media UE."],
       ["bologna.html", "Bologna", "citta", "Quartieri e zone su una mappa interattiva, residenti, incidenti."],
       ["europa.html", "Europa", "europa", "L'Italia a confronto con i 27 paesi dell'Unione, su una mappa interattiva."],
-      ["casa.html", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
+      ["italia.html#casa", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
       ["verifica.html", "Verifica il dato", "lente", "Affermazioni e articoli messi a confronto con i dati ufficiali."],
       ["chi-decide.html", "Chi decide cosa", "bilancia", "Comune, Regione, Stato, UE e BCE: chi ha davvero in mano ogni leva."],
       ["calcolatrice.html", "Calcolatrice", "calcolatrice", "Quanto valgono oggi i soldi di ieri? Il tuo stipendio è cresciuto davvero?"],
@@ -358,8 +358,9 @@
 
   // ---------------------------------------------------------- ITALIA (a schede)
   var COLLEGAMENTI = {
-    "Prezzi": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "quanto pesa l'inflazione sui tuoi soldi"], ["casa.html", "Casa", "casa", "affitti e prezzi delle case"], ["chi-decide.html", "Chi decide cosa", "bilancia", "perché il Comune non può fermare l'inflazione"]],
+    "Prezzi": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "quanto pesa l'inflazione sui tuoi soldi"], ["italia.html#casa", "Casa", "casa", "affitti e prezzi delle case"], ["chi-decide.html", "Chi decide cosa", "bilancia", "perché il Comune non può fermare l'inflazione"]],
     "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Verifica il dato", "lente", ""]],
+    "Casa": [["bologna.html#quartieri", "Abitazioni per quartiere a Bologna", "citta", "quante case e quanti residenti per casa"], ["calcolatrice.html", "Calcolatrice", "calcolatrice", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]],
     "Redditi e bollette": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "il tuo stipendio contro l'inflazione"], ["europa.html", "Europa", "europa", "redditi e bollette negli altri paesi"]],
     "Lavoro": [["verifica.html#verifica-occupati", "«Mai così tanti occupati»", "lente", "come leggere i record"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
     "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Elezioni 2027", "voto", "le promesse hanno un costo"]],
@@ -369,7 +370,7 @@
   function paginaItalia() {
     var gruppi = {};
     (DATI.indicatori || []).forEach(function (i) {
-      if (i.nascosto || i.sezione === "Casa") return;
+      if (i.nascosto) return;
       (gruppi[i.sezione] = gruppi[i.sezione] || []).push(i);
     });
     var sezioni = ORDINE_SEZIONI.filter(function (s) { return gruppi[s]; });
@@ -379,7 +380,10 @@
       return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s]) + esc(s) + "</a>";
     }).join("") + "</div>";
     return '<h1 class="titolo-pagina">Italia in dati</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' + schede +
-      '<section class="sezione pannello">' + intestazione(attiva, DESCRIZIONI[attiva] || "", ICONE_SEZIONI[attiva]) + grigliaIndicatori(gruppi[attiva]) + collegati(COLLEGAMENTI[attiva]) + "</section>";
+      '<section class="sezione pannello">' + intestazione(attiva, DESCRIZIONI[attiva] || "", ICONE_SEZIONI[attiva]) + grigliaIndicatori(gruppi[attiva]) +
+      (attiva === "Casa" ? '<div class="sezione"><h3 class="sottotitolo-tabella">Chi decide sulla casa</h3><div class="esempi"><div><b>Comune</b>: urbanistica (dove e quanto costruire), IMU, case popolari con ACER, accordi locali per i canoni concordati.</div><div><b>Regione</b>: programmi e fondi per l\'edilizia sociale e il sostegno all\'affitto.</div><div><b>Stato</b>: fisco sugli immobili e sugli affitti, bonus edilizi, regole sui contratti e, in gran parte, sugli affitti brevi.</div></div>' +
+        '<p class="periodo">Affitti medi e prezzi di compravendita in euro per zona: non sono pubblicati come dati aperti da Istat o Eurostat; i dati di Bologna sulle abitazioni per quartiere sono nella <a href="bologna.html#quartieri">pagina Bologna</a>.</p></div>' : "") +
+      collegati(COLLEGAMENTI[attiva]) + "</section>";
   }
 
   // ---------------------------------------------------------- VERIFICA
@@ -405,7 +409,7 @@
         l.cosa.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul><h3>Tasse</h3><p>" + esc(l.tasse) + '</p><p class="non"><b>Cosa non può fare</b> ' + esc(l.non) + "</p></article>";
     }).join("") + "</div>";
     var righe = (DATI.indicatori || []).filter(function (i) { return i.chi_decide && !i.nascosto; }).map(function (i) {
-      return '<tr><td><a href="' + (i.sezione === "Casa" ? "casa.html#" : "italia.html#" + slug(i.sezione)) + '">' + esc(i.titolo) + "</a></td><td><b>" + esc(i.chi_decide.chi) + "</b></td><td>" + esc(i.chi_decide.testo) + "</td></tr>";
+      return '<tr><td><a href="' + ("italia.html#" + slug(i.sezione)) + '">' + esc(i.titolo) + "</a></td><td><b>" + esc(i.chi_decide.chi) + "</b></td><td>" + esc(i.chi_decide.testo) + "</td></tr>";
     }).join("");
     html += '<section class="sezione">' + intestazione("Gli indicatori del sito: chi ci può fare qualcosa", "La leva principale per ogni dato. Lo trovi anche in fondo a ogni scheda.", "bilancia") +
       '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Dato</th><th>Chi decide</th><th>Perché</th></tr></thead><tbody>' + righe + "</tbody></table></div></section>";
@@ -433,6 +437,7 @@
     stranieri: ["Residenti stranieri", "%", 1],
     over65: ["Over 65", "%", 1],
     under15: ["Under 15", "%", 1],
+    under18: ["Minorenni (under 18)", "%", 1],
     abitazioni: ["Abitazioni", "", 0],
     res_abit: ["Residenti per abitazione", "", 2]
   };
@@ -522,7 +527,7 @@
       html += '<section class="sezione" id="incidenti">' + intestazione("Sicurezza stradale", "Dati inseriti a mano da documenti ufficiali, con data di verifica.", "sicurezza") +
         '<div class="griglia">' + man.map(schedaManuale).join("") + "</div></section>";
     }
-    html += collegati([["casa.html", "Casa", "casa", ""], ["verifica.html#verifica-citta30", "Città 30: chi ha ragione?", "lente", ""], ["elezioni.html", "Elezioni 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
+    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#verifica-citta30", "Città 30: chi ha ragione?", "lente", ""], ["elezioni.html", "Elezioni 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
     return html;
   }
 
@@ -617,20 +622,48 @@
 
   // ---------------------------------------------------------- EUROPA
   var NOMI_UE = { AT: "Austria", BE: "Belgio", BG: "Bulgaria", CY: "Cipro", CZ: "Cechia", DE: "Germania", DK: "Danimarca", EE: "Estonia", EL: "Grecia", ES: "Spagna", FI: "Finlandia", FR: "Francia", HR: "Croazia", HU: "Ungheria", IE: "Irlanda", IT: "Italia", LT: "Lituania", LU: "Lussemburgo", LV: "Lettonia", MT: "Malta", NL: "Paesi Bassi", PL: "Polonia", PT: "Portogallo", RO: "Romania", SE: "Svezia", SI: "Slovenia", SK: "Slovacchia", EU27_2020: "Media UE" };
+  function sezioniUE() {
+    var ue = DATI.europa || {};
+    var gruppi = {};
+    Object.keys(ue).forEach(function (id) { (gruppi[ue[id].sezione] = gruppi[ue[id].sezione] || []).push(id); });
+    var ordine = ORDINE_SEZIONI.filter(function (x) { return gruppi[x]; }).concat(Object.keys(gruppi).filter(function (x) { return ORDINE_SEZIONI.indexOf(x) < 0; }));
+    var scelta = decodeURIComponent((location.hash || "").slice(1));
+    var attiva = ordine.filter(function (x) { return slug(x) === scelta; })[0] || ordine[0];
+    return { gruppi: gruppi, ordine: ordine, attiva: attiva };
+  }
+  function schedaUE(id) {
+    var d = DATI.europa[id], u = suffisso(d.unita);
+    var paesi = Object.keys(d.valori).filter(function (p) { return p !== "EU27_2020"; });
+    var ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
+    var it = d.valori.IT, media = d.valori.EU27_2020, pos = ord.indexOf("IT") + 1;
+    var alto = ord.slice(0, 3), basso = ord.slice(-3).reverse();
+    var ab = d.assoluto && d.assoluto.valori;
+    var nome = function (p) { return esc(NOMI_UE[p] || p) + " " + numero(d.valori[p][1], d.decimali) + u; };
+    return '<article class="scheda scheda-ue"><h3>' + esc(d.titolo) + "</h3>" +
+      '<div class="valore ue-valore">' + (media ? numero(media[1], d.decimali) + '<small>' + esc(u.trim() || d.unita || "") + "</small>" : "n.d.") + '</div><div class="periodo">media UE' + (media ? ", " + esc(periodo(media[0])) : "") + "</div>" +
+      (media && media[3] != null ? '<div class="confronti"><span>Un anno prima: <strong>' + numero(media[3], d.decimali) + u + "</strong></span></div>" : "") +
+      (it ? '<p class="frase">Italia: <b class="it">' + numero(it[1], d.decimali) + u + "</b>, " + pos + "ª su " + paesi.length + " (dal valore più alto)</p>" : "") +
+      (ab && ab.EU27_2020 ? '<p class="in-numeri"><b>In numeri</b> Tutta l\'UE: ' + esc(numeroGrande(ab.EU27_2020[1])) + " " + esc(d.assoluto.etichetta) + (ab.IT ? "; Italia: " + esc(numeroGrande(ab.IT[1])) : "") + "</p>" : "") +
+      '<div class="confronti"><span>Più alti: ' + alto.map(nome).join(" · ") + "</span><span>Più bassi: " + basso.map(nome).join(" · ") + "</span></div>" +
+      (d.come_leggerlo ? '<p class="come"><b>Come leggerlo</b>' + esc(d.come_leggerlo) + "</p>" : "") +
+      '<button type="button" class="bottone-mappa" data-ind="' + esc(id) + '">Mostra sulla mappa e in classifica</button>' +
+      '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a></div></article>";
+  }
   function paginaEuropa() {
     var ue = DATI.europa || {};
-    var ids = Object.keys(ue);
-    if (!ids.length) return '<h1 class="titolo-pagina">Europa</h1><p class="avviso">Il confronto con i paesi UE non è ancora disponibile: si attiverà da solo al prossimo aggiornamento dei dati.</p>';
-    var gruppi = {};
-    ids.forEach(function (id) { (gruppi[ue[id].sezione] = gruppi[ue[id].sezione] || []).push(id); });
-    var opzioni = Object.keys(gruppi).map(function (g) {
-      return '<optgroup label="' + esc(g) + '">' + gruppi[g].map(function (id) { return '<option value="' + esc(id) + '">' + esc(ue[id].titolo) + "</option>"; }).join("") + "</optgroup>";
-    }).join("");
-    return '<h1 class="titolo-pagina">Europa</h1><p class="intro-pagina">L\'Italia a confronto con i 27 paesi dell\'Unione europea, sugli stessi indicatori e con la stessa fonte (Eurostat). Scegli un indicatore: la mappa colora i paesi, la classifica mostra dove si trova l\'Italia.</p>' +
-      '<div class="comandi-mappa"><label>Indicatore<select id="ue-ind">' + opzioni + "</select></label></div>" +
+    if (!Object.keys(ue).length) return '<h1 class="titolo-pagina">Europa</h1><p class="avviso">Il confronto con i paesi UE non è ancora disponibile: si attiverà da solo al prossimo aggiornamento dei dati.</p>';
+    var st = sezioniUE();
+    var linguette = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + st.ordine.map(function (x) {
+      return '<a role="tab" href="#' + slug(x) + '" aria-selected="' + (x === st.attiva) + '">' + icona(ICONE_SEZIONI[x]) + esc(x) + "</a>";
+    }).join("") + "</div>";
+    var opzioni = st.gruppi[st.attiva].map(function (id) { return '<option value="' + esc(id) + '">' + esc(ue[id].titolo) + "</option>"; }).join("");
+    return '<h1 class="titolo-pagina">Europa</h1><p class="intro-pagina">I 27 paesi dell\'Unione europea a confronto, sugli stessi indicatori di «Italia in dati» e con la stessa fonte (Eurostat). Scegli un argomento; la mappa colora i paesi, le schede mostrano media UE, Italia e chi sta in cima e in fondo.</p>' + linguette +
+      '<section class="sezione">' + intestazione(st.attiva, (DESCRIZIONI[st.attiva] || "").replace("Italia e media UE.", "").trim() || "I paesi UE a confronto.", ICONE_SEZIONI[st.attiva]) +
+      '<div class="comandi-mappa"><label>Indicatore sulla mappa<select id="ue-ind">' + opzioni + "</select></label></div>" +
       '<div class="mappa-riquadro ue"><div id="mappa-ue" role="region" aria-label="Mappa interattiva dei paesi UE"></div><aside id="ue-pannello" class="mappa-pannello"></aside></div>' +
-      '<section class="sezione" id="ue-classifica"></section>' +
-      collegati([["italia.html", "Italia in dati", "italia", "la serie storica italiana"], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide l'UE e cosa no"]]);
+      '<div class="griglia" style="margin-top:18px">' + st.gruppi[st.attiva].map(schedaUE).join("") + "</div>" +
+      '<section class="sezione" id="ue-classifica"></section></section>' +
+      collegati([["italia.html#" + slug(st.attiva), "Italia in dati: " + st.attiva, "italia", "la serie storica italiana"], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide l'UE e cosa no"]]);
   }
   function avviaEuropa() {
     var ue = DATI.europa || {};
@@ -695,8 +728,10 @@
       }
     }
     var sel = document.getElementById("ue-ind");
-    sel.value = ue.inflazione ? "inflazione" : ids[0];
     sel.addEventListener("change", function () { mostraInd(sel.value); });
+    Array.prototype.forEach.call(document.querySelectorAll(".bottone-mappa"), function (b) {
+      b.addEventListener("click", function () { sel.value = b.getAttribute("data-ind"); mostraInd(sel.value); document.getElementById("mappa-ue").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    });
     mostraInd(sel.value);
     if (mappa) {
       fetch("data/europa.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (g) {
@@ -758,7 +793,7 @@
       '<div class="risultato" id="c2-out" aria-live="polite"></div></section></div>' +
       '<p class="come"><b>Come leggerlo</b>È una media nazionale: l\'inflazione di ciascuno dipende da cosa compra (chi paga un affitto alto o usa molto l\'auto ha un\'inflazione diversa). Per le rivalutazioni ufficiali (affitti, assegni) per legge si usa un altro indice Istat, il FOI, che dà risultati simili ma non identici.</p>' +
       '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">Eurostat, tabella ' + esc(ind.fonte.dataset) + "</a> (indice armonizzato dei prezzi al consumo, Italia)</div>" +
-      collegati([["italia.html#prezzi", "Prezzi", "prezzi", "l'inflazione mese per mese"], ["casa.html", "Casa", "casa", ""]]);
+      collegati([["italia.html#prezzi", "Prezzi", "prezzi", "l'inflazione mese per mese"], ["italia.html#casa", "Casa", "casa", ""]]);
   }
   function avviaCalcolatrice() {
     var ind = perId().indice_prezzi;
@@ -856,7 +891,7 @@
           dt.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + ".";
       }
       mostra();
-      if (PAGINA === "italia") window.addEventListener("hashchange", mostra);
+      if (PAGINA === "italia" || PAGINA === "europa") window.addEventListener("hashchange", function () { location.reload(); });
     })
     .catch(function (e) {
       console.error(e);

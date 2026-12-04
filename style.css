@@ -224,6 +224,12 @@ body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
 
 .riga-totale td { font-weight: 700; border-top: 2px solid var(--inchiostro); }
 
+.bottone-mappa { align-self: flex-start; border: 1px solid var(--ue-blu); color: var(--ue-blu); background: transparent; border-radius: 999px; padding: 10px 14px; min-height: 44px; font: 600 13px var(--font-testo); cursor: pointer; }
+.bottone-mappa:hover { background: var(--ue-blu); color: #fff; }
+.scheda-ue h3 { color: var(--ue-blu); }
+.scheda-ue .it { color: var(--verde); }
+.valore.ue-valore small { color: var(--ue-blu); }
+
 /* ---------- calcolatrice */
 .calcolatrici { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .calcolo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }

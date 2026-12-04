@@ -169,9 +169,22 @@ def _prova_popolazione(scarica_json, ds, fields, note):
             "dataset": ds, "url": PORTALE.format(ds), "campi_usati": campi_usati, "_fields": fields}
 
 
-def _eta(v):
-    m = re.match(r"\s*(\d+)", str(v))
-    return int(m.group(1)) if m else None
+def _classe_eta(v):
+    """Etichetta di età -> (da, a) inclusi. Gestisce '45', '00_17', '18-24', '18 e oltre', '100+'."""
+    t = str(v).strip().lower()
+    m = re.fullmatch(r"(\d+)\s*(?:[_\-–]|a)\s*(\d+)", t)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    m = re.fullmatch(r"(\d+)\s*(?:\+|e oltre|e più|e piu|anni e oltre)", t)
+    if m:
+        return int(m.group(1)), 200
+    m = re.fullmatch(r"(\d+)", t)
+    if m:
+        return int(m.group(1)), int(m.group(1))
+    return None
+
+
+SPECIALI = re.compile(r"^(none|null|senza fissa dimora|non definit|non attribuit|n\.?d\.?)$", re.I)
 
 
 def statistiche_zone(scarica_json, pop, note):
@@ -218,21 +231,36 @@ def statistiche_zone(scarica_json, pop, note):
     if eta:
         r = aggrega(scarica_json, ds, f"{sel_k}, {_q(eta)} as e, sum({_q(val)}) as n", group_by=", ".join(chiavi + [_q(eta)]), where=dove)
         acc = accumula(r, "e")
-        if all(_eta(e) is not None for k in acc for e in acc[k]):
-            quote["over65"] = {k: sum(n for e, n in acc[k].items() if _eta(e) >= 65) / totali[k] for k in acc if totali.get(k)}
-            quote["under15"] = {k: sum(n for e, n in acc[k].items() if _eta(e) < 15) / totali[k] for k in acc if totali.get(k)}
+        classi = {str(e): _classe_eta(e) for k in acc for e in acc[k] if not SPECIALI.match(str(e))}
+        if classi and all(c is not None for c in classi.values()):
+            for nome, soglia, sopra in (("over65", 65, True), ("under15", 15, False), ("under18", 18, False)):
+                # si può calcolare solo se nessuna classe «scavalca» la soglia
+                if any(c[0] < soglia <= c[1] for c in classi.values()):
+                    continue
+                def dentro(e):
+                    c = classi.get(str(e))
+                    return c is not None and ((c[0] >= soglia) if sopra else (c[1] < soglia))
+                quote[nome] = {k: sum(n for e, n in acc[k].items() if dentro(e)) / totali[k] for k in acc if totali.get(k)}
+            if "under15" in quote and "under18" in quote:
+                quote.pop("under18")
+            note.append(f"età: classi {sorted(classi)[:10]}, quote calcolabili: {[m for m in quote if m != 'stranieri']}")
         else:
-            note.append(f"età: valori non numerici ({sorted({str(e) for k in acc for e in acc[k]})[:8]})")
-    limiti = {"stranieri": (0.02, 0.45), "over65": (0.08, 0.45), "under15": (0.04, 0.25)}
+            note.append(f"età: classi non riconosciute ({sorted({str(e) for k in acc for e in acc[k]})[:8]})")
+    limiti = {"stranieri": (0.02, 0.45), "over65": (0.08, 0.45), "under15": (0.04, 0.25), "under18": (0.06, 0.30)}
+    def speciale(k):
+        return any(SPECIALI.match(str(x)) for x in k if x is not None)
     for nome, (lo, hi) in limiti.items():
-        if nome in quote and not all(lo <= v <= hi for v in quote[nome].values()):
-            note.append(f"{nome}: quote fuori dai limiti plausibili, non pubblicate")
-            quote.pop(nome)
+        if nome in quote:
+            valori = {k: v for k, v in quote[nome].items() if not speciale(k)}
+            fuori = {f"{k[0]}/{k[1]}": round(v, 3) for k, v in valori.items() if not (lo <= v <= hi)}
+            if fuori:
+                note.append(f"{nome}: quote fuori dai limiti plausibili, non pubblicate ({list(fuori.items())[:5]})")
+                quote.pop(nome)
 
     def livello(per_zona):
         righe = []
         for (q, z), n in sorted(totali.items()):
-            if per_zona is False:
+            if per_zona is False or SPECIALI.match(str(q)) or (z is not None and SPECIALI.match(str(z))):
                 continue
             righe.append({"quartiere": q, "zona": z, "residenti": n,
                           **{m: round(100 * quote[m][(q, z)], 1) for m in quote if (q, z) in quote[m]},
@@ -268,12 +296,18 @@ def abitazioni(scarica_json):
         fields = {f["name"] for f in campi(scarica_json, ds)}
         if not {"nomequart", "uiu_abitaz"} <= fields:
             return {"stato": "non_disponibile", "note": [f"campi cambiati: {sorted(fields)}"]}
+        dove = None
+        if "data_ril" in fields:
+            date = aggrega(scarica_json, ds, "data_ril as d, count(*) as n", group_by="data_ril")
+            date = sorted(str(r["d"])[:10] for r in date if r.get("d"))
+            if date:
+                dove = f"data_ril = date'{date[-1]}'"
         sel = "nomequart as nome_q, sum(uiu_abitaz) as n" + (", max(data_ril) as data" if "data_ril" in fields else "")
-        righe = aggrega(scarica_json, ds, sel, group_by="nomequart")
+        righe = aggrega(scarica_json, ds, sel, group_by="nomequart", where=dove)
         per_q = {str(r["nome_q"]): r["n"] for r in righe if r.get("nome_q") and r.get("n")}
         tot = sum(per_q.values())
         if not (150_000 <= tot <= 320_000) or not (5 <= len(per_q) <= 9):
-            return {"stato": "non_disponibile", "note": [f"totale non plausibile ({tot}) o quartieri strani ({list(per_q)})"]}
+            return {"stato": "non_disponibile", "note": [f"totale non plausibile ({tot}) o quartieri strani ({list(per_q)}); filtro data: {dove}"]}
         date = [str(r.get("data"))[:10] for r in righe if r.get("data")]
         return {"stato": "ok", "per_quartiere": per_q, "totale": tot, "data": max(date) if date else None,
                 "dataset": ds, "url": PORTALE.format(ds)}
