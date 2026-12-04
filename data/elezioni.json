@@ -1,0 +1,298 @@
+{
+ "comunali_2021": {
+  "anno": 2021,
+  "data": "3-4 ottobre 2021",
+  "fonti": [
+   "https://opendata.comune.bologna.it/explore/dataset/elezioni-amministrative-2021-risultati-votazioni-candidati-sindaci/",
+   "https://opendata.comune.bologna.it/explore/dataset/elezioni-amministrative-2021-voti-alle-liste-per-il-consiglio-comunale/",
+   "https://opendata.comune.bologna.it/explore/dataset/elezioni-amministrative-2021-affluenza/"
+  ],
+  "sindaci": [
+   {
+    "nome": "MATTEO LEPORE",
+    "voti": 94565,
+    "perc": 59.48
+   },
+   {
+    "nome": "FABIO BATTISTINI",
+    "voti": 45282,
+    "perc": 28.48
+   },
+   {
+    "nome": "SOLO SINDACO",
+    "voti": 6211,
+    "perc": 3.91
+   },
+   {
+    "nome": "MARTA COLLOT",
+    "voti": 3801,
+    "perc": 2.39
+   },
+   {
+    "nome": "STEFANO SERMENGHI",
+    "voti": 3053,
+    "perc": 1.92
+   },
+   {
+    "nome": "ANDREA TOSATTO",
+    "voti": 2497,
+    "perc": 1.57
+   },
+   {
+    "nome": "ADDOLORATA PALUMBO (detta ''DORA'')",
+    "voti": 2433,
+    "perc": 1.53
+   },
+   {
+    "nome": "FEDERICO BACCHIOCCHI",
+    "voti": 625,
+    "perc": 0.39
+   },
+   {
+    "nome": "LUCA LABANTI",
+    "voti": 508,
+    "perc": 0.32
+   }
+  ],
+  "voti_validi_sindaco": 158975,
+  "liste": [
+   {
+    "nome": "PARTITO DEMOCRATICO LEPORE SINDACO",
+    "voti": 53486,
+    "perc": 36.5
+   },
+   {
+    "nome": "FRATELLI D'ITALIA",
+    "voti": 18514,
+    "perc": 12.63
+   },
+   {
+    "nome": "LEGA SALVINI PREMIER",
+    "voti": 11346,
+    "perc": 7.74
+   },
+   {
+    "nome": "COALIZIONE CIVICA PER BOLOGNA CORAGGIOSA ECOLOGISTA SOLIDALE",
+    "voti": 10722,
+    "perc": 7.32
+   },
+   {
+    "nome": "MATTEO LEPORE SINDACO",
+    "voti": 9303,
+    "perc": 6.35
+   },
+   {
+    "nome": "ANCHE TU CONTI",
+    "voti": 8376,
+    "perc": 5.72
+   },
+   {
+    "nome": "BATTISTINI SINDACO BOLOGNA CI PIACE",
+    "voti": 6640,
+    "perc": 4.53
+   },
+   {
+    "nome": "FORZA ITALIA",
+    "voti": 5561,
+    "perc": 3.79
+   },
+   {
+    "nome": "MOVIMENTO 5 STELLE 2050",
+    "voti": 4938,
+    "perc": 3.37
+   },
+   {
+    "nome": "EUROPA VERDE - VERDI",
+    "voti": 4113,
+    "perc": 2.81
+   },
+   {
+    "nome": "POTERE AL POPOLO",
+    "voti": 3355,
+    "perc": 2.29
+   },
+   {
+    "nome": "3V VERITA' LIBERTA'",
+    "voti": 2428,
+    "perc": 1.66
+   },
+   {
+    "nome": "SINISTRA UNITA PER BOLOGNA",
+    "voti": 2144,
+    "perc": 1.46
+   },
+   {
+    "nome": "BFC BOLOGNA FORUM CIVICO INSIEME PER BOLOGNA",
+    "voti": 1599,
+    "perc": 1.09
+   },
+   {
+    "nome": "PSI VOLT",
+    "voti": 1335,
+    "perc": 0.91
+   },
+   {
+    "nome": "LISTA CIVICA PER BOLOGNA-ITALEXIT",
+    "voti": 1075,
+    "perc": 0.73
+   },
+   {
+    "nome": "IL POPOLO DELLA FAMIGLIA",
+    "voti": 598,
+    "perc": 0.41
+   },
+   {
+    "nome": "PARTITO COMUNISTA DEI LAVORATORI",
+    "voti": 597,
+    "perc": 0.41
+   },
+   {
+    "nome": "MOVIMENTO 24 AGOSTO EQUITA’ TERRITORIALE",
+    "voti": 423,
+    "perc": 0.29
+   }
+  ],
+  "voti_validi_liste": 146553,
+  "elettori": 306240,
+  "votanti": 156742,
+  "affluenza": 51.18,
+  "quartieri": [
+   {
+    "quartiere": "Borgo Panigale-Reno",
+    "elettori": 46064,
+    "votanti": 24690,
+    "affluenza": 53.6,
+    "sindaci": {
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.3,
+     "ANDREA TOSATTO": 1.58,
+     "FABIO BATTISTINI": 27.22,
+     "FEDERICO BACCHIOCCHI": 0.39,
+     "LUCA LABANTI": 0.25,
+     "MARTA COLLOT": 1.77,
+     "MATTEO LEPORE": 61.89,
+     "STEFANO SERMENGHI": 2.2,
+     "SOLO SINDACO": 3.39,
+     "Differenza": 0.0
+    }
+   },
+   {
+    "quartiere": "Navile",
+    "elettori": 49768,
+    "votanti": 25611,
+    "affluenza": 51.46,
+    "sindaci": {
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.81,
+     "ANDREA TOSATTO": 1.53,
+     "FABIO BATTISTINI": 25.55,
+     "FEDERICO BACCHIOCCHI": 0.51,
+     "LUCA LABANTI": 0.28,
+     "MARTA COLLOT": 3.02,
+     "MATTEO LEPORE": 61.67,
+     "STEFANO SERMENGHI": 2.07,
+     "SOLO SINDACO": 3.57,
+     "Differenza": 0.0
+    }
+   },
+   {
+    "quartiere": "Porto-Saragozza",
+    "elettori": 59866,
+    "votanti": 29521,
+    "affluenza": 49.31,
+    "sindaci": {
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.61,
+     "ANDREA TOSATTO": 1.61,
+     "FABIO BATTISTINI": 29.36,
+     "FEDERICO BACCHIOCCHI": 0.32,
+     "LUCA LABANTI": 0.42,
+     "MARTA COLLOT": 2.67,
+     "MATTEO LEPORE": 58.03,
+     "STEFANO SERMENGHI": 1.79,
+     "SOLO SINDACO": 4.2,
+     "Differenza": 0.0
+    }
+   },
+   {
+    "quartiere": "San Donato-San Vitale",
+    "elettori": 50265,
+    "votanti": 25318,
+    "affluenza": 50.37,
+    "sindaci": {
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.85,
+     "ANDREA TOSATTO": 1.64,
+     "FABIO BATTISTINI": 26.86,
+     "FEDERICO BACCHIOCCHI": 0.44,
+     "LUCA LABANTI": 0.33,
+     "MARTA COLLOT": 2.6,
+     "MATTEO LEPORE": 60.24,
+     "STEFANO SERMENGHI": 1.9,
+     "SOLO SINDACO": 4.13,
+     "Differenza": 0.0
+    }
+   },
+   {
+    "quartiere": "Santo Stefano",
+    "elettori": 53580,
+    "votanti": 26776,
+    "affluenza": 49.97,
+    "sindaci": {
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.32,
+     "ANDREA TOSATTO": 1.41,
+     "FABIO BATTISTINI": 33.72,
+     "FEDERICO BACCHIOCCHI": 0.33,
+     "LUCA LABANTI": 0.27,
+     "MARTA COLLOT": 2.34,
+     "MATTEO LEPORE": 54.59,
+     "STEFANO SERMENGHI": 1.82,
+     "SOLO SINDACO": 4.19,
+     "Differenza": 0.0
+    }
+   },
+   {
+    "quartiere": "Savena",
+    "elettori": 46697,
+    "votanti": 24826,
+    "affluenza": 53.16,
+    "sindaci": {
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.28,
+     "ANDREA TOSATTO": 1.66,
+     "FABIO BATTISTINI": 27.66,
+     "FEDERICO BACCHIOCCHI": 0.37,
+     "LUCA LABANTI": 0.35,
+     "MARTA COLLOT": 1.87,
+     "MATTEO LEPORE": 61.14,
+     "STEFANO SERMENGHI": 1.78,
+     "SOLO SINDACO": 3.87,
+     "Differenza": 0.0
+    }
+   }
+  ],
+  "stato": "ok"
+ },
+ "affluenza_storica": [
+  {
+   "anno": 2021,
+   "elettori": 306240,
+   "votanti": 156742,
+   "affluenza": 51.18,
+   "fonte": "https://opendata.comune.bologna.it/explore/dataset/elezioni-amministrative-2021-affluenza/",
+   "titolo": "Elezioni amministrative 2021 - Affluenza"
+  }
+ ],
+ "note": [
+  "sindaci: formato largo (10 colonne di voti)",
+  "liste: formato largo (20 colonne di voti)",
+  "affluenza: elettori «elettori», votanti «votanti»",
+  "quartieri: dalla tabella dei risultati",
+  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'nome_quartiere', 'zona', 'nome_zona', 'voti_validi', 'voti_contestati', 'sche)",
+  "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-2004-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-2009-affluenza-consiglio: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-2009-affluenza: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-2011-affluenza: scartato (affluenza: colonna dei votanti non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'elettrici_femmine', 'eletto)",
+  "elezioni-amministrative-1995-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-1999-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "storico affluenza: anni [2021]"
+ ],
+ "generato": "2026-12-04T17:21:08Z"
+}
