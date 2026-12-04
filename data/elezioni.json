@@ -11,50 +11,45 @@
    {
     "nome": "MATTEO LEPORE",
     "voti": 94565,
-    "perc": 59.48
+    "perc": 61.9
    },
    {
     "nome": "FABIO BATTISTINI",
     "voti": 45282,
-    "perc": 28.48
-   },
-   {
-    "nome": "SOLO SINDACO",
-    "voti": 6211,
-    "perc": 3.91
+    "perc": 29.64
    },
    {
     "nome": "MARTA COLLOT",
     "voti": 3801,
-    "perc": 2.39
+    "perc": 2.49
    },
    {
     "nome": "STEFANO SERMENGHI",
     "voti": 3053,
-    "perc": 1.92
+    "perc": 2.0
    },
    {
     "nome": "ANDREA TOSATTO",
     "voti": 2497,
-    "perc": 1.57
+    "perc": 1.63
    },
    {
     "nome": "ADDOLORATA PALUMBO (detta ''DORA'')",
     "voti": 2433,
-    "perc": 1.53
+    "perc": 1.59
    },
    {
     "nome": "FEDERICO BACCHIOCCHI",
     "voti": 625,
-    "perc": 0.39
+    "perc": 0.41
    },
    {
     "nome": "LUCA LABANTI",
     "voti": 508,
-    "perc": 0.32
+    "perc": 0.33
    }
   ],
-  "voti_validi_sindaco": 158975,
+  "voti_validi_sindaco": 152764,
   "liste": [
    {
     "nome": "PARTITO DEMOCRATICO LEPORE SINDACO",
@@ -163,16 +158,14 @@
     "votanti": 24690,
     "affluenza": 53.6,
     "sindaci": {
-     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.3,
-     "ANDREA TOSATTO": 1.58,
-     "FABIO BATTISTINI": 27.22,
-     "FEDERICO BACCHIOCCHI": 0.39,
-     "LUCA LABANTI": 0.25,
-     "MARTA COLLOT": 1.77,
-     "MATTEO LEPORE": 61.89,
-     "STEFANO SERMENGHI": 2.2,
-     "SOLO SINDACO": 3.39,
-     "Differenza": 0.0
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.34,
+     "ANDREA TOSATTO": 1.64,
+     "FABIO BATTISTINI": 28.18,
+     "FEDERICO BACCHIOCCHI": 0.41,
+     "LUCA LABANTI": 0.26,
+     "MARTA COLLOT": 1.83,
+     "MATTEO LEPORE": 64.06,
+     "STEFANO SERMENGHI": 2.27
     }
    },
    {
@@ -181,16 +174,14 @@
     "votanti": 25611,
     "affluenza": 51.46,
     "sindaci": {
-     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.81,
-     "ANDREA TOSATTO": 1.53,
-     "FABIO BATTISTINI": 25.55,
-     "FEDERICO BACCHIOCCHI": 0.51,
-     "LUCA LABANTI": 0.28,
-     "MARTA COLLOT": 3.02,
-     "MATTEO LEPORE": 61.67,
-     "STEFANO SERMENGHI": 2.07,
-     "SOLO SINDACO": 3.57,
-     "Differenza": 0.0
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.87,
+     "ANDREA TOSATTO": 1.59,
+     "FABIO BATTISTINI": 26.5,
+     "FEDERICO BACCHIOCCHI": 0.53,
+     "LUCA LABANTI": 0.29,
+     "MARTA COLLOT": 3.13,
+     "MATTEO LEPORE": 63.95,
+     "STEFANO SERMENGHI": 2.14
     }
    },
    {
@@ -199,16 +190,14 @@
     "votanti": 29521,
     "affluenza": 49.31,
     "sindaci": {
-     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.61,
-     "ANDREA TOSATTO": 1.61,
-     "FABIO BATTISTINI": 29.36,
-     "FEDERICO BACCHIOCCHI": 0.32,
-     "LUCA LABANTI": 0.42,
-     "MARTA COLLOT": 2.67,
-     "MATTEO LEPORE": 58.03,
-     "STEFANO SERMENGHI": 1.79,
-     "SOLO SINDACO": 4.2,
-     "Differenza": 0.0
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.68,
+     "ANDREA TOSATTO": 1.68,
+     "FABIO BATTISTINI": 30.65,
+     "FEDERICO BACCHIOCCHI": 0.33,
+     "LUCA LABANTI": 0.43,
+     "MARTA COLLOT": 2.79,
+     "MATTEO LEPORE": 60.58,
+     "STEFANO SERMENGHI": 1.86
     }
    },
    {
@@ -217,16 +206,14 @@
     "votanti": 25318,
     "affluenza": 50.37,
     "sindaci": {
-     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.85,
-     "ANDREA TOSATTO": 1.64,
-     "FABIO BATTISTINI": 26.86,
-     "FEDERICO BACCHIOCCHI": 0.44,
-     "LUCA LABANTI": 0.33,
-     "MARTA COLLOT": 2.6,
-     "MATTEO LEPORE": 60.24,
-     "STEFANO SERMENGHI": 1.9,
-     "SOLO SINDACO": 4.13,
-     "Differenza": 0.0
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.93,
+     "ANDREA TOSATTO": 1.71,
+     "FABIO BATTISTINI": 28.02,
+     "FEDERICO BACCHIOCCHI": 0.46,
+     "LUCA LABANTI": 0.34,
+     "MARTA COLLOT": 2.72,
+     "MATTEO LEPORE": 62.83,
+     "STEFANO SERMENGHI": 1.99
     }
    },
    {
@@ -235,16 +222,14 @@
     "votanti": 26776,
     "affluenza": 49.97,
     "sindaci": {
-     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.32,
-     "ANDREA TOSATTO": 1.41,
-     "FABIO BATTISTINI": 33.72,
-     "FEDERICO BACCHIOCCHI": 0.33,
-     "LUCA LABANTI": 0.27,
-     "MARTA COLLOT": 2.34,
-     "MATTEO LEPORE": 54.59,
-     "STEFANO SERMENGHI": 1.82,
-     "SOLO SINDACO": 4.19,
-     "Differenza": 0.0
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.38,
+     "ANDREA TOSATTO": 1.48,
+     "FABIO BATTISTINI": 35.19,
+     "FEDERICO BACCHIOCCHI": 0.35,
+     "LUCA LABANTI": 0.29,
+     "MARTA COLLOT": 2.44,
+     "MATTEO LEPORE": 56.98,
+     "STEFANO SERMENGHI": 1.9
     }
    },
    {
@@ -253,16 +238,14 @@
     "votanti": 24826,
     "affluenza": 53.16,
     "sindaci": {
-     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.28,
-     "ANDREA TOSATTO": 1.66,
-     "FABIO BATTISTINI": 27.66,
-     "FEDERICO BACCHIOCCHI": 0.37,
-     "LUCA LABANTI": 0.35,
-     "MARTA COLLOT": 1.87,
-     "MATTEO LEPORE": 61.14,
-     "STEFANO SERMENGHI": 1.78,
-     "SOLO SINDACO": 3.87,
-     "Differenza": 0.0
+     "ADDOLORATA PALUMBO (detta ''DORA'')": 1.34,
+     "ANDREA TOSATTO": 1.73,
+     "FABIO BATTISTINI": 28.78,
+     "FEDERICO BACCHIOCCHI": 0.39,
+     "LUCA LABANTI": 0.37,
+     "MARTA COLLOT": 1.94,
+     "MATTEO LEPORE": 63.6,
+     "STEFANO SERMENGHI": 1.86
     }
    }
   ],
@@ -279,20 +262,20 @@
   }
  ],
  "note": [
-  "sindaci: formato largo (10 colonne di voti)",
-  "liste: formato largo (20 colonne di voti)",
-  "affluenza: elettori «elettori», votanti «votanti»",
+  "sindaci: formato largo (8 colonne di voti)",
+  "liste: formato largo (19 colonne di voti)",
+  "affluenza: elettori ['elettori'], votanti ['votanti']",
   "quartieri: dalla tabella dei risultati",
-  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'nome_quartiere', 'zona', 'nome_zona', 'voti_validi', 'voti_contestati', 'sche)",
-  "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
-  "elezioni-amministrative-2004-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
-  "elezioni-amministrative-2009-affluenza-consiglio: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
-  "elezioni-amministrative-2009-affluenza: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
-  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
-  "elezioni-amministrative-2011-affluenza: scartato (affluenza: colonna dei votanti non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'elettrici_femmine', 'eletto)",
-  "elezioni-amministrative-1995-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
-  "elezioni-amministrative-1999-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata (['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_cont)",
+  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'nome_quartiere', 'zona', 'nome_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
+  "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
+  "elezioni-amministrative-2004-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
+  "elezioni-amministrative-2009-affluenza: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli'])",
+  "elezioni-amministrative-2009-affluenza-consiglio: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli'])",
+  "elezioni-amministrative-2011-affluenza: scartato (affluenza: colonna dei votanti non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'elettrici_femmine', 'elettori_maschi', 'elettori', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle'])",
+  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
+  "elezioni-amministrative-1995-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
+  "elezioni-amministrative-1999-affluenza-sindaco: scartato (affluenza: colonna degli elettori non trovata ['sezione', 'quartiere', 'descrizione_quartiere', 'zona', 'descrizione_zona', 'voti_validi', 'voti_contestati', 'schede_bianche', 'schede_nulle', 'voti_nulli', 'collegio'])",
   "storico affluenza: anni [2021]"
  ],
- "generato": "2026-12-04T17:21:08Z"
+ "generato": "2026-12-04T17:48:26Z"
 }
