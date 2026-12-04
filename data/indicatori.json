@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T15:51:01Z",
+ "generato": "2026-12-04T16:01:47Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -5909,7 +5909,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -6894,7 +6894,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -7879,7 +7879,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -8231,7 +8231,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -8596,7 +8596,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -8763,7 +8763,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -9759,7 +9759,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -10757,7 +10757,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -11117,7 +11117,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2026-Q2",
     "valore": 23337000,
@@ -11334,7 +11334,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -11549,7 +11549,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -12922,7 +12922,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -13170,7 +13170,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -13429,7 +13429,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -13682,7 +13682,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -13834,7 +13834,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -13960,7 +13960,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -14472,7 +14472,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -15452,7 +15452,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   },
   {
@@ -17345,27 +17345,225 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-04T15:51:01Z",
+   "scaricato": "2026-12-04T16:01:47Z",
    "stato": "ok"
   }
  ],
  "bologna": {
   "popolazione": {
-   "stato": "non_disponibile",
+   "stato": "ok",
+   "anno": "2025",
+   "serie_totale": [
+    [
+     "2025",
+     395446
+    ]
+   ],
+   "per_quartiere": {
+    "Borgo Panigale - Reno": 61582,
+    "Navile": 70674,
+    "Porto - Saragozza": 69708,
+    "San Donato - San Vitale": 67933,
+    "Santo Stefano": 64654,
+    "Savena": 60048,
+    "Senza fissa dimora": 847
+   },
+   "dataset": "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno",
+   "url": "https://opendata.comune.bologna.it/explore/dataset/020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno/",
+   "campi_usati": {
+    "anno": "colonne 2025",
+    "quartiere": "quartiere",
+    "valore": "2025",
+    "filtro": null
+   },
+   "zone": {
+    "livelli": {
+     "quartieri": [
+      {
+       "quartiere": "Borgo Panigale - Reno",
+       "residenti": 61582
+      },
+      {
+       "quartiere": "Navile",
+       "residenti": 70674
+      },
+      {
+       "quartiere": "Porto - Saragozza",
+       "residenti": 69708
+      },
+      {
+       "quartiere": "San Donato - San Vitale",
+       "residenti": 67933
+      },
+      {
+       "quartiere": "Santo Stefano",
+       "residenti": 64654
+      },
+      {
+       "quartiere": "Savena",
+       "residenti": 60048
+      },
+      {
+       "quartiere": "Senza fissa dimora",
+       "residenti": 847
+      }
+     ],
+     "zone": [
+      {
+       "quartiere": "Borgo Panigale - Reno",
+       "zona": "Barca",
+       "residenti": 21075
+      },
+      {
+       "quartiere": "Borgo Panigale - Reno",
+       "zona": "Borgo Panigale",
+       "residenti": 26997
+      },
+      {
+       "quartiere": "Borgo Panigale - Reno",
+       "zona": "None",
+       "residenti": 86
+      },
+      {
+       "quartiere": "Borgo Panigale - Reno",
+       "zona": "Santa Viola",
+       "residenti": 13424
+      },
+      {
+       "quartiere": "Navile",
+       "zona": "Bolognina",
+       "residenti": 37384
+      },
+      {
+       "quartiere": "Navile",
+       "zona": "Corticella",
+       "residenti": 18416
+      },
+      {
+       "quartiere": "Navile",
+       "zona": "Lame",
+       "residenti": 14808
+      },
+      {
+       "quartiere": "Navile",
+       "zona": "None",
+       "residenti": 66
+      },
+      {
+       "quartiere": "Porto - Saragozza",
+       "zona": "Costa Saragozza",
+       "residenti": 24686
+      },
+      {
+       "quartiere": "Porto - Saragozza",
+       "zona": "Malpighi",
+       "residenti": 11656
+      },
+      {
+       "quartiere": "Porto - Saragozza",
+       "zona": "Marconi",
+       "residenti": 14775
+      },
+      {
+       "quartiere": "Porto - Saragozza",
+       "zona": "None",
+       "residenti": 112
+      },
+      {
+       "quartiere": "Porto - Saragozza",
+       "zona": "Saffi",
+       "residenti": 18479
+      },
+      {
+       "quartiere": "San Donato - San Vitale",
+       "zona": "None",
+       "residenti": 33
+      },
+      {
+       "quartiere": "San Donato - San Vitale",
+       "zona": "San Donato",
+       "residenti": 32249
+      },
+      {
+       "quartiere": "San Donato - San Vitale",
+       "zona": "San Vitale",
+       "residenti": 35651
+      },
+      {
+       "quartiere": "Santo Stefano",
+       "zona": "Colli",
+       "residenti": 8636
+      },
+      {
+       "quartiere": "Santo Stefano",
+       "zona": "Galvani",
+       "residenti": 13050
+      },
+      {
+       "quartiere": "Santo Stefano",
+       "zona": "Irnerio",
+       "residenti": 13722
+      },
+      {
+       "quartiere": "Santo Stefano",
+       "zona": "Murri",
+       "residenti": 29178
+      },
+      {
+       "quartiere": "Santo Stefano",
+       "zona": "None",
+       "residenti": 68
+      },
+      {
+       "quartiere": "Savena",
+       "zona": "Mazzini",
+       "residenti": 38696
+      },
+      {
+       "quartiere": "Savena",
+       "zona": "None",
+       "residenti": 32
+      },
+      {
+       "quartiere": "Savena",
+       "zona": "San Ruffillo",
+       "residenti": 21320
+      },
+      {
+       "quartiere": "Senza fissa dimora",
+       "zona": "None",
+       "residenti": 16
+      },
+      {
+       "quartiere": "Senza fissa dimora",
+       "zona": "Senza fissa dimora",
+       "residenti": 831
+      }
+     ]
+    },
+    "campi": {
+     "zona": "zona",
+     "eta": "eta",
+     "cittadinanza": "cittadinanza"
+    },
+    "misure": []
+   },
    "note": [
     "annuale_popolazione_residente_eta_quart_zonadal1986: HTTPError: HTTP Error 404: Not Found",
     "popolazione-residente-per-stato-civile-eta-sessocittadinanza-quartiere-e-zona-se: HTTPError: HTTP Error 404: Not Found",
     "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'patrimonio-abitativo', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'case-di-quartiere-di-bologna', 'sportelli-sociali', 'servizi-per-giovani', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
-    "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: somma dei quartieri (0) diversa dal totale (395446) o numero di quartieri strano (0: [])",
-    "quartieri-statistiche-socio-demografiche: HTTPError: HTTP Error 400: Bad Request",
+    "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: valido, ultimo anno 2025",
+    "quartieri-statistiche-socio-demografiche: valido, ultimo anno 2019",
     "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
-    "sportelli-sociali-utenti-annuali: totali non plausibili per Bologna (es. [['None', 16368], ['None', 28327], ['None', 17274]])",
+    "sportelli-sociali-utenti-annuali: totali non plausibili per Bologna (es. [['2019', 16368], ['2020', 28327], ['2021', 17274]])",
     "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
     "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
     "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
     "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
-    "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']"
+    "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']",
+    "età: valori non numerici (['00_17', '18 e oltre', 'None'])",
+    "stranieri: quote fuori dai limiti plausibili, non pubblicate"
    ]
   },
   "quartieri": {
@@ -17389,48 +17587,10 @@
     "ripiego sulle aree statistiche, candidati: [('aree-statistiche', 90)]"
    ]
   },
-  "patrimonio_abitativo": {
-   "campi": [
-    "geo_point_2d:geo_point_2d",
-    "geo_shape:geo_shape",
-    "zona_fiu:text",
-    "numquart:double",
-    "nomequart:text",
-    "shape_area:double",
-    "uiu_abitaz:int",
-    "data_ril:date"
-   ],
-   "esempi": [
-    {
-     "geo_point_2d": "(forma)",
-     "geo_shape": "(forma)",
-     "zona_fiu": "BORGO PANIGALE",
-     "numquart": 11.0,
-     "nomequart": "Borgo Panigale - Reno",
-     "shape_area": 11006385.6601,
-     "uiu_abitaz": 6458,
-     "data_ril": "2024-12-31"
-    },
-    {
-     "geo_point_2d": "(forma)",
-     "geo_shape": "(forma)",
-     "zona_fiu": "CIRENAICA - MASSARENTI - SCANDELLARA",
-     "numquart": 14.0,
-     "nomequart": "San Donato - San Vitale",
-     "shape_area": 4470740.54241,
-     "uiu_abitaz": 18386,
-     "data_ril": "2024-12-31"
-    },
-    {
-     "geo_point_2d": "(forma)",
-     "geo_shape": "(forma)",
-     "zona_fiu": "IRNERIO",
-     "numquart": 15.0,
-     "nomequart": "Santo Stefano",
-     "shape_area": 1375567.40917,
-     "uiu_abitaz": 12074,
-     "data_ril": "2024-12-31"
-    }
+  "abitazioni": {
+   "stato": "non_disponibile",
+   "note": [
+    "totale non plausibile (920302) o quartieri strani (['Borgo Panigale - Reno', 'Navile', 'Porto - Saragozza', 'San Donato - San Vitale', 'Santo Stefano', 'Savena'])"
    ]
   }
  },
