@@ -1,125 +1,345 @@
 {
-  "_spiegazione": "Dati inseriti a mano, verificati sulla fonte indicata nella data indicata. Si usano finché non c'è un collegamento automatico affidabile alla stessa fonte. Ogni voce deve avere fonte, link e data di verifica.",
-  "bologna": [
+ "_spiegazione": "Dati inseriti a mano, verificati sulla fonte indicata nella data indicata. Si usano finché non c'è un collegamento automatico affidabile alla stessa fonte. Ogni voce deve avere fonte, link e data di verifica.",
+ "bologna": [
+  {
+   "id": "cm_incidenti_2024",
+   "titolo": "Incidenti stradali con feriti o morti",
+   "territorio": "Città metropolitana di Bologna",
+   "periodo": "2024",
+   "valore": 3900,
+   "unita": "incidenti",
+   "confronto": "169 in meno rispetto al 2023",
+   "fonte": "Città metropolitana di Bologna, Osservatorio incidenti stradali (su dati Istat), rapporto 2024",
+   "url": "https://www.cittametropolitana.bo.it/statistica/Home/incidentalita_stradale_citta_metropolitana_comuni_2024",
+   "verificato": "2026-12-04"
+  },
+  {
+   "id": "cm_morti_2024",
+   "titolo": "Morti in incidenti stradali",
+   "territorio": "Città metropolitana di Bologna",
+   "periodo": "2024",
+   "valore": 48,
+   "unita": "persone",
+   "confronto": "29 in meno rispetto al 2023",
+   "fonte": "Città metropolitana di Bologna, Osservatorio incidenti stradali (su dati Istat), rapporto 2024",
+   "url": "https://www.cittametropolitana.bo.it/statistica/Home/incidentalita_stradale_citta_metropolitana_comuni_2024",
+   "verificato": "2026-12-04"
+  },
+  {
+   "id": "cm_feriti_2024",
+   "titolo": "Feriti in incidenti stradali",
+   "territorio": "Città metropolitana di Bologna",
+   "periodo": "2024",
+   "valore": 5151,
+   "unita": "persone",
+   "confronto": "234 in meno rispetto al 2023",
+   "fonte": "Città metropolitana di Bologna, Osservatorio incidenti stradali (su dati Istat), rapporto 2024",
+   "url": "https://www.cittametropolitana.bo.it/statistica/Home/incidentalita_stradale_citta_metropolitana_comuni_2024",
+   "verificato": "2026-12-04"
+  },
+  {
+   "id": "comune_morti_2025",
+   "titolo": "Morti in incidenti stradali",
+   "territorio": "Comune di Bologna",
+   "periodo": "2025",
+   "valore": 12,
+   "unita": "persone",
+   "confronto": "media 2022-2023 (prima di Città 30): 19,5",
+   "fonte": "Report Città 30 2025 del Comune di Bologna, dati Polizia Locale, come riportato da L'Adige (fonte secondaria: da sostituire con il link al report originale)",
+   "url": "https://www.ladige.it/attualita/bologna-30-vittime-diminuite-del-43-6-e-709-incidenti-in-meno-hpm49gls",
+   "verificato": "2026-12-04"
+  }
+ ],
+ "verifica": [
+  {
+   "id": "citta30",
+   "data": "2026-12-04",
+   "verdetto": "incompleto",
+   "verdetto_testo": "Entrambe incomplete",
+   "origine": {
+    "tipo": "dibattito pubblico",
+    "testata": "Comune di Bologna e stampa locale"
+   },
+   "tema": "Bologna · sicurezza stradale",
+   "affermazione": "«Con Città 30 i morti sono calati» oppure «morti e feriti sono aumentati»?",
+   "intro": "Circolano tutte e due. Prima di scegliere, tre domande da fare a qualsiasi numero.",
+   "domande": [
     {
-      "id": "cm_incidenti_2024",
-      "titolo": "Incidenti stradali con feriti o morti",
-      "territorio": "Città metropolitana di Bologna",
-      "periodo": "2024",
-      "valore": 3900,
-      "unita": "incidenti",
-      "confronto": "169 in meno rispetto al 2023",
-      "fonte": "Città metropolitana di Bologna, Osservatorio incidenti stradali (su dati Istat), rapporto 2024",
-      "url": "https://www.cittametropolitana.bo.it/statistica/Home/incidentalita_stradale_citta_metropolitana_comuni_2024",
-      "verificato": "2026-12-04"
+     "d": "Di quale territorio?",
+     "r": "Il Comune parla del capoluogo. La Città metropolitana conta anche gli altri comuni della provincia e le strade extraurbane."
     },
     {
-      "id": "cm_morti_2024",
-      "titolo": "Morti in incidenti stradali",
-      "territorio": "Città metropolitana di Bologna",
-      "periodo": "2024",
-      "valore": 48,
-      "unita": "persone",
-      "confronto": "29 in meno rispetto al 2023",
-      "fonte": "Città metropolitana di Bologna, Osservatorio incidenti stradali (su dati Istat), rapporto 2024",
-      "url": "https://www.cittametropolitana.bo.it/statistica/Home/incidentalita_stradale_citta_metropolitana_comuni_2024",
-      "verificato": "2026-12-04"
+     "d": "Di quale periodo?",
+     "r": "Un anno intero o sei mesi? Con numeri piccoli, come i morti in una sola città, pochi casi spostano molto le percentuali."
     },
     {
-      "id": "cm_feriti_2024",
-      "titolo": "Feriti in incidenti stradali",
-      "territorio": "Città metropolitana di Bologna",
-      "periodo": "2024",
-      "valore": 5151,
-      "unita": "persone",
-      "confronto": "234 in meno rispetto al 2023",
-      "fonte": "Città metropolitana di Bologna, Osservatorio incidenti stradali (su dati Istat), rapporto 2024",
-      "url": "https://www.cittametropolitana.bo.it/statistica/Home/incidentalita_stradale_citta_metropolitana_comuni_2024",
-      "verificato": "2026-12-04"
-    },
-    {
-      "id": "comune_morti_2025",
-      "titolo": "Morti in incidenti stradali",
-      "territorio": "Comune di Bologna",
-      "periodo": "2025",
-      "valore": 12,
-      "unita": "persone",
-      "confronto": "media 2022-2023 (prima di Città 30): 19,5",
-      "fonte": "Report Città 30 2025 del Comune di Bologna, dati Polizia Locale, come riportato da L'Adige (fonte secondaria: da sostituire con il link al report originale)",
-      "url": "https://www.ladige.it/attualita/bologna-30-vittime-diminuite-del-43-6-e-709-incidenti-in-meno-hpm49gls",
-      "verificato": "2026-12-04"
+     "d": "Contro cosa?",
+     "r": "Il Comune confronta il 2025 (12 morti) con la media 2022-2023 (19,5). Un confronto anno su anno, o su un altro periodo, può dare un risultato diverso."
     }
-  ],
-  "verifica": [
+   ],
+   "conclusione": "Nel 1° semestre 2025 la Città metropolitana segnala più incidenti, feriti e morti nell'area metropolitana; nel capoluogo calano gli incidenti, ma non le persone coinvolte. Sull'intero 2025 il report del Comune indica 12 morti nel capoluogo. Quindi nel capoluogo il segnale è di miglioramento, ma un solo anno e numeri piccoli non bastano a dire quanto dipenda dal limite a 30 km/h. Servono più anni e il confronto con città simili.",
+   "esperto": "Per confronti tra territori servono tassi (per esempio morti ogni 100.000 abitanti) e serie di più anni. Su eventi rari come le morti stradali in un solo comune, la variabilità casuale da un anno all'altro è grande.",
+   "fonti": [
     {
-      "id": "citta30",
-      "data": "2026-12-04",
-      "verdetto": "incompleto",
-      "verdetto_testo": "Entrambe incomplete",
-      "origine": {
-        "tipo": "dibattito pubblico",
-        "testata": "Comune di Bologna e stampa locale"
-      },
-      "tema": "Bologna · sicurezza stradale",
-      "affermazione": "«Con Città 30 i morti sono calati» oppure «morti e feriti sono aumentati»?",
-      "intro": "Circolano tutte e due. Prima di scegliere, tre domande da fare a qualsiasi numero.",
-      "domande": [
-        {
-          "d": "Di quale territorio?",
-          "r": "Il Comune parla del capoluogo. La Città metropolitana conta anche gli altri comuni della provincia e le strade extraurbane."
-        },
-        {
-          "d": "Di quale periodo?",
-          "r": "Un anno intero o sei mesi? Con numeri piccoli, come i morti in una sola città, pochi casi spostano molto le percentuali."
-        },
-        {
-          "d": "Contro cosa?",
-          "r": "Il Comune confronta il 2025 (12 morti) con la media 2022-2023 (19,5). Un confronto anno su anno, o su un altro periodo, può dare un risultato diverso."
-        }
-      ],
-      "conclusione": "Nel 1° semestre 2025 la Città metropolitana segnala più incidenti, feriti e morti nell'area metropolitana; nel capoluogo calano gli incidenti, ma non le persone coinvolte. Sull'intero 2025 il report del Comune indica 12 morti nel capoluogo. Quindi nel capoluogo il segnale è di miglioramento, ma un solo anno e numeri piccoli non bastano a dire quanto dipenda dal limite a 30 km/h. Servono più anni e il confronto con città simili.",
-      "esperto": "Per confronti tra territori servono tassi (per esempio morti ogni 100.000 abitanti) e serie di più anni. Su eventi rari come le morti stradali in un solo comune, la variabilità casuale da un anno all'altro è grande.",
-      "fonti": [
-        {
-          "t": "Città metropolitana di Bologna, Anticipazione incidentalità 1° semestre 2025",
-          "u": "https://www.cittametropolitana.bo.it/statistica/anticipazione_incidentalita_stradale_primo_semestre_2025/anticipazione_incidentalita_stradale_primo_semestre_2025"
-        },
-        {
-          "t": "Report Città 30 2025 del Comune di Bologna, come riportato da L'Adige",
-          "u": "https://www.ladige.it/attualita/bologna-30-vittime-diminuite-del-43-6-e-709-incidenti-in-meno-hpm49gls"
-        }
-      ]
+     "t": "Città metropolitana di Bologna, Anticipazione incidentalità 1° semestre 2025",
+     "u": "https://www.cittametropolitana.bo.it/statistica/anticipazione_incidentalita_stradale_primo_semestre_2025/anticipazione_incidentalita_stradale_primo_semestre_2025"
     },
     {
-      "id": "occupati",
-      "data": "2026-12-04",
-      "verdetto": "incompleto",
-      "tema": "Italia · lavoro",
-      "affermazione": "«Mai così tanti occupati» (affermazione tipo)",
-      "intro": "Una frase che si sente spesso, da chiunque governi. Il sito non giudica chi la dice: mostra cosa il numero dice e cosa non dice.",
-      "domande": [
-        {
-          "d": "Cosa è vero",
-          "r": "A settembre 2026 gli occupati sono 24,33 milioni, 198mila in più di un anno prima (Istat, dati provvisori)."
-        },
-        {
-          "d": "Cosa manca",
-          "r": "Nello stesso anno le persone in cerca di lavoro sono aumentate di 117mila e gli inattivi sono calati di 293mila: molte persone sono tornate a cercare lavoro, non tutte l'hanno trovato."
-        },
-        {
-          "d": "Domanda da fare",
-          "r": "Che lavori sono, quante ore, e i salari tengono il passo dei prezzi?"
-        }
-      ],
-      "conclusione": "Il numero di occupati è un livello: cresce anche solo se cresce la popolazione in età da lavoro. Per giudicare servono i tassi (occupazione e disoccupazione) e il confronto con l'Europa, che trovi nella sezione Lavoro.",
-      "esperto": "Tasso di occupazione 15-64 a settembre 2026: 63,0%, +0,4 punti in un anno; disoccupazione 6,3%. Dati mensili provvisori e destagionalizzati, soggetti a revisione.",
-      "fonti": [
-        {
-          "t": "Istat, Occupati e disoccupati, settembre 2026 (dati provvisori)",
-          "u": "https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-settembre-2026/"
-        }
-      ]
+     "t": "Report Città 30 2025 del Comune di Bologna, come riportato da L'Adige",
+     "u": "https://www.ladige.it/attualita/bologna-30-vittime-diminuite-del-43-6-e-709-incidenti-in-meno-hpm49gls"
     }
+   ]
+  },
+  {
+   "id": "occupati",
+   "data": "2026-12-04",
+   "verdetto": "incompleto",
+   "tema": "Italia · lavoro",
+   "affermazione": "«Mai così tanti occupati» (affermazione tipo)",
+   "intro": "Una frase che si sente spesso, da chiunque governi. Il sito non giudica chi la dice: mostra cosa il numero dice e cosa non dice.",
+   "domande": [
+    {
+     "d": "Cosa è vero",
+     "r": "A settembre 2026 gli occupati sono 24,33 milioni, 198mila in più di un anno prima (Istat, dati provvisori)."
+    },
+    {
+     "d": "Cosa manca",
+     "r": "Nello stesso anno le persone in cerca di lavoro sono aumentate di 117mila e gli inattivi sono calati di 293mila: molte persone sono tornate a cercare lavoro, non tutte l'hanno trovato."
+    },
+    {
+     "d": "Domanda da fare",
+     "r": "Che lavori sono, quante ore, e i salari tengono il passo dei prezzi?"
+    }
+   ],
+   "conclusione": "Il numero di occupati è un livello: cresce anche solo se cresce la popolazione in età da lavoro. Per giudicare servono i tassi (occupazione e disoccupazione) e il confronto con l'Europa, che trovi nella sezione Lavoro.",
+   "esperto": "Tasso di occupazione 15-64 a settembre 2026: 63,0%, +0,4 punti in un anno; disoccupazione 6,3%. Dati mensili provvisori e destagionalizzati, soggetti a revisione.",
+   "fonti": [
+    {
+     "t": "Istat, Occupati e disoccupati, settembre 2026 (dati provvisori)",
+     "u": "https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-settembre-2026/"
+    }
+   ]
+  }
+ ],
+ "promesse": [],
+ "elezioni_2027": {
+  "aggiornato": "2026-12-04",
+  "data_voto": "Primavera 2027 (turno ordinario delle comunali, tra il 15 aprile e il 15 giugno). La data esatta la fissa il Ministro dell'Interno con un decreto, di solito un paio di mesi prima.",
+  "candidati": [
+   {
+    "nome": "Giovanni Favia",
+    "stato": "dichiarato",
+    "chi": "Imprenditore, ex consigliere regionale del Movimento 5 Stelle",
+    "dal": "marzo 2026",
+    "sostegni": [
+     {
+      "nome": "Uniti per Bologna",
+      "tipo": "lista civica",
+      "stato": "annunciato"
+     },
+     {
+      "nome": "Ora! (Alberto Forchielli)",
+      "tipo": "movimento civico",
+      "stato": "annunciato",
+      "nota": "«Grande alleanza civica» Forchielli-Favia, aprile 2026"
+     }
+    ],
+    "nota": "A maggio 2026 ha dichiarato che il suo polo civico correrà da solo, senza allearsi con i partiti.",
+    "fonti": [
+     {
+      "testata": "DIRE",
+      "data": "2026-03-28",
+      "titolo": "Riecco a Bologna Giovanni Favia, in campo per il 2027",
+      "url": "https://www.dire.it/28-03-2026/1227215-riecco-a-bologna-giovanni-favia-si-candida-per-il-2027-cerchio-di-potere-in-citta/"
+     },
+     {
+      "testata": "BolognaToday",
+      "data": "2026-04-12",
+      "titolo": "Nasce l'asse Forchielli-Favia per le comunali 2027",
+      "url": "https://www.bolognatoday.it/politica/forchielli-favia-bologna-2027-piattaforma-civica-elezioni.html"
+     },
+     {
+      "testata": "il Resto del Carlino",
+      "data": "2026-05-16",
+      "titolo": "Comunali di Bologna, il centrodestra. Alla ricerca del candidato",
+      "url": "https://www.ilrestodelcarlino.it/bologna/politica/comunali-2027-centrodestra-ricerca-candidato-civico-ytnundcq"
+     }
+    ]
+   },
+   {
+    "nome": "Elisabetta Gualmini",
+    "stato": "dichiarato",
+    "chi": "Europarlamentare di Azione (eletta con il Pd, passata ad Azione nel febbraio 2026), ex vicepresidente della Regione",
+    "dal": "novembre 2026",
+    "sostegni": [
+     {
+      "nome": "Azione",
+      "tipo": "partito",
+      "stato": "annunciato"
+     }
+    ],
+    "nota": "Ha detto che si presenterà senza simboli di partito, con più liste. Nel centrodestra si discute se sostenerla: non c'è alcuna decisione.",
+    "fonti": [
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Bologna, Azione lancia la sfida al Pd. Gualmini si candida per il Comune",
+      "url": "https://www.ilrestodelcarlino.it/emilia-romagna/bologna-azione-lancia-la-sfida-1bc94aa2"
+     },
+     {
+      "testata": "Il Foglio",
+      "data": "2026-11-27",
+      "titolo": "Gualmini standing as a candidate in Bologna",
+      "url": "https://www.ilfoglio.it/en/politics/2026/11/27/news/gualmini-standing-as-a-candidate-in-bologna-a-thorn-in-calendas-side-whilst-lepore-is-popular-with-the-right-fdi-an-interesting-candidacy--415010"
+     }
+    ]
+   },
+   {
+    "nome": "Matteo Lepore",
+    "stato": "dichiarato",
+    "chi": "Sindaco uscente (eletto nel 2021), Partito Democratico",
+    "dal": "maggio 2025",
+    "sostegni": [
+     {
+      "nome": "Partito Democratico",
+      "tipo": "partito",
+      "stato": "annunciato"
+     },
+     {
+      "nome": "Italia Viva",
+      "tipo": "partito",
+      "stato": "annunciato",
+      "nota": "annuncio di Matteo Renzi, aprile 2026"
+     },
+     {
+      "nome": "Coalizione civica / AVS",
+      "tipo": "partito",
+      "stato": "probabile",
+      "nota": "indicata dalla stampa come parte della coalizione, non ancora formalizzata"
+     },
+     {
+      "nome": "Movimento 5 Stelle",
+      "tipo": "partito",
+      "stato": "probabile",
+      "nota": "coinvolgimento previsto, da capire se con una propria lista"
+     }
+    ],
+    "nota": "",
+    "fonti": [
+     {
+      "testata": "il Resto del Carlino",
+      "data": "2025-05-21",
+      "titolo": "Comunali 2027, Lepore lancia la campagna per il bis",
+      "url": "https://www.ilrestodelcarlino.it/bologna/politica/comunali-2027-bilancio-lepore-lood358n"
+     },
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Di Stasi (Pd): «Lepore è il nostro candidato per il 2027»",
+      "url": "https://www.ilrestodelcarlino.it/bologna/politica/sindaco-2027-di-stasi-pd-lepore-candidato-py3zred0"
+     },
+     {
+      "testata": "il Resto del Carlino",
+      "data": "2026-04-28",
+      "titolo": "Elezioni, Matteo Renzi appoggia Matteo Lepore",
+      "url": "https://www.ilrestodelcarlino.it/bologna/politica/elezioni-matteo-renzi-appoggia-matteo-lepore-igmi81c2"
+     },
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Il sindaco verso il 2027 (coalizione)",
+      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-sindaco-verso-il-2027-b55c8154"
+     }
+    ]
+   },
+   {
+    "nome": "Alberto Zanni",
+    "stato": "dichiarato",
+    "chi": "Presidente nazionale di Confabitare (associazione dei proprietari immobiliari)",
+    "dal": "",
+    "sostegni": [
+     {
+      "nome": "Una Nuova Bologna",
+      "tipo": "lista civica",
+      "stato": "annunciato"
+     },
+     {
+      "nome": "Sindaci d'Italia – Sud chiama Nord (Cateno De Luca)",
+      "tipo": "movimento",
+      "stato": "annunciato"
+     }
+    ],
+    "nota": "Al progetto è affiancato il comitato «Bologna Sicura».",
+    "fonti": [
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Il candidato civico Alberto Zanni",
+      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-candidato-civico-alberto-zanni-6571fefd"
+     },
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Zanni, patto con De Luca: «Bologna contendibile»",
+      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/zanni-patto-con-de-luca-f7dd0493"
+     }
+    ]
+   }
   ],
-  "promesse": []
+  "in_discussione": [
+   {
+    "titolo": "Centrodestra: candidato non ancora scelto",
+    "partiti": [
+     "Fratelli d'Italia",
+     "Lega",
+     "Forza Italia",
+     "Noi Moderati"
+    ],
+    "testo": "I quattro partiti dicono di voler correre uniti con un candidato unico. Tavolo sul programma il 14 dicembre 2026, vertice sul candidato il 21 dicembre. Secondo la stampa sono emersi sei nomi (quattro di partito, due civici). Il 3 dicembre la consigliera regionale Valentina Castaldini (Forza Italia) si è ritirata e ha indicato il nome di Elena Ugolini (consigliera regionale di Rete Civica, candidata del centrodestra alla presidenza della Regione nel 2024). Ugolini non ha annunciato alcuna candidatura.",
+    "nomi": [
+     {
+      "nome": "Elena Ugolini",
+      "nota": "nome indicato da Forza Italia (Castaldini), nessuna candidatura annunciata"
+     }
+    ],
+    "fonti": [
+     {
+      "testata": "il Resto del Carlino",
+      "data": "2026-11-30",
+      "titolo": "Candidato unitario per il centrodestra: incontro sul nome prima di Natale",
+      "url": "https://www.ilrestodelcarlino.it/bologna/politica/centrodestra-comunali-bologna-2027-k3dy94ue"
+     },
+     {
+      "testata": "La Mescolanza",
+      "data": "2026-12-01",
+      "titolo": "Il centrodestra assicura unità e propone sei candidati",
+      "url": "https://www.lamescolanza.com/2026/12/01/elezioni-bologna-il-centrodestra-assicura-unita-e-propone-sei-candidati-in-attesa-delle-decisioni-di-roma/"
+     },
+     {
+      "testata": "BolognaToday",
+      "data": "2026-12-03",
+      "titolo": "Castaldini, passo indietro. Per le elezioni il nome è quello di Elena Ugolini",
+      "url": "https://www.bolognatoday.it/politica/elezioni-comunali-2027/candidato-sindaco-centro-destra-bologna-castaldini-ugolini.html"
+     }
+    ]
+   },
+   {
+    "titolo": "Altre liste in preparazione",
+    "partiti": [
+     "Europa Verde",
+     "Prospettiva Comune per Bologna 2027"
+    ],
+    "testo": "Europa Verde (con il consigliere comunale Davide Celli) lavora a un'«alternativa ecologista» fuori dalla coalizione di Lepore. «Prospettiva Comune per Bologna 2027» è un progetto civico dell'ex Pd Andrea De Pasquale. Per nessuno dei due le fonti indicano un candidato sindaco.",
+    "nomi": [],
+    "fonti": [
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Verso una lista ecologista",
+      "url": "https://www.ilrestodelcarlino.it/bologna/politica/verso-una-lista-ecologista-i-259cc468"
+     },
+     {
+      "testata": "il Resto del Carlino",
+      "titolo": "Comunali, i civici con Mastacchi",
+      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/comunali-i-civici-con-mastacchi-920d33c8"
+     }
+    ]
+   }
+  ],
+  "regole": "Candidati in ordine alfabetico. «Dichiarato» = ha annunciato pubblicamente la candidatura. Per i sostegni: «annunciato» = il partito o la lista l'ha detto pubblicamente; «probabile» = la stampa lo riporta ma non è formalizzato. I nomi «in discussione» non sono candidati. Le candidature ufficiali esisteranno solo con il deposito delle liste, circa un mese prima del voto."
+ }
 }

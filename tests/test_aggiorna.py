@@ -298,6 +298,82 @@ def test_analisi_dati_insufficienti():
         assert not os.listdir(d)
 
 
+def _rete_elezioni(formato_largo=False, quartieri_ok=True):
+    import elezioni as el
+    qn = ["Borgo Panigale - Reno", "NAVILE", "Porto - Saragozza", "San Donato - San Vitale", "Santo Stefano", "Savena"]
+    sezioni = list(range(1, 451))
+    cand = {"LEPORE MATTEO": 0.62, "BATTISTINI FABIO": 0.30, "COLLOT MARTA": 0.08}
+
+    def f(nome, tipo, label=None):
+        return {"name": nome, "type": tipo, "label": label or nome}
+
+    def finta(url, **kw):
+        if url.endswith(el.DS_SINDACI):
+            if formato_largo:
+                return {"fields": [f("sezione", "int", "Sezione")] + [f(k.split()[0].lower(), "int", k) for k in cand] + [f("totale_validi", "int")]}
+            return {"fields": [f("sezione", "int", "Sezione"), f("candidato", "text", "Candidato sindaco"), f("voti", "int", "Voti")]}
+        if url.endswith(el.DS_SINDACI + "/exports/json"):
+            if formato_largo:
+                return [dict({"sezione": s, "totale_validi": 340}, **{k.split()[0].lower(): int(340 * p) for k, p in cand.items()}) for s in sezioni]
+            return [{"sezione": s, "candidato": k, "voti": int(340 * p)} for s in sezioni for k, p in cand.items()] + [{"sezione": None, "candidato": "Totale", "voti": 999999}]
+        if url.endswith(el.DS_LISTE):
+            return {"fields": [f("sezione", "int"), f("lista", "text", "Lista"), f("voti", "int")]}
+        if url.endswith(el.DS_LISTE + "/exports/json"):
+            return [{"sezione": s, "lista": l, "voti": v} for s in sezioni for l, v in (("PD", 220), ("FDI", 70), ("LEGA", 40))]
+        if url.endswith(el.DS_AFFLUENZA):
+            return {"fields": [f("sezione", "int"), f("elettori", "int", "Elettori"), f("votanti_ore_12", "int"), f("votanti_ore_23", "int"), f("votanti_finali", "int", "Votanti ore 15")]}
+        if url.endswith(el.DS_AFFLUENZA + "/exports/json"):
+            return [{"sezione": s, "elettori": 680, "votanti_ore_12": 100, "votanti_ore_23": 240, "votanti_finali": 350} for s in sezioni]
+        if url.endswith(el.DS_SEZIONI):
+            return {"fields": [f("num_sezione", "int", "Numero sezione"), f("quartiere", "text", "Quartiere")]}
+        if url.endswith(el.DS_SEZIONI + "/exports/json"):
+            return [{"num_sezione": s, "quartiere": qn[s % 6] if quartieri_ok else "?"} for s in sezioni]
+        if "/catalog/datasets?" in url:
+            if "affluenza" in url:
+                return {"results": [
+                    {"dataset_id": el.DS_AFFLUENZA, "metas": {"default": {"title": "Elezioni amministrative 2021 - Affluenza"}}, "fields": []},
+                    {"dataset_id": "elezioni-amministrative-2016-ballottaggio-affluenza", "metas": {"default": {"title": "Elezioni amministrative 2016 - Ballottaggio affluenza"}}, "fields": []},
+                    {"dataset_id": "elezioni-amministrative-1999-affluenza-consiglio-comunale", "metas": {"default": {"title": "Elezioni amministrative 1999 - Affluenza (Consiglio Comunale)"}},
+                     "fields": [f("sez", "int", "Sezione"), f("iscritti", "int"), f("votanti", "int")]}]}
+            return {"results": []}
+        if url.endswith("elezioni-amministrative-1999-affluenza-consiglio-comunale/exports/json"):
+            return [{"sez": s, "iscritti": 700, "votanti": 520} for s in sezioni]
+        raise RuntimeError("404 " + url)
+    return finta
+
+
+def test_elezioni_formato_lungo():
+    import elezioni as el
+    out = el.tutto(_rete_elezioni())
+    c = out["comunali_2021"]
+    assert c["stato"] == "ok", out["note"]
+    assert c["sindaci"][0]["nome"] == "LEPORE MATTEO" and abs(c["sindaci"][0]["perc"] - 62) < 0.5, c["sindaci"]
+    assert c["elettori"] == 450 * 680 and c["votanti"] == 450 * 350, c
+    assert len(c["quartieri"]) == 6 and c["liste"][0]["nome"] == "PD", c.get("quartieri")
+    assert [a["anno"] for a in out["affluenza_storica"]] == [1999, 2021], out["affluenza_storica"]
+
+
+def test_elezioni_formato_largo_e_quartieri_mancanti():
+    import elezioni as el
+    out = el.tutto(_rete_elezioni(formato_largo=True, quartieri_ok=False))
+    c = out["comunali_2021"]
+    assert c["stato"] == "ok" and len(c["sindaci"]) == 3, (c, out["note"])
+    assert "quartieri" not in c and c["affluenza"] > 50
+
+
+def test_elezioni_non_plausibili():
+    import elezioni as el
+    rete = _rete_elezioni()
+
+    def poca(url, **kw):
+        r = rete(url, **kw)
+        if url.endswith(el.DS_SINDACI + "/exports/json"):
+            return r[:30]
+        return r
+    out = el.tutto(poca)
+    assert out["comunali_2021"]["stato"] == "non_disponibile", out
+
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("test_"):

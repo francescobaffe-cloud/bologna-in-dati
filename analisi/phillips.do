@@ -6,7 +6,7 @@
 * =====================================================================
 clear all
 set more off
-import delimited "https://francescobaffe-cloud.github.io/bologna-in-dati/data/analisi_phillips.csv", clear varnames(1) encoding(utf8)
+import delimited "https://francescobaffe-cloud.github.io/bologna-in-dati/data/analisi_phillips.csv", clear varnames(1) encoding(utf8) asdouble
 encode paese, gen(id_paese)
 xtset id_paese anno
 

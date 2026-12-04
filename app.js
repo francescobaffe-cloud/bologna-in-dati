@@ -919,20 +919,165 @@
 
   // ---------------------------------------------------------- ELEZIONI 2027
   function paginaElezioni() {
+    var E = (DATI.manuale && DATI.manuale.elezioni_2027) || {};
     var prom = (DATI.manuale && DATI.manuale.promesse) || [];
-    var html = '<h1 class="titolo-pagina">Elezioni comunali 2027</h1><p class="intro-pagina">Le promesse dei candidati sindaco di Bologna messe a confronto con i dati: com\'è la situazione oggi, chi ha il potere di cambiarla, quanto costa. Per tutti i candidati, con le stesse regole. Il sito non dice per chi votare.</p>';
+    var STATO = { annunciato: "sostegno annunciato", probabile: "probabile, non formalizzato", no: "non lo sostiene" };
+    function fonti(f) {
+      return '<ul class="fonti-elenco">' + (f || []).map(function (x) {
+        return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titolo) + "</a> · " + esc(x.testata) + (x.data ? ", " + esc(dataIt(x.data)) : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    var html = '<h1 class="titolo-pagina">Elezioni comunali 2027</h1><p class="intro-pagina">Chi si candida a sindaco di Bologna, chi lo sostiene, e cosa dicono i dati ufficiali delle ultime elezioni. Ogni informazione ha la sua fonte.</p>';
+    html += '<div class="data-voto"><b>Quando si vota.</b> ' + esc(E.data_voto || "Data non ancora fissata.") + "</div>";
+    // candidati
+    html += '<section class="sezione">' + intestazione("Chi si candida", "Aggiornato a mano al " + esc(dataIt(E.aggiornato || "")) + ". Non sono ancora le liste ufficiali.", "voto");
+    html += '<div class="candidati">' + (E.candidati || []).map(function (c) {
+      return '<article class="candidato"><div class="etichetta-stato ok">Candidatura annunciata' + (c.dal ? " · " + esc(c.dal) : "") + "</div><h3>" + esc(c.nome) + '</h3><p class="chi">' + esc(c.chi) + "</p>" +
+        '<h4>Chi lo sostiene</h4><ul class="sostegni">' + c.sostegni.map(function (s) {
+          return '<li><span class="pill ' + esc(s.stato) + '">' + esc(STATO[s.stato] || s.stato) + "</span> <b>" + esc(s.nome) + "</b> <span class=\"tipo\">" + esc(s.tipo) + "</span>" + (s.nota ? '<div class="nota-sost">' + esc(s.nota) + "</div>" : "") + "</li>";
+        }).join("") + "</ul>" + (c.nota ? '<p class="nota-cand">' + esc(c.nota) + "</p>" : "") +
+        '<details><summary>Fonti (' + c.fonti.length + ")</summary>" + fonti(c.fonti) + "</details></article>";
+    }).join("") + "</div>";
+    html += (E.in_discussione || []).map(function (d) {
+      return '<article class="in-discussione"><div class="etichetta-stato">In discussione · non sono candidature</div><h3>' + esc(d.titolo) + '</h3><p class="partiti-riga">' + d.partiti.map(esc).join(" · ") + "</p><p>" + esc(d.testo) + "</p>" +
+        '<details><summary>Fonti (' + d.fonti.length + ")</summary>" + fonti(d.fonti) + "</details></article>";
+    }).join("");
+    html += '<p class="periodo">' + esc(E.regole || "") + "</p></section>";
+    // partiti
+    var righe = [];
+    (E.candidati || []).forEach(function (c) { c.sostegni.forEach(function (s) { righe.push([s.nome, s.tipo, c.nome, STATO[s.stato] || s.stato]); }); });
+    (E.in_discussione || []).forEach(function (d) { d.partiti.forEach(function (p) { righe.push([p, "", "candidato non ancora indicato", d.titolo]); }); });
+    righe.sort(function (a, b) { return a[0].localeCompare(b[0], "it"); });
+    html += '<section class="sezione">' + intestazione("Partiti e liste: con chi stanno", "Ordine alfabetico. Ricavato dalle schede qui sopra, con le stesse fonti.", "bilancia") +
+      '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Partito o lista</th><th>Candidato sindaco</th><th>Stato</th></tr></thead><tbody>' +
+      righe.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b>" + (r[1] ? ' <span class="tipo">' + esc(r[1]) + "</span>" : "") + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td></tr>"; }).join("") + "</tbody></table></div></section>";
+    // dati ufficiali (riempiti da avviaElezioni)
+    html += '<section class="sezione">' + intestazione("Le comunali del 2021", "Risultati ufficiali pubblicati dal Comune di Bologna, aggiornati in automatico.", "citta") + '<div id="el-2021"><p class="caricamento">Caricamento…</p></div></section>';
+    html += '<section class="sezione" id="el-quartieri-sez">' + intestazione("Il voto 2021 quartiere per quartiere", "Sezioni elettorali sommate per quartiere.", "mappa") + '<div id="el-quartieri"><p class="caricamento">Caricamento…</p></div></section>';
+    html += '<section class="sezione">' + intestazione("Quanti vanno a votare", "Affluenza alle comunali di Bologna, primo turno.", "grafico") + '<div id="el-storico"><p class="caricamento">Caricamento…</p></div></section>';
+    // promesse
+    html += '<section class="sezione">' + intestazione("Le promesse alla prova dei dati", "Quando usciranno i programmi, ogni promessa misurabile avrà la sua scheda.", "lente");
     if (!prom.length) {
-      html += '<p class="avviso">I programmi ufficiali dei candidati non sono ancora stati presentati. Questa pagina si riempirà quando lo saranno: ogni promessa misurabile avrà la sua scheda.</p>';
+      html += '<p class="avviso">I programmi ufficiali dei candidati non sono ancora stati presentati.</p>';
     } else {
       html += prom.map(function (p) {
-        return '<article class="verifica"><div class="verifica-testa"><div class="tema">' + esc(p.tema) + "</div></div><h3>" + esc(p.promessa) + '</h3><div class="origine">' + esc(p.chi) + (p.url ? ' · <a href="' + esc(p.url) + '">programma</a>' : "") + "</div>" +
-          '<div class="domande"><div class="domanda"><b>La situazione oggi</b>' + esc(p.oggi) + '</div><div class="domanda"><b>Chi decide</b>' + esc(p.competenza) + '</div><div class="domanda"><b>Quanto costa</b>' + esc(p.costo) + "</div></div></article>";
+        return '<article class="verifica"><div class="verifica-testa"><div class="tema">' + esc(p.tema) + "</div></div><h3>" + esc(p.promessa) + '</h3><div class="origine">' + esc(p.chi) + (p.url ? ' · <a href="' + esc(p.url) + '">fonte</a>' : "") + "</div>" +
+          '<div class="domande"><div class="domanda"><b>La situazione oggi</b>' + esc(p.oggi) + '</div><div class="domanda"><b>Chi decide</b>' + esc(p.competenza) + '</div><div class="domanda"><b>Quanto costa</b>' + esc(p.costo || "n.d.") + "</div></div></article>";
       }).join("");
     }
+    html += "</section>";
     html += '<section class="sezione">' + intestazione("Le domande da fare a ogni promessa", "Valgono per qualsiasi candidato, anche fuori da questo sito.", "voto") +
-      '<ol class="domande-lista"><li><b>Si può misurare?</b> «Una città più vivibile» no; «mille posti in più nei nidi entro il 2030» sì.</li><li><b>Com\'è la situazione oggi?</b> Senza un punto di partenza non si può controllare dopo.</li><li><b>È competenza del Comune?</b> Se dipende da Stato o Regione, il sindaco può al massimo chiedere o fare pressione. Vedi <a href="chi-decide.html">Chi decide cosa</a>.</li><li><b>Quanto costa e chi paga?</b> Nuove tasse locali, tagli ad altro, fondi europei o statali?</li><li><b>In quanto tempo?</b> Un mandato dura cinque anni.</li></ol></section>';
-    html += collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["bologna.html", "Bologna", "citta", "la situazione di partenza"], ["verifica.html", "Verifica il dato", "lente", ""]]);
+      '<ol class="domande-lista"><li><b>Si può misurare?</b> «Una città più vivibile» no; «mille posti in più nei nidi entro il 2030» sì.</li><li><b>Com\'è la situazione oggi?</b> Senza un punto di partenza non si può verificare niente.</li><li><b>Chi decide?</b> Molte promesse riguardano cose che non decide il Comune: vedi «Chi decide cosa».</li><li><b>Con quali soldi?</b> Una promessa senza copertura è un desiderio.</li><li><b>Entro quando?</b> Senza una scadenza non si può dire se è stata mantenuta.</li></ol></section>';
+    html += collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["bologna.html", "Bologna", "citta", "la situazione di partenza"], ["analisi.html", "Analisi", "grafico", ""]]);
     return html;
+  }
+  function dataIt(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+    if (!m) return s || "";
+    var mesi = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    return +m[3] + " " + mesi[+m[2] - 1] + " " + m[1];
+  }
+  function nomeBello(s) {
+    s = String(s || "");
+    if (s !== s.toUpperCase()) return s;
+    return s.toLowerCase().replace(/(^|[\s'’\-])([a-zàèéìòù])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+  function qCanon(n) {
+    var s = slug(n || "");
+    var regole = [["borgo-panigale", "Borgo Panigale-Reno"], ["reno", "Borgo Panigale-Reno"], ["navile", "Navile"], ["porto", "Porto-Saragozza"], ["saragozza", "Porto-Saragozza"],
+      ["san-donato", "San Donato-San Vitale"], ["san-vitale", "San Donato-San Vitale"], ["santo-stefano", "Santo Stefano"], ["savena", "Savena"]];
+    for (var i = 0; i < regole.length; i++) if (s.indexOf(regole[i][0]) >= 0) return regole[i][1];
+    return null;
+  }
+  function avviaElezioni() {
+    fetch("data/elezioni.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var c = d.comunali_2021 || {};
+      var box = document.getElementById("el-2021");
+      if (c.stato !== "ok") {
+        box.innerHTML = '<p class="avviso">Risultati 2021 non disponibili in questo aggiornamento.</p>';
+        document.getElementById("el-quartieri").innerHTML = "";
+      } else {
+        var max = c.sindaci[0].voti;
+        var h = '<div class="numeri-chiave"><div><b>' + numero(c.affluenza, 1) + '%</b><span>affluenza</span></div><div><b>' + numero(c.votanti, 0) + "</b><span>votanti su " + numero(c.elettori, 0) + " elettori</span></div><div><b>" + numero(c.voti_validi_sindaco, 0) + "</b><span>voti validi per il sindaco</span></div></div>";
+        h += '<h3 class="sottotitolo-tabella">Candidati sindaco</h3><div class="barre">' + c.sindaci.map(function (s) {
+          return '<div class="barra-riga"><span class="barra-nome">' + esc(nomeBello(s.nome)) + '</span><span class="barra-traccia"><i style="width:' + (100 * s.voti / max).toFixed(1) + '%"></i></span><span class="barra-val">' + numero(s.perc, 2) + "% · " + numero(s.voti, 0) + "</span></div>";
+        }).join("") + "</div>";
+        h += '<p class="periodo">Con più del 50% dei voti validi il sindaco è eletto al primo turno, senza ballottaggio.</p>';
+        if (c.liste) {
+          h += '<h3 class="sottotitolo-tabella">Voti alle liste per il Consiglio comunale</h3><div class="tabella-scorre"><table class="tabella"><thead><tr><th>Lista</th><th>Voti</th><th>%</th></tr></thead><tbody>' +
+            c.liste.map(function (l, i) { return "<tr" + (i >= 10 ? ' class="solo-esperto-riga"' : "") + "><td>" + esc(l.nome) + "</td><td>" + numero(l.voti, 0) + "</td><td>" + numero(l.perc, 2) + "</td></tr>"; }).join("") +
+            "</tbody></table></div>" + (c.liste.length > 10 ? '<p class="periodo solo-base">Le prime 10 liste. In modalità Esperto le vedi tutte (' + c.liste.length + ").</p>" : "") +
+            '<p class="periodo">I voti alle liste sono meno di quelli ai candidati sindaco: si può votare solo il sindaco senza scegliere una lista.</p>';
+        }
+        h += '<p class="fonte-riga">Fonte: Comune di Bologna, open data · ' + c.fonti.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.split("/dataset/")[1].replace(/\/$/, "")) + "</a>"; }).join(" · ") + "</p>";
+        box.innerHTML = h;
+        mappaElezioni(c);
+      }
+      var st = d.affluenza_storica || [];
+      var bs = document.getElementById("el-storico");
+      if (st.length < 2) { bs.innerHTML = '<p class="avviso">Storico non disponibile: il Comune pubblica meno di due anni utilizzabili.</p>'; return; }
+      var W = 640, H = 240, ml = 40, mb = 30, mt = 16, passo = (W - ml - 10) / st.length;
+      var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="grafico-storico" role="img" aria-label="Affluenza alle comunali per anno">';
+      [0, 25, 50, 75, 100].forEach(function (t) { var y = mt + (H - mt - mb) * (1 - t / 100); svg += '<line x1="' + ml + '" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" class="griglia-linea"/><text x="' + (ml - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="asse-testo">' + t + "%</text>"; });
+      st.forEach(function (a, i) {
+        var x = ml + i * passo + passo * 0.2, w = passo * 0.6, y = mt + (H - mt - mb) * (1 - a.affluenza / 100);
+        svg += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (H - mb - y) + '" class="barra-storico"><title>' + a.anno + ": " + numero(a.affluenza, 1) + "%</title></rect>" +
+          '<text x="' + (x + w / 2) + '" y="' + (y - 5) + '" text-anchor="middle" class="asse-testo">' + numero(a.affluenza, 1) + '%</text><text x="' + (x + w / 2) + '" y="' + (H - 10) + '" text-anchor="middle" class="asse-testo">' + a.anno + "</text>";
+      });
+      bs.innerHTML = svg + "</svg>" +
+        '<div class="solo-esperto"><div class="tabella-scorre"><table class="tabella"><thead><tr><th>Anno</th><th>Elettori</th><th>Votanti</th><th>Affluenza</th><th>Fonte</th></tr></thead><tbody>' +
+        st.map(function (a) { return "<tr><td>" + a.anno + "</td><td>" + numero(a.elettori, 0) + "</td><td>" + numero(a.votanti, 0) + "</td><td>" + numero(a.affluenza, 2) + '%</td><td><a href="' + esc(a.fonte) + '" target="_blank" rel="noopener">' + esc(a.titolo || "dataset") + "</a></td></tr>"; }).join("") + "</tbody></table></div></div>" +
+        '<p class="periodo">Solo gli anni per cui il Comune pubblica la tabella dell\'affluenza per sezione. Primo turno; i ballottaggi sono esclusi. Votanti alla chiusura dei seggi.</p>';
+    }).catch(function () {
+      ["el-2021", "el-quartieri", "el-storico"].forEach(function (id) { var b = document.getElementById(id); if (b) b.innerHTML = '<p class="avviso">Dati non ancora disponibili: arrivano con il prossimo aggiornamento notturno.</p>'; });
+    });
+  }
+  function mappaElezioni(c) {
+    var box = document.getElementById("el-quartieri");
+    if (!c.quartieri) { box.innerHTML = '<p class="avviso">Il collegamento tra sezioni elettorali e quartieri non è disponibile: niente dati per quartiere.</p>'; return; }
+    var primi = c.sindaci.slice(0, 2).map(function (s) { return s.nome; });
+    var misure = [["affluenza", "Affluenza"]].concat(primi.map(function (n) { return [n, "% " + nomeBello(n)]; }));
+    var Q = {}; c.quartieri.forEach(function (q) { Q[q.quartiere] = q; });
+    function valore(q, m) { return m === "affluenza" ? q.affluenza : (q.sindaci[m] != null ? q.sindaci[m] : null); }
+    var h = '<div class="comandi-mappa">' + misure.map(function (m, i) { return '<button class="bottone-mappa' + (i ? "" : " attivo") + '" data-m="' + esc(m[0]) + '">' + esc(m[1]) + "</button>"; }).join("") + "</div>" +
+      '<div id="mappa-el" class="mappa-riquadro"></div>' +
+      '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Quartiere</th><th>Elettori</th><th>Votanti</th><th>Affluenza</th>' + primi.map(function (n) { return "<th>" + esc(nomeBello(n)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      c.quartieri.map(function (q) { return "<tr><td>" + esc(q.quartiere) + "</td><td>" + numero(q.elettori, 0) + "</td><td>" + numero(q.votanti, 0) + "</td><td>" + numero(q.affluenza, 1) + "%</td>" + primi.map(function (n) { return "<td>" + (q.sindaci[n] != null ? numero(q.sindaci[n], 1) + "%" : "n.d.") + "</td>"; }).join("") + "</tr>"; }).join("") +
+      '<tr class="riga-totale"><td>Bologna</td><td>' + numero(c.elettori, 0) + "</td><td>" + numero(c.votanti, 0) + "</td><td>" + numero(c.affluenza, 1) + "%</td>" + primi.map(function (n) { var s = c.sindaci.filter(function (x) { return x.nome === n; })[0]; return "<td>" + numero(s.perc, 1) + "%</td>"; }).join("") + "</tr></tbody></table></div>" +
+      (c.quartieri_non_attribuiti ? '<p class="periodo">' + numero(c.quartieri_non_attribuiti.elettori, 0) + " elettori di sezioni speciali (ospedali, luoghi di cura) non sono attribuiti a un quartiere: sono nel totale di Bologna ma non nelle righe dei quartieri.</p>" : "") +
+      '<p class="periodo">Sono gli stessi 6 quartieri di oggi. Il colore confronta i quartieri tra loro: non indica un giudizio.</p>';
+    box.innerHTML = h;
+    if (typeof L === "undefined") return;
+    var mappa = L.map("mappa-el", { scrollWheelZoom: false }).setView([44.494, 11.343], 11);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap, &copy; CARTO" }).addTo(mappa);
+    var misura = "affluenza", livello = null;
+    function disegna(gj) {
+      if (livello) mappa.removeLayer(livello);
+      var vals = c.quartieri.map(function (q) { return valore(q, misura); }).filter(function (v) { return v != null; });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      livello = L.geoJSON(gj, {
+        style: function (f) {
+          var q = Q[f.properties.quartiere_dati] || Q[qCanon(f.properties.nome)];
+          var v = q ? valore(q, misura) : null;
+          var t = v == null || hi === lo ? 0.5 : (v - lo) / (hi - lo);
+          return { color: "#fff", weight: 1, fillOpacity: v == null ? 0.1 : 0.25 + 0.6 * t, fillColor: "#C8102E" };
+        },
+        onEachFeature: function (f, l) {
+          var q = Q[f.properties.quartiere_dati] || Q[qCanon(f.properties.nome)];
+          l.bindPopup("<b>" + esc(q ? q.quartiere : f.properties.nome) + "</b><br>" + (q ? "Affluenza " + numero(q.affluenza, 1) + "%<br>" + primi.map(function (n) { return esc(nomeBello(n)) + ": " + (q.sindaci[n] != null ? numero(q.sindaci[n], 1) + "%" : "n.d."); }).join("<br>") : "Dati non disponibili"));
+        }
+      }).addTo(mappa);
+      try { mappa.fitBounds(livello.getBounds()); } catch (e) { /* nulla */ }
+    }
+    fetch("data/quartieri.geojson", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (gj) {
+      disegna(gj);
+      box.querySelectorAll(".bottone-mappa").forEach(function (b) {
+        b.addEventListener("click", function () {
+          box.querySelectorAll(".bottone-mappa").forEach(function (x) { x.classList.remove("attivo"); });
+          b.classList.add("attivo"); misura = b.getAttribute("data-m"); disegna(gj);
+        });
+      });
+    }).catch(function () { document.getElementById("mappa-el").style.display = "none"; });
   }
 
   // ---------------------------------------------------------- METODO
@@ -953,7 +1098,7 @@
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
     europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, metodo: paginaMetodo
   };
-  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, calcolatrice: avviaCalcolatrice };
+  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");

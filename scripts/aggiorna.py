@@ -24,6 +24,7 @@ from indicatori import INDICATORI, PAESI  # noqa: E402
 import bologna  # noqa: E402
 import europa  # noqa: E402
 import analisi  # noqa: E402
+import elezioni  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
@@ -32,6 +33,7 @@ FILE_CATALOGO = os.path.join(RADICE, "data", "catalogo_bologna.json")
 FILE_QUARTIERI = os.path.join(RADICE, "data", "quartieri.geojson")
 FILE_EUROPA = os.path.join(RADICE, "data", "europa.geojson")
 FILE_ANALISI = os.path.join(RADICE, "data", "analisi.json")
+FILE_ELEZIONI = os.path.join(RADICE, "data", "elezioni.json")
 
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=it"
@@ -352,6 +354,29 @@ def main():
             json.dump(an, f, ensure_ascii=False, indent=1)
     except Exception as e:
         print(f"Analisi: errore ({e}); restano quelle del giorno prima")
+
+    # ---- Elezioni comunali (risultati 2021, affluenza per quartiere, storico affluenza)
+    try:
+        el = elezioni.tutto(scarica_json)
+        vecchio = carica(FILE_ELEZIONI, {})
+        if el["comunali_2021"].get("stato") != "ok" and vecchio.get("comunali_2021", {}).get("stato") == "ok":
+            el["comunali_2021"] = vecchio["comunali_2021"]
+            el["note"].append("comunali 2021: tenuti i dati del giorno prima")
+        if not el["affluenza_storica"] and vecchio.get("affluenza_storica"):
+            el["affluenza_storica"] = vecchio["affluenza_storica"]
+        el["generato"] = adesso
+        c = el["comunali_2021"]
+        print(f"Elezioni 2021: {c.get('stato')} · sindaci {len(c.get('sindaci', []))} · liste {len(c.get('liste', []))} · "
+              f"affluenza {c.get('affluenza')} · quartieri {len(c.get('quartieri', []))} · "
+              f"storico {[a['anno'] for a in el['affluenza_storica']]}")
+        for s in c.get("sindaci", [])[:4]:
+            print(f"        {s['nome']}: {s['voti']} ({s['perc']}%)")
+        for n in el["note"]:
+            print("        " + n)
+        with open(FILE_ELEZIONI, "w", encoding="utf-8") as f:
+            json.dump(el, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"Elezioni: errore ({e}); restano i dati del giorno prima")
 
     dati = {
         "generato": adesso,

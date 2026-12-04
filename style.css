@@ -230,6 +230,36 @@ body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
 .scheda-ue .it { color: var(--verde); }
 .valore.ue-valore small { color: var(--ue-blu); }
 
+/* ---------- elezioni */
+.data-voto { background: var(--carta); border-left: 4px solid var(--rosso); border-radius: 10px; padding: 12px 16px; margin: 6px 0 4px; }
+.candidati { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 8px 0 16px; }
+.candidato, .in-discussione { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.in-discussione { border-style: dashed; margin-bottom: 14px; }
+.candidato h3, .in-discussione h3 { margin: 0; font-size: 22px; }
+.candidato h4 { margin: 6px 0 0; font: 600 13px var(--font-sottotitolo); text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); }
+.candidato .chi, .partiti-riga { margin: 0; color: var(--grigio); font-size: 14px; }
+.etichetta-stato { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bordo); color: var(--inchiostro); }
+.etichetta-stato.ok { background: var(--rosso); color: #fff; }
+.sostegni { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bordo); }
+.pill.annunciato { background: #E7F4EC; color: #00703C; border-color: #00703C; } .pill.probabile { background: #FFF6DB; color: #7A5B00; border-color: #C9A227; } .pill.no { background: #FBE9EC; color: #C8102E; border-color: #C8102E; }
+.tipo { color: var(--grigio); font-size: 12px; } .nota-sost { color: var(--grigio); font-size: 13px; margin-top: 2px; }
+.nota-cand { margin: 4px 0 0; font-size: 14px; }
+.candidato details, .in-discussione details { font-size: 13px; } .fonti-elenco { margin: 6px 0 0; padding-left: 18px; } .fonti-elenco li { margin: 3px 0; }
+.numeri-chiave { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 6px 0 14px; }
+.numeri-chiave div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px; } .numeri-chiave b { display: block; font: 700 26px var(--font-titolo); } .numeri-chiave span { font-size: 13px; color: var(--grigio); }
+.barre { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.barra-riga { display: grid; grid-template-columns: minmax(130px, 220px) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.barra-traccia { background: var(--bordo); border-radius: 6px; height: 14px; overflow: hidden; } .barra-traccia i { display: block; height: 100%; background: var(--rosso); border-radius: 6px; }
+.barra-val { font-variant-numeric: tabular-nums; color: var(--grigio); white-space: nowrap; }
+.grafico-storico { width: 100%; max-width: 760px; height: auto; display: block; } .barra-storico { fill: var(--rosso); opacity: .85; }
+#mappa-el { height: 420px; margin: 10px 0; }
+.bottone-mappa.attivo { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+body[data-pagina="elezioni"] .bottone-mappa { border-color: var(--rosso); color: var(--rosso); } body[data-pagina="elezioni"] .bottone-mappa.attivo, body[data-pagina="elezioni"] .bottone-mappa:hover { background: var(--rosso); color: #fff; }
+.fonte-riga { font-size: 13px; color: var(--grigio); word-break: break-word; }
+body:not(.esperto) .solo-esperto-riga { display: none; } body.esperto .solo-base { display: none; }
+@media (max-width: 560px) { .barra-riga { grid-template-columns: 1fr auto; } .barra-traccia { grid-column: 1 / -1; } }
+
 /* ---------- analisi */
 .regole { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 16px 20px; margin: 10px 0 20px; }
 .regole h2 { margin: 0 0 6px; font-size: 18px; }
