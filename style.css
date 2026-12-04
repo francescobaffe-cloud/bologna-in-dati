@@ -230,6 +230,24 @@ body.esperto .scheda { border-top: 3px solid var(--inchiostro); }
 .scheda-ue .it { color: var(--verde); }
 .valore.ue-valore small { color: var(--ue-blu); }
 
+/* ---------- analisi */
+.regole { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 16px 20px; margin: 10px 0 20px; }
+.regole h2 { margin: 0 0 6px; font-size: 18px; }
+.regole ul { margin: 0; padding-left: 18px; } .regole li { margin: 4px 0; font-size: 14px; }
+.analisi { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 20px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 12px; }
+.analisi h2 { margin: 0; font-size: 24px; }
+.analisi .domanda { margin: 0; font-size: 16px; color: var(--grigio); font-style: italic; }
+.dispersione { margin: 0; } .dispersione svg { width: 100%; max-width: 760px; height: auto; display: block; }
+.dispersione figcaption { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--grigio); }
+.griglia-linea { stroke: var(--bordo); stroke-width: 1; } .asse-testo { font-size: 11px; fill: var(--grigio); } .asse-titolo { font-size: 12px; fill: var(--inchiostro); }
+.punto-ue { fill: var(--ue-blu); fill-opacity: .35; } .punto-it { fill: var(--verde); stroke: #fff; stroke-width: 1; }
+.retta { stroke: var(--inchiostro); stroke-width: 2; stroke-dasharray: 6 4; }
+.pallino { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; } .pallino.ue { background: var(--ue-blu); opacity: .5; } .pallino.it { background: var(--verde); }
+.linea { display: inline-block; width: 18px; border-top: 2px dashed var(--inchiostro); margin-right: 5px; vertical-align: middle; }
+.risultato-analisi h3 { margin: 0 0 6px; font-size: 17px; } .risultato-analisi p { margin: 0 0 8px; }
+.come ul { margin: 4px 0 0; padding-left: 18px; }
+.scarica { font-size: 14px; margin: 0; }
+
 /* ---------- calcolatrice */
 .calcolatrici { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .calcolo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }

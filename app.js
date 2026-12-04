@@ -279,6 +279,7 @@
 
   ICONE.casa = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
   ICONE.europa = '<circle cx="12" cy="12" r="9"/><path d="M12 5.5l.6 1.4 1.5.1-1.1 1 .4 1.5-1.4-.8-1.4.8.4-1.5-1.1-1 1.5-.1z"/>';
+  ICONE.grafico = '<path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.5"/><circle cx="13" cy="10" r="1.5"/><circle cx="17" cy="7" r="1.5"/><path d="M7 16l12-10"/>';
   ICONE.mappa = '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>';
   ICONE.calcolatrice = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>';
   ICONE.voto = '<path d="M4 12l5 5L20 6"/><rect x="3" y="3" width="18" height="18" rx="3"/>';
@@ -292,6 +293,7 @@
     ["italia.html", "Italia in dati", "italia"],
     ["bologna.html", "Bologna", "bologna"],
     ["europa.html", "Europa", "europa"],
+    ["analisi.html", "Analisi", "analisi"],
     ["verifica.html", "Verifica il dato", "verifica"],
     ["chi-decide.html", "Chi decide cosa", "chi-decide"],
     ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
@@ -338,6 +340,7 @@
       ["bologna.html", "Bologna", "citta", "Quartieri e zone su una mappa interattiva, residenti, incidenti."],
       ["europa.html", "Europa", "europa", "L'Italia a confronto con i 27 paesi dell'Unione, su una mappa interattiva."],
       ["italia.html#casa", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
+      ["analisi.html", "Analisi", "grafico", "Phillips, Okun, energia e inflazione: relazioni dell'economia verificate sui dati, replicabili in Stata."],
       ["verifica.html", "Verifica il dato", "lente", "Affermazioni e articoli messi a confronto con i dati ufficiali."],
       ["chi-decide.html", "Chi decide cosa", "bilancia", "Comune, Regione, Stato, UE e BCE: chi ha davvero in mano ogni leva."],
       ["calcolatrice.html", "Calcolatrice", "calcolatrice", "Quanto valgono oggi i soldi di ieri? Il tuo stipendio è cresciuto davvero?"],
@@ -770,6 +773,92 @@
     return html;
   }
 
+  // ---------------------------------------------------------- ANALISI
+  var BREVE = {
+    phillips: { x: "disoccupazione", y: "inflazione", ux: "punto di disoccupazione", uy: "punti di inflazione" },
+    okun: { x: "crescita del PIL", y: "variazione della disoccupazione", ux: "punto di crescita del PIL", uy: "punti di variazione della disoccupazione" },
+    energia: { x: "aumento del prezzo dell'elettricità", y: "inflazione", ux: "punto percentuale di aumento del prezzo dell'elettricità", uy: "punti di inflazione" }
+  };
+  var NOMI_MODELLI = { pooled: "Tutti i dati insieme", fe: "Effetti fissi per paese", fe2: "Effetti fissi per paese e anno" };
+  function paginaAnalisi() {
+    return '<h1 class="titolo-pagina">Analisi</h1><p class="intro-pagina">Relazioni classiche dell\'economia verificate sui dati ufficiali dei 27 paesi UE. Analisi già fatte, aggiornate ogni notte, replicabili in Stata.</p>' +
+      '<section class="regole"><h2>Le regole di queste analisi</h2><ul>' +
+      "<li><b>Solo dati completi.</b> Si usano solo le coppie paese-anno in cui entrambi i valori esistono. Con meno di 100 osservazioni o meno di 20 paesi l'analisi non viene pubblicata.</li>" +
+      "<li><b>Procedure standard.</b> Regressione su tutti i dati, con effetti fissi per paese e con effetti fissi per paese e anno; errori standard robusti per paese (cluster); intervalli e p-value con la t di Student.</li>" +
+      "<li><b>Associazione, non causa.</b> Una correlazione non dimostra che una cosa provochi l'altra. Il testo lo dice ogni volta, insieme ai limiti specifici di ogni analisi.</li>" +
+      "<li><b>Se il risultato cambia con la specificazione, lo diciamo.</b> E se una stima non è distinguibile da zero, la conclusione è che i dati non mostrano un legame netto.</li>" +
+      "<li><b>Tutto replicabile.</b> Per ogni analisi puoi scaricare i dati (CSV) e il file .do per Stata che rifà le stesse stime.</li></ul></section>" +
+      '<div id="analisi-elenco"><p class="caricamento">Caricamento delle analisi…</p></div>';
+  }
+  function segno(v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "") + numero(Math.abs(v), d); }
+  function dispersione(a, pooled) {
+    var W = 640, H = 380, ml = 52, mr = 14, mt = 14, mb = 46;
+    var xs = a.punti.map(function (p) { return p[2]; }), ys = a.punti.map(function (p) { return p[3]; });
+    function lim(v) { var s = v.slice().sort(function (p, q) { return p - q; }); var lo = s[Math.floor(s.length * 0.01)], hi = s[Math.ceil(s.length * 0.99) - 1]; var pad = (hi - lo) * 0.08 || 1; return [lo - pad, hi + pad]; }
+    var lx = lim(xs), ly = lim(ys);
+    var X = function (v) { return ml + (W - ml - mr) * (v - lx[0]) / (lx[1] - lx[0]); };
+    var Y = function (v) { return mt + (H - mt - mb) * (1 - (v - ly[0]) / (ly[1] - ly[0])); };
+    var dentro = function (p) { return p[2] >= lx[0] && p[2] <= lx[1] && p[3] >= ly[0] && p[3] <= ly[1]; };
+    var fuori = a.punti.filter(function (p) { return !dentro(p); }).length;
+    var tick = function (lo, hi) { var passo = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))); var m = (hi - lo) / passo > 20 ? 5 : (hi - lo) / passo > 8 ? 2 : 1; passo *= m; var t = []; for (var v = Math.ceil(lo / passo) * passo; v <= hi; v += passo) t.push(Math.abs(v) < passo / 1e6 ? 0 : Math.round(v / passo) * passo); return t; };
+    var g = "";
+    tick(lx[0], lx[1]).forEach(function (t) { g += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + mt + '" y2="' + (H - mb) + '" class="griglia-linea"/><text x="' + X(t) + '" y="' + (H - mb + 16) + '" text-anchor="middle" class="asse-testo">' + numero(t, Math.abs(t) < 10 && t % 1 ? 1 : 0) + "</text>"; });
+    tick(ly[0], ly[1]).forEach(function (t) { g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" class="griglia-linea"/><text x="' + (ml - 6) + '" y="' + (Y(t) + 4) + '" text-anchor="end" class="asse-testo">' + numero(t, Math.abs(t) < 10 && t % 1 ? 1 : 0) + "</text>"; });
+    var punti = a.punti.filter(dentro).sort(function (p) { return p[0] === "IT" ? 1 : -1; }).map(function (p) {
+      var it = p[0] === "IT";
+      return '<circle cx="' + X(p[2]).toFixed(1) + '" cy="' + Y(p[3]).toFixed(1) + '" r="' + (it ? 4.2 : 3) + '" class="' + (it ? "punto-it" : "punto-ue") + '"><title>' + esc((NOMI_UE[p[0]] || p[0]) + " " + p[1] + ": " + numero(p[2], 1) + " ; " + numero(p[3], 1)) + "</title></circle>";
+    }).join("");
+    var retta = "";
+    if (pooled && pooled.costante != null) {
+      var x1 = lx[0], x2 = lx[1];
+      retta = '<line x1="' + X(x1) + '" y1="' + Y(pooled.costante + pooled.coef * x1) + '" x2="' + X(x2) + '" y2="' + Y(pooled.costante + pooled.coef * x2) + '" class="retta"/>';
+    }
+    return '<figure class="dispersione"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(a.titolo + ": grafico a dispersione, " + a.punti.length + " osservazioni paese-anno") + '"><defs><clipPath id="clip-' + a.id + '"><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '"/></clipPath></defs>' + g +
+      '<g clip-path="url(#clip-' + a.id + ')">' + punti + retta + "</g>" +
+      '<text x="' + ((W + ml) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="asse-titolo">' + esc(a.x_label) + "</text>" +
+      '<text transform="translate(14,' + ((H - mb + mt) / 2) + ') rotate(-90)" text-anchor="middle" class="asse-titolo">' + esc(a.y_label) + "</text></svg>" +
+      '<figcaption><span><i class="pallino ue"></i>Paesi UE, un punto per anno</span><span><i class="pallino it"></i>Italia</span><span><i class="linea"></i>Retta su tutti i dati</span>' +
+      (fuori ? "<span>" + fuori + " valori estremi fuori dal riquadro (inclusi nelle stime)</span>" : "") + "</figcaption></figure>";
+  }
+  function schedaAnalisi(a) {
+    if (a.stato !== "ok") {
+      return '<article class="analisi"><h2>' + esc(a.titolo) + '</h2><p class="avviso">Analisi non pubblicata: dati insufficienti. ' + esc(a.motivo || "") + "</p></article>";
+    }
+    var b = BREVE[a.id] || { x: a.x_label, y: a.y_label, ux: "punto", uy: "punti" };
+    var sp = a.specifiche.filter(function (s) { return s.risultato; });
+    var princ = a.specifiche[a.principale] && a.specifiche[a.principale].risultato;
+    if (!princ) return '<article class="analisi"><h2>' + esc(a.titolo) + '</h2><p class="avviso">La stima principale non è stata calcolata in questo aggiornamento: nessun risultato pubblicato.</p></article>';
+    var pooled = (a.specifiche.filter(function (s) { return s.modello === "pooled" && s.risultato; })[0] || {}).risultato;
+    var sig = princ.p < 0.05;
+    var stesse = a.specifiche.filter(function (s) { return s.risultato && s.y === a.specifiche[a.principale].y; });
+    var segniDiversi = stesse.some(function (s) { return (s.risultato.coef > 0) !== (princ.coef > 0); });
+    var sigDiverse = stesse.some(function (s) { return (s.risultato.p < 0.05) !== sig; });
+    var testo = "<p>Nella stima principale (" + esc(NOMI_MODELLI[a.specifiche[a.principale].modello]).toLowerCase() + ", " + princ.n + " osservazioni da " + princ.cluster + " paesi, " + princ.periodo[0] + "–" + princ.periodo[1] + "), <b>1 " + esc(b.ux) + " in più si accompagna in media a " + segno(princ.coef, 2) + " " + esc(b.uy) + "</b> (intervallo di confidenza al 95%: da " + numero(princ.ic95[0], 2) + " a " + numero(princ.ic95[1], 2) + ").</p>" +
+      "<p>" + (sig ? "La stima è <b>statisticamente diversa da zero</b> al livello del 5% (p = " + numero(princ.p, 3) + "): i dati mostrano un\'associazione. Questo non dice che una cosa causi l\'altra." :
+        "La stima <b>non è distinguibile da zero</b> al livello del 5% (p = " + numero(princ.p, 3) + "): con questi dati non si può affermare che esista un legame netto.") + "</p>" +
+      (segniDiversi || sigDiverse ? '<p class="avviso">Il risultato cambia a seconda della specificazione (vedi la tabella in modalità Esperto): va letto con cautela.</p>' : "<p>Il segno e la significatività sono gli stessi in tutte le specificazioni della tabella.</p>");
+    var it = a.italia ? '<p class="periodo">Solo Italia, ' + a.italia.periodo[0] + "–" + a.italia.periodo[1] + " (" + a.italia.n + " anni, dato descrittivo): correlazione r = " + numero(a.italia.r, 2) + ", pendenza " + segno(a.italia.coef, 2) + ". Con una sola serie storica i residui sono spesso correlati nel tempo: non trarne conclusioni.</p>" : "";
+    var tab = '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Specificazione</th><th>Variabile dipendente</th><th>Coefficiente</th><th>Err. std. (cluster)</th><th>IC 95%</th><th>p</th><th>R²' + "</th><th>N</th><th>Paesi</th><th>Periodo</th></tr></thead><tbody>" +
+      a.specifiche.map(function (s, i) {
+        var r = s.risultato;
+        if (!r) return '<tr><td colspan="10">' + esc(s.descrizione) + ": non stimabile (" + esc(s.errore || "") + ")</td></tr>";
+        return "<tr" + (i === a.principale ? ' class="riga-totale"' : "") + "><td>" + esc(s.descrizione) + (i === a.principale ? " <b>(principale)</b>" : "") + "</td><td><code>" + esc(s.y) + "</code></td><td>" + segno(r.coef, 3) + "</td><td>" + numero(r.se, 3) + "</td><td>" + numero(r.ic95[0], 3) + " ; " + numero(r.ic95[1], 3) + "</td><td>" + numero(r.p, 3) + "</td><td>" + numero(r.r2, 3) + (s.modello !== "pooled" ? " (within)" : "") + "</td><td>" + r.n + "</td><td>" + r.cluster + "</td><td>" + r.periodo[0] + "–" + r.periodo[1] + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    return '<article class="analisi" id="' + esc(a.id) + '"><h2>' + esc(a.titolo) + '</h2><p class="domanda">' + esc(a.domanda) + "</p>" +
+      dispersione(a, pooled) + '<div class="risultato-analisi"><h3>Cosa dicono i dati</h3>' + testo + it + "</div>" +
+      '<div class="solo-esperto"><h3 class="sottotitolo-tabella">Tutte le stime</h3>' + tab + '<p class="periodo">Errori standard robusti per paese con correzione per campioni piccoli; p-value e intervalli con la t di Student a (paesi − 1) gradi di libertà, come <code>xtreg, fe vce(cluster)</code> in Stata. R² within per i modelli a effetti fissi.</p></div>' +
+      '<div class="come"><b>Limiti di questa analisi</b><ul>' + a.avvertenze.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" +
+      '<p class="scarica">Replica: <a href="' + esc(a.csv) + '" download>dati (CSV)</a> · <a href="' + esc(a.do) + '" download>file .do per Stata</a> · fonte dei dati: Eurostat</p></article>';
+  }
+  function avviaAnalisi() {
+    fetch("data/analisi.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      document.getElementById("analisi-elenco").innerHTML = d.analisi.map(schedaAnalisi).join("") +
+        '<p class="periodo">Analisi calcolate il ' + esc(String(d.generato || "").slice(0, 10)) + ". Serie usate: " + esc((d.note || []).join(" · ")) + "</p>";
+    }).catch(function () {
+      document.getElementById("analisi-elenco").innerHTML = '<p class="avviso">Le analisi non sono ancora disponibili: si calcolano al prossimo aggiornamento dei dati.</p>';
+    });
+  }
+
   // ---------------------------------------------------------- CALCOLATRICE
   function paginaCalcolatrice() {
     var ind = perId().indice_prezzi;
@@ -862,9 +951,9 @@
 
   var RENDER = {
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
-    europa: paginaEuropa, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, metodo: paginaMetodo
+    europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, metodo: paginaMetodo
   };
-  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, calcolatrice: avviaCalcolatrice };
+  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");

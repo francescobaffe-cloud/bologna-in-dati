@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from indicatori import INDICATORI, PAESI  # noqa: E402
 import bologna  # noqa: E402
 import europa  # noqa: E402
+import analisi  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
@@ -30,6 +31,7 @@ FILE_MANUALE = os.path.join(RADICE, "data", "manuale.json")
 FILE_CATALOGO = os.path.join(RADICE, "data", "catalogo_bologna.json")
 FILE_QUARTIERI = os.path.join(RADICE, "data", "quartieri.geojson")
 FILE_EUROPA = os.path.join(RADICE, "data", "europa.geojson")
+FILE_ANALISI = os.path.join(RADICE, "data", "analisi.json")
 
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=it"
@@ -341,6 +343,15 @@ def main():
     if gj_ue:
         with open(FILE_EUROPA, "w", encoding="utf-8") as f:
             json.dump(gj_ue, f, ensure_ascii=False, separators=(",", ":"))
+
+    # ---- Analisi (Phillips, Okun, energia)
+    try:
+        an = analisi.esegui(prova_variante, os.path.dirname(FILE_DATI))
+        an["generato"] = adesso
+        with open(FILE_ANALISI, "w", encoding="utf-8") as f:
+            json.dump(an, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"Analisi: errore ({e}); restano quelle del giorno prima")
 
     dati = {
         "generato": adesso,

@@ -124,7 +124,8 @@ def test_risposta_ambigua_rifiutata():
 
 
 # ---------------------------------------------------------------- Bologna (risposte finte)
-import bologna  # noqa: E402
+import bologna
+import analisi  # noqa: E402
 
 
 def _rete_bologna(totale_ok=True):
@@ -247,6 +248,54 @@ def test_abitazioni():
 def test_popolazione_non_plausibile_scartata():
     r = bologna.popolazione(_rete_bologna(False))
     assert r["stato"] == "non_disponibile", r
+
+
+def _finta_variante_analisi(insufficienti=False):
+    import random
+    rnd = random.Random(7)
+    paesi = analisi.UE27[: (10 if insufficienti else 27)]
+
+    def prova(dataset, filtri, paesi_rich, da):
+        serie = {}
+        for i, p in enumerate(paesi):
+            if dataset == "nrg_pc_204":
+                s, prezzo = [], 0.15 + 0.01 * i
+                for a in range(2007, 2026):
+                    for h in ("1", "2"):
+                        prezzo *= 1 + rnd.gauss(0.02, 0.05)
+                        s.append((f"{a}-S{h}", round(prezzo, 4), None))
+            elif dataset == "une_rt_a":
+                s = [(str(a), round(7 + i * 0.2 + 2 * ((a % 7) - 3) / 3 + rnd.gauss(0, 0.5), 2), None) for a in range(1999, 2026)]
+            elif dataset == "nama_10_gdp":
+                s = [(str(a), round(rnd.gauss(1.8, 2), 2), None) for a in range(1999, 2026)]
+            else:
+                s = [(str(a), round(2.5 - 0.3 * ((a % 7) - 3) + rnd.gauss(0, 0.8), 2), None) for a in range(1999, 2026)]
+            serie[p] = s
+        return {"serie": serie, "dataset_usato": dataset, "filtri_usati": filtri, "da_usato": da}
+    return prova
+
+
+def test_analisi_con_dati_finti():
+    import tempfile, csv as _csv
+    with tempfile.TemporaryDirectory() as d:
+        out = analisi.esegui(_finta_variante_analisi(), d)
+        assert [a["id"] for a in out["analisi"]] == ["phillips", "okun", "energia"]
+        for a in out["analisi"]:
+            assert a["stato"] == "ok", a.get("motivo")
+            princ = a["specifiche"][a["principale"]]["risultato"]
+            assert princ["n"] >= analisi.MIN_N and princ["cluster"] == 27, princ
+            assert princ["ic95"][0] < princ["coef"] < princ["ic95"][1]
+            assert 0 <= princ["p"] <= 1 and a["punti"] and a["italia"]
+            righe = list(_csv.reader(open(os.path.join(d, f"analisi_{a['id']}.csv"))))
+            assert righe[0][:2] == ["paese", "anno"] and len(righe) > 100, righe[:2]
+
+
+def test_analisi_dati_insufficienti():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        out = analisi.esegui(_finta_variante_analisi(insufficienti=True), d)
+        assert all(a["stato"] == "dati_insufficienti" and "paesi" in a["motivo"] for a in out["analisi"])
+        assert not os.listdir(d)
 
 
 if __name__ == "__main__":
