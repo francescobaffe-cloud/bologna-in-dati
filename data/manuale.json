@@ -54,6 +54,9 @@
     {
       "id": "citta30",
       "data": "2026-12-04",
+      "verdetto": "incompleto",
+      "verdetto_testo": "Entrambe incomplete",
+      "origine": {"tipo": "dibattito pubblico", "testata": "Comune di Bologna e stampa locale"},
       "tema": "Bologna · sicurezza stradale",
       "affermazione": "«Con Città 30 i morti sono calati» oppure «morti e feriti sono aumentati»?",
       "intro": "Circolano tutte e due. Prima di scegliere, tre domande da fare a qualsiasi numero.",
@@ -72,8 +75,9 @@
     {
       "id": "occupati",
       "data": "2026-12-04",
+      "verdetto": "incompleto",
       "tema": "Italia · lavoro",
-      "affermazione": "Affermazione tipo: «Mai così tanti occupati»",
+      "affermazione": "«Mai così tanti occupati» (affermazione tipo)",
       "intro": "Una frase che si sente spesso, da chiunque governi. Il sito non giudica chi la dice: mostra cosa il numero dice e cosa non dice.",
       "domande": [
         {"d": "Cosa è vero", "r": "A settembre 2026 gli occupati sono 24,33 milioni, 198mila in più di un anno prima (Istat, dati provvisori)."},

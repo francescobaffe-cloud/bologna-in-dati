@@ -67,7 +67,11 @@
       var pts = [];
       ind.serie[p].forEach(function (r) { var i = tempi.indexOf(r[0]); if (i >= 0) pts.push(x(i).toFixed(1) + "," + y(r[1]).toFixed(1)); });
       var principale = p === it;
-      linee += '<polyline fill="none" stroke="' + (principale ? "#0F6E78" : "#8A939E") + '" stroke-width="' + (principale ? 2.2 : 1.6) + '"' +
+      if (principale && pts.length > 1) {
+        var base = (H - mb).toFixed(1);
+        linee += '<polygon fill="#0F6E78" fill-opacity="0.08" points="' + pts[0].split(",")[0] + "," + base + " " + pts.join(" ") + " " + pts[pts.length - 1].split(",")[0] + "," + base + '"/>';
+      }
+      linee +='<polyline fill="none" stroke="' + (principale ? "#0F6E78" : "#8A939E") + '" stroke-width="' + (principale ? 2.2 : 1.6) + '"' +
         (principale ? "" : ' stroke-dasharray="4 3"') + ' points="' + pts.join(" ") + '"/>';
     });
     var zero = (min < 0 && max > 0) ? '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#C5CCD4"/>' : "";
@@ -159,16 +163,80 @@
   }
 
   // ---------------------------------------------------------- Verifica il dato
+  var VERDETTI = {
+    corretto: "Corretto",
+    incompleto: "Corretto ma incompleto",
+    fuorviante: "Fuorviante",
+    falso: "Falso",
+    non_verificabile: "Non verificabile"
+  };
   function schedaVerifica(v) {
     var dom = v.domande.map(function (q) { return '<div class="domanda"><b>' + esc(q.d) + "</b>" + esc(q.r) + "</div>"; }).join("");
     var fonti = v.fonti.map(function (f) { return '<a href="' + esc(f.u) + '">' + esc(f.t) + "</a>"; }).join(" · ");
+    var verdetto = v.verdetto ? '<span class="verdetto v-' + esc(v.verdetto) + '">' + esc(v.verdetto_testo || VERDETTI[v.verdetto] || v.verdetto) + "</span>" : "";
+    var o = v.origine;
+    var origine = o ? '<div class="origine">' + (o.tipo === "articolo" ? "Articolo" : o.tipo === "dichiarazione" ? "Dichiarazione" : "Fonte") + ": " +
+      (o.url ? '<a href="' + esc(o.url) + '">' : "") + esc([o.testata, o.titolo].filter(Boolean).join(", ")) + (o.url ? "</a>" : "") +
+      (o.data ? " · " + esc(o.data) : "") + "</div>" : "";
     return '<article class="verifica" id="verifica-' + esc(v.id) + '">' +
-      '<div class="tema">Verifica il dato · ' + esc(v.tema) + "</div>" +
-      "<h3>" + esc(v.affermazione) + "</h3><p>" + esc(v.intro) + "</p>" +
+      '<div class="verifica-testa"><div class="tema">' + esc(v.tema) + "</div>" + verdetto + "</div>" +
+      "<h3>" + esc(v.affermazione) + "</h3>" + origine + "<p>" + esc(v.intro) + "</p>" +
       '<div class="domande">' + dom + "</div>" +
       '<p class="conclusione"><strong>Lettura onesta.</strong> ' + esc(v.conclusione) + "</p>" +
       '<div class="solo-esperto">Per l\'esperto: ' + esc(v.esperto) + "</div>" +
       '<div class="fonti">Scheda scritta il ' + esc(v.data) + ". Fonti: " + fonti + "</div></article>";
+  }
+
+  // ---------------------------------------------------------- intestazioni e «in breve»
+  var ICONE = {
+    prezzi: '<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/>',
+    crescita: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    lavoro: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+    conti: '<path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/>',
+    societa: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 3-4.5s4 1.5 4 4.5"/>',
+    sicurezza: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>',
+    lente: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+    citta: '<path d="M3 21V10l5-3v14M8 21V5l7-2v18M15 21V9l6 3v9M3 21h18"/>'
+  };
+  var ICONE_SEZIONI = { "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza" };
+  var DESCRIZIONI = {
+    "Prezzi": "Quanto aumenta il costo della vita, e da dove viene l'aumento. Italia e media UE.",
+    "Crescita": "Quanto produce l'economia e come si confronta con il resto d'Europa.",
+    "Lavoro": "Chi lavora, chi cerca lavoro e chi è fuori dal mercato. Italia e media UE.",
+    "Conti pubblici e finanza": "Debito, deficit e quanto costa allo Stato indebitarsi.",
+    "Società": "Nascite, morti, salute e povertà: i cambiamenti lenti che contano di più.",
+    "Sicurezza": "I dati sui reati più confrontabili tra paesi."
+  };
+  function icona(nome) {
+    return ICONE[nome] ? '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONE[nome] + "</svg>" : "";
+  }
+  function intestazione(titolo, testo, ic) {
+    return '<div class="sezione-testa">' + icona(ic) + "<div><h2>" + esc(titolo) + "</h2><p>" + esc(testo) + "</p></div></div>";
+  }
+  function inBreve(perId) {
+    var voci = [
+      ["inflazione", "Inflazione"], ["disoccupazione", "Disoccupazione"], ["pil_anno", "PIL sull'anno"],
+      ["btp10", "Spread con la Germania"], ["debito", "Debito / PIL"]
+    ];
+    var tess = voci.map(function (v) {
+      var ind = perId[v[0]];
+      if (!ind || !ind.serie || !ind.serie.IT || ind.stato === "non_disponibile" || ind.stato === "ferma") return "";
+      var ult, testo, prima, delta = "";
+      if (v[0] === "btp10" && ind.spread && ind.spread.length) {
+        ult = ind.spread[ind.spread.length - 1];
+        testo = numero(ult[1], 0) + "<small> pb</small>";
+        prima = trova(ind.spread, annoPrima(ult[0]));
+        if (prima) delta = "un anno prima " + numero(prima[1], 0);
+      } else {
+        ult = ind.serie.IT[ind.serie.IT.length - 1];
+        testo = numero(ult[1], ind.decimali) + "%";
+        prima = trova(ind.serie.IT, annoPrima(ult[0]));
+        if (prima) delta = "un anno prima " + numero(prima[1], ind.decimali) + "%";
+      }
+      return '<a class="tessera" href="#' + esc(ind.id) + '"><span class="tessera-nome">' + esc(v[1]) + '</span><span class="tessera-valore">' + testo +
+        '</span><span class="tessera-periodo">' + esc(periodo(ult[0])) + (delta ? " · " + esc(delta) : "") + "</span></a>";
+    }).join("");
+    return tess ? '<section class="in-breve" aria-label="In breve"><div class="in-breve-titolo">In breve · Italia</div><div class="tessere">' + tess + "</div></section>" : "";
   }
 
   // ---------------------------------------------------------- pagina
@@ -177,21 +245,26 @@
     (dati.indicatori || []).forEach(function (ind) { (gruppi[ind.sezione] = gruppi[ind.sezione] || []).push(ind); });
     var man = dati.manuale || {};
     var html = "", menu = [];
+    var perId = {};
+    (dati.indicatori || []).forEach(function (i) { perId[i.id] = i; });
+
+    html += inBreve(perId);
 
     if (man.verifica && man.verifica.length) {
       menu.push(["verifica", "Verifica il dato"]);
-      html += '<section class="sezione" id="verifica"><h2>Verifica il dato</h2>' + man.verifica.map(schedaVerifica).join("") + "</section>";
+      html += '<section class="sezione" id="verifica">' + intestazione("Verifica il dato", "Affermazioni, titoli e articoli messi a confronto con i dati ufficiali. Verdetti su una scala fissa, spiegata in «Metodo e fonti».", "lente") +
+        man.verifica.map(schedaVerifica).join("") + "</section>";
     }
     ORDINE_SEZIONI.concat(Object.keys(gruppi).filter(function (s) { return ORDINE_SEZIONI.indexOf(s) < 0; })).forEach(function (sez) {
       if (!gruppi[sez]) return;
       var id = slug(sez);
       menu.push([id, sez]);
-      html += '<section class="sezione" id="' + id + '"><h2>' + esc(sez) + ' <span class="periodo">Italia e media UE</span></h2><div class="griglia">' +
+      html += '<section class="sezione" id="' + id + '">' + intestazione(sez, DESCRIZIONI[sez] || "Italia e media UE", ICONE_SEZIONI[sez]) + '<div class="griglia">' +
         gruppi[sez].map(function (i) { return scheda(i, dati.generato); }).join("") + "</div></section>";
     });
     if (man.bologna && man.bologna.length) {
       menu.push(["bologna", "Bologna"]);
-      html += '<section class="sezione" id="bologna"><h2>Bologna <span class="periodo">dati inseriti a mano da fonti ufficiali, in attesa del collegamento automatico</span></h2><div class="griglia">' +
+      html += '<section class="sezione" id="bologna">' + intestazione("Bologna", "Dati inseriti a mano da fonti ufficiali, in attesa del collegamento automatico al portale open data del Comune.", "citta") + '<div class="griglia">' +
         man.bologna.map(schedaManuale).join("") + "</div></section>";
     }
     menu.push(["metodo", "Metodo e fonti"]);
