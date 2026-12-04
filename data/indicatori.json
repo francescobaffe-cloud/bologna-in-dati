@@ -1,25 +1,16 @@
 {
- "generato": "2026-12-04T14:14:01Z",
+ "generato": "2026-12-04T14:38:29Z",
  "indicatori": [
   {
    "id": "inflazione",
    "sezione": "Prezzi",
    "titolo": "Inflazione",
-   "dataset": "prc_hicp_manr",
+   "dataset": "prc_hicp_minr",
    "unita": "%",
    "decimali": 1,
    "frase": "variazione dei prezzi al consumo rispetto allo stesso mese dell'anno prima",
    "come_leggerlo": "Dice di quanto i prezzi sono più alti di un anno fa. Un'inflazione che scende non vuol dire prezzi che scendono: vuol dire che salgono più piano.",
-   "nota_esperto": "Indice armonizzato IPCA (HICP), quello usato dalla BCE. I comunicati Istat citano spesso il NIC, che pesa i beni in modo diverso: i due numeri possono differire di qualche decimo.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "prc_hicp_manr",
-    "filtri": {
-     "coicop": "CP00",
-     "unit": "RCH_A"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=it"
-   },
+   "nota_esperto": "Indice armonizzato IPCA (HICP), quello usato dalla BCE, nella nuova classificazione dei consumi ECOICOP 2 in vigore dai dati di gennaio 2026. I comunicati Istat citano spesso il NIC, che pesa i beni in modo diverso: i due numeri possono differire di qualche decimo.",
    "serie": {
     "EU27_2020": [
      [
@@ -304,7 +295,7 @@
      ],
      [
       "2023-09",
-      4.9,
+      5.0,
       null
      ],
      [
@@ -441,12 +432,62 @@
       "2025-12",
       2.3,
       null
+     ],
+     [
+      "2026-01",
+      2.0,
+      null
+     ],
+     [
+      "2026-02",
+      2.1,
+      null
+     ],
+     [
+      "2026-03",
+      2.8,
+      null
+     ],
+     [
+      "2026-04",
+      3.2,
+      null
+     ],
+     [
+      "2026-05",
+      3.3,
+      null
+     ],
+     [
+      "2026-06",
+      2.9,
+      null
+     ],
+     [
+      "2026-07",
+      3.0,
+      null
+     ],
+     [
+      "2026-08",
+      3.2,
+      null
+     ],
+     [
+      "2026-09",
+      3.8,
+      null
+     ],
+     [
+      "2026-10",
+      4.0,
+      null
      ]
     ],
     "IT": [
      [
       "2019-01",
-      0.9,
+      1.0,
       null
      ],
      [
@@ -466,17 +507,17 @@
      ],
      [
       "2019-05",
-      0.9,
+      1.0,
       null
      ],
      [
       "2019-06",
-      0.8,
+      0.7,
       null
      ],
      [
       "2019-07",
-      0.3,
+      0.2,
       null
      ],
      [
@@ -511,7 +552,7 @@
      ],
      [
       "2020-02",
-      0.2,
+      0.1,
       null
      ],
      [
@@ -526,7 +567,7 @@
      ],
      [
       "2020-05",
-      -0.3,
+      -0.4,
       null
      ],
      [
@@ -536,7 +577,7 @@
      ],
      [
       "2020-07",
-      0.8,
+      0.7,
       null
      ],
      [
@@ -546,7 +587,7 @@
      ],
      [
       "2020-09",
-      -1.0,
+      -1.1,
       null
      ],
      [
@@ -556,12 +597,12 @@
      ],
      [
       "2020-11",
-      -0.3,
+      -0.4,
       null
      ],
      [
       "2020-12",
-      -0.3,
+      -0.2,
       null
      ],
      [
@@ -576,12 +617,12 @@
      ],
      [
       "2021-03",
-      0.6,
+      0.5,
       null
      ],
      [
       "2021-04",
-      1.0,
+      0.8,
       null
      ],
      [
@@ -596,12 +637,12 @@
      ],
      [
       "2021-07",
-      1.0,
+      1.1,
       null
      ],
      [
       "2021-08",
-      2.5,
+      2.4,
       null
      ],
      [
@@ -616,7 +657,7 @@
      ],
      [
       "2021-11",
-      3.9,
+      4.0,
       null
      ],
      [
@@ -626,7 +667,7 @@
      ],
      [
       "2022-01",
-      5.1,
+      5.0,
       null
      ],
      [
@@ -636,12 +677,12 @@
      ],
      [
       "2022-03",
-      6.8,
+      6.9,
       null
      ],
      [
       "2022-04",
-      6.3,
+      6.4,
       null
      ],
      [
@@ -666,7 +707,7 @@
      ],
      [
       "2022-09",
-      9.4,
+      9.5,
       null
      ],
      [
@@ -676,12 +717,12 @@
      ],
      [
       "2022-11",
-      12.6,
+      12.5,
       null
      ],
      [
       "2022-12",
-      12.3,
+      12.2,
       null
      ],
      [
@@ -696,7 +737,7 @@
      ],
      [
       "2023-03",
-      8.1,
+      8.0,
       null
      ],
      [
@@ -711,7 +752,7 @@
      ],
      [
       "2023-06",
-      6.7,
+      6.8,
       null
      ],
      [
@@ -721,7 +762,7 @@
      ],
      [
       "2023-08",
-      5.5,
+      5.6,
       null
      ],
      [
@@ -741,7 +782,7 @@
      ],
      [
       "2023-12",
-      0.5,
+      0.6,
       null
      ],
      [
@@ -766,7 +807,7 @@
      ],
      [
       "2024-05",
-      0.8,
+      0.7,
       null
      ],
      [
@@ -781,7 +822,7 @@
      ],
      [
       "2024-08",
-      1.2,
+      1.3,
       null
      ],
      [
@@ -796,12 +837,12 @@
      ],
      [
       "2024-11",
-      1.5,
+      1.4,
       null
      ],
      [
       "2024-12",
-      1.4,
+      1.3,
       null
      ],
      [
@@ -831,7 +872,7 @@
      ],
      [
       "2025-06",
-      1.8,
+      1.7,
       null
      ],
      [
@@ -846,7 +887,7 @@
      ],
      [
       "2025-09",
-      1.8,
+      1.7,
       null
      ],
      [
@@ -863,33 +904,93 @@
       "2025-12",
       1.2,
       null
+     ],
+     [
+      "2026-01",
+      1.0,
+      null
+     ],
+     [
+      "2026-02",
+      1.5,
+      null
+     ],
+     [
+      "2026-03",
+      1.6,
+      null
+     ],
+     [
+      "2026-04",
+      2.8,
+      null
+     ],
+     [
+      "2026-05",
+      3.2,
+      null
+     ],
+     [
+      "2026-06",
+      3.0,
+      null
+     ],
+     [
+      "2026-07",
+      2.9,
+      null
+     ],
+     [
+      "2026-08",
+      3.2,
+      null
+     ],
+     [
+      "2026-09",
+      4.2,
+      null
+     ],
+     [
+      "2026-10",
+      5.6,
+      null
+     ],
+     [
+      "2026-11",
+      5.6,
+      "e"
      ]
     ]
    },
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=en&coicop=CP00&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
-   "aggiornato_fonte": "2026-02-06T23:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&coicop18=TOTAL&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
+   "aggiornato_fonte": "2026-12-01T11:00:00+0100",
+   "dataset_usato": "prc_hicp_minr",
+   "filtri_usati": {
+    "coicop18": "TOTAL",
+    "unit": "RCH_A"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "prc_hicp_minr",
+    "filtri": {
+     "coicop18": "TOTAL",
+     "unit": "RCH_A"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "inflazione_fondo",
    "sezione": "Prezzi",
    "titolo": "Inflazione di fondo",
-   "dataset": "prc_hicp_manr",
+   "dataset": "prc_hicp_minr",
    "unita": "%",
    "decimali": 1,
    "frase": "inflazione esclusi energia e alimentari",
    "come_leggerlo": "Toglie le voci più ballerine (energia e cibo). Se l'inflazione generale è molto sopra quella di fondo, il rincaro è concentrato su quelle voci e non diffuso a tutto.",
    "nota_esperto": "IPCA al netto di energia, alimentari, alcolici e tabacchi (TOT_X_NRG_FOOD). La definizione Istat di «inflazione di fondo» esclude energetici e alimentari freschi: non coincidono esattamente.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "prc_hicp_manr",
-    "filtri": {
-     "coicop": "TOT_X_NRG_FOOD",
-     "unit": "RCH_A"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -939,7 +1040,7 @@
      ],
      [
       "2019-10",
-      1.3,
+      1.2,
       null
      ],
      [
@@ -1019,7 +1120,7 @@
      ],
      [
       "2021-02",
-      1.5,
+      1.4,
       null
      ],
      [
@@ -1311,6 +1412,56 @@
       "2025-12",
       2.5,
       null
+     ],
+     [
+      "2026-01",
+      2.4,
+      null
+     ],
+     [
+      "2026-02",
+      2.5,
+      null
+     ],
+     [
+      "2026-03",
+      2.4,
+      null
+     ],
+     [
+      "2026-04",
+      2.4,
+      null
+     ],
+     [
+      "2026-05",
+      2.7,
+      null
+     ],
+     [
+      "2026-06",
+      2.6,
+      null
+     ],
+     [
+      "2026-07",
+      2.7,
+      null
+     ],
+     [
+      "2026-08",
+      2.6,
+      null
+     ],
+     [
+      "2026-09",
+      2.7,
+      null
+     ],
+     [
+      "2026-10",
+      2.7,
+      null
      ]
     ],
     "IT": [
@@ -1321,7 +1472,7 @@
      ],
      [
       "2019-02",
-      0.4,
+      0.5,
       null
      ],
      [
@@ -1341,12 +1492,12 @@
      ],
      [
       "2019-06",
-      0.4,
+      0.5,
       null
      ],
      [
       "2019-07",
-      0.4,
+      0.3,
       null
      ],
      [
@@ -1366,12 +1517,12 @@
      ],
      [
       "2019-11",
-      0.7,
+      0.8,
       null
      ],
      [
       "2019-12",
-      0.6,
+      0.7,
       null
      ],
      [
@@ -1386,13 +1537,13 @@
      ],
      [
       "2020-03",
-      0.6,
+      0.5,
       null
      ],
      [
       "2020-04",
       0.6,
-      "u"
+      null
      ],
      [
       "2020-05",
@@ -1401,7 +1552,7 @@
      ],
      [
       "2020-06",
-      0.5,
+      0.4,
       null
      ],
      [
@@ -1411,12 +1562,12 @@
      ],
      [
       "2020-08",
-      0.3,
+      0.2,
       null
      ],
      [
       "2020-09",
-      -0.5,
+      -0.6,
       null
      ],
      [
@@ -1426,12 +1577,12 @@
      ],
      [
       "2020-11",
-      0.3,
+      0.2,
       null
      ],
      [
       "2020-12",
-      0.4,
+      0.2,
       null
      ],
      [
@@ -1451,17 +1602,17 @@
      ],
      [
       "2021-04",
-      0.3,
-      "u"
-     ],
-     [
-      "2021-05",
       0.2,
       null
      ],
      [
+      "2021-05",
+      0.1,
+      null
+     ],
+     [
       "2021-06",
-      0.3,
+      0.2,
       null
      ],
      [
@@ -1476,22 +1627,22 @@
      ],
      [
       "2021-09",
-      1.4,
+      1.5,
       null
      ],
      [
       "2021-10",
-      1.2,
+      1.1,
       null
      ],
      [
       "2021-11",
-      1.3,
+      1.2,
       null
      ],
      [
       "2021-12",
-      1.5,
+      1.6,
       null
      ],
      [
@@ -1521,7 +1672,7 @@
      ],
      [
       "2022-06",
-      3.4,
+      3.5,
       null
      ],
      [
@@ -1536,7 +1687,7 @@
      ],
      [
       "2022-09",
-      4.4,
+      4.2,
       null
      ],
      [
@@ -1551,12 +1702,12 @@
      ],
      [
       "2022-12",
-      4.8,
+      4.9,
       null
      ],
      [
       "2023-01",
-      5.2,
+      5.3,
       null
      ],
      [
@@ -1576,12 +1727,12 @@
      ],
      [
       "2023-05",
-      5.1,
+      5.2,
       null
      ],
      [
       "2023-06",
-      4.9,
+      5.0,
       null
      ],
      [
@@ -1596,12 +1747,12 @@
      ],
      [
       "2023-09",
-      4.1,
+      4.2,
       null
      ],
      [
       "2023-10",
-      3.8,
+      3.9,
       null
      ],
      [
@@ -1621,12 +1772,12 @@
      ],
      [
       "2024-02",
-      2.6,
+      2.5,
       null
      ],
      [
       "2024-03",
-      2.2,
+      2.3,
       null
      ],
      [
@@ -1651,7 +1802,7 @@
      ],
      [
       "2024-08",
-      2.3,
+      2.4,
       null
      ],
      [
@@ -1661,7 +1812,7 @@
      ],
      [
       "2024-10",
-      1.9,
+      1.8,
       null
      ],
      [
@@ -1671,7 +1822,7 @@
      ],
      [
       "2024-12",
-      1.8,
+      1.7,
       null
      ],
      [
@@ -1681,7 +1832,7 @@
      ],
      [
       "2025-02",
-      1.5,
+      1.6,
       null
      ],
      [
@@ -1691,12 +1842,12 @@
      ],
      [
       "2025-04",
-      2.2,
+      2.1,
       null
      ],
      [
       "2025-05",
-      1.9,
+      1.8,
       null
      ],
      [
@@ -1711,7 +1862,7 @@
      ],
      [
       "2025-08",
-      2.0,
+      1.9,
       null
      ],
      [
@@ -1726,40 +1877,100 @@
      ],
      [
       "2025-11",
-      1.7,
+      1.8,
       null
      ],
      [
       "2025-12",
+      1.9,
+      null
+     ],
+     [
+      "2026-01",
       1.8,
       null
+     ],
+     [
+      "2026-02",
+      2.7,
+      null
+     ],
+     [
+      "2026-03",
+      1.8,
+      null
+     ],
+     [
+      "2026-04",
+      1.7,
+      null
+     ],
+     [
+      "2026-05",
+      2.0,
+      null
+     ],
+     [
+      "2026-06",
+      1.7,
+      null
+     ],
+     [
+      "2026-07",
+      1.8,
+      null
+     ],
+     [
+      "2026-08",
+      1.7,
+      null
+     ],
+     [
+      "2026-09",
+      1.9,
+      null
+     ],
+     [
+      "2026-10",
+      2.3,
+      null
+     ],
+     [
+      "2026-11",
+      2.0,
+      "e"
      ]
     ]
    },
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=en&coicop=TOT_X_NRG_FOOD&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
-   "aggiornato_fonte": "2026-02-06T23:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&coicop18=TOT_X_NRG_FOOD&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
+   "aggiornato_fonte": "2026-12-01T11:00:00+0100",
+   "dataset_usato": "prc_hicp_minr",
+   "filtri_usati": {
+    "coicop18": "TOT_X_NRG_FOOD",
+    "unit": "RCH_A"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "prc_hicp_minr",
+    "filtri": {
+     "coicop18": "TOT_X_NRG_FOOD",
+     "unit": "RCH_A"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "inflazione_energia",
    "sezione": "Prezzi",
    "titolo": "Prezzi dell'energia",
-   "dataset": "prc_hicp_manr",
+   "dataset": "prc_hicp_minr",
    "unita": "%",
    "decimali": 1,
    "frase": "variazione annua dei prezzi di elettricità, gas e carburanti",
    "come_leggerlo": "È la voce che più spesso spinge su o giù l'inflazione generale. Pesa di più sulle famiglie con redditi bassi, che spendono in energia una quota maggiore del reddito.",
    "nota_esperto": "Componente energetica dell'IPCA (NRG).",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "prc_hicp_manr",
-    "filtri": {
-     "coicop": "NRG",
-     "unit": "RCH_A"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -1789,7 +2000,7 @@
      ],
      [
       "2019-06",
-      1.5,
+      1.6,
       null
      ],
      [
@@ -1839,7 +2050,7 @@
      ],
      [
       "2020-04",
-      -9.1,
+      -9.2,
       null
      ],
      [
@@ -1999,7 +2210,7 @@
      ],
      [
       "2022-12",
-      25.5,
+      25.4,
       null
      ],
      [
@@ -2014,7 +2225,7 @@
      ],
      [
       "2023-03",
-      2.6,
+      2.5,
       null
      ],
      [
@@ -2064,7 +2275,7 @@
      ],
      [
       "2024-01",
-      -5.4,
+      -5.5,
       null
      ],
      [
@@ -2094,7 +2305,7 @@
      ],
      [
       "2024-07",
-      1.8,
+      1.7,
       null
      ],
      [
@@ -2124,7 +2335,7 @@
      ],
      [
       "2025-01",
-      2.3,
+      2.4,
       null
      ],
      [
@@ -2181,22 +2392,72 @@
       "2025-12",
       -1.1,
       null
+     ],
+     [
+      "2026-01",
+      -2.9,
+      null
+     ],
+     [
+      "2026-02",
+      -2.2,
+      null
+     ],
+     [
+      "2026-03",
+      5.4,
+      null
+     ],
+     [
+      "2026-04",
+      10.3,
+      null
+     ],
+     [
+      "2026-05",
+      10.7,
+      null
+     ],
+     [
+      "2026-06",
+      8.6,
+      null
+     ],
+     [
+      "2026-07",
+      9.5,
+      null
+     ],
+     [
+      "2026-08",
+      13.0,
+      null
+     ],
+     [
+      "2026-09",
+      17.6,
+      null
+     ],
+     [
+      "2026-10",
+      19.1,
+      null
      ]
     ],
     "IT": [
      [
       "2019-01",
-      3.8,
+      3.9,
       null
      ],
      [
       "2019-02",
-      4.2,
+      4.3,
       null
      ],
      [
       "2019-03",
-      5.6,
+      5.5,
       null
      ],
      [
@@ -2211,12 +2472,12 @@
      ],
      [
       "2019-06",
-      2.6,
+      2.7,
       null
      ],
      [
       "2019-07",
-      -1.9,
+      -1.8,
       null
      ],
      [
@@ -2231,7 +2492,7 @@
      ],
      [
       "2019-10",
-      -4.8,
+      -4.7,
       null
      ],
      [
@@ -2246,7 +2507,7 @@
      ],
      [
       "2020-01",
-      -2.1,
+      -2.2,
       null
      ],
      [
@@ -2261,7 +2522,7 @@
      ],
      [
       "2020-04",
-      -9.9,
+      -9.8,
       null
      ],
      [
@@ -2271,7 +2532,7 @@
      ],
      [
       "2020-06",
-      -12.5,
+      -12.4,
       null
      ],
      [
@@ -2281,7 +2542,7 @@
      ],
      [
       "2020-08",
-      -10.3,
+      -10.4,
       null
      ],
      [
@@ -2291,7 +2552,7 @@
      ],
      [
       "2020-10",
-      -8.9,
+      -9.0,
       null
      ],
      [
@@ -2301,17 +2562,17 @@
      ],
      [
       "2020-12",
-      -8.0,
+      -7.9,
       null
      ],
      [
       "2021-01",
-      -5.1,
+      -4.9,
       null
      ],
      [
       "2021-02",
-      -3.2,
+      -3.3,
       null
      ],
      [
@@ -2331,52 +2592,52 @@
      ],
      [
       "2021-06",
-      14.4,
+      14.2,
       null
      ],
      [
       "2021-07",
-      18.9,
+      18.8,
       null
      ],
      [
       "2021-08",
-      20.0,
+      20.1,
       null
      ],
      [
       "2021-09",
-      20.5,
+      20.4,
       null
      ],
      [
       "2021-10",
-      25.3,
+      25.5,
       null
      ],
      [
       "2021-11",
-      31.2,
+      31.0,
       null
      ],
      [
       "2021-12",
-      29.6,
+      29.4,
       null
      ],
      [
       "2022-01",
-      39.1,
+      39.0,
       null
      ],
      [
       "2022-02",
-      46.5,
+      46.6,
       null
      ],
      [
       "2022-03",
-      51.5,
+      51.4,
       null
      ],
      [
@@ -2386,12 +2647,12 @@
      ],
      [
       "2022-05",
-      42.9,
+      43.0,
       null
      ],
      [
       "2022-06",
-      49.1,
+      49.4,
       null
      ],
      [
@@ -2401,12 +2662,12 @@
      ],
      [
       "2022-08",
-      45.4,
+      45.3,
       null
      ],
      [
       "2022-09",
-      45.0,
+      44.8,
       null
      ],
      [
@@ -2416,17 +2677,17 @@
      ],
      [
       "2022-11",
-      68.1,
+      68.2,
       null
      ],
      [
       "2022-12",
-      65.1,
+      65.2,
       null
      ],
      [
       "2023-01",
-      42.8,
+      42.7,
       null
      ],
      [
@@ -2436,7 +2697,7 @@
      ],
      [
       "2023-03",
-      10.7,
+      10.8,
       null
      ],
      [
@@ -2471,7 +2732,7 @@
      ],
      [
       "2023-10",
-      -19.9,
+      -20.0,
       null
      ],
      [
@@ -2481,12 +2742,12 @@
      ],
      [
       "2023-12",
-      -25.0,
+      -24.9,
       null
      ],
      [
       "2024-01",
-      -20.7,
+      -20.6,
       null
      ],
      [
@@ -2496,7 +2757,7 @@
      ],
      [
       "2024-03",
-      -10.9,
+      -10.8,
       null
      ],
      [
@@ -2511,7 +2772,7 @@
      ],
      [
       "2024-06",
-      -8.6,
+      -8.5,
       null
      ],
      [
@@ -2521,17 +2782,17 @@
      ],
      [
       "2024-08",
-      -6.2,
+      -6.1,
       null
      ],
      [
       "2024-09",
-      -8.7,
+      -8.6,
       null
      ],
      [
       "2024-10",
-      -9.0,
+      -8.9,
       null
      ],
      [
@@ -2541,17 +2802,17 @@
      ],
      [
       "2024-12",
-      -2.7,
+      -2.8,
       null
      ],
      [
       "2025-01",
-      -0.7,
+      -0.8,
       null
      ],
      [
       "2025-02",
-      0.6,
+      0.7,
       null
      ],
      [
@@ -2561,7 +2822,7 @@
      ],
      [
       "2025-04",
-      -0.7,
+      -0.8,
       null
      ],
      [
@@ -2586,30 +2847,99 @@
      ],
      [
       "2025-09",
-      -3.8,
+      -3.7,
       null
      ],
      [
       "2025-10",
-      -4.4,
+      -4.5,
       null
      ],
      [
       "2025-11",
-      -4.2,
+      -4.1,
       null
      ],
      [
       "2025-12",
       -4.5,
       null
+     ],
+     [
+      "2026-01",
+      -6.2,
+      null
+     ],
+     [
+      "2026-02",
+      -6.6,
+      null
+     ],
+     [
+      "2026-03",
+      -2.1,
+      null
+     ],
+     [
+      "2026-04",
+      9.3,
+      null
+     ],
+     [
+      "2026-05",
+      12.0,
+      null
+     ],
+     [
+      "2026-06",
+      12.9,
+      null
+     ],
+     [
+      "2026-07",
+      11.7,
+      null
+     ],
+     [
+      "2026-08",
+      17.1,
+      null
+     ],
+     [
+      "2026-09",
+      22.6,
+      null
+     ],
+     [
+      "2026-10",
+      31.9,
+      null
+     ],
+     [
+      "2026-11",
+      32.4,
+      "e"
      ]
     ]
    },
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=en&coicop=NRG&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
-   "aggiornato_fonte": "2026-02-06T23:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&coicop18=NRG&unit=RCH_A&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
+   "aggiornato_fonte": "2026-12-01T11:00:00+0100",
+   "dataset_usato": "prc_hicp_minr",
+   "filtri_usati": {
+    "coicop18": "NRG",
+    "unit": "RCH_A"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "prc_hicp_minr",
+    "filtri": {
+     "coicop18": "NRG",
+     "unit": "RCH_A"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "pil_trimestre",
@@ -2621,16 +2951,6 @@
    "frase": "crescita dell'economia rispetto ai tre mesi precedenti",
    "come_leggerlo": "Misura quanto è cresciuta (o calata) l'economia in un trimestre. Due trimestri negativi di fila sono la definizione giornalistica di recessione.",
    "nota_esperto": "Volumi concatenati, destagionalizzati e corretti per il calendario. Le prime stime vengono riviste nei mesi successivi.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "namq_10_gdp",
-    "filtri": {
-     "na_item": "B1GQ",
-     "unit": "CLV_PCH_PRE",
-     "s_adj": "SCA"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -2949,8 +3269,24 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-Q1",
    "aggiornato_fonte": "2026-12-04T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "namq_10_gdp",
+   "filtri_usati": {
+    "na_item": "B1GQ",
+    "unit": "CLV_PCH_PRE",
+    "s_adj": "SCA"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "namq_10_gdp",
+    "filtri": {
+     "na_item": "B1GQ",
+     "unit": "CLV_PCH_PRE",
+     "s_adj": "SCA"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "pil_anno",
@@ -2962,16 +3298,6 @@
    "frase": "crescita rispetto allo stesso trimestre dell'anno prima",
    "come_leggerlo": "Confronta il trimestre con lo stesso trimestre di un anno fa: è meno «nervoso» della variazione congiunturale e dà la tendenza.",
    "nota_esperto": "Variazione tendenziale su volumi concatenati, dati destagionalizzati e corretti per il calendario.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "namq_10_gdp",
-    "filtri": {
-     "na_item": "B1GQ",
-     "unit": "CLV_PCH_SM",
-     "s_adj": "SCA"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -3290,8 +3616,24 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-Q1",
    "aggiornato_fonte": "2026-12-04T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "namq_10_gdp",
+   "filtri_usati": {
+    "na_item": "B1GQ",
+    "unit": "CLV_PCH_SM",
+    "s_adj": "SCA"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "namq_10_gdp",
+    "filtri": {
+     "na_item": "B1GQ",
+     "unit": "CLV_PCH_SM",
+     "s_adj": "SCA"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "pil_pro_capite",
@@ -3303,16 +3645,144 @@
    "frase": "ricchezza prodotta per abitante, a parità di potere d'acquisto, con la media UE fatta 100",
    "come_leggerlo": "Sopra 100 vuol dire più ricchi della media UE, sotto 100 meno. Tiene conto del fatto che con 1 euro in Italia si compra una quantità diversa di cose che altrove.",
    "nota_esperto": "Indice di volume del PIL pro capite in standard di potere d'acquisto (PPS). Adatto ai confronti tra paesi nello stesso anno, non a misurare la crescita nel tempo.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2014",
+      100,
+      null
+     ],
+     [
+      "2015",
+      100,
+      null
+     ],
+     [
+      "2016",
+      100,
+      null
+     ],
+     [
+      "2017",
+      100,
+      null
+     ],
+     [
+      "2018",
+      100,
+      null
+     ],
+     [
+      "2019",
+      100,
+      null
+     ],
+     [
+      "2020",
+      100,
+      null
+     ],
+     [
+      "2021",
+      100,
+      null
+     ],
+     [
+      "2022",
+      100,
+      null
+     ],
+     [
+      "2023",
+      100,
+      null
+     ],
+     [
+      "2024",
+      100,
+      null
+     ],
+     [
+      "2025",
+      100,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2014",
+      98,
+      null
+     ],
+     [
+      "2015",
+      97,
+      null
+     ],
+     [
+      "2016",
+      99,
+      null
+     ],
+     [
+      "2017",
+      98,
+      null
+     ],
+     [
+      "2018",
+      96,
+      null
+     ],
+     [
+      "2019",
+      96,
+      null
+     ],
+     [
+      "2020",
+      93,
+      null
+     ],
+     [
+      "2021",
+      96,
+      null
+     ],
+     [
+      "2022",
+      98,
+      null
+     ],
+     [
+      "2023",
+      98,
+      null
+     ],
+     [
+      "2024",
+      98,
+      null
+     ],
+     [
+      "2025",
+      96,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00114?lang=en&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
+   "aggiornato_fonte": "2026-07-09T23:00:00+0200",
+   "dataset_usato": "tec00114",
+   "filtri_usati": {},
    "fonte": {
     "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
     "dataset": "tec00114",
-    "filtri": {
-     "na_item": "VI_PPS_EU27_2020_HAB"
-    },
+    "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "stato": "non_disponibile",
-   "errore": "HTTPError: HTTP Error 400: Bad Request"
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "disoccupazione",
@@ -3323,18 +3793,7 @@
    "decimali": 1,
    "frase": "persone che cercano lavoro senza trovarlo, su chi lavora o lo cerca",
    "come_leggerlo": "Attenzione: chi smette di cercare lavoro esce dal conto. Per questo la disoccupazione può scendere anche senza nuovi posti di lavoro, e salire quando più persone tornano a cercarlo.",
-   "nota_esperto": "Tasso di disoccupazione mensile destagionalizzato, definizione ILO. Le stime mensili sono provvisorie e vengono riviste.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "une_rt_m",
-    "filtri": {
-     "age": "TOTAL",
-     "sex": "T",
-     "unit": "PC_ACT",
-     "s_adj": "SA"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
-   },
+   "nota_esperto": "Tasso di disoccupazione mensile destagionalizzato, definizione ILO. Le stime mensili sono provvisorie e vengono riviste; il valore Eurostat può differire di un decimo o due da quello del comunicato Istat dello stesso mese.",
    "serie": {
     "EU27_2020": [
      [
@@ -4283,8 +4742,26 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&age=TOTAL&sex=T&unit=PC_ACT&s_adj=SA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-12-02T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "une_rt_m",
+   "filtri_usati": {
+    "age": "TOTAL",
+    "sex": "T",
+    "unit": "PC_ACT",
+    "s_adj": "SA"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "une_rt_m",
+    "filtri": {
+     "age": "TOTAL",
+     "sex": "T",
+     "unit": "PC_ACT",
+     "s_adj": "SA"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "disoccupazione_giovani",
@@ -4295,18 +4772,7 @@
    "decimali": 1,
    "frase": "disoccupati tra i 15 e i 24 anni, su chi in quella fascia lavora o cerca lavoro",
    "come_leggerlo": "Non significa che un giovane su cinque è disoccupato: il conto esclude chi studia e non cerca lavoro, che a quell'età sono la maggioranza.",
-   "nota_esperto": "Tasso sotto i 25 anni, destagionalizzato. Base piccola: oscilla molto da un mese all'altro.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "une_rt_m",
-    "filtri": {
-     "age": "Y_LT25",
-     "sex": "T",
-     "unit": "PC_ACT",
-     "s_adj": "SA"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
-   },
+   "nota_esperto": "Tasso sotto i 25 anni, destagionalizzato. Base piccola: oscilla molto da un mese all'altro. Può differire di oltre un punto dal dato dei comunicati Istat mensili (15-24 anni), per revisioni e trattamento statistico diversi: per settembre 2026 l'Istat indicava 19,9%.",
    "serie": {
     "EU27_2020": [
      [
@@ -5255,8 +5721,26 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&age=Y_LT25&sex=T&unit=PC_ACT&s_adj=SA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-12-02T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "une_rt_m",
+   "filtri_usati": {
+    "age": "Y_LT25",
+    "sex": "T",
+    "unit": "PC_ACT",
+    "s_adj": "SA"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "une_rt_m",
+    "filtri": {
+     "age": "Y_LT25",
+     "sex": "T",
+     "unit": "PC_ACT",
+     "s_adj": "SA"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "occupazione",
@@ -5268,18 +5752,6 @@
    "frase": "quota di persone tra 20 e 64 anni che lavorano",
    "come_leggerlo": "È l'indicatore più pulito sul lavoro: non dipende da chi cerca o non cerca. Il «numero di occupati» invece cresce anche solo se cresce la popolazione.",
    "nota_esperto": "Fascia 20-64, quella dell'obiettivo UE 2030 (78%). L'Istat nei comunicati mensili usa la fascia 15-64: i valori sono diversi.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "lfsi_emp_q",
-    "filtri": {
-     "indic_em": "EMP_LFS",
-     "age": "Y20-64",
-     "sex": "T",
-     "unit": "PC_POP",
-     "s_adj": "SA"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -5588,8 +6060,28 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_q?lang=en&indic_em=EMP_LFS&age=Y20-64&sex=T&unit=PC_POP&s_adj=SA&geo=IT&geo=EU27_2020&sinceTimePeriod=2019-Q1",
    "aggiornato_fonte": "2026-11-06T23:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "lfsi_emp_q",
+   "filtri_usati": {
+    "indic_em": "EMP_LFS",
+    "age": "Y20-64",
+    "sex": "T",
+    "unit": "PC_POP",
+    "s_adj": "SA"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "lfsi_emp_q",
+    "filtri": {
+     "indic_em": "EMP_LFS",
+     "age": "Y20-64",
+     "sex": "T",
+     "unit": "PC_POP",
+     "s_adj": "SA"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "debito",
@@ -5601,16 +6093,6 @@
    "frase": "debito delle amministrazioni pubbliche in rapporto al PIL",
    "come_leggerlo": "Il rapporto scende se il debito cresce meno del PIL nominale. Quindi anche l'inflazione, gonfiando il PIL nominale, lo fa calare: non sempre un calo vuol dire che si è risparmiato.",
    "nota_esperto": "Debito lordo consolidato secondo la definizione di Maastricht, dati annuali notificati alla Commissione.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "gov_10dd_edpt1",
-    "filtri": {
-     "na_item": "GD",
-     "sector": "S13",
-     "unit": "PC_GDP"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -5779,8 +6261,24 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=en&na_item=GD&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
    "aggiornato_fonte": "2026-10-21T11:00:00+0200",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "gov_10dd_edpt1",
+   "filtri_usati": {
+    "na_item": "GD",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10dd_edpt1",
+    "filtri": {
+     "na_item": "GD",
+     "sector": "S13",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "deficit",
@@ -5792,16 +6290,6 @@
    "frase": "differenza tra entrate e spese pubbliche (negativo = deficit)",
    "come_leggerlo": "Un valore negativo è un deficit: lo Stato spende più di quanto incassa. La regola UE guarda alla soglia del -3%.",
    "nota_esperto": "Indebitamento (-) o accreditamento (+) netto delle amministrazioni pubbliche, definizione EDP.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "gov_10dd_edpt1",
-    "filtri": {
-     "na_item": "B9",
-     "sector": "S13",
-     "unit": "PC_GDP"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -5970,8 +6458,24 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=en&na_item=B9&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
    "aggiornato_fonte": "2026-10-21T11:00:00+0200",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "gov_10dd_edpt1",
+   "filtri_usati": {
+    "na_item": "B9",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10dd_edpt1",
+    "filtri": {
+     "na_item": "B9",
+     "sector": "S13",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "btp10",
@@ -6365,14 +6869,6 @@
      126
     ]
    ],
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "irt_lt_mcby_m",
-    "filtri": {
-     "int_rt": "MCBY"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
-   },
    "serie": {
     "DE": [
      [
@@ -7321,8 +7817,20 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m?lang=en&int_rt=MCBY&geo=IT&geo=DE&sinceTimePeriod=2019-01",
    "aggiornato_fonte": "2026-12-03T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "irt_lt_mcby_m",
+   "filtri_usati": {
+    "int_rt": "MCBY"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "irt_lt_mcby_m",
+    "filtri": {
+     "int_rt": "MCBY"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "natalita",
@@ -7334,14 +7842,6 @@
    "frase": "nati vivi nell'anno ogni 1.000 abitanti",
    "come_leggerlo": "Dipende sia da quanti figli fa ogni donna sia da quante donne in età fertile ci sono: con una popolazione che invecchia, le nascite calano anche a parità di figli per donna.",
    "nota_esperto": "Tasso grezzo di natalità. Per i comportamenti riproduttivi l'indicatore giusto è il numero medio di figli per donna (fecondità totale).",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "demo_gind",
-    "filtri": {
-     "indic_de": "GBIRTHRT"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -7560,8 +8060,20 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=en&indic_de=GBIRTHRT&geo=IT&geo=EU27_2020&sinceTimePeriod=2005",
    "aggiornato_fonte": "2026-11-26T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "demo_gind",
+   "filtri_usati": {
+    "indic_de": "GBIRTHRT"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "demo_gind",
+    "filtri": {
+     "indic_de": "GBIRTHRT"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "mortalita",
@@ -7573,14 +8085,6 @@
    "frase": "decessi nell'anno ogni 1.000 abitanti",
    "come_leggerlo": "Un paese anziano ha più morti per abitante anche se la salute migliora. Per giudicare la salute conta di più la speranza di vita.",
    "nota_esperto": "Tasso grezzo di mortalità, non standardizzato per età.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "demo_gind",
-    "filtri": {
-     "indic_de": "GDEATHRT"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -7799,8 +8303,20 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?lang=en&indic_de=GDEATHRT&geo=IT&geo=EU27_2020&sinceTimePeriod=2005",
    "aggiornato_fonte": "2026-11-26T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "demo_gind",
+   "filtri_usati": {
+    "indic_de": "GDEATHRT"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "demo_gind",
+    "filtri": {
+     "indic_de": "GDEATHRT"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "speranza_vita",
@@ -7812,16 +8328,6 @@
    "frase": "anni che vivrebbe in media un neonato con la mortalità di oggi",
    "come_leggerlo": "Non è una previsione su quanto vivranno i bambini nati oggi, ma una fotografia della mortalità di quest'anno a tutte le età.",
    "nota_esperto": "Speranza di vita a meno di 1 anno, maschi e femmine.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "demo_mlexpec",
-    "filtri": {
-     "age": "Y_LT1",
-     "sex": "T",
-     "unit": "YR"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -8030,8 +8536,24 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?lang=en&age=Y_LT1&sex=T&unit=YR&geo=IT&geo=EU27_2020&sinceTimePeriod=2005",
    "aggiornato_fonte": "2026-11-26T11:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "demo_mlexpec",
+   "filtri_usati": {
+    "age": "Y_LT1",
+    "sex": "T",
+    "unit": "YR"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "demo_mlexpec",
+    "filtri": {
+     "age": "Y_LT1",
+     "sex": "T",
+     "unit": "YR"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "poverta",
@@ -8043,16 +8565,6 @@
    "frase": "persone a rischio di povertà o in grave deprivazione o in famiglie con bassissima intensità di lavoro",
    "come_leggerlo": "È un indicatore «largo»: somma tre condizioni diverse. Non coincide con la povertà assoluta misurata dall'Istat, che conta chi non può permettersi un paniere minimo di beni.",
    "nota_esperto": "Indicatore AROPE (definizione Europa 2030). Indagine EU-SILC: i redditi si riferiscono all'anno precedente a quello indicato.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "ilc_peps01n",
-    "filtri": {
-     "age": "TOTAL",
-     "sex": "T",
-     "unit": "PC"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
-   },
    "serie": {
     "EU27_2020": [
      [
@@ -8171,8 +8683,24 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?lang=en&age=TOTAL&sex=T&unit=PC&geo=IT&geo=EU27_2020&sinceTimePeriod=2015",
    "aggiornato_fonte": "2026-10-20T23:00:00+0200",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "ilc_peps01n",
+   "filtri_usati": {
+    "age": "TOTAL",
+    "sex": "T",
+    "unit": "PC"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "ilc_peps01n",
+    "filtri": {
+     "age": "TOTAL",
+     "sex": "T",
+     "unit": "PC"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   },
   {
    "id": "omicidi",
@@ -8184,15 +8712,6 @@
    "frase": "omicidi volontari registrati dalla polizia ogni 100.000 abitanti",
    "come_leggerlo": "È il dato sul crimine più affidabile per i confronti, perché quasi tutti gli omicidi vengono scoperti e registrati. Per gli altri reati conta molto quanto la gente denuncia.",
    "nota_esperto": "Classificazione ICCS 0101, reati registrati dalle forze dell'ordine. Le definizioni nazionali non sono del tutto uniformi tra paesi.",
-   "fonte": {
-    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
-    "dataset": "crim_off_cat",
-    "filtri": {
-     "iccs": "ICCS0101",
-     "unit": "P_HTHAB"
-    },
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
-   },
    "serie": {
     "IT": [
      [
@@ -8274,8 +8793,22 @@
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?lang=en&iccs=ICCS0101&unit=P_HTHAB&geo=IT&geo=EU27_2020&sinceTimePeriod=2010",
    "aggiornato_fonte": "2026-11-25T23:00:00+0100",
-   "stato": "ok",
-   "scaricato": "2026-12-04T14:14:01Z"
+   "dataset_usato": "crim_off_cat",
+   "filtri_usati": {
+    "iccs": "ICCS0101",
+    "unit": "P_HTHAB"
+   },
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "crim_off_cat",
+    "filtri": {
+     "iccs": "ICCS0101",
+     "unit": "P_HTHAB"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
+   },
+   "scaricato": "2026-12-04T14:38:29Z",
+   "stato": "ok"
   }
  ],
  "manuale": {
@@ -8396,7 +8929,7 @@
   ]
  },
  "riepilogo": {
-  "ok": 16,
+  "ok": 17,
   "totale": 17
  }
 }
