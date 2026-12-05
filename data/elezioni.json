@@ -276,15 +276,15 @@
   "liste: formato largo (19 colonne di voti)",
   "affluenza: elettori ['elettori'], votanti ['votanti']",
   "quartieri: dalla tabella dei risultati",
-  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-2004-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-2004-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
-  "elezioni-amministrative-2009-affluenza: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
-  "elezioni-amministrative-2009-affluenza-consiglio: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-2009-affluenza-consiglio: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-2009-affluenza: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1995-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1999-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "storico affluenza: anni [2011, 2021]"
  ],
- "generato": "2026-12-04T18:21:01Z"
+ "generato": "2026-12-05T05:12:06Z"
 }
