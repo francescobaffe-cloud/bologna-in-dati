@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T15:16:59.616519+00:00",
+ "generato": "2026-12-06T15:37:46.101415+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -168,7 +168,10 @@
     "stipendi"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "Il Messaggero",
@@ -180,7 +183,10 @@
     "inflazione_energia"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "Il Messaggero",
@@ -192,7 +198,10 @@
     "spread"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "Il Messaggero",
@@ -204,7 +213,10 @@
     "occupazione"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "Il Messaggero",
@@ -216,7 +228,10 @@
     "inflazione_energia"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "Il Messaggero",
@@ -228,7 +243,10 @@
     "stipendi"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -240,7 +258,10 @@
     "stipendi"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -276,7 +297,10 @@
     "inflazione"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "ANSA",
@@ -288,7 +312,10 @@
     "inflazione_energia"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -345,7 +372,10 @@
     "affitti"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "ANSA",
@@ -357,7 +387,10 @@
     "inflazione_energia"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -369,7 +402,10 @@
     "inflazione_energia"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -381,7 +417,10 @@
     "inflazione_energia"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -393,7 +432,10 @@
     "stipendi"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -406,7 +448,10 @@
     "affitti"
    ],
    "bologna": false,
-   "confronto": null
+   "confronto": null,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -484,5 +529,279 @@
    ]
   }
  ],
+ "contesto": {
+  "inflazione": [
+   {
+    "nome": "Inflazione (variazione annua dei prezzi)",
+    "valore": 5.6,
+    "periodo": "2026-11",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 1.1,
+    "periodo_prima": "2025-11",
+    "ue": null,
+    "fonte": "Eurostat, prc_hicp_minr"
+   },
+   {
+    "nome": "Inflazione di fondo (senza energia e alimentari)",
+    "valore": 2.0,
+    "periodo": "2026-11",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 1.8,
+    "periodo_prima": "2025-11",
+    "ue": null,
+    "fonte": "Eurostat, prc_hicp_minr"
+   }
+  ],
+  "inflazione_energia": [
+   {
+    "nome": "Prezzi dell'energia (variazione annua)",
+    "valore": 32.4,
+    "periodo": "2026-11",
+    "unita": "%",
+    "decimali": 1,
+    "prima": -4.1,
+    "periodo_prima": "2025-11",
+    "ue": null,
+    "fonte": "Eurostat, prc_hicp_minr"
+   },
+   {
+    "nome": "Prezzo della luce per le famiglie",
+    "valore": 0.3142,
+    "periodo": "2026-S1",
+    "unita": "€ per kWh",
+    "decimali": 3,
+    "prima": 0.3291,
+    "periodo_prima": "2025-S1",
+    "ue": 0.2832,
+    "fonte": "Eurostat, nrg_pc_204"
+   },
+   {
+    "nome": "Prezzo del gas per le famiglie",
+    "valore": 0.1137,
+    "periodo": "2026-S1",
+    "unita": "€ per kWh",
+    "decimali": 3,
+    "prima": 0.124,
+    "periodo_prima": "2025-S1",
+    "ue": 0.1103,
+    "fonte": "Eurostat, nrg_pc_202"
+   }
+  ],
+  "disoccupazione": [
+   {
+    "nome": "Tasso di disoccupazione",
+    "valore": 6.5,
+    "periodo": "2026-10",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 5.7,
+    "periodo_prima": "2025-10",
+    "ue": 6.2,
+    "fonte": "Eurostat, une_rt_m"
+   }
+  ],
+  "disoccupazione_giovani": [
+   {
+    "nome": "Disoccupazione giovanile (under 25)",
+    "valore": 21.8,
+    "periodo": "2026-10",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 19.1,
+    "periodo_prima": "2025-10",
+    "ue": 15.9,
+    "fonte": "Eurostat, une_rt_m"
+   }
+  ],
+  "occupazione": [
+   {
+    "nome": "Tasso di occupazione (20-64 anni)",
+    "valore": 68.2,
+    "periodo": "2026-Q2",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 67.4,
+    "periodo_prima": "2025-Q2",
+    "ue": 76.4,
+    "fonte": "Eurostat, lfsi_emp_q"
+   }
+  ],
+  "pil": [
+   {
+    "nome": "PIL, variazione sull'anno prima",
+    "valore": 0.9,
+    "periodo": "2026-Q3",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 0.7,
+    "periodo_prima": "2025-Q3",
+    "ue": 1.5,
+    "fonte": "Eurostat, namq_10_gdp"
+   },
+   {
+    "nome": "PIL, variazione sul trimestre prima",
+    "valore": 0.1,
+    "periodo": "2026-Q3",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 0.2,
+    "periodo_prima": "2025-Q3",
+    "ue": 0.5,
+    "fonte": "Eurostat, namq_10_gdp"
+   }
+  ],
+  "spread": [
+   {
+    "nome": "Spread BTP-Bund (media del mese)",
+    "valore": 126,
+    "periodo": "2026-10",
+    "unita": "punti base",
+    "decimali": 0,
+    "prima": 83,
+    "periodo_prima": "2025-10",
+    "ue": null,
+    "fonte": "Eurostat, irt_lt_mcby_m (BTP e Bund a 10 anni)"
+   },
+   {
+    "nome": "Rendimento del BTP a 10 anni",
+    "valore": 4.68,
+    "periodo": "2026-10",
+    "unita": "%",
+    "decimali": 2,
+    "prima": 3.442,
+    "periodo_prima": "2025-10",
+    "ue": null,
+    "fonte": "Eurostat, irt_lt_mcby_m"
+   }
+  ],
+  "debito": [
+   {
+    "nome": "Debito pubblico",
+    "valore": 136.7,
+    "periodo": "2025",
+    "unita": "% del PIL",
+    "decimali": 1,
+    "prima": 134.3,
+    "periodo_prima": "2024",
+    "ue": 81.5,
+    "fonte": "Eurostat, gov_10dd_edpt1"
+   }
+  ],
+  "deficit": [
+   {
+    "nome": "Deficit pubblico",
+    "valore": -3.1,
+    "periodo": "2025",
+    "unita": "% del PIL",
+    "decimali": 1,
+    "prima": -3.4,
+    "periodo_prima": "2024",
+    "ue": -3.1,
+    "fonte": "Eurostat, gov_10dd_edpt1"
+   }
+  ],
+  "poverta": [
+   {
+    "nome": "A rischio di povertà o esclusione sociale",
+    "valore": 22.6,
+    "periodo": "2025",
+    "unita": "% della popolazione",
+    "decimali": 1,
+    "prima": 23.1,
+    "periodo_prima": "2024",
+    "ue": 20.9,
+    "fonte": "Eurostat, ilc_peps01n"
+   }
+  ],
+  "natalita": [
+   {
+    "nome": "Natalità",
+    "valore": 6.0,
+    "periodo": "2025",
+    "unita": "nati ogni 1.000 abitanti",
+    "decimali": 1,
+    "prima": 6.3,
+    "periodo_prima": "2024",
+    "ue": 7.7,
+    "fonte": "Eurostat, demo_gind"
+   }
+  ],
+  "stipendi": [
+   {
+    "nome": "Stipendio netto di un lavoratore tipo",
+    "valore": 27787.67,
+    "periodo": "2025",
+    "unita": "euro l'anno",
+    "decimali": 0,
+    "prima": 26593.36,
+    "periodo_prima": "2024",
+    "ue": 29953.62,
+    "fonte": "Eurostat, earn_nt_net"
+   },
+   {
+    "nome": "Inflazione, per confronto",
+    "valore": 5.6,
+    "periodo": "2026-11",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 1.1,
+    "periodo_prima": "2025-11",
+    "ue": null,
+    "fonte": "Eurostat, prc_hicp_minr"
+   }
+  ],
+  "affitti": [
+   {
+    "nome": "Affitti pagati (variazione annua)",
+    "valore": 3.4,
+    "periodo": "2026-10",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 4.0,
+    "periodo_prima": "2025-10",
+    "ue": 2.9,
+    "fonte": "Eurostat, prc_hicp_minr"
+   },
+   {
+    "nome": "Inflazione, per confronto",
+    "valore": 5.6,
+    "periodo": "2026-11",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 1.1,
+    "periodo_prima": "2025-11",
+    "ue": null,
+    "fonte": "Eurostat, prc_hicp_minr"
+   }
+  ],
+  "case": [
+   {
+    "nome": "Prezzi delle abitazioni (variazione annua)",
+    "valore": 4.0,
+    "periodo": "2026-Q2",
+    "unita": "%",
+    "decimali": 1,
+    "prima": 3.9,
+    "periodo_prima": "2025-Q2",
+    "ue": 4.7,
+    "fonte": "Eurostat, prc_hpi_q"
+   }
+  ],
+  "sicurezza": [
+   {
+    "nome": "Omicidi ogni 100.000 abitanti",
+    "valore": 0.57,
+    "periodo": "2024",
+    "unita": "ogni 100.000 abitanti",
+    "decimali": 2,
+    "prima": 0.57,
+    "periodo_prima": "2023",
+    "ue": null,
+    "fonte": "Eurostat, crim_off_cat"
+   }
+  ]
+ },
  "regole": "Solo titolo, link e data degli articoli. Nessun verdetto automatico: il confronto con il dato ufficiale è una segnalazione da controllare."
 }
