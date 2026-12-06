@@ -477,3 +477,21 @@ polyline.lc-l0 { stroke: var(--verde); stroke-width: 2.5; } polyline.lc-l1 { str
 .verifica .fonti, .verifica .fonte-riga, .verifica .origine { color: var(--grigio); }
 .verifica .solo-esperto { border-top-color: var(--bordo); }
 .lc-barre .barra-traccia { background: var(--fondo-tenue); }
+
+/* radar */
+.radar-temi .barra-traccia i { background: var(--accento); } .radar-temi .barra-nome a { color: var(--inchiostro); }
+.radar-filtri { margin: 10px 0; }
+.radar-giorno { font: 600 13px var(--font-ui); text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); border-bottom: 1px solid var(--bordo); padding-bottom: 4px; margin: 18px 0 6px; }
+.radar-voce { padding: 8px 0 10px; border-bottom: 1px dotted var(--bordo); }
+.radar-meta { font: 13px var(--font-ui); color: var(--grigio); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.radar-titolo { display: block; font: 600 17px var(--font-titolo); color: var(--inchiostro); text-decoration: none; margin: 3px 0; }
+.radar-titolo:hover { text-decoration: underline; }
+.radar-confronto { font-size: 15px; background: var(--fondo-tenue); padding: 6px 10px; border-left: 3px solid var(--bordo); margin-top: 4px; }
+.radar-confronto.esito-coincide { border-left-color: var(--verde); } .radar-confronto.esito-controllare { border-left-color: #C9A227; }
+.pill.neutro { background: var(--fondo-tenue); color: var(--grigio); border-color: var(--bordo); }
+.pill.coincide { background: #E7F4EC; color: #00703C; border-color: #00703C; } .pill.precedente, .pill.controllare { background: #FFF6DB; color: #7A5B00; border-color: #C9A227; }
+.nota-misura { display: block; font-size: 13px; color: var(--grigio); margin-top: 2px; }
+.radar-altri { margin-top: 12px; font-family: var(--font-ui); }
+.radar-temi .barra-riga .barra-traccia i { background: var(--accento) !important; }
+.radar-filtri button { font-family: var(--font-ui); font-weight: 500; }
+.menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .menu a { white-space: nowrap; flex: 0 0 auto; }

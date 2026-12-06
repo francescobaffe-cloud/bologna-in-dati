@@ -371,6 +371,7 @@ def popolazione(scarica_json):
 
 
 DS_CONFINI_NOTO = "quartieri-di-bologna"
+DS_AREE_NOTO = "aree-statistiche"
 
 
 def confini_quartieri(scarica_json):
@@ -379,6 +380,12 @@ def confini_quartieri(scarica_json):
     note = []
     trovati = cerca(scarica_json, ["quartieri", "confini quartieri", "perimetri quartieri", "quartieri cittadini",
                                    "limiti amministrativi", "circoscrizioni"])
+    # Prima scelta: le aree statistiche, che portano anche le ZONE (es. le 4 zone del Navile).
+    # Solo se non vanno si ripiega sui 6 poligoni dei quartieri, che le zone non le hanno.
+    gj, info = aree_per_quartiere(scarica_json, trovati, note)
+    if gj and any(f["properties"].get("zona") for f in gj["features"]):
+        return gj, info
+    note.append("aree statistiche senza zone: provo i confini dei 6 quartieri")
     candidati = [d for d in trovati
                  if any(f.get("type") == "geo_shape" for f in d["fields"])
                  and (d["righe"] is None or 5 <= d["righe"] <= 9)]
@@ -388,11 +395,6 @@ def confini_quartieri(scarica_json):
     if not any(d["id"] == DS_CONFINI_NOTO for d in candidati):
         candidati.insert(0, {"id": DS_CONFINI_NOTO, "titolo": "Quartieri di Bologna", "righe": None, "fields": []})
     note.append(f"candidati: {[(d['id'], d['righe']) for d in candidati][:12]}")
-    if len(candidati) == 1:
-        forme = [(d["id"], d["righe"]) for d in trovati if any(f.get("type") == "geo_shape" for f in d["fields"])]
-        note.append(f"tabelle con forme trovate ma con un numero di elementi diverso da 5-9: {forme[:15]}")
-    if not candidati:
-        return aree_per_quartiere(scarica_json, trovati, note)
     for d in candidati[:6]:
         ds = d["id"]
         try:
@@ -417,7 +419,9 @@ def confini_quartieri(scarica_json):
                     {"stato": "ok", "dataset": ds, "url": PORTALE.format(ds), "campo_nome": nome, "note": note})
         except Exception as e:
             note.append(f"{ds}: {e}")
-    return aree_per_quartiere(scarica_json, trovati, note)
+    if gj:   # aree statistiche senza zone: meglio di niente
+        return gj, info
+    return None, {"stato": "non_disponibile", "note": note}
 
 
 def aree_per_quartiere(scarica_json, trovati, note):
@@ -429,6 +433,9 @@ def aree_per_quartiere(scarica_json, trovati, note):
     candidati = [d for d in tutti.values()
                  if any(f.get("type") == "geo_shape" for f in d["fields"])
                  and re.search(r"aree statistiche|zone statistiche", norm(d["titolo"] + " " + d["id"]))]
+    # la tabella che ha sempre funzionato si prova per prima, anche se la ricerca non la restituisce
+    candidati = [d for d in candidati if d["id"] != DS_AREE_NOTO]
+    candidati.insert(0, {"id": DS_AREE_NOTO, "titolo": "Aree statistiche", "righe": None, "fields": []})
     note.append(f"ripiego sulle aree statistiche, candidati: {[(d['id'], d['righe']) for d in candidati]}")
     for d in candidati[:3]:
         ds = d["id"]

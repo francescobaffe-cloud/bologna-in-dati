@@ -420,6 +420,62 @@ def test_luoghi_comuni():
     assert lc.calcola(dati)["debito_ue"]["premessa"] is False
 
 
+RSS_FINTO = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>T</title>
+<item><title>Istat, inflazione al 5,6% a novembre</title><link>https://es.it/a1</link><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate></item>
+<item><title><![CDATA[Disoccupazione giovanile al 21,8%]]></title><link>https://es.it/a2</link><pubDate>Sat, 05 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Spread a 180 punti, Btp in calo</title><link>https://es.it/a3</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Inflazione, la Bce prevede il 3% nel 2027</title><link>https://es.it/a4</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Calcio, il Bologna vince</title><link>https://es.it/a5</link></item>
+<item><title>Lepore presenta il bilancio</title><link>https://es.it/a6</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Inflazione al 4,1% a ottobre</title><link>https://es.it/a7</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Inflazione al 9%</title><link>https://es.it/a8</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Vecchio titolo sul debito pubblico</title><link>https://es.it/a9</link><pubDate>Fri, 01 Nov 2026 10:00:00 +0100</pubDate></item>
+</channel></rss>"""
+ATOM_FINTO = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Affitti, nuovi aumenti</title>
+<link href="https://es.it/b1"/><updated>2026-12-05T08:00:00Z</updated></entry></feed>"""
+
+
+def _dati_radar():
+    return {"indicatori": [
+        {"id": "inflazione", "unita": "%", "titolo": "Inflazione", "serie": {"IT": [["2026-10", 4.1, None], ["2026-11", 5.6, None]], "EU27_2020": [["2026-11", 3.0, None]]}},
+        {"id": "disoccupazione_giovani", "unita": "%", "titolo": "Disoccupazione giovanile", "serie": {"IT": [["2026-10", 21.8, None]]}},
+        {"id": "affitti", "unita": "%", "titolo": "Affitti", "serie": {"IT": [["2026-10", 3.4, None]]}},
+        {"id": "btp10", "unita": "%", "titolo": "BTP", "serie": {"IT": [["2026-10", 4.68, None]], "DE": [["2026-10", 2.88, None]]}}]}
+
+
+def test_radar_lettura_feed():
+    import radar
+    v = radar.leggi_feed(RSS_FINTO)
+    assert len(v) == 9 and v[1][0] == "Disoccupazione giovanile al 21,8%" and v[0][2].year == 2026, v[:2]
+    a = radar.leggi_feed(ATOM_FINTO)
+    assert a[0][1] == "https://es.it/b1", a
+
+
+def test_radar_confronti():
+    import radar
+    from datetime import datetime, timezone
+    finto = {"A": {"feed": ["rss"]}, "B": {"feed": ["atom", "rotto"]}}
+
+    def scarica(url):
+        if url == "rotto":
+            raise OSError("404")
+        return RSS_FINTO if url == "rss" else ATOM_FINTO
+    r = radar.aggiorna_radar(_dati_radar(), {}, adesso=datetime(2026, 12, 6, 6, tzinfo=timezone.utc),
+                             raccogli_fn=lambda: radar.raccogli(finto, scarica))
+    per = {t["link"]: t for t in r["titoli"]}
+    assert per["https://es.it/a1"]["confronto"]["esito"] == "coincide"
+    assert per["https://es.it/a2"]["temi"] == ["disoccupazione_giovani"] and per["https://es.it/a2"]["confronto"]["esito"] == "coincide"
+    assert per["https://es.it/a3"]["confronto"]["esito"] == "coincide", per["https://es.it/a3"]["confronto"]   # 180 punti = (4,68-2,88)*100
+    assert per["https://es.it/a4"]["confronto"]["esito"] == "non_confrontabile"
+    assert "https://es.it/a5" not in per          # il Bologna calcio non è un tema
+    assert per["https://es.it/a6"]["temi"] == ["comunali_bo"] and per["https://es.it/a6"]["confronto"] is None
+    assert per["https://es.it/a7"]["confronto"]["esito"] == "dato_precedente" and per["https://es.it/a7"]["confronto"]["periodo_trovato"] == "2026-10"
+    assert per["https://es.it/a8"]["confronto"]["esito"] == "diverso"
+    assert "https://es.it/a9" not in per          # più vecchio di 14 giorni
+    assert per["https://es.it/b1"]["temi"] == ["affitti"]
+    assert r["testate"]["A"]["stato"] == "ok" and r["testate"]["B"]["feed"] == ["atom"]
+
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("test_"):

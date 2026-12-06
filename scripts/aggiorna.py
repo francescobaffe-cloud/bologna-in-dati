@@ -26,6 +26,7 @@ import europa  # noqa: E402
 import analisi  # noqa: E402
 import elezioni  # noqa: E402
 import luoghi_comuni  # noqa: E402
+import radar  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
@@ -35,6 +36,7 @@ FILE_QUARTIERI = os.path.join(RADICE, "data", "quartieri.geojson")
 FILE_EUROPA = os.path.join(RADICE, "data", "europa.geojson")
 FILE_ANALISI = os.path.join(RADICE, "data", "analisi.json")
 FILE_ELEZIONI = os.path.join(RADICE, "data", "elezioni.json")
+FILE_RADAR = os.path.join(RADICE, "data", "radar.json")
 
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=it"
@@ -318,6 +320,16 @@ def main():
     print(f"Bologna confini quartieri: {info_q['stato']}" + (f" ({info_q['dataset']})" if info_q["stato"] == "ok" else ""))
     for n in info_q.get("note", []):
         print("        " + n[:800])
+    # Non sostituire una mappa con le zone con una più povera (solo i 6 quartieri)
+    if gj and os.path.exists(FILE_QUARTIERI) and not any(f["properties"].get("zona") for f in gj["features"]):
+        try:
+            with open(FILE_QUARTIERI, encoding="utf-8") as f:
+                vecchia = json.load(f)
+            if any(x["properties"].get("zona") for x in vecchia.get("features", [])):
+                info_q.setdefault("note", []).append("la nuova mappa non ha le zone: tengo quella precedente, che le ha")
+                gj = None
+        except Exception:
+            pass
     if gj:
         rapporto = bologna.collega_zone(gj, pop)
         info_q["collegamento"] = rapporto
@@ -390,6 +402,18 @@ def main():
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }
     dati["luoghi_comuni"] = luoghi_comuni.calcola(dati)
+
+    # ---- Radar delle testate (titoli e link, nessun verdetto automatico)
+    try:
+        r = radar.aggiorna_radar(dati, carica(FILE_RADAR, {}))
+        radar.stampa_registro(r)
+        if any(x["stato"] == "ok" for x in r["testate"].values()) or not os.path.exists(FILE_RADAR):
+            with open(FILE_RADAR, "w", encoding="utf-8") as f:
+                json.dump(r, f, ensure_ascii=False, indent=1)
+        else:
+            print("        nessuna testata leggibile: tengo il radar del giorno prima")
+    except Exception as e:
+        print(f"Radar: errore ({e}); resta quello del giorno prima")
     os.makedirs(os.path.dirname(FILE_DATI), exist_ok=True)
     with open(FILE_DATI, "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)

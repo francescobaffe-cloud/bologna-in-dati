@@ -451,11 +451,77 @@
     var lc = (DATI.manuale && DATI.manuale.luoghi_comuni) || [];
     var calc = DATI.luoghi_comuni || {};
     var html = '<h1 class="titolo-pagina">Verifica il dato</h1><p class="intro-pagina">Frasi che si sentono spesso e affermazioni pubbliche, messe a confronto con i dati ufficiali. Il verdetto lo scrive una persona; i numeri si aggiornano da soli ogni notte.</p>';
-    html += '<nav class="sottomenu"><a href="#luoghi-comuni">Luoghi comuni</a><a href="#schede">Schede</a><a href="metodo.html#verdetti">Come si assegna il verdetto</a></nav>';
+    html += '<nav class="sottomenu"><a href="#luoghi-comuni">Luoghi comuni</a><a href="#radar">In osservazione</a><a href="#schede">Schede</a><a href="metodo.html#verdetti">Come si assegna il verdetto</a></nav>';
     html += '<section class="sezione" id="luoghi-comuni">' + intestazione("Luoghi comuni alla prova dei dati", "Le frasi che si sentono al bar e nei talk show. Se i nuovi dati smentiscono la premessa di un verdetto, la scheda lo dice.", "lente") +
       lc.map(function (t) { return schedaLuogoComune(t, calc[t.id]); }).join("") + "</section>";
+    html += '<section class="sezione" id="radar">' + intestazione("In osservazione: cosa scrivono i giornali", "Ogni notte il sito legge i titoli di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e tiene quelli sui temi che misura.", "lente") +
+      '<p class="periodo">Nessun verdetto automatico. Se un titolo contiene un numero su un indicatore del sito, lo mettiamo accanto al dato ufficiale e diciamo solo se coincide o no: un valore diverso è un invito a controllare, non la prova di un errore. Del giornale riportiamo solo titolo e link.</p><div id="radar-corpo"><p class="caricamento">Caricamento…</p></div></section>';
     html += '<section class="sezione" id="schede">' + intestazione("Schede", "Affermazioni e articoli verificati uno per uno.", "lente") + v.map(schedaVerifica).join("") + "</section>";
     return html + collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#verdetti", "Come si assegna il verdetto", "info", ""]]);
+  }
+
+  // ---------------------------------------------------------- RADAR
+  var ESITI = { coincide: ["coincide", "Coincide con l'ultimo dato"], dato_precedente: ["precedente", "Coincide con un dato precedente"], coincide_ue: ["coincide", "Coincide con il dato UE"],
+    diverso: ["controllare", "Da controllare"], non_confrontabile: ["neutro", "Non confrontabile"] };
+  function unitaBreve(u) { return /%/.test(u) ? "%" : u === "punti base" ? " punti" : " " + u; }
+  function testoConfronto(c) {
+    var u = unitaBreve(c.unita), d = c.unita === "punti base" ? 0 : 1;
+    var uff = esc(c.nome) + ", " + esc(periodo(c.periodo)) + ": " + numero(c.ultimo, d) + u;
+    var t = { coincide: "Nel titolo " + numero(c.valore_titolo, d) + u + ". Ultimo dato ufficiale (" + uff + ").",
+      dato_precedente: "Nel titolo " + numero(c.valore_titolo, d) + u + ": è il dato di " + esc(periodo(c.periodo_trovato || "")) + ". L'ultimo è più recente (" + uff + ").",
+      coincide_ue: "Nel titolo " + numero(c.valore_titolo, d) + u + ": coincide con la media UE (" + esc(periodo(c.periodo_ue || "")) + "). Italia: " + uff + ".",
+      diverso: "Nel titolo " + numero(c.valore_titolo, d) + u + ". Ultimo dato ufficiale (" + uff + "). Non è detto che il titolo sbagli: può parlare di un'altra misura, di un altro periodo o di un altro territorio.",
+      non_confrontabile: "Nel titolo " + numero(c.valore_titolo, d) + u + ", ma " + esc(c.motivo || "non è confrontabile") + "." }[c.esito] || "";
+    return t + (c.nota && c.esito !== "non_confrontabile" ? ' <span class="nota-misura">Attenzione: ' + esc(c.nota) + ".</span>" : "");
+  }
+  function avviaVerifica() {
+    var box = document.getElementById("radar-corpo");
+    if (!box) return;
+    fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
+      var temi = R.temi || [], titoli = R.titoli || [], filtro = "tutti", quanti = 40;
+      var nomeTema = {}; temi.forEach(function (t) { nomeTema[t.id] = t.nome; });
+      var max = Math.max.apply(null, temi.map(function (t) { return t.ultimi_7; }).concat([1]));
+      var html = '<h3 class="sottotitolo-tabella">Di cosa si parla negli ultimi 7 giorni</h3><div class="barre radar-temi">' +
+        temi.filter(function (t) { return t.ultimi_7 > 0; }).slice(0, 10).map(function (t) {
+          return '<div class="barra-riga"><span class="barra-nome"><a href="' + esc(t.pagina) + '">' + esc(t.nome) + '</a></span><span class="barra-traccia"><i style="width:' + (100 * t.ultimi_7 / max).toFixed(1) + '%"></i></span><span class="barra-val">' + t.ultimi_7 + (t.ultimi_7 === 1 ? " titolo" : " titoli") + " · settimana prima " + t.precedenti_7 + "</span></div>";
+        }).join("") + "</div>" +
+        '<p class="periodo">Conta i titoli, non gli articoli letti: dice di cosa scrivono le testate, non quanto è importante un tema.</p>' +
+        '<div class="comandi-mappa radar-filtri"><button class="bottone-mappa attivo" data-f="tutti">Tutti</button><button class="bottone-mappa" data-f="numeri">Con un numero</button><button class="bottone-mappa" data-f="bologna">Bologna</button>' +
+        temi.slice(0, 8).map(function (t) { return '<button class="bottone-mappa" data-f="t:' + esc(t.id) + '">' + esc(t.nome) + "</button>"; }).join("") + "</div>" +
+        '<div id="radar-lista"></div>' +
+        '<div class="solo-esperto"><h3 class="sottotitolo-tabella">Stato delle testate</h3><div class="tabella-scorre"><table class="tabella"><thead><tr><th>Testata</th><th>Stato</th><th>Titoli letti</th><th>Feed usati</th></tr></thead><tbody>' +
+        Object.keys(R.testate || {}).map(function (n) { var s = R.testate[n]; return "<tr><td>" + esc(n) + "</td><td>" + (s.stato === "ok" ? "leggibile" : "non leggibile") + "</td><td>" + (s.titoli || 0) + "</td><td>" + (s.feed || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + esc(u.replace(/^https?:\/\//, "").slice(0, 50)) + "</a>"; }).join("<br>") + "</td></tr>"; }).join("") +
+        '</tbody></table></div></div><p class="fonte-riga">Aggiornato il ' + esc(dataIt(String(R.generato || "").slice(0, 10))) + ". " + esc(R.regole || "") + "</p>";
+      box.innerHTML = html;
+      function passa(t) {
+        if (filtro === "tutti") return true;
+        if (filtro === "numeri") return !!t.confronto;
+        if (filtro === "bologna") return t.bologna || t.temi.indexOf("comunali_bo") >= 0;
+        return t.temi.indexOf(filtro.slice(2)) >= 0;
+      }
+      function disegna() {
+        var scelti = titoli.filter(passa), giorno = "", out = "";
+        scelti.slice(0, quanti).forEach(function (t) {
+          var g = dataIt(String(t.data).slice(0, 10));
+          if (g !== giorno) { out += '<h4 class="radar-giorno">' + esc(g) + "</h4>"; giorno = g; }
+          var c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null;
+          out += '<div class="radar-voce"><div class="radar-meta"><b>' + esc(t.testata) + "</b>" + (t.testate && t.testate.length > 1 ? " e altre" : "") + " · " + t.temi.map(function (k) { return '<span class="pill neutro">' + esc(nomeTema[k] || k) + "</span>"; }).join(" ") + "</div>" +
+            '<a class="radar-titolo" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">' + esc(t.titolo) + "</a>" +
+            (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") + "</div>";
+        });
+        if (!scelti.length) out = '<p class="avviso">Nessun titolo per questo filtro negli ultimi giorni.</p>';
+        if (scelti.length > quanti) out += '<button class="radar-altri">Mostra altri ' + Math.min(40, scelti.length - quanti) + " titoli (" + (scelti.length - quanti) + " in tutto)</button>";
+        document.getElementById("radar-lista").innerHTML = out;
+        var b = box.querySelector(".radar-altri"); if (b) b.addEventListener("click", function () { quanti += 40; disegna(); });
+      }
+      box.querySelectorAll(".radar-filtri button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          box.querySelectorAll(".radar-filtri button").forEach(function (x) { x.classList.remove("attivo"); });
+          b.classList.add("attivo"); filtro = b.getAttribute("data-f"); quanti = 40; disegna();
+        });
+      });
+      disegna();
+    }).catch(function () { box.innerHTML = '<p class="avviso">Il radar non è ancora disponibile: parte con il prossimo aggiornamento notturno.</p>'; });
   }
 
   // ---------------------------------------------------------- CHI DECIDE
@@ -1191,7 +1257,7 @@
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
     europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno, metodo: paginaMetodo
   };
-  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, calcolatrice: avviaCalcolatrice };
+  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");
