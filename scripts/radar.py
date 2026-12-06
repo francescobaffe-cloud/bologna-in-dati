@@ -79,7 +79,7 @@ TEMI = [
     ("stipendi", "Stipendi", r"stipend|salari|busta paga|retribuzion|potere d acquisto", "stipendio_netto", "italia.html#redditi-e-bollette"),
     ("affitti", "Affitti", r"affitt|canon[ei] di locazione|caro casa|emergenza abitativa", "affitti", "italia.html#casa"),
     ("case", "Prezzi delle case", r"prezzi delle case|mercato immobiliare|compravendit|mutu[io]", "prezzi_case", "italia.html#casa"),
-    ("sicurezza", "Sicurezza e reati", r"omicid|femminicid|criminalit|\breati\b|rapin|furti|sicurezza urbana|spaccio", None, "italia.html#sicurezza"),
+    ("sicurezza", "Sicurezza e reati", r"criminalit|\breati\b|delitti|denunce|sicurezza urbana|sicurezza in citta|citta sicur|femminicidi\b|omicidi\b.{0,30}(anno|calo|aumento|dati)|furti in (aumento|calo)|rapine in (aumento|calo)", None, "italia.html#sicurezza"),
     ("comunali_bo", "Comunali di Bologna 2027", r"lepore|gualmini|favia|\bzanni\b|ugolini|comunali.{0,30}bologna|bologna.{0,30}comunali|palazzo d accursio", None, "elezioni.html"),
 ]
 TEMA_BOLOGNA = re.compile(r"\bbologna\b|\bbolognes")
@@ -87,7 +87,7 @@ TEMA_BOLOGNA = re.compile(r"\bbologna\b|\bbolognes")
 ALTRO_TERRITORIO = re.compile(r"\b(bologna|emilia|romagna|lombardia|milano|roma\b|lazio|veneto|piemonte|toscana|campania|sicilia|puglia|"
                               r"sud\b|mezzogiorno|nord\b|regione|regioni|provinc|comune)\b")
 ALTRO_PAESE = re.compile(r"\b(usa|stati uniti|america|germania|francia|spagna|regno unito|gran bretagna|cina|giappone|turchia|argentina|russia|"
-                         r"svizzera|grecia|portogallo|olanda|bce|fed)\b")
+                         r"svizzera|grecia|portogallo|olanda|fed)\b")
 EUROPA = re.compile(r"eurozona|area euro|zona euro|\bue\b|\beuropa\b|europea|eurostat|ue27|\bocse\b")
 PREVISIONE = re.compile(r"prevision|stim[ae]\b|potrebbe|potrebbero|nel 202[7-9]|nel 203|entro il|prevede|attes[oa]\b|rischi[ao]\b|verso\b|obiettivo|target")
 
@@ -150,18 +150,21 @@ def _data(s):
 
 
 def leggi_feed(contenuto):
-    """Restituisce [(titolo, link, data)] da un feed RSS 2.0, RSS 1.0 o Atom."""
+    """Restituisce [(titolo, link, data, sommario)] da un feed RSS 2.0, RSS 1.0 o Atom.
+    Il sommario serve solo a cercare un numero: sul sito non viene ripubblicato."""
     radice = ET.fromstring(contenuto)
     out = []
     for el in radice.iter():
         tag = el.tag.split("}")[-1]
         if tag not in ("item", "entry"):
             continue
-        titolo, link, data = "", "", None
+        titolo, link, data, somm = "", "", None, ""
         for f in el:
             t = f.tag.split("}")[-1]
             if t == "title":
                 titolo = _testo(f)
+            elif t in ("description", "summary") and not somm:
+                somm = _testo(f)[:600]
             elif t == "link":
                 link = (f.get("href") or f.text or "").strip() or link
             elif t in ("pubDate", "date", "published", "updated") and data is None:
@@ -169,7 +172,7 @@ def leggi_feed(contenuto):
             elif t == "guid" and not link and (f.text or "").startswith("http"):
                 link = f.text.strip()
         if titolo and link.startswith("http"):
-            out.append((titolo, link, data))
+            out.append((titolo, link, data, somm))
     return out
 
 
@@ -205,8 +208,8 @@ def raccogli(testate=TESTATE, scarica_fn=None):
                 return False
             usati.append(url)
             n += len(voci)
-            for t, l, d in voci:
-                titoli.append({"testata": nome, "titolo": t, "link": l, "data": d.isoformat() if d else None})
+            for t, l, d, sm in voci:
+                titoli.append({"testata": nome, "titolo": t, "link": l, "data": d.isoformat() if d else None, "sommario": sm})
             return True
 
         for url in conf["feed"]:
@@ -246,23 +249,38 @@ def _num(s):
     return float(s.replace(",", "."))
 
 
-def confronta(titolo_n, indicatore, uff):
-    """Confronto di UN numero del titolo con il dato ufficiale. Nessun verdetto."""
+def _numeri(testo_n, indicatore, unita, rx_tema=None):
+    rx = PUNTI if indicatore == "spread" else PERC if "%" in unita else None
+    if rx is None:
+        return []
+    if rx_tema is None:
+        return rx.findall(testo_n)
+    # nel sommario: solo i numeri vicini alla parola chiave del tema
+    # nel sommario: per ogni parola chiave del tema, il primo numero subito dopo (entro 60 caratteri)
+    out = []
+    for m in re.finditer(rx_tema, testo_n):
+        dopo = rx.search(testo_n[m.end(): m.end() + 60])
+        if dopo:
+            out.append(dopo.group(1))
+    return list(dict.fromkeys(out))
+
+
+def confronta(titolo_n, indicatore, uff, sommario_n="", rx_tema=None):
+    """Confronto di UN numero (del titolo o, se manca, del sommario) con il dato ufficiale. Nessun verdetto."""
     if indicatore not in uff:
         return None
     v = uff[indicatore]
-    if indicatore == "spread":
-        nums = PUNTI.findall(titolo_n)
-        tolleranza = 0.5
-    elif "%" in v["unita"]:
-        nums = PERC.findall(titolo_n)
-        tolleranza = 0.05
-    else:
+    tolleranza = 0.5 if indicatore == "spread" else 0.05
+    nums, dove = _numeri(titolo_n, indicatore, v["unita"]), "titolo"
+    if not nums and sommario_n and rx_tema:
+        nums, dove = _numeri(sommario_n, indicatore, v["unita"], rx_tema), "sommario"
+        titolo_n = titolo_n + " " + sommario_n
+    if not nums and indicatore != "spread" and "%" not in v["unita"]:
         return None
     if len(nums) != 1:
-        return None if not nums else {"esito": "non_confrontabile", "motivo": "più numeri nel titolo"}
+        return None   # nessun numero, o più numeri: non si sa quale confrontare
     x = _num(nums[0])
-    base = {"valore_titolo": x, "indicatore": indicatore, "nome": v["titolo"], "unita": v["unita"],
+    base = {"valore_titolo": x, "dove": dove, "indicatore": indicatore, "nome": v["titolo"], "unita": v["unita"],
             "ultimo": v["it"][-1][1], "periodo": v["it"][-1][0], "nota": NOTA_MISURA.get(indicatore, "")}
     if PREVISIONE.search(titolo_n):
         return dict(base, esito="non_confrontabile", motivo="sembra una previsione o un obiettivo, non un dato già misurato")
@@ -292,8 +310,22 @@ def confronta(titolo_n, indicatore, uff):
     return dict(base, esito="diverso")
 
 
-def classifica(titolo, uff):
+VIRGOLETTE = re.compile(r"[«“\"].{6,}[»”\"]")
+NON_PERSONE = {"istat", "eurostat", "bce", "fed", "ue", "usa", "ocse", "fmi", "inps", "sciopero", "sanita", "manovra", "bologna",
+               "roma", "milano", "italia", "europa", "governo", "borse", "borsa", "meteo", "calcio", "video", "foto", "diretta", "live"}
+
+
+def chi_parla(titolo):
+    m = re.match(r"^\s*([A-ZÀ-Ý][\w'’.\-]+(?: [A-ZÀ-Ý][\w'’.\-]+)?)(?:\s+[a-zà-ý][^:«“]{0,30})?\s*(?:,[^:]{0,30})?:\s", titolo)
+    if m and norm(m.group(1)).split()[0] not in NON_PERSONE:
+        return m.group(1).strip()
+    m = re.search(r"([A-ZÀ-Ý][\w'’\-]+(?: [A-ZÀ-Ý][\w'’\-]+)?)\s*:\s*[«“\"]", titolo)
+    return m.group(1) if m else None
+
+
+def classifica(titolo, uff, sommario=""):
     n = " " + norm(titolo) + " "
+    ns = " " + norm(sommario) + " " if sommario else ""
     temi = [k for k, _, rx, _, _ in TEMI if re.search(rx, n)]
     # il tema specifico assorbe quello generico
     if "disoccupazione_giovani" in temi and "disoccupazione" in temi:
@@ -302,11 +334,68 @@ def classifica(titolo, uff):
         temi.remove("inflazione")
     bologna = bool(TEMA_BOLOGNA.search(n))
     confronto = None
-    ind = [dict((k, i) for k, _, _, i, _ in TEMI)[t] for t in temi]
-    ind = [i for i in ind if i]
+    ind = [(t, dict((k, i) for k, _, _, i, _ in TEMI)[t]) for t in temi]
+    ind = [(t, i) for t, i in ind if i]
     if len(ind) == 1:
-        confronto = confronta(n, ind[0], uff)
-    return temi, bologna, confronto
+        rx = dict((k, r) for k, _, r, _, _ in TEMI)[ind[0][0]]
+        confronto = confronta(n, ind[0][1], uff, ns, rx)
+    extra = {"altro_paese": bool(ALTRO_PAESE.search(n)) and not EUROPA.search(n),
+             "chi": chi_parla(titolo)}
+    extra["dichiarazione"] = bool(extra["chi"]) or bool(VIRGOLETTE.search(titolo))
+    return temi, bologna, confronto, extra
+
+
+def _passo(p):
+    return 12 if re.match(r"^\d{4}-\d{2}$", p) else 4 if "-Q" in p else 2 if "-S" in p else 1
+
+
+def _fatto(dati, ident, nome, d=1, unita=None):
+    i = next((x for x in dati.get("indicatori", []) if x["id"] == ident), None)
+    s = [x for x in ((i or {}).get("serie") or {}).get("IT", []) if x[1] is not None]
+    if not s:
+        return None
+    p, v = s[-1][0], s[-1][1]
+    k = _passo(p)
+    prima = s[-1 - k] if len(s) > k else None
+    ue = [x for x in ((i or {}).get("serie") or {}).get("EU27_2020", []) if x[1] is not None]
+    ue = ue[-1] if ue and ue[-1][0] == p else None
+    return {"nome": nome, "valore": round(v, d + 2), "periodo": p, "unita": unita or i.get("unita", ""), "decimali": d,
+            "prima": round(prima[1], d + 2) if prima else None, "periodo_prima": prima[0] if prima else None,
+            "ue": round(ue[1], d + 2) if ue else None, "fonte": "Eurostat, " + (i.get("dataset_usato") or i.get("dataset", ""))}
+
+
+CONTESTO = {
+    "inflazione": [("inflazione", "Inflazione (variazione annua dei prezzi)", 1), ("inflazione_fondo", "Inflazione di fondo (senza energia e alimentari)", 1)],
+    "inflazione_energia": [("inflazione_energia", "Prezzi dell'energia (variazione annua)", 1), ("prezzo_luce", "Prezzo della luce per le famiglie", 3), ("prezzo_gas", "Prezzo del gas per le famiglie", 3)],
+    "disoccupazione": [("disoccupazione", "Tasso di disoccupazione", 1)],
+    "disoccupazione_giovani": [("disoccupazione_giovani", "Disoccupazione giovanile (under 25)", 1)],
+    "occupazione": [("occupazione", "Tasso di occupazione (20-64 anni)", 1)],
+    "pil": [("pil_anno", "PIL, variazione sull'anno prima", 1), ("pil_trimestre", "PIL, variazione sul trimestre prima", 1)],
+    "spread": [("btp10", "Rendimento del BTP a 10 anni", 2)],
+    "debito": [("debito", "Debito pubblico", 1)],
+    "deficit": [("deficit", "Deficit pubblico", 1)],
+    "poverta": [("poverta", "A rischio di povertà o esclusione sociale", 1)],
+    "natalita": [("natalita", "Natalità", 1)],
+    "stipendi": [("stipendio_netto", "Stipendio netto di un lavoratore tipo", 0), ("inflazione", "Inflazione, per confronto", 1)],
+    "affitti": [("affitti", "Affitti pagati (variazione annua)", 1), ("inflazione", "Inflazione, per confronto", 1)],
+    "case": [("prezzi_case", "Prezzi delle abitazioni (variazione annua)", 1)],
+    "sicurezza": [("omicidi", "Omicidi ogni 100.000 abitanti", 2)],
+}
+
+
+def contesto(dati, uff):
+    """Per ogni tema, i dati ufficiali più recenti: valore, valore di un anno prima, media UE."""
+    out = {}
+    for tema, fatti in CONTESTO.items():
+        righe = [f for f in (_fatto(dati, i, n, d) for i, n, d in fatti) if f]
+        if tema == "spread" and uff.get("spread"):
+            sp = uff["spread"]["it"]
+            righe.insert(0, {"nome": "Spread BTP-Bund (media del mese)", "valore": sp[-1][1], "periodo": sp[-1][0], "unita": "punti base",
+                             "decimali": 0, "prima": sp[-13][1] if len(sp) > 12 else None, "periodo_prima": sp[-13][0] if len(sp) > 12 else None,
+                             "ue": None, "fonte": "Eurostat, irt_lt_mcby_m (BTP e Bund a 10 anni)"})
+        if righe:
+            out[tema] = righe
+    return out
 
 
 def aggiorna_radar(dati, precedente, adesso=None, raccogli_fn=raccogli):
@@ -316,7 +405,7 @@ def aggiorna_radar(dati, precedente, adesso=None, raccogli_fn=raccogli):
     vecchi = {t["link"]: t for t in (precedente or {}).get("titoli", [])}
     limite = adesso - timedelta(days=GIORNI)
     for t in nuovi:
-        temi, bologna, conf = classifica(t["titolo"], uff)
+        temi, bologna, conf, extra = classifica(t["titolo"], uff, t.get("sommario", ""))
         if not temi:
             continue
         link = t["link"].split("?utm")[0]
@@ -325,7 +414,7 @@ def aggiorna_radar(dati, precedente, adesso=None, raccogli_fn=raccogli):
             continue
         vecchi[link] = {"testata": t["testata"], "titolo": t["titolo"][:300], "link": link,
                         "data": t["data"] or adesso.isoformat(), "visto": adesso.isoformat(),
-                        "temi": temi, "bologna": bologna, "confronto": conf}
+                        "temi": temi, "bologna": bologna, "confronto": conf, **extra}
     # stesso titolo da feed diversi della stessa testata
     visti, tenuti = set(), []
     for t in sorted(vecchi.values(), key=lambda x: x["data"], reverse=True):
@@ -350,6 +439,7 @@ def aggiorna_radar(dati, precedente, adesso=None, raccogli_fn=raccogli):
         "temi": [{"id": k, "nome": nomi[k][0], "pagina": nomi[k][1], **c} for k, c in
                  sorted(conta.items(), key=lambda x: -x[1]["ultimi_7"])],
         "titoli": tenuti,
+        "contesto": contesto(dati, uff),
         "regole": "Solo titolo, link e data degli articoli. Nessun verdetto automatico: il confronto con il dato ufficiale è una segnalazione da controllare.",
     }
 

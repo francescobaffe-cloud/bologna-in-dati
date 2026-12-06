@@ -420,7 +420,7 @@ def test_luoghi_comuni():
     assert lc.calcola(dati)["debito_ue"]["premessa"] is False
 
 
-RSS_FINTO = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>T</title>
+RSS_FINTO = """<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>T</title>
 <item><title>Istat, inflazione al 5,6% a novembre</title><link>https://es.it/a1</link><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate></item>
 <item><title><![CDATA[Disoccupazione giovanile al 21,8%]]></title><link>https://es.it/a2</link><pubDate>Sat, 05 Dec 2026 10:00:00 +0100</pubDate></item>
 <item><title>Spread a 180 punti, Btp in calo</title><link>https://es.it/a3</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
@@ -429,8 +429,11 @@ RSS_FINTO = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channe
 <item><title>Lepore presenta il bilancio</title><link>https://es.it/a6</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
 <item><title>Inflazione al 4,1% a ottobre</title><link>https://es.it/a7</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
 <item><title>Inflazione al 9%</title><link>https://es.it/a8</link><pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Meloni: «Stipendi aumentati»</title><link>https://es.it/a10</link><pubDate>Sat, 05 Dec 2026 11:00:00 +0100</pubDate></item>
+<item><title>Lavoro, cala la disoccupazione</title><description>Secondo l'Istat la disoccupazione scende al 6,5% a ottobre, mentre il Pil cresce dello 0,1%.</description><link>https://es.it/a11</link><pubDate>Sat, 05 Dec 2026 11:00:00 +0100</pubDate></item>
+<item><title>Usa, calano gli occupati</title><link>https://es.it/a12</link><pubDate>Sat, 05 Dec 2026 11:00:00 +0100</pubDate></item>
 <item><title>Vecchio titolo sul debito pubblico</title><link>https://es.it/a9</link><pubDate>Fri, 01 Nov 2026 10:00:00 +0100</pubDate></item>
-</channel></rss>"""
+</channel></rss>""".encode("utf-8")
 ATOM_FINTO = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Affitti, nuovi aumenti</title>
 <link href="https://es.it/b1"/><updated>2026-12-05T08:00:00Z</updated></entry></feed>"""
 
@@ -440,13 +443,16 @@ def _dati_radar():
         {"id": "inflazione", "unita": "%", "titolo": "Inflazione", "serie": {"IT": [["2026-10", 4.1, None], ["2026-11", 5.6, None]], "EU27_2020": [["2026-11", 3.0, None]]}},
         {"id": "disoccupazione_giovani", "unita": "%", "titolo": "Disoccupazione giovanile", "serie": {"IT": [["2026-10", 21.8, None]]}},
         {"id": "affitti", "unita": "%", "titolo": "Affitti", "serie": {"IT": [["2026-10", 3.4, None]]}},
+        {"id": "disoccupazione", "unita": "%", "titolo": "Disoccupazione", "serie": {"IT": [["2026-10", 6.5, None]]}},
+        {"id": "occupazione", "unita": "%", "titolo": "Occupazione", "serie": {"IT": [["2026-Q2", 68.2, None]]}},
+        {"id": "stipendio_netto", "unita": "euro l'anno", "titolo": "Stipendio", "serie": {"IT": [["2024", 26593, None], ["2025", 27787, None]]}},
         {"id": "btp10", "unita": "%", "titolo": "BTP", "serie": {"IT": [["2026-10", 4.68, None]], "DE": [["2026-10", 2.88, None]]}}]}
 
 
 def test_radar_lettura_feed():
     import radar
     v = radar.leggi_feed(RSS_FINTO)
-    assert len(v) == 9 and v[1][0] == "Disoccupazione giovanile al 21,8%" and v[0][2].year == 2026, v[:2]
+    assert len(v) == 12 and v[1][0] == "Disoccupazione giovanile al 21,8%" and v[0][2].year == 2026, v[:2]
     a = radar.leggi_feed(ATOM_FINTO)
     assert a[0][1] == "https://es.it/b1", a
 
@@ -473,6 +479,11 @@ def test_radar_confronti():
     assert per["https://es.it/a8"]["confronto"]["esito"] == "diverso"
     assert "https://es.it/a9" not in per          # più vecchio di 14 giorni
     assert per["https://es.it/b1"]["temi"] == ["affitti"]
+    assert per["https://es.it/a10"]["dichiarazione"] and per["https://es.it/a10"]["chi"] == "Meloni"
+    c = per["https://es.it/a11"]["confronto"]
+    assert c and c["dove"] == "sommario" and c["esito"] == "coincide", c
+    assert per["https://es.it/a12"]["altro_paese"]
+    assert r["contesto"]["stipendi"][0]["prima"] == 26593
     assert r["testate"]["A"]["stato"] == "ok" and r["testate"]["B"]["feed"] == ["atom"]
 
 

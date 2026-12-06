@@ -495,3 +495,8 @@ polyline.lc-l0 { stroke: var(--verde); stroke-width: 2.5; } polyline.lc-l1 { str
 .radar-temi .barra-riga .barra-traccia i { background: var(--accento) !important; }
 .radar-filtri button { font-family: var(--font-ui); font-weight: 500; }
 .menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .menu a { white-space: nowrap; flex: 0 0 auto; }
+.pill.dichiarazione { background: #EDEBFA; color: #3C3489; border-color: #7F77DD; }
+.radar-dati { margin-top: 6px; font-size: 14px; } .radar-dati summary { cursor: pointer; font: 500 13px var(--font-ui); color: var(--accento); }
+.radar-dati ul { margin: 6px 0 0; padding-left: 18px; } .radar-dati li { margin: 3px 0; }
+.radar-link { margin: 4px 0 0; font: 13px var(--font-ui); }
+@media (prefers-color-scheme: dark) { .pill.dichiarazione { background: #2C2858; color: #CECBF6; } .pill.coincide { background: #173B27; color: #9FE1CB; } .pill.precedente, .pill.controllare { background: #3D3110; color: #FAC775; } }
