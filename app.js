@@ -244,6 +244,14 @@
     "Società": "Nascite, morti, salute e povertà: i cambiamenti lenti che contano di più.",
     "Sicurezza": "I dati sui reati più confrontabili tra paesi."
   };
+  ICONE.home = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
+  ICONE.chiave = '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5l2.3 2.3 2-2z"/><path d="M6 18l-2 2"/>';
+  ICONE.urna = '<path d="M4 11h16v9H4z"/><path d="M8 11V5h8v6"/><path d="M10 8h4"/><path d="M9 15h6"/>';
+  ICONE.radar = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.2"/>';
+  ICONE.moneta = '<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.6 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5"/><path d="M12 6v12"/>';
+  ICONE.freccia = '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>';
+  ICONE.palazzo = '<path d="M3 21h18"/><path d="M5 21V10M9 21V10M15 21V10M19 21V10"/><path d="M2 10h20L12 3z"/>';
+  function iconaMenu(nome) { return ICONE[nome] ? '<svg class="icona-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONE[nome] + "</svg>" : ""; }
   function icona(nome) {
     return ICONE[nome] ? '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONE[nome] + "</svg>" : "";
   }
@@ -323,9 +331,9 @@
 
   // Menu: voci principali con pannello a tendina (gruppi di sotto-argomenti)
   var MENU = [
-    { nome: "Home", url: "index.html", pagine: ["home"] },
+    { nome: "Home", url: "index.html", icona: "home", pagine: ["home"] },
     { nome: "Italia", url: "italia.html", bandiera: "italia", pagine: ["italia", "casa"], gruppi: [
-      ["Soldi", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"]]],
+      ["Moneta", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"]]],
       ["Economia", [["Crescita", "italia.html#crescita"], ["Lavoro", "italia.html#lavoro"], ["Conti pubblici e finanza", "italia.html#conti-pubblici-e-finanza"]]],
       ["Società", [["Popolazione e salute", "italia.html#societa"], ["Sicurezza", "italia.html#sicurezza"]]],
       ["Vedi anche", [["Confronto con l'UE", "europa.html"], ["Calcolatrice", "calcolatrice.html"], ["Chi decide cosa", "chi-decide.html"]]]] },
@@ -334,35 +342,37 @@
       ["Sicurezza", [["Sicurezza stradale", "bologna.html#incidenti"]]],
       ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Radar)", "verifica.html"]]]] },
     { nome: "Europa", url: "europa.html", bandiera: "europa", pagine: ["europa"], gruppi: [
-      ["Soldi", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
+      ["Moneta", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
       ["Economia", [["Crescita", "europa.html#crescita"], ["Lavoro", "europa.html#lavoro"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza"]]],
       ["Società", [["Popolazione e salute", "europa.html#societa"], ["Sicurezza", "europa.html#sicurezza"]]],
       ["Mappa", [["Mappa dei 27 paesi", "europa.html#mappa-ue"]]]] },
-    { nome: "Elezioni", url: "elezioni.html", pagine: ["elezioni", "governo"], gruppi: [
+    { nome: "Elezioni", url: "elezioni.html", icona: "urna", pagine: ["elezioni", "governo"], gruppi: [
       ["Sindaco Bo. 2027", [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Dati del 2021", "elezioni.html#dati-2021"], ["Programmi", "elezioni.html#programmi"], ["Confronto dei programmi", "elezioni.html#confronto"]]],
       ["Elezioni Gov. 2027", [["Elezioni politiche 2027", "governo.html"]]]] },
-    { nome: "Strumenti", url: "analisi.html", pagine: ["analisi", "calcolatrice", "chi-decide"], gruppi: [
+    { nome: "Strumenti", url: "analisi.html", icona: "chiave", pagine: ["analisi", "calcolatrice", "chi-decide"], gruppi: [
       ["Analisi", [["Curva di Phillips", "analisi.html#phillips"], ["Legge di Okun", "analisi.html#okun"], ["Energia e inflazione", "analisi.html#energia"]]],
       ["Calcolatrice", [["Quanto valgono i tuoi soldi", "calcolatrice.html"]]],
       ["Chi decide cosa", [["Comune, Regione, Stato, UE", "chi-decide.html"]]]] },
-    { nome: "Radar", url: "verifica.html", pagine: ["verifica"] }
+    { nome: "Radar", url: "verifica.html", icona: "radar", pagine: ["verifica"] }
   ];
+  var ICONA_GRUPPO = { "Moneta": "moneta", "Economia": "crescita", "Società": "societa", "Vedi anche": "freccia", "La città": "citta", "Sicurezza": "sicurezza",
+    "Mappa": "mappa", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "Chi decide cosa": "bilancia" };
   function testata() {
     var nav = MENU.map(function (v, i) {
       var attiva = v.pagine.indexOf(PAGINA) >= 0;
       var testa = '<a class="voce-link" href="' + v.url + '"' + (attiva ? ' aria-current="page"' : "") + (v.gruppi ? ' aria-haspopup="true" aria-expanded="false"' : "") + ">" +
-        (v.bandiera ? bandierina(v.bandiera) : "") + esc(v.nome) + (v.gruppi ? '<span class="freccia" aria-hidden="true">▾</span>' : "") + "</a>";
-      var pann = v.gruppi ? '<div class="pannello"><div class="contenitore pannello-griglia">' + v.gruppi.map(function (g) {
-        return '<div class="gruppo"><div class="gruppo-titolo">' + esc(g[0]) + "</div>" + g[1].map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join("") + "</div>";
+        (v.bandiera ? bandierina(v.bandiera) : iconaMenu(v.icona)) + esc(v.nome) + (v.gruppi ? '<span class="freccia" aria-hidden="true">▾</span>' : "") + "</a>";
+      var pann = v.gruppi ? '<div class="tendina"><div class="contenitore tendina-griglia">' + v.gruppi.map(function (g) {
+        return '<div class="gruppo"><div class="gruppo-titolo">' + iconaMenu(ICONA_GRUPPO[g[0]]) + esc(g[0]) + "</div>" + g[1].map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join("") + "</div>";
       }).join("") + '<div class="gruppo gruppo-principale"><a class="vai" href="' + v.url + '">Vai a ' + esc(v.nome) + " →</a></div></div></div>" : "";
       return '<div class="voce' + (v.gruppi ? " con-pannello" : "") + '">' + testa + pann + "</div>";
     }).join("");
     document.getElementById("testata").innerHTML =
-      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI.bologna + EMBLEMI.italia + EMBLEMI.europa + "</span><span>Bologna, Italia e UE: un po\' di dati</span></a>" +
+      '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI.bologna + EMBLEMI.italia + EMBLEMI.europa + "</span><span><span class=\"titolo-parte\">Bologna, Italia e UE:</span> <span class=\"titolo-parte\">un po\' di dati</span></span></a>" +
       '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. Sito personale, non ufficiale. <span id="aggiornato"></span></p></div>' +
+      '<button type="button" class="menu-apri" aria-expanded="false" aria-controls="menu-principale">☰ Menu</button>' +
       '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
       '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
-      '<button type="button" class="menu-apri" aria-expanded="false" aria-controls="menu-principale">☰ Menu</button>' +
       '<nav class="menu-mega" id="menu-principale" aria-label="Sezioni del sito"><div class="contenitore menu-riga">' + nav + "</div></nav>";
     var navEl = document.getElementById("menu-principale");
     var voci = navEl.querySelectorAll(".voce.con-pannello");
@@ -383,7 +393,7 @@
     var bott = document.querySelector(".menu-apri");
     bott.addEventListener("click", function () { var a = navEl.classList.toggle("aperto"); bott.setAttribute("aria-expanded", String(a)); });
     // chi clicca una voce del pannello che porta alla stessa pagina: chiudi il pannello
-    navEl.querySelectorAll(".pannello a").forEach(function (a) { a.addEventListener("click", function () { chiudi(null); navEl.classList.remove("aperto"); }); });
+    navEl.querySelectorAll(".tendina a").forEach(function (a) { a.addEventListener("click", function () { chiudi(null); navEl.classList.remove("aperto"); }); });
   }
 
   function collegati(voci) {
