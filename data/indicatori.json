@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T05:11:47Z",
+ "generato": "2026-12-06T11:48:38Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -6649,7 +6649,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -7634,7 +7634,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -8623,7 +8623,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -8975,7 +8975,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -9340,7 +9340,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -9507,7 +9507,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -10503,7 +10503,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -11501,7 +11501,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -11861,7 +11861,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2026-Q2",
     "valore": 23337000,
@@ -12078,7 +12078,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -12293,7 +12293,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -13666,7 +13666,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -13914,7 +13914,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -14173,7 +14173,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -14426,7 +14426,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -14578,7 +14578,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -14704,7 +14704,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -14920,7 +14920,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -15110,7 +15110,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -15330,7 +15330,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -15548,7 +15548,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -16052,7 +16052,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -17036,7 +17036,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   },
   {
@@ -18929,7 +18929,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-06T05:11:47Z",
+   "scaricato": "2026-12-06T11:48:38Z",
    "stato": "ok"
   }
  ],
@@ -19190,73 +19190,26 @@
    "note": [
     "annuale_popolazione_residente_eta_quart_zonadal1986: HTTPError: HTTP Error 404: Not Found",
     "popolazione-residente-per-stato-civile-eta-sessocittadinanza-quartiere-e-zona-se: HTTPError: HTTP Error 404: Not Found",
-    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'patrimonio-abitativo', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'sportelli-sociali', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
+    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'patrimonio-abitativo', 'spesa-a-domicilio', 'sportelli-sociali', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'case-di-quartiere-di-bologna', 'servizi-per-giovani', 'segnalazioni-open-citizen-relationship-management-czrm']",
     "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: valido, ultimo anno 2025",
     "quartieri-statistiche-socio-demografiche: valido, ultimo anno 2019",
-    "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
     "sportelli-sociali-utenti-annuali: totali non plausibili per Bologna (es. [['2019', 16368], ['2020', 28327], ['2021', 17274]])",
-    "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
-    "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
-    "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
-    "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
+    "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']",
+    "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
+    "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
+    "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
+    "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
     "età: classi ['00_17', '18 e oltre'], quote calcolabili: ['under18']"
    ]
   },
   "quartieri": {
-   "stato": "ok",
-   "dataset": "quartieri-di-bologna",
-   "url": "https://opendata.comune.bologna.it/explore/dataset/quartieri-di-bologna/",
-   "campo_nome": "quartiere",
+   "stato": "non_aggiornato",
    "note": [
-    "candidati: [('quartieri-di-bologna', 6)]"
-   ],
-   "collegamento": {
-    "zone_tabella": [
-     "Barca",
-     "Bolognina",
-     "Borgo Panigale",
-     "Colli",
-     "Corticella",
-     "Costa Saragozza",
-     "Galvani",
-     "Irnerio",
-     "Lame",
-     "Malpighi",
-     "Marconi",
-     "Mazzini",
-     "Murri",
-     "Saffi",
-     "San Donato",
-     "San Ruffillo",
-     "San Vitale",
-     "Santa Viola"
-    ],
-    "zone_mappa": [],
-    "zone_mappa_senza_dati": [],
-    "zone_tabella_senza_forma": [
-     "Barca",
-     "Bolognina",
-     "Borgo Panigale",
-     "Colli",
-     "Corticella",
-     "Costa Saragozza",
-     "Galvani",
-     "Irnerio",
-     "Lame",
-     "Malpighi",
-     "Marconi",
-     "Mazzini",
-     "Murri",
-     "Saffi",
-     "San Donato",
-     "San Ruffillo",
-     "San Vitale",
-     "Santa Viola"
-    ],
-    "quartieri_mappa_senza_dati": []
-   }
+    "candidati: [('sportelli-sociali', 7)]",
+    "sportelli-sociali: non sono poligoni"
+   ]
   },
   "abitazioni": {
    "stato": "ok",
@@ -19616,11 +19569,375 @@
      ]
     }
    ],
-   "regole": "Candidati in ordine alfabetico. «Dichiarato» = ha annunciato pubblicamente la candidatura. Per i sostegni: «annunciato» = il partito o la lista l'ha detto pubblicamente; «probabile» = la stampa lo riporta ma non è formalizzato. I nomi «in discussione» non sono candidati. Le candidature ufficiali esisteranno solo con il deposito delle liste, circa un mese prima del voto."
-  }
+   "regole": "Candidati in ordine alfabetico. «Dichiarato» = ha annunciato pubblicamente la candidatura. Per i sostegni: «annunciato» = il partito o la lista l'ha detto pubblicamente; «probabile» = la stampa lo riporta ma non è formalizzato. I nomi «in discussione» non sono candidati. Le candidature ufficiali esisteranno solo con il deposito delle liste, circa un mese prima del voto.",
+   "programmi": [],
+   "proposte": []
+  },
+  "luoghi_comuni": [
+   {
+    "id": "debito_ue",
+    "frase": "L'Italia ha il debito pubblico più alto d'Europa",
+    "tema": "Conti pubblici",
+    "verdetto": "falso",
+    "verdetto_testo": "Falso, ma di poco",
+    "scritto": "2026-12-06",
+    "sintesi": "In rapporto al PIL l'Italia è {it_pos}ª su {n_paesi} paesi UE ({it_valore}% del PIL nel {anno}). Il primato spetta alla {primo_nome} ({primo_valore}%).",
+    "spiegazione": [
+     "Il confronto corretto tra paesi si fa in rapporto al PIL, cioè a quanto produce ogni economia: è la misura usata dalle regole europee.",
+     "La frase è sbagliata sul primato ma coglie un fatto vero: l'Italia è stabilmente tra i due paesi più indebitati dell'Unione, molto sopra la media."
+    ],
+    "limiti": [
+     "In euro assoluti la classifica cambia, perché conta la dimensione dell'economia: qui non la mostriamo.",
+     "Il dato è annuale e viene rivisto da Eurostat anche dopo la prima pubblicazione."
+    ],
+    "pagina": "europa.html"
+   },
+   {
+    "id": "stipendi_reali",
+    "frase": "Gli stipendi sono fermi da anni",
+    "tema": "Redditi",
+    "verdetto": "incompleto",
+    "verdetto_testo": "Corretto ma incompleto",
+    "scritto": "2026-12-06",
+    "sintesi": "In euro dell'epoca lo stipendio netto è passato da {nominale0} € ({anno0}) a {nominale1} € ({anno1}): +{var_nominale}%. Ma tolta l'inflazione, cioè a prezzi di oggi, da {reale0} € a {reale1} €: solo +{var_reale}% in tutto il periodo.",
+    "spiegazione": [
+     "Conta il potere d'acquisto, non la cifra in busta paga: per questo si confrontano gli stipendi a prezzi costanti.",
+     "Nel periodo il valore reale si è mosso tra {min_reale} € e {max_reale} € l'anno: oscillazioni, non una crescita continua. «Fermi» è quindi una buona sintesi, «da 30 anni» no: questa serie parte dal {anno0}."
+    ],
+    "limiti": [
+     "È lo stipendio netto di un lavoratore tipo (single, senza figli, al salario medio), una stima Eurostat: non la media di tutti i lavoratori.",
+     "Dato nazionale: per Bologna non esiste una serie ufficiale equivalente."
+    ],
+    "pagina": "italia.html#redditi-e-bollette"
+   },
+   {
+    "id": "affitti_vs_prezzi",
+    "frase": "A Bologna gli affitti sono esplosi",
+    "tema": "Casa",
+    "verdetto": "non_verificabile",
+    "verdetto_testo": "Non verificabile con dati ufficiali per Bologna",
+    "scritto": "2026-12-06",
+    "sintesi": "Non esiste una serie ufficiale aggiornata dei nuovi affitti a Bologna. A livello nazionale, dal {anno0} al {anno1} gli affitti pagati dalle famiglie sono saliti del {affitti_var}%, meno dei prezzi in generale ({prezzi_var}%).",
+    "spiegazione": [
+     "L'indice ufficiale degli affitti misura tutti i contratti in corso, compresi quelli vecchi che cambiano poco: si muove lentamente anche quando i nuovi contratti costano molto di più.",
+     "Chi cerca casa oggi guarda i nuovi contratti, ed è lì che di solito si vedono gli aumenti forti: per quelli servono fonti diverse (es. Osservatorio del mercato immobiliare dell'Agenzia delle Entrate), che non abbiamo ancora inserito."
+    ],
+    "limiti": [
+     "Dato nazionale, non di Bologna.",
+     "Gli annunci dei portali immobiliari non sono dati ufficiali: per questo non li usiamo."
+    ],
+    "pagina": "italia.html#casa"
+   }
+  ]
  },
  "riepilogo": {
   "ok": 24,
   "totale": 24
+ },
+ "luoghi_comuni": {
+  "debito_ue": {
+   "valori": {
+    "it_valore": "136,7",
+    "it_pos": "2",
+    "n_paesi": "27",
+    "primo_nome": "Grecia",
+    "primo_valore": "145,4",
+    "anno": "2025"
+   },
+   "premessa": true,
+   "grafico": {
+    "tipo": "barre",
+    "unita": "% del PIL",
+    "evidenzia": "Italia",
+    "barre": [
+     [
+      "Grecia",
+      145.4
+     ],
+     [
+      "Italia",
+      136.7
+     ],
+     [
+      "Francia",
+      115.7
+     ],
+     [
+      "Belgio",
+      108.1
+     ],
+     [
+      "Spagna",
+      100.5
+     ],
+     [
+      "Portogallo",
+      89.2
+     ],
+     [
+      "Finlandia",
+      88.4
+     ],
+     [
+      "Austria",
+      80.7
+     ],
+     [
+      "Ungheria",
+      74.4
+     ],
+     [
+      "Slovenia",
+      65.1
+     ]
+    ]
+   },
+   "fonte": "Eurostat, gov_10dd_edpt1 (debito pubblico in % del PIL)",
+   "stato": "ok"
+  },
+  "stipendi_reali": {
+   "valori": {
+    "anno0": "2010",
+    "anno1": "2025",
+    "nominale0": "19.705",
+    "nominale1": "27.788",
+    "reale0": "26.457",
+    "reale1": "27.788",
+    "var_reale": "5,0",
+    "var_nominale": "41,0",
+    "min_reale": "25.264",
+    "max_reale": "27.819"
+   },
+   "premessa": true,
+   "grafico": {
+    "tipo": "linee",
+    "unita": "euro l'anno",
+    "linee": [
+     {
+      "nome": "Stipendio netto a prezzi 2025",
+      "punti": [
+       [
+        "2010",
+        26457
+       ],
+       [
+        "2011",
+        26069
+       ],
+       [
+        "2012",
+        25667
+       ],
+       [
+        "2013",
+        25760
+       ],
+       [
+        "2014",
+        26050
+       ],
+       [
+        "2015",
+        26160
+       ],
+       [
+        "2016",
+        26227
+       ],
+       [
+        "2017",
+        25940
+       ],
+       [
+        "2018",
+        25812
+       ],
+       [
+        "2019",
+        25891
+       ],
+       [
+        "2020",
+        27151
+       ],
+       [
+        "2021",
+        27819
+       ],
+       [
+        "2022",
+        25938
+       ],
+       [
+        "2023",
+        25264
+       ],
+       [
+        "2024",
+        27028
+       ],
+       [
+        "2025",
+        27788
+       ]
+      ]
+     },
+     {
+      "nome": "Stipendio netto in euro dell'epoca",
+      "punti": [
+       [
+        "2010",
+        19705
+       ],
+       [
+        "2011",
+        19984
+       ],
+       [
+        "2012",
+        20328
+       ],
+       [
+        "2013",
+        20657
+       ],
+       [
+        "2014",
+        20931
+       ],
+       [
+        "2015",
+        21052
+       ],
+       [
+        "2016",
+        21093
+       ],
+       [
+        "2017",
+        21139
+       ],
+       [
+        "2018",
+        21295
+       ],
+       [
+        "2019",
+        21500
+       ],
+       [
+        "2020",
+        22508
+       ],
+       [
+        "2021",
+        23512
+       ],
+       [
+        "2022",
+        23839
+       ],
+       [
+        "2023",
+        24593
+       ],
+       [
+        "2024",
+        26593
+       ],
+       [
+        "2025",
+        27788
+       ]
+      ]
+     }
+    ]
+   },
+   "fonte": "Eurostat, earn_nt_netft (lavoratore single senza figli, 100% del salario medio) e prc_hicp_minr (indice dei prezzi)",
+   "stato": "ok"
+  },
+  "affitti_vs_prezzi": {
+   "valori": {
+    "anno0": "2019",
+    "anno1": "2025",
+    "affitti_var": "13,1",
+    "prezzi_var": "20,3"
+   },
+   "premessa": true,
+   "grafico": {
+    "tipo": "linee",
+    "unita": "indice, dicembre 2019 = 100",
+    "linee": [
+     {
+      "nome": "Affitti pagati (Italia)",
+      "punti": [
+       [
+        "2019",
+        100.0
+       ],
+       [
+        "2020",
+        100.1
+       ],
+       [
+        "2021",
+        100.2
+       ],
+       [
+        "2022",
+        102.3
+       ],
+       [
+        "2023",
+        105.3
+       ],
+       [
+        "2024",
+        109.0
+       ],
+       [
+        "2025",
+        113.1
+       ]
+      ]
+     },
+     {
+      "nome": "Tutti i prezzi (Italia)",
+      "punti": [
+       [
+        "2019",
+        100.0
+       ],
+       [
+        "2020",
+        99.8
+       ],
+       [
+        "2021",
+        104.0
+       ],
+       [
+        "2022",
+        116.7
+       ],
+       [
+        "2023",
+        117.4
+       ],
+       [
+        "2024",
+        118.9
+       ],
+       [
+        "2025",
+        120.3
+       ]
+      ]
+     }
+    ]
+   },
+   "fonte": "Eurostat, prc_hicp_minr: affitti effettivi (CP041) e indice generale; variazioni da dicembre a dicembre",
+   "stato": "ok"
+  }
  }
 }
