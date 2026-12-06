@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T16:07:53.967014+00:00",
+ "generato": "2026-12-06T16:11:42.207660+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -113,7 +113,7 @@
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 3,
+   "ultimi_7": 4,
    "precedenti_7": 0
   },
   {
@@ -146,6 +146,21 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Garlasco e Cogne, venti anni di scontri tra Taormina e Garofano: «Tra noi denunce. Le piste alternative c'erano»",
+   "link": "https://www.ilmessaggero.it/italia/taormina_garlasco_cogne_scontro_garofano_piste_alternative_quali_sono-9935350.html",
+   "data": "2026-12-06T16:11:42.207660+00:00",
+   "visto": "2026-12-06T16:11:42.207660+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Garofano",
+   "dichiarazione": true
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Chi è Luciano Garofano: i guadagni record dalle ospitate in tv, il flop alle elezioni, le dimissioni dall'Arma e le ferie durante l'omicidio Garlasco",
