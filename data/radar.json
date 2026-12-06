@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T17:01:10.165451+00:00",
+ "generato": "2026-12-06T17:08:49.174140+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 106,
+   "titoli": 105,
    "errori": []
   },
   "Corriere della Sera": {
@@ -92,7 +92,7 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 6,
+   "ultimi_7": 7,
    "precedenti_7": 0
   },
   {
@@ -146,6 +146,21 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "Il caro-energia affolla l'agenda di governo, tra dl bollette bis e nuovo intervento",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/06/il-caro-energia-affolla-lagenda-di-governo-tra-dl-bollette-bis-e-nuovo-intervento_16b1acfb-da7a-4d40-82f7-7776409ac731.html",
+   "data": "2026-12-06T17:03:26+00:00",
+   "visto": "2026-12-06T17:08:49.174140+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Garlasco e Cogne, venti anni di scontri tra Taormina e Garofano: «Tra noi denunce. Le piste alternative c'erano»",
