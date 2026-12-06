@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T11:48:38Z",
+ "generato": "2026-12-06T12:00:18Z",
  "risultati": {
   "quartieri": [
    {
@@ -349,22 +349,6 @@
     ]
    },
    {
-    "id": "aree-statistiche",
-    "titolo": "Aree statistiche di Bologna",
-    "modificato": "2026-06-30T22:01:44.949000+00:00",
-    "righe": 90,
-    "campi": [
-     "codice_area_statistica:int",
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "area_statistica:text",
-     "cod_quar:int",
-     "quartiere:text",
-     "cod_zona:text",
-     "zona:text"
-    ]
-   },
-   {
     "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-navile",
     "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Navile",
     "modificato": "2021-10-05T11:31:30+00:00",
@@ -395,6 +379,22 @@
      "lega_salvini_premier_gal_cristian_florin:int",
      "lega_salvini_premier_menna_vincenzo:int",
      "lega_salvini_premier_minarelli_fabrizio:int"
+    ]
+   },
+   {
+    "id": "aree-statistiche",
+    "titolo": "Aree statistiche di Bologna",
+    "modificato": "2026-06-30T22:01:44.949000+00:00",
+    "righe": 90,
+    "campi": [
+     "codice_area_statistica:int",
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "area_statistica:text",
+     "cod_quar:int",
+     "quartiere:text",
+     "cod_zona:text",
+     "zona:text"
     ]
    },
    {
@@ -462,19 +462,22 @@
     ]
    },
    {
-    "id": "zone-30kmh-bologna",
-    "titolo": "Zone limitazione velocità (30, 20, 10, 5 km/h)",
-    "modificato": "2023-04-20T14:55:28.506000+00:00",
-    "righe": 166,
+    "id": "elezioni-politiche-2006-voti-liste-senato-della-repubblica",
+    "titolo": "Elezioni politiche 2006 - Voti liste Senato della Repubblica",
+    "modificato": "2021-12-15T11:59:38.041000+00:00",
+    "righe": 8064,
     "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "nome:text",
-     "tipo:text",
-     "limite:int",
-     "anno:text",
-     "ordinanza:text",
-     "stato:text"
+     "sezione:int",
+     "numero_lista:int",
+     "nome_lista:text",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "quartiere:int",
+     "nome_quartiere:text",
+     "zona:text",
+     "nome_zona:text",
+     "collegio:int"
     ]
    }
   ],
@@ -569,18 +572,6 @@
     ]
    },
    {
-    "id": "combined_bologna-daily-duration-distribution",
-    "titolo": "Visitatori Bologna: tempi di permanenza",
-    "modificato": "2023-01-31T08:25:34+00:00",
-    "righe": 50640,
-    "campi": [
-     "date:date",
-     "region:text",
-     "duration:text",
-     "visitors:int"
-    ]
-   },
-   {
     "id": "bologna-daily-mobility",
     "titolo": "Mobilità giornaliera Bologna",
     "modificato": "2022-12-15T23:00:58.031000+00:00",
@@ -602,6 +593,18 @@
      "region:text",
      "new_visitors:int",
      "returning_visitors:int"
+    ]
+   },
+   {
+    "id": "combined_bologna-daily-duration-distribution",
+    "titolo": "Visitatori Bologna: tempi di permanenza",
+    "modificato": "2023-01-31T08:25:34+00:00",
+    "righe": 50640,
+    "campi": [
+     "date:date",
+     "region:text",
+     "duration:text",
+     "visitors:int"
     ]
    },
    {
@@ -1682,65 +1685,13 @@
     ]
    },
    {
-    "id": "referendum-2000-affluenza-quesito-01",
-    "titolo": "Referendum 2000 - affluenza - Quesito 01",
-    "modificato": "2000-05-23T17:54:14+00:00",
-    "righe": 451,
+    "id": "bolognawifi-connessioni-giornaliere",
+    "titolo": "BolognaWifi - Connessioni giornaliere",
+    "modificato": "2026-12-06T08:00:35.096000+00:00",
+    "righe": 1433,
     "campi": [
-     "sezione:int",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text"
-    ]
-   },
-   {
-    "id": "referendum-2005-affluenza-quesito-04",
-    "titolo": "Referendum 2005 - affluenza - Quesito 04",
-    "modificato": "2005-06-14T17:54:14+00:00",
-    "righe": 448,
-    "campi": [
-     "sezione:int",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text"
-    ]
-   },
-   {
-    "id": "combined_bologna-daily-duration-distribution",
-    "titolo": "Visitatori Bologna: tempi di permanenza",
-    "modificato": "2023-01-31T08:25:34+00:00",
-    "righe": 50640,
-    "campi": [
-     "date:date",
-     "region:text",
-     "duration:text",
-     "visitors:int"
-    ]
-   },
-   {
-    "id": "dati-centraline-bologna-storico",
-    "titolo": "Centraline qualità dell'aria (storico dal 2017)",
-    "modificato": "2025-12-31T09:18:00+00:00",
-    "righe": 696683,
-    "campi": [
-     "cod_staz:text",
-     "agente:text",
-     "data_inizio:datetime",
-     "data_fine:datetime",
-     "valore:double",
-     "um:text"
+     "data:date",
+     "connessioni:int"
     ]
    },
    {
@@ -1782,16 +1733,6 @@
     ]
    },
    {
-    "id": "bolognawifi-connessioni-giornaliere",
-    "titolo": "BolognaWifi - Connessioni giornaliere",
-    "modificato": "2026-12-06T08:00:35.096000+00:00",
-    "righe": 1433,
-    "campi": [
-     "data:date",
-     "connessioni:int"
-    ]
-   },
-   {
     "id": "daily-returning-visitors",
     "titolo": "Visitatori Bologna: Nuovi e Ricorrenti",
     "modificato": "2022-12-15T23:00:37.357000+00:00",
@@ -1801,6 +1742,64 @@
      "region:text",
      "new_visitors:int",
      "returning_visitors:int"
+    ]
+   },
+   {
+    "id": "occupati_statistica",
+    "titolo": "Occupati e studenti suddivisi per sezione di censimento",
+    "modificato": "2022-06-28T07:18:15.138000+00:00",
+    "righe": 6279,
+    "campi": [
+     "sez2011:text",
+     "anno:date",
+     "nome_quart:text",
+     "nome_zona:text",
+     "nome_areas:text",
+     "unita_locali:int",
+     "addetti_ul:int",
+     "unita_afferenti:int",
+     "unitaafferenti:int"
+    ]
+   },
+   {
+    "id": "precipitazioni_bologna",
+    "titolo": "Precipitazioni Bologna",
+    "modificato": "2026-12-06T11:30:56.583000+00:00",
+    "righe": 9465,
+    "campi": [
+     "date:date",
+     "184_avg_d:double",
+     "stagione:text"
+    ]
+   },
+   {
+    "id": "referendum-2005-affluenza-quesito-04",
+    "titolo": "Referendum 2005 - affluenza - Quesito 04",
+    "modificato": "2005-06-14T17:54:14+00:00",
+    "righe": 448,
+    "campi": [
+     "sezione:int",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text"
+    ]
+   },
+   {
+    "id": "combined_bologna-daily-duration-distribution",
+    "titolo": "Visitatori Bologna: tempi di permanenza",
+    "modificato": "2023-01-31T08:25:34+00:00",
+    "righe": 50640,
+    "campi": [
+     "date:date",
+     "region:text",
+     "duration:text",
+     "visitors:int"
     ]
    }
   ],
@@ -1956,39 +1955,6 @@
     ]
    },
    {
-    "id": "musei_gallerie_luoghi_e_teatri_storici",
-    "titolo": "Luoghi di interesse",
-    "modificato": "2024-05-28T11:11:03.834000+00:00",
-    "righe": 761,
-    "campi": [
-     "titolo:text",
-     "indirizzo:text",
-     "latitudine:text",
-     "longitudine:text",
-     "id_scheda:int",
-     "descbreve:text",
-     "desclunga:text",
-     "macrozona:text",
-     "zona:text",
-     "subcategoria:text",
-     "civico:text",
-     "cap:text",
-     "citta:text",
-     "provincia:text",
-     "note:text",
-     "accessibilita:text",
-     "telefono:text",
-     "email:text",
-     "sito:text",
-     "orarigenerici:text",
-     "orarilunedi:text",
-     "orarimartedi:text",
-     "orarimercoledi:text",
-     "orarigiovedi:text",
-     "orarivenerdi:text"
-    ]
-   },
-   {
     "id": "bologna-rilevazione-airbnb",
     "titolo": "Bologna - rilevazione Airbnb",
     "modificato": "2026-12-01T00:00:19.588000+00:00",
@@ -2093,6 +2059,39 @@
      "attivita_commerciali_produttive_2:text",
      "attivita_commerciali_produttive_3:text",
      "attivita_commerciali_produttive_4:text"
+    ]
+   },
+   {
+    "id": "musei_gallerie_luoghi_e_teatri_storici",
+    "titolo": "Luoghi di interesse",
+    "modificato": "2024-05-28T11:11:03.834000+00:00",
+    "righe": 761,
+    "campi": [
+     "titolo:text",
+     "indirizzo:text",
+     "latitudine:text",
+     "longitudine:text",
+     "id_scheda:int",
+     "descbreve:text",
+     "desclunga:text",
+     "macrozona:text",
+     "zona:text",
+     "subcategoria:text",
+     "civico:text",
+     "cap:text",
+     "citta:text",
+     "provincia:text",
+     "note:text",
+     "accessibilita:text",
+     "telefono:text",
+     "email:text",
+     "sito:text",
+     "orarigenerici:text",
+     "orarilunedi:text",
+     "orarimartedi:text",
+     "orarimercoledi:text",
+     "orarigiovedi:text",
+     "orarivenerdi:text"
     ]
    },
    {
@@ -2254,21 +2253,6 @@
     ]
    },
    {
-    "id": "origini-di-bologna-portici",
-    "titolo": "Origini di Bologna - portici",
-    "modificato": "2020-07-16T10:46:35+00:00",
-    "righe": 974,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "link1:text",
-     "stato:text"
-    ]
-   },
-   {
     "id": "origini-di-bologna-condotti-scoperti",
     "titolo": "Origini di Bologna - condotti scoperti",
     "modificato": "2021-02-24T11:35:07+00:00",
@@ -2280,6 +2264,21 @@
      "etichetta:text",
      "link1:text",
      "link2:text",
+     "stato:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-portici",
+    "titolo": "Origini di Bologna - portici",
+    "modificato": "2020-07-16T10:46:35+00:00",
+    "righe": 974,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "link1:text",
      "stato:text"
     ]
    },
@@ -2584,19 +2583,6 @@
     ]
    },
    {
-    "id": "referendum-2026-affluenza",
-    "titolo": "Referendum 2026 - affluenza",
-    "modificato": "2026-03-23T22:02:42+00:00",
-    "righe": 445,
-    "campi": [
-     "quartiere:text",
-     "zona:text",
-     "sezione:int",
-     "elettori:int",
-     "votanti:int"
-    ]
-   },
-   {
     "id": "elezioni-politiche-2018-voti-liste-camera-dei-deputati-collegio-n-6",
     "titolo": "Elezioni politiche 2018 - Voti liste Camera dei Deputati collegio n. 6",
     "modificato": "2021-03-19T17:18:17.746000+00:00",
@@ -2698,6 +2684,19 @@
      "zona:text",
      "descrizione_zona:text",
      "collegio:text"
+    ]
+   },
+   {
+    "id": "referendum-2026-affluenza",
+    "titolo": "Referendum 2026 - affluenza",
+    "modificato": "2026-03-23T22:02:42+00:00",
+    "righe": 445,
+    "campi": [
+     "quartiere:text",
+     "zona:text",
+     "sezione:int",
+     "elettori:int",
+     "votanti:int"
     ]
    },
    {
@@ -2969,39 +2968,6 @@
     ]
    },
    {
-    "id": "bilancio-partecipativo-2019-2020",
-    "titolo": "Bilancio partecipativo 2019-2020",
-    "modificato": "2020-12-14T16:51:23+00:00",
-    "righe": 79,
-    "campi": [
-     "anno:date",
-     "tipo:text",
-     "nome:text",
-     "sottotitolo:text",
-     "descrizione:text",
-     "quartiere:text",
-     "fino_a_16:text",
-     "17_19:text",
-     "20_24:text",
-     "16_24:int",
-     "25_34:int",
-     "35_64:int",
-     "45_54:int",
-     "55_64:int",
-     "65_e_oltre:int",
-     "voti_maschi:int",
-     "voti_femmine:int",
-     "voti_totali:int",
-     "tema:text",
-     "costi:double",
-     "url_scheda:file",
-     "images:file",
-     "lat:double",
-     "lon:double",
-     "coordinate:geo_point_2d"
-    ]
-   },
-   {
     "id": "bilancio-partecipativo",
     "titolo": "Bilancio partecipativo",
     "modificato": "2024-12-05T15:13:40.852000+00:00",
@@ -3065,13 +3031,46 @@
      "previsioni_di_competenza_secondo_anno:double",
      "previsioni_di_competenza_terzo_anno:double"
     ]
+   },
+   {
+    "id": "bilancio-partecipativo-2019-2020",
+    "titolo": "Bilancio partecipativo 2019-2020",
+    "modificato": "2020-12-14T16:51:23+00:00",
+    "righe": 79,
+    "campi": [
+     "anno:date",
+     "tipo:text",
+     "nome:text",
+     "sottotitolo:text",
+     "descrizione:text",
+     "quartiere:text",
+     "fino_a_16:text",
+     "17_19:text",
+     "20_24:text",
+     "16_24:int",
+     "25_34:int",
+     "35_64:int",
+     "45_54:int",
+     "55_64:int",
+     "65_e_oltre:int",
+     "voti_maschi:int",
+     "voti_femmine:int",
+     "voti_totali:int",
+     "tema:text",
+     "costi:double",
+     "url_scheda:file",
+     "images:file",
+     "lat:double",
+     "lon:double",
+     "coordinate:geo_point_2d"
+    ]
    }
   ],
   "PNRR": [
    {
     "id": "progetti_cresce_bologna",
     "titolo": "Cresce Bologna - Progetti PNRR, PON Metro 2014-2020 e FSC",
-    "modificato": "2026-12-05T12:01:18.293000+00:00",
+    "modificato": "2026-12-06T12:01:12.637000+00:00",
     "righe": 149,
     "campi": [
      "id:int",
