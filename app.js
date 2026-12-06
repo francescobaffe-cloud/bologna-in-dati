@@ -294,7 +294,7 @@
     ["bologna.html", "Bologna", "bologna"],
     ["europa.html", "Europa", "europa"],
     ["analisi.html", "Analisi", "analisi"],
-    ["verifica.html", "Verifica il dato", "verifica"],
+    ["verifica.html", "Radar", "verifica"],
     ["chi-decide.html", "Chi decide cosa", "chi-decide"],
     ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
     ["elezioni.html", "Sindaco Bo. 2027", "elezioni"],
@@ -359,7 +359,7 @@
       ["europa.html", "Europa", "europa", "L'Italia a confronto con i 27 paesi dell'Unione, su una mappa interattiva."],
       ["italia.html#casa", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
       ["analisi.html", "Analisi", "grafico", "Phillips, Okun, energia e inflazione: relazioni dell'economia verificate sui dati, replicabili in Stata."],
-      ["verifica.html", "Verifica il dato", "lente", "Affermazioni e articoli messi a confronto con i dati ufficiali."],
+      ["verifica.html", "Radar", "lente", "Cosa scrivono 8 testate sui temi del sito, con i dati ufficiali accanto. Si aggiorna ogni notte."],
       ["chi-decide.html", "Chi decide cosa", "bilancia", "Comune, Regione, Stato, UE e BCE: chi ha davvero in mano ogni leva."],
       ["calcolatrice.html", "Calcolatrice", "calcolatrice", "Quanto valgono oggi i soldi di ieri? Il tuo stipendio è cresciuto davvero?"],
       ["elezioni.html", "Sindaco Bo. 2027", "voto", "Chi si candida a sindaco di Bologna, chi lo sostiene, i dati ufficiali del 2021."],
@@ -370,21 +370,16 @@
       '<div class="esplora">' + tess.map(function (t) {
         return '<a class="porta" href="' + t[0] + '">' + icona(t[2]) + "<b>" + esc(t[1]) + "</b><span>" + esc(t[3]) + "</span></a>";
       }).join("") + "</div></section>";
-    var v = (DATI.manuale && DATI.manuale.verifica) || [];
-    if (v.length) {
-      html += '<section class="sezione">' + intestazione("Ultima verifica", "La scheda più recente di «Verifica il dato».", "lente") + schedaVerifica(v[0]) +
-        '<p><a href="verifica.html">Tutte le verifiche →</a></p></section>';
-    }
     return html;
   }
 
   // ---------------------------------------------------------- ITALIA (a schede)
   var COLLEGAMENTI = {
     "Prezzi": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "quanto pesa l'inflazione sui tuoi soldi"], ["italia.html#casa", "Casa", "casa", "affitti e prezzi delle case"], ["chi-decide.html", "Chi decide cosa", "bilancia", "perché il Comune non può fermare l'inflazione"]],
-    "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Verifica il dato", "lente", ""]],
+    "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Radar", "lente", "cosa scrivono i giornali"]],
     "Casa": [["bologna.html#quartieri", "Abitazioni per quartiere a Bologna", "citta", "quante case e quanti residenti per casa"], ["calcolatrice.html", "Calcolatrice", "calcolatrice", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]],
     "Redditi e bollette": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "il tuo stipendio contro l'inflazione"], ["europa.html", "Europa", "europa", "redditi e bollette negli altri paesi"]],
-    "Lavoro": [["verifica.html#verifica-occupati", "«Mai così tanti occupati»", "lente", "come leggere i record"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
+    "Lavoro": [["verifica.html", "Radar", "lente", "cosa scrivono i giornali sul lavoro"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
     "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Sindaco Bo. 2027", "voto", "le promesse hanno un costo"]],
     "Società": [["bologna.html", "Bologna", "citta", "residenti e quartieri"], ["chi-decide.html", "Chi decide cosa", "bilancia", "sanità e servizi sociali"]],
     "Sicurezza": [["bologna.html#incidenti", "Incidenti a Bologna", "citta", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "chi comanda polizia e carabinieri"]]
@@ -409,55 +404,12 @@
   }
 
   // ---------------------------------------------------------- VERIFICA
-  function riempi(t, val) { return String(t || "").replace(/\{(\w+)\}/g, function (m, k) { return val && val[k] != null ? val[k] : m; }); }
-  function graficoLC(g) {
-    if (!g) return "";
-    if (g.tipo === "barre") {
-      var max = Math.max.apply(null, g.barre.map(function (b) { return b[1]; }));
-      return '<div class="barre lc-barre">' + g.barre.map(function (b) {
-        return '<div class="barra-riga' + (b[0] === g.evidenzia ? " evidenzia" : "") + '"><span class="barra-nome">' + esc(b[0]) + '</span><span class="barra-traccia"><i style="width:' + (100 * b[1] / max).toFixed(1) + '%"></i></span><span class="barra-val">' + numero(b[1], 1) + "</span></div>";
-      }).join("") + '</div><p class="periodo">' + esc(g.unita) + ". I primi 10 paesi.</p>";
-    }
-    var W = 640, H = 230, ml = 56, mr = 12, mt = 12, mb = 28;
-    var tutti = []; g.linee.forEach(function (l) { l.punti.forEach(function (p) { tutti.push(p[1]); }); });
-    var lo = Math.min.apply(null, tutti), hi = Math.max.apply(null, tutti), pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
-    var xs = g.linee[0].punti.map(function (p) { return p[0]; });
-    var X = function (i) { return ml + (W - ml - mr) * i / Math.max(1, xs.length - 1); };
-    var Y = function (v) { return mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo)); };
-    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="lc-linee" role="img" aria-label="' + esc(g.unita) + '">';
-    for (var k = 0; k <= 4; k++) { var v = lo + (hi - lo) * k / 4; svg += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="griglia-linea"/><text x="' + (ml - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" class="asse-testo">' + numero(v, hi - lo > 200 ? 0 : 1) + "</text>"; }
-    var passo = Math.ceil(xs.length / 8);
-    xs.forEach(function (x, i) { if (i % passo === 0 || i === xs.length - 1) svg += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" class="asse-testo">' + esc(x) + "</text>"; });
-    g.linee.forEach(function (l, j) {
-      svg += '<polyline fill="none" class="lc-l' + j + '" points="' + l.punti.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") + '"/>';
-    });
-    return svg + '</svg><p class="lc-legenda">' + g.linee.map(function (l, j) { return '<span><i class="lc-l' + j + '"></i>' + esc(l.nome) + "</span>"; }).join("") + "<span>" + esc(g.unita) + "</span></p>";
-  }
-  function schedaLuogoComune(t, c) {
-    var ok = c && c.stato === "ok";
-    var daRivedere = ok && c.premessa === false;
-    var verd = !ok ? '<span class="verdetto v-non_verificabile">Dati non disponibili oggi</span>' : daRivedere ? '<span class="verdetto v-incompleto">Verdetto da rivedere</span>' :
-      '<span class="verdetto v-' + esc(t.verdetto) + '">' + esc(t.verdetto_testo || VERDETTI[t.verdetto] || t.verdetto) + "</span>";
-    return '<article class="verifica luogo-comune" id="lc-' + esc(t.id) + '"><div class="verifica-testa"><div class="tema">' + esc(t.tema) + "</div>" + verd + "</div>" +
-      '<h3 class="lc-frase">«' + esc(t.frase) + "»</h3>" +
-      (daRivedere ? '<p class="avviso">Con i dati più recenti la premessa di questo verdetto non regge più: lo stiamo rivedendo. I numeri qui sotto sono quelli aggiornati.</p>' : "") +
-      (ok ? '<p class="lc-sintesi">' + esc(riempi(t.sintesi, c.valori)) + "</p>" + graficoLC(c.grafico) : '<p class="avviso">I dati necessari non sono stati scaricati in questo aggiornamento.</p>') +
-      '<details class="lc-dettagli"><summary>Perché questo verdetto, e i limiti</summary>' + (t.spiegazione || []).map(function (s) { return "<p>" + esc(riempi(s, ok ? c.valori : null)) + "</p>"; }).join("") +
-      '<p><b>Limiti</b></p><ul>' + (t.limiti || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></details>" +
-      '<p class="fonte-riga">Fonte: ' + esc(ok ? c.fonte : "") + " · verdetto scritto il " + esc(dataIt(t.scritto)) + ", numeri aggiornati ogni notte" + (t.pagina ? ' · <a href="' + esc(t.pagina) + '">dati completi</a>' : "") + "</p></article>";
-  }
   function paginaVerifica() {
-    var v = (DATI.manuale && DATI.manuale.verifica) || [];
-    var lc = (DATI.manuale && DATI.manuale.luoghi_comuni) || [];
-    var calc = DATI.luoghi_comuni || {};
-    var html = '<h1 class="titolo-pagina">Verifica il dato</h1><p class="intro-pagina">Frasi che si sentono spesso e affermazioni pubbliche, messe a confronto con i dati ufficiali. Il verdetto lo scrive una persona; i numeri si aggiornano da soli ogni notte.</p>';
-    html += '<nav class="sottomenu"><a href="#luoghi-comuni">Luoghi comuni</a><a href="#radar">In osservazione</a><a href="#schede">Schede</a><a href="metodo.html#verdetti">Come si assegna il verdetto</a></nav>';
-    html += '<section class="sezione" id="luoghi-comuni">' + intestazione("Luoghi comuni alla prova dei dati", "Le frasi che si sentono al bar e nei talk show. Se i nuovi dati smentiscono la premessa di un verdetto, la scheda lo dice.", "lente") +
-      lc.map(function (t) { return schedaLuogoComune(t, calc[t.id]); }).join("") + "</section>";
-    html += '<section class="sezione" id="radar">' + intestazione("In osservazione: cosa scrivono i giornali", "Ogni notte il sito legge i titoli di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e tiene quelli sui temi che misura.", "lente") +
-      '<p class="periodo">Nessun verdetto automatico. Per ogni titolo trovi i dati ufficiali più recenti sul tema; se il titolo o il sommario contengono un numero su un indicatore del sito, lo mettiamo accanto al dato ufficiale e diciamo solo se coincide o no: un valore diverso è un invito a controllare, non la prova di un errore. Le dichiarazioni dei politici sono segnalate: sono le candidate naturali per una scheda verificata a mano. Del giornale riportiamo solo titolo e link.</p><div id="radar-corpo"><p class="caricamento">Caricamento…</p></div></section>';
-    html += '<section class="sezione" id="schede">' + intestazione("Schede", "Affermazioni e articoli verificati uno per uno.", "lente") + v.map(schedaVerifica).join("") + "</section>";
-    return html + collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#verdetti", "Come si assegna il verdetto", "info", ""]]);
+    return '<h1 class="titolo-pagina">Radar</h1><p class="intro-pagina">Cosa scrivono i giornali sui temi che il sito misura, con i dati ufficiali accanto. Ogni notte il sito legge i titoli di 8 testate: ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino.</p>' +
+      '<div id="nastro-box"></div>' +
+      '<section class="sezione" id="radar">' + intestazione("Tutti i titoli", "Gli ultimi 14 giorni, dal più recente.", "lente") +
+      '<p class="periodo">Nessun verdetto automatico. Per ogni titolo trovi i dati ufficiali più recenti sul tema; se il titolo o il sommario contengono un numero su un indicatore del sito, lo mettiamo accanto al dato ufficiale e diciamo solo se coincide o no: un valore diverso è un invito a controllare, non la prova di un errore. Le dichiarazioni dei politici sono segnalate. Del giornale riportiamo solo titolo e link.</p><div id="radar-corpo"><p class="caricamento">Caricamento…</p></div></section>' +
+      collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#radar", "Come funziona il radar", "info", ""]]);
   }
 
   // ---------------------------------------------------------- RADAR
@@ -485,6 +437,30 @@
     if (f.ue != null) t += " · media UE " + numero(f.ue, d) + u;
     return "<li>" + t + ' <span class="tipo">' + esc(f.fonte) + "</span></li>";
   }
+  function nastro(temi, titoli, CONT, nomeTema) {
+    var dove = document.getElementById("nastro-box");
+    if (!dove) return;
+    var scelti = [], usati = {};
+    function punti(t) { return (t.confronto ? 2 : 0) + (t.dichiarazione ? 1 : 0) - (t.altro_paese ? 2 : 0); }
+    temi.forEach(function (tm) {
+      if (scelti.length >= 5 || !tm.ultimi_7) return;
+      var c = titoli.filter(function (t) { return t.temi.indexOf(tm.id) >= 0 && !usati[t.link] && !t.altro_paese; })
+        .sort(function (a, b) { return punti(b) - punti(a) || (a.data < b.data ? 1 : -1); })[0];
+      if (c) { usati[c.link] = 1; scelti.push([tm, c]); }
+    });
+    if (!scelti.length) { dove.innerHTML = ""; return; }
+    var carta = function (x) {
+      var tm = x[0], t = x[1], f = (CONT[tm.id] || [])[0], e = t.confronto ? ESITI[t.confronto.esito] : null;
+      return '<a class="nastro-carta" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow"><span class="nastro-tema">' + esc(tm.nome) + "</span>" +
+        '<span class="nastro-titolo">' + esc(t.titolo) + '</span><span class="nastro-meta">' + esc(t.testata) + " · " + esc(dataIt(String(t.data).slice(0, 10))) + "</span>" +
+        (e ? '<span class="pill ' + e[0] + '">' + esc(e[1]) + "</span>" : f ? '<span class="nastro-dato">' + esc(f.nome) + ": <b>" + numero(f.valore, f.decimali) + esc(unitaBreve(f.unita)) + "</b> (" + esc(periodo(f.periodo)) + ")</span>" : "") + "</a>";
+    };
+    var giro = scelti.map(carta).join(""), volte = Math.max(1, Math.ceil(1400 / (314 * scelti.length)));
+    giro = new Array(volte + 1).join(giro);   // con pochi titoli il giro si ripete, così il nastro non ha buchi
+    dove.innerHTML = '<section class="nastro" aria-label="In evidenza oggi: un titolo per tema">' +
+      '<div class="nastro-testa"><b>In evidenza oggi</b><span>un titolo per tema, scelto ogni notte</span></div>' +
+      '<div class="nastro-finestra"><div class="nastro-binario">' + giro + '<span class="nastro-copia" aria-hidden="true">' + giro + "</span></div></div></section>";
+  }
   function avviaVerifica() {
     var box = document.getElementById("radar-corpo");
     if (!box) return;
@@ -504,6 +480,7 @@
         Object.keys(R.testate || {}).map(function (n) { var s = R.testate[n]; return "<tr><td>" + esc(n) + "</td><td>" + (s.stato === "ok" ? "leggibile" : "non leggibile") + "</td><td>" + (s.titoli || 0) + "</td><td>" + (s.feed || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + esc(u.replace(/^https?:\/\//, "").slice(0, 50)) + "</a>"; }).join("<br>") + "</td></tr>"; }).join("") +
         '</tbody></table></div></div><p class="fonte-riga">Aggiornato il ' + esc(dataIt(String(R.generato || "").slice(0, 10))) + ". " + esc(R.regole || "") + "</p>";
       box.innerHTML = html;
+      nastro(temi, titoli, CONT, nomeTema);
       function passa(t) {
         if (filtro === "tutti") return true;
         if (filtro === "numeri") return !!t.confronto;
@@ -679,7 +656,7 @@
       html += '<section class="sezione" id="incidenti">' + intestazione("Sicurezza stradale", "Dati inseriti a mano da documenti ufficiali, con data di verifica.", "sicurezza") +
         '<div class="griglia">' + man.map(schedaManuale).join("") + "</div></section>";
     }
-    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#verifica-citta30", "Città 30: chi ha ragione?", "lente", ""], ["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
+    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html", "Radar", "lente", "le notizie su Bologna"], ["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
     return html;
   }
 

@@ -25,7 +25,6 @@ import bologna  # noqa: E402
 import europa  # noqa: E402
 import analisi  # noqa: E402
 import elezioni  # noqa: E402
-import luoghi_comuni  # noqa: E402
 import radar  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -401,7 +400,6 @@ def main():
         "manuale": carica(FILE_MANUALE, {}),
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }
-    dati["luoghi_comuni"] = luoghi_comuni.calcola(dati)
 
     # ---- Radar delle testate (titoli e link, nessun verdetto automatico)
     try:

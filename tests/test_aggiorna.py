@@ -403,22 +403,6 @@ def test_elezioni_non_plausibili():
     assert out["comunali_2021"]["stato"] == "non_disponibile", out
 
 
-def test_luoghi_comuni():
-    import luoghi_comuni as lc
-    mesi = [f"{a}-{m:02d}" for a in range(2010, 2026) for m in range(1, 13)]
-    dati = {"indicatori": [
-        {"id": "stipendio_netto", "serie": {"IT": [[str(a), 20000 + 300 * (a - 2010), None] for a in range(2010, 2026)]}},
-        {"id": "indice_prezzi", "serie": {"IT": [[t, 80 + 0.1 * i, None] for i, t in enumerate(mesi)]}},
-        {"id": "affitti", "serie": {"IT": [[t, 1.0, None] for t in mesi if t >= "2019"]}},
-        {"id": "inflazione", "serie": {"IT": [[t, 3.0, None] for t in mesi if t >= "2019"]}}],
-        "europa": {"debito": {"valori": dict({c: ["2025", 50.0 + i, None] for i, c in enumerate(list(lc.NOMI)[:25])}, EL=["2025", 150.0, None], IT=["2025", 140.0, None])}}}
-    r = lc.calcola(dati)
-    assert all(v["stato"] == "ok" for v in r.values()), r
-    assert r["debito_ue"]["valori"]["it_pos"] == "2" and r["debito_ue"]["premessa"]
-    assert r["affitti_vs_prezzi"]["premessa"] is True
-    dati["europa"]["debito"]["valori"]["IT"] = ["2025", 160.0, None]
-    assert lc.calcola(dati)["debito_ue"]["premessa"] is False
-
 
 RSS_FINTO = """<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>T</title>
 <item><title>Istat, inflazione al 5,6% a novembre</title><link>https://es.it/a1</link><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate></item>
