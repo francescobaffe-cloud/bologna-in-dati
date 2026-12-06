@@ -409,10 +409,53 @@
   }
 
   // ---------------------------------------------------------- VERIFICA
+  function riempi(t, val) { return String(t || "").replace(/\{(\w+)\}/g, function (m, k) { return val && val[k] != null ? val[k] : m; }); }
+  function graficoLC(g) {
+    if (!g) return "";
+    if (g.tipo === "barre") {
+      var max = Math.max.apply(null, g.barre.map(function (b) { return b[1]; }));
+      return '<div class="barre lc-barre">' + g.barre.map(function (b) {
+        return '<div class="barra-riga' + (b[0] === g.evidenzia ? " evidenzia" : "") + '"><span class="barra-nome">' + esc(b[0]) + '</span><span class="barra-traccia"><i style="width:' + (100 * b[1] / max).toFixed(1) + '%"></i></span><span class="barra-val">' + numero(b[1], 1) + "</span></div>";
+      }).join("") + '</div><p class="periodo">' + esc(g.unita) + ". I primi 10 paesi.</p>";
+    }
+    var W = 640, H = 230, ml = 56, mr = 12, mt = 12, mb = 28;
+    var tutti = []; g.linee.forEach(function (l) { l.punti.forEach(function (p) { tutti.push(p[1]); }); });
+    var lo = Math.min.apply(null, tutti), hi = Math.max.apply(null, tutti), pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
+    var xs = g.linee[0].punti.map(function (p) { return p[0]; });
+    var X = function (i) { return ml + (W - ml - mr) * i / Math.max(1, xs.length - 1); };
+    var Y = function (v) { return mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo)); };
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="lc-linee" role="img" aria-label="' + esc(g.unita) + '">';
+    for (var k = 0; k <= 4; k++) { var v = lo + (hi - lo) * k / 4; svg += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="griglia-linea"/><text x="' + (ml - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" class="asse-testo">' + numero(v, hi - lo > 200 ? 0 : 1) + "</text>"; }
+    var passo = Math.ceil(xs.length / 8);
+    xs.forEach(function (x, i) { if (i % passo === 0 || i === xs.length - 1) svg += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" class="asse-testo">' + esc(x) + "</text>"; });
+    g.linee.forEach(function (l, j) {
+      svg += '<polyline fill="none" class="lc-l' + j + '" points="' + l.punti.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") + '"/>';
+    });
+    return svg + '</svg><p class="lc-legenda">' + g.linee.map(function (l, j) { return '<span><i class="lc-l' + j + '"></i>' + esc(l.nome) + "</span>"; }).join("") + "<span>" + esc(g.unita) + "</span></p>";
+  }
+  function schedaLuogoComune(t, c) {
+    var ok = c && c.stato === "ok";
+    var daRivedere = ok && c.premessa === false;
+    var verd = !ok ? '<span class="verdetto v-non_verificabile">Dati non disponibili oggi</span>' : daRivedere ? '<span class="verdetto v-incompleto">Verdetto da rivedere</span>' :
+      '<span class="verdetto v-' + esc(t.verdetto) + '">' + esc(t.verdetto_testo || VERDETTI[t.verdetto] || t.verdetto) + "</span>";
+    return '<article class="verifica luogo-comune" id="lc-' + esc(t.id) + '"><div class="verifica-testa"><div class="tema">' + esc(t.tema) + "</div>" + verd + "</div>" +
+      '<h3 class="lc-frase">«' + esc(t.frase) + "»</h3>" +
+      (daRivedere ? '<p class="avviso">Con i dati più recenti la premessa di questo verdetto non regge più: lo stiamo rivedendo. I numeri qui sotto sono quelli aggiornati.</p>' : "") +
+      (ok ? '<p class="lc-sintesi">' + esc(riempi(t.sintesi, c.valori)) + "</p>" + graficoLC(c.grafico) : '<p class="avviso">I dati necessari non sono stati scaricati in questo aggiornamento.</p>') +
+      '<details class="lc-dettagli"><summary>Perché questo verdetto, e i limiti</summary>' + (t.spiegazione || []).map(function (s) { return "<p>" + esc(riempi(s, ok ? c.valori : null)) + "</p>"; }).join("") +
+      '<p><b>Limiti</b></p><ul>' + (t.limiti || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></details>" +
+      '<p class="fonte-riga">Fonte: ' + esc(ok ? c.fonte : "") + " · verdetto scritto il " + esc(dataIt(t.scritto)) + ", numeri aggiornati ogni notte" + (t.pagina ? ' · <a href="' + esc(t.pagina) + '">dati completi</a>' : "") + "</p></article>";
+  }
   function paginaVerifica() {
     var v = (DATI.manuale && DATI.manuale.verifica) || [];
-    return '<h1 class="titolo-pagina">Verifica il dato</h1><p class="intro-pagina">Affermazioni, titoli e articoli messi a confronto con i dati ufficiali. Verdetti su una scala fissa, spiegata in <a href="metodo.html#verdetti">Metodo e fonti</a>. Hai visto un numero che ti sembra strano? È il punto di partenza di una nuova scheda.</p>' +
-      v.map(schedaVerifica).join("") + collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#verdetti", "Come si assegna il verdetto", "info", ""]]);
+    var lc = (DATI.manuale && DATI.manuale.luoghi_comuni) || [];
+    var calc = DATI.luoghi_comuni || {};
+    var html = '<h1 class="titolo-pagina">Verifica il dato</h1><p class="intro-pagina">Frasi che si sentono spesso e affermazioni pubbliche, messe a confronto con i dati ufficiali. Il verdetto lo scrive una persona; i numeri si aggiornano da soli ogni notte.</p>';
+    html += '<nav class="sottomenu"><a href="#luoghi-comuni">Luoghi comuni</a><a href="#schede">Schede</a><a href="metodo.html#verdetti">Come si assegna il verdetto</a></nav>';
+    html += '<section class="sezione" id="luoghi-comuni">' + intestazione("Luoghi comuni alla prova dei dati", "Le frasi che si sentono al bar e nei talk show. Se i nuovi dati smentiscono la premessa di un verdetto, la scheda lo dice.", "lente") +
+      lc.map(function (t) { return schedaLuogoComune(t, calc[t.id]); }).join("") + "</section>";
+    html += '<section class="sezione" id="schede">' + intestazione("Schede", "Affermazioni e articoli verificati uno per uno.", "lente") + v.map(schedaVerifica).join("") + "</section>";
+    return html + collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#verdetti", "Come si assegna il verdetto", "info", ""]]);
   }
 
   // ---------------------------------------------------------- CHI DECIDE
@@ -947,9 +990,10 @@
       }).join("") + "</ul>";
     }
     var html = '<h1 class="titolo-pagina">Elezioni comunali 2027</h1><p class="intro-pagina">Chi si candida a sindaco di Bologna, chi lo sostiene, e cosa dicono i dati ufficiali delle ultime elezioni. Ogni informazione ha la sua fonte.</p>';
+    html += '<nav class="sottomenu" aria-label="Sezioni della pagina"><a href="#candidati">Candidati</a><a href="#partiti">Partiti</a><a href="#dati-2021">Dati 2021</a><a href="#programmi">Programmi</a><a href="#confronto">Confronto</a></nav>';
     html += '<div class="data-voto"><b>Quando si vota.</b> ' + esc(E.data_voto || "Data non ancora fissata.") + "</div>";
     // candidati
-    html += '<section class="sezione">' + intestazione("Chi si candida", "Aggiornato a mano al " + esc(dataIt(E.aggiornato || "")) + ". Non sono ancora le liste ufficiali.", "voto");
+    html += '<section class="sezione" id="candidati">' + intestazione("Chi si candida", "Aggiornato a mano al " + esc(dataIt(E.aggiornato || "")) + ". Non sono ancora le liste ufficiali.", "voto");
     html += '<div class="candidati">' + (E.candidati || []).map(function (c) {
       return '<article class="candidato"><div class="etichetta-stato ok">Candidatura annunciata' + (c.dal ? " · " + esc(c.dal) : "") + "</div><h3>" + esc(c.nome) + '</h3><p class="chi">' + esc(c.chi) + "</p>" +
         '<h4>Chi lo sostiene</h4><ul class="sostegni">' + c.sostegni.map(function (s) {
@@ -967,26 +1011,49 @@
     (E.candidati || []).forEach(function (c) { c.sostegni.forEach(function (s) { righe.push([s.nome, s.tipo, c.nome, STATO[s.stato] || s.stato]); }); });
     (E.in_discussione || []).forEach(function (d) { d.partiti.forEach(function (p) { righe.push([p, "", "candidato non ancora indicato", d.titolo]); }); });
     righe.sort(function (a, b) { return a[0].localeCompare(b[0], "it"); });
-    html += '<section class="sezione">' + intestazione("Partiti e liste: con chi stanno", "Ordine alfabetico. Ricavato dalle schede qui sopra, con le stesse fonti.", "bilancia") +
+    html += '<section class="sezione" id="partiti">' + intestazione("Partiti e liste: con chi stanno", "Ordine alfabetico. Ricavato dalle schede qui sopra, con le stesse fonti.", "bilancia") +
       '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Partito o lista</th><th>Candidato sindaco</th><th>Stato</th></tr></thead><tbody>' +
       righe.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b>" + (r[1] ? ' <span class="tipo">' + esc(r[1]) + "</span>" : "") + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td></tr>"; }).join("") + "</tbody></table></div></section>";
     // dati ufficiali (riempiti da avviaElezioni)
-    html += '<section class="sezione">' + intestazione("Le comunali del 2021", "Risultati ufficiali pubblicati dal Comune di Bologna, aggiornati in automatico.", "citta") + '<div id="el-2021"><p class="caricamento">Caricamento…</p></div></section>';
+    html += '<section class="sezione" id="dati-2021">' + intestazione("Le comunali del 2021", "Risultati ufficiali pubblicati dal Comune di Bologna, aggiornati in automatico.", "citta") + '<div id="el-2021"><p class="caricamento">Caricamento…</p></div></section>';
     html += '<section class="sezione" id="el-quartieri-sez">' + intestazione("Il voto 2021 quartiere per quartiere", "Sezioni elettorali sommate per quartiere.", "mappa") + '<div id="el-quartieri"><p class="caricamento">Caricamento…</p></div></section>';
     html += '<section class="sezione">' + intestazione("Quanti vanno a votare", "Affluenza alle comunali di Bologna, primo turno.", "grafico") + '<div id="el-storico"><p class="caricamento">Caricamento…</p></div></section>';
-    // promesse
-    html += '<section class="sezione">' + intestazione("Le promesse alla prova dei dati", "Quando usciranno i programmi, ogni promessa misurabile avrà la sua scheda.", "lente");
-    if (!prom.length) {
-      html += '<p class="avviso">I programmi ufficiali dei candidati non sono ancora stati presentati.</p>';
+    // programmi e confronto
+    var progr = E.programmi || [], prop = E.proposte || [];
+    var nomiCand = (E.candidati || []).map(function (c) { return c.nome; });
+    html += '<section class="sezione" id="programmi">' + intestazione("I programmi", "Il documento ufficiale di ogni candidato, appena viene pubblicato.", "lente");
+    html += '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Candidato</th><th>Programma</th><th>Pubblicato il</th><th>Proposte schedate</th></tr></thead><tbody>' +
+      nomiCand.map(function (n) {
+        var pr = progr.filter(function (x) { return x.candidato === n; })[0];
+        var np = prop.filter(function (x) { return x.candidato === n; }).length;
+        return "<tr><td><b>" + esc(n) + "</b></td><td>" + (pr ? '<a href="' + esc(pr.url) + '" target="_blank" rel="noopener">' + esc(pr.titolo || "Programma") + "</a>" + (pr.archivio ? ' · <a href="' + esc(pr.archivio) + '" target="_blank" rel="noopener">copia archiviata</a>' : "") + (pr.pagine ? " · " + pr.pagine + " pagine" : "") : '<span class="tipo">non ancora pubblicato</span>') +
+          "</td><td>" + (pr && pr.pubblicato ? esc(dataIt(pr.pubblicato)) : "—") + "</td><td>" + (np || "—") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="periodo">Per ogni programma teniamo il link alla fonte originale e una copia archiviata (Internet Archive), così si può controllare anche se il testo cambia dopo la pubblicazione.</p></section>';
+    // confronto
+    var TEMI = ["Casa", "Mobilità e trasporti", "Sicurezza", "Ambiente e verde", "Scuola e servizi per l'infanzia", "Lavoro ed economia", "Sociale e salute", "Tasse locali e bilancio", "Cultura, turismo e università"];
+    var CRITERI = [["misurabile", "Misurabile", "Dice un numero o un risultato che si può controllare dopo (es. «1.000 posti nei nidi»), non solo un'intenzione."],
+      ["scadenza", "Ha una scadenza", "Dice entro quando."], ["copertura", "Dice con quali soldi", "Indica il costo e da dove arrivano i fondi."],
+      ["competenza", "Lo decide il Comune", "Il Comune ha il potere di farlo da solo, oppure servono Regione, Stato o altri."], ["dato_oggi", "Punto di partenza", "Il dato ufficiale di oggi, per misurare il cambiamento."]];
+    html += '<section class="sezione" id="confronto">' + intestazione("Confronto dei programmi", "Le proposte dei candidati, tema per tema, con gli stessi criteri per tutti.", "bilancia");
+    html += '<div class="criteri">' + CRITERI.map(function (c) { return '<div><b>' + esc(c[1]) + "</b><span>" + esc(c[2]) + "</span></div>"; }).join("") + "</div>" +
+      '<p class="periodo">Non diamo voti alle idee: se una proposta sia giusta lo decide chi vota. Verifichiamo se è <b>controllabile</b> (misura, scadenza, costo, chi decide) e mettiamo accanto il dato ufficiale di partenza. Le proposte sono riassunte con parole nostre, con il numero di pagina del programma.</p>';
+    if (!prop.length) {
+      html += '<p class="avviso">Il confronto partirà quando almeno due candidati avranno pubblicato il programma.</p>' +
+        '<div class="tabella-scorre"><table class="tabella confronto"><thead><tr><th>Tema</th>' + nomiCand.map(function (n) { return "<th>" + esc(n) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        TEMI.map(function (t) { return "<tr><td><b>" + esc(t) + "</b></td>" + nomiCand.map(function () { return '<td class="vuoto">—</td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
     } else {
-      html += prom.map(function (p) {
-        return '<article class="verifica"><div class="verifica-testa"><div class="tema">' + esc(p.tema) + "</div></div><h3>" + esc(p.promessa) + '</h3><div class="origine">' + esc(p.chi) + (p.url ? ' · <a href="' + esc(p.url) + '">fonte</a>' : "") + "</div>" +
-          '<div class="domande"><div class="domanda"><b>La situazione oggi</b>' + esc(p.oggi) + '</div><div class="domanda"><b>Chi decide</b>' + esc(p.competenza) + '</div><div class="domanda"><b>Quanto costa</b>' + esc(p.costo || "n.d.") + "</div></div></article>";
+      html += TEMI.filter(function (t) { return prop.some(function (x) { return x.tema === t; }); }).map(function (t) {
+        return '<details class="tema-confronto" open><summary>' + esc(t) + '</summary><div class="colonne-confronto">' + nomiCand.map(function (n) {
+          var ps = prop.filter(function (x) { return x.tema === t && x.candidato === n; });
+          return '<div class="col-cand"><h4>' + esc(n) + "</h4>" + (ps.length ? ps.map(function (x) {
+            return '<div class="proposta"><b>' + esc(x.titolo) + "</b><p>" + esc(x.testo) + (x.pagina ? ' <span class="tipo">(p. ' + esc(String(x.pagina)) + ")</span>" : "") + '</p><ul class="spunte">' +
+              CRITERI.map(function (c) { var v = x[c[0]]; var ok = v && v !== "no" && (c[0] !== "competenza" || /^comune/i.test(v)); return '<li class="' + (ok ? "si" : "no") + '">' + (ok ? "✓ " : "✗ ") + esc(c[1]) + (typeof v === "string" && v !== "no" && v !== "Comune" ? ": " + esc(v) : "") + "</li>"; }).join("") + "</ul></div>";
+          }).join("") : '<p class="tipo">Nessuna proposta su questo tema nel programma.</p>') + "</div>";
+        }).join("") + "</div></details>";
       }).join("");
     }
     html += "</section>";
-    html += '<section class="sezione">' + intestazione("Le domande da fare a ogni promessa", "Valgono per qualsiasi candidato, anche fuori da questo sito.", "voto") +
-      '<ol class="domande-lista"><li><b>Si può misurare?</b> «Una città più vivibile» no; «mille posti in più nei nidi entro il 2030» sì.</li><li><b>Com\'è la situazione oggi?</b> Senza un punto di partenza non si può verificare niente.</li><li><b>Chi decide?</b> Molte promesse riguardano cose che non decide il Comune: vedi «Chi decide cosa».</li><li><b>Con quali soldi?</b> Una promessa senza copertura è un desiderio.</li><li><b>Entro quando?</b> Senza una scadenza non si può dire se è stata mantenuta.</li></ol></section>';
     html += collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["bologna.html", "Bologna", "citta", "la situazione di partenza"], ["analisi.html", "Analisi", "grafico", ""]]);
     return html;
   }

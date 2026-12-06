@@ -407,3 +407,73 @@ h2, h3, .sezione-testa h2 { font-family: var(--font-titolo); font-weight: 600; l
 .titolo-pagina .bandierina { margin-right: 14px; vertical-align: 6px; } .titolo-pagina .bandierina svg { height: 26px; }
 body[data-pagina="governo"] { --striscia: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); }
 .menu a { padding: 10px 7px; font-size: 12px; letter-spacing: .03em; } .menu a .bandierina { margin-right: 5px; }
+
+/* programmi e confronto */
+.sottomenu { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--bordo); margin: 4px 0 14px; font-family: var(--font-ui); }
+.sottomenu a { padding: 8px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--inchiostro); text-decoration: none; border-bottom: 3px solid transparent; }
+.sottomenu a:hover { border-bottom-color: var(--accento); }
+.criteri { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 6px 0 10px; }
+.criteri div { background: var(--carta); border: 1px solid var(--bordo); border-top: 3px solid var(--accento-2); padding: 10px 12px; border-radius: 2px; }
+.criteri b { display: block; font: 600 14px var(--font-ui); } .criteri span { font-size: 14px; color: var(--grigio); }
+.confronto td.vuoto { color: var(--grigio); text-align: center; }
+.tema-confronto { border-top: 2px solid var(--inchiostro); padding: 8px 0; } .tema-confronto summary { font: 600 20px var(--font-titolo); cursor: pointer; }
+.colonne-confronto { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 8px; }
+.col-cand h4 { margin: 0 0 6px; font: 600 13px var(--font-ui); text-transform: uppercase; letter-spacing: .05em; color: var(--accento); }
+.proposta { background: var(--carta); border: 1px solid var(--bordo); padding: 10px 12px; margin-bottom: 8px; border-radius: 2px; } .proposta p { margin: 4px 0; font-size: 15px; }
+.spunte { list-style: none; padding: 0; margin: 6px 0 0; font: 13px var(--font-ui); } .spunte .si { color: var(--verde); } .spunte .no { color: var(--grigio); }
+
+/* =====================================================================
+   SFONDI (6 dicembre 2026)
+   Pagine generali ed Europa: ghiaccio (chiaro) / blu notte (scuro).
+   Italia e Bologna: salvia (chiaro) / verde bosco spento (scuro), testata su fascia.
+   ===================================================================== */
+body {
+  --fondo: #F2F5F9; --fondo-tenue: #E6ECF3; --carta: #FFFFFF; --bordo: #D3DCE6;
+  --inchiostro: #14202E; --grigio: #55657A; --testo-intro: #3B4A5C;
+  --fondo-testata: rgba(242,245,249,.96); --fondo-interruttore: #E2E9F1;
+}
+body[data-pagina="italia"], body[data-pagina="casa"], body[data-pagina="governo"],
+body[data-pagina="bologna"], body[data-pagina="mappa"], body[data-pagina="elezioni"] {
+  --fondo: #EEF2EA; --fondo-tenue: #E3EADD; --carta: #FAFBF8; --bordo: #CDD8C4;
+  --inchiostro: #1B241B; --grigio: #5A6857; --testo-intro: #3E4A3C;
+  --fondo-testata: #DFE7D8; --fondo-interruttore: #D2DDC9;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    --fondo: #1E2836; --fondo-tenue: #24303F; --carta: #283546; --bordo: #36465A;
+    --inchiostro: #E6ECF3; --grigio: #A9B6C6; --testo-intro: #C9D3DE;
+    --fondo-testata: rgba(30,40,54,.97); --fondo-interruttore: #2E3B4D; --blu-bologna: #8FA8EC;
+  }
+  body[data-pagina="italia"], body[data-pagina="casa"], body[data-pagina="governo"],
+  body[data-pagina="bologna"], body[data-pagina="mappa"], body[data-pagina="elezioni"] {
+    --fondo: #232B24; --fondo-tenue: #2A332B; --carta: #2F3A30; --bordo: #3E4B3F;
+    --inchiostro: #E5EBE3; --grigio: #A7B4A5; --testo-intro: #CCD6C9;
+    --fondo-testata: #2D372E; --fondo-interruttore: #3A463B;
+  }
+}
+body { background: var(--fondo); color: var(--inchiostro); }
+.testata { background: var(--fondo-testata); }
+.interruttore { background: var(--fondo-interruttore); }
+.intro-pagina { color: var(--testo-intro); }
+@media (prefers-color-scheme: dark) { .in-breve { background: #1D5537; } .in-breve .tessera { background: rgba(255,255,255,.07); } }
+
+/* luoghi comuni */
+.lc-frase { font: 600 26px var(--font-titolo); margin: 6px 0; }
+.lc-sintesi { font-size: 18px; }
+.lc-barre .barra-riga.evidenzia .barra-nome { font-weight: 700; } .lc-barre .barra-traccia i { background: var(--grigio); } .lc-barre .evidenzia .barra-traccia i { background: var(--verde); }
+.lc-barre .barra-riga:nth-child(2) .barra-traccia i { background: var(--grigio); } .lc-barre .barra-riga.evidenzia:nth-child(2) .barra-traccia i { background: var(--verde); }
+.lc-linee { width: 100%; max-width: 720px; height: auto; display: block; }
+polyline.lc-l0 { stroke: var(--verde); stroke-width: 2.5; } polyline.lc-l1 { stroke: var(--grigio); stroke-width: 2; stroke-dasharray: 5 4; }
+.lc-legenda { display: flex; flex-wrap: wrap; gap: 14px; font: 13px var(--font-ui); color: var(--grigio); margin: 4px 0; }
+.lc-legenda i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; margin-right: 6px; vertical-align: middle; }
+.lc-legenda i.lc-l0 { border-color: var(--verde); } .lc-legenda i.lc-l1 { border-color: var(--grigio); border-top-style: dashed; }
+.lc-dettagli summary { cursor: pointer; font: 600 14px var(--font-ui); }
+/* schede di verifica chiare, come il resto del sito */
+.verifica, body .verifica { background: var(--carta); color: var(--inchiostro); border: 1px solid var(--bordo); border-top: 3px solid var(--accento); }
+.verifica .tema, .verifica .domanda b, .verifica a { color: var(--accento); }
+.verifica h3 { color: var(--inchiostro); }
+.verifica p, .verifica .solo-esperto { color: var(--inchiostro); }
+.verifica .domanda, .verifica .conclusione { background: var(--fondo-tenue); color: var(--inchiostro); }
+.verifica .fonti, .verifica .fonte-riga, .verifica .origine { color: var(--grigio); }
+.verifica .solo-esperto { border-top-color: var(--bordo); }
+.lc-barre .barra-traccia { background: var(--fondo-tenue); }

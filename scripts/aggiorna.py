@@ -25,6 +25,7 @@ import bologna  # noqa: E402
 import europa  # noqa: E402
 import analisi  # noqa: E402
 import elezioni  # noqa: E402
+import luoghi_comuni  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
@@ -387,6 +388,7 @@ def main():
         "manuale": carica(FILE_MANUALE, {}),
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }
+    dati["luoghi_comuni"] = luoghi_comuni.calcola(dati)
     os.makedirs(os.path.dirname(FILE_DATI), exist_ok=True)
     with open(FILE_DATI, "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
