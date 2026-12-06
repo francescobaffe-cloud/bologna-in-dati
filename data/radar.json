@@ -1,0 +1,488 @@
+{
+ "generato": "2026-12-06T15:16:59.616519+00:00",
+ "testate": {
+  "ANSA": {
+   "stato": "ok",
+   "feed": [
+    "https://www.ansa.it/sito/ansait_rss.xml",
+    "https://www.ansa.it/sito/notizie/economia/economia_rss.xml",
+    "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
+    "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
+   ],
+   "titoli": 105,
+   "errori": []
+  },
+  "Corriere della Sera": {
+   "stato": "ok",
+   "feed": [
+    "https://xml2.corriereobjects.it/rss/homepage.xml",
+    "https://xml2.corriereobjects.it/rss/economia.xml"
+   ],
+   "titoli": 92,
+   "errori": [
+    "https://xml2.corriereobjects.it/rss/politica.xml: nessun titolo"
+   ]
+  },
+  "la Repubblica": {
+   "stato": "ok",
+   "feed": [
+    "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "https://www.repubblica.it/rss/economia/rss2.0.xml",
+    "https://www.repubblica.it/rss/politica/rss2.0.xml",
+    "https://bologna.repubblica.it/rss/rss2.0.xml"
+   ],
+   "titoli": 180,
+   "errori": []
+  },
+  "Il Sole 24 Ore": {
+   "stato": "ok",
+   "feed": [
+    "https://www.ilsole24ore.com/rss/italia.xml",
+    "https://www.ilsole24ore.com/rss/economia.xml",
+    "https://www.ilsole24ore.com/rss/finanza.xml"
+   ],
+   "titoli": 33,
+   "errori": []
+  },
+  "La Stampa": {
+   "stato": "ok",
+   "feed": [
+    "https://www.lastampa.it/rss/copertina.xml"
+   ],
+   "titoli": 59,
+   "errori": [
+    "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
+    "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
+   ]
+  },
+  "Il Messaggero": {
+   "stato": "ok",
+   "feed": [
+    "https://www.ilmessaggero.it/rss/home.xml",
+    "https://www.ilmessaggero.it/rss/economia.xml",
+    "https://www.ilmessaggero.it/rss/politica.xml"
+   ],
+   "titoli": 60,
+   "errori": []
+  },
+  "Il Fatto Quotidiano": {
+   "stato": "ok",
+   "feed": [
+    "https://www.ilfattoquotidiano.it/feed/"
+   ],
+   "titoli": 25,
+   "errori": [
+    "https://www.ilfattoquotidiano.it/economia-lobby/feed/: nessun titolo",
+    "https://www.ilfattoquotidiano.it/politica-palazzo/feed/: nessun titolo"
+   ]
+  },
+  "il Resto del Carlino": {
+   "stato": "ok",
+   "feed": [
+    "https://www.ilrestodelcarlino.it/rss",
+    "https://www.ilrestodelcarlino.it/bologna/rss",
+    "https://www.ilrestodelcarlino.it/rss/bologna"
+   ],
+   "titoli": 300,
+   "errori": []
+  }
+ },
+ "temi": [
+  {
+   "id": "inflazione_energia",
+   "nome": "Prezzi dell'energia",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 6,
+   "precedenti_7": 0
+  },
+  {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 6,
+   "precedenti_7": 0
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 5,
+   "precedenti_7": 0
+  },
+  {
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 3,
+   "precedenti_7": 0
+  },
+  {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 3,
+   "precedenti_7": 0
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 2,
+   "precedenti_7": 0
+  },
+  {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 1,
+   "precedenti_7": 0
+  },
+  {
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 1,
+   "precedenti_7": 0
+  }
+ ],
+ "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Chi è Luciano Garofano: i guadagni record dalle ospitate in tv, il flop alle elezioni, le dimissioni dall'Arma e le ferie durante l'omicidio Garlasco",
+   "link": "https://www.ilmessaggero.it/persone/luciano_garofano_chi_e_quanto_guadagna-9933470.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Sanità, più risorse per gli stipendi. Il governo cerca altri 500 milioni",
+   "link": "https://www.ilmessaggero.it/economia/news/sanita_piu_risorse_stipendi_governo_cerca_altri_500_milioni-9933884.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Dl Bollette e idroelettrico, dubbi da Europa e Regioni. Il peso del gas sui rincari",
+   "link": "https://www.ilmessaggero.it/economia/news/decreto_bollette_cosa_prevede_prezzo_gas_rincari_cosa_cambia-9933944.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Bot e Btp, in un anno 147 miliardi in più a famiglie italiane e investitori stranieri",
+   "link": "https://www.ilmessaggero.it/economia/news/bot_btp_un_anno_147_miliardi_piu_famiglie_italiane_investitori_stranieri-9933873.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Usa, calano gli occupati. La Fed prepara il rialzo",
+   "link": "https://www.ilmessaggero.it/economia/usa_calano_occupati_la_fed_prepara_rialzo-9932028.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Meloni ad Atreju: «2,5 miliardi contro il caro energia. Campo largo? Governo corto. Sono senza identità»",
+   "link": "https://www.ilmessaggero.it/politica/meloni_atreju_cosa_ha_detto_bollette_2_5_miliardi_campo_largo-9933911.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Sanità, Schlein all?attacco: «Il governo ascolti i medici». Meloni: «Stipendi aumentati»",
+   "link": "https://www.ilmessaggero.it/politica/sanita_schlein_attacco_governo_ascolti_medici_meloni_stipendi_aumentati-9932003.html",
+   "data": "2026-12-06T15:16:59.616519+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Mercedes, due ore e mezzo di lavoro in più a parità di stipendio. Intesa per evitare le chiusure",
+   "link": "https://www.repubblica.it/economia/2026/12/06/news/mercedes_due_ore_e_mezzo_lavoro_stipendio-425776603/?rss",
+   "data": "2026-12-06T15:03:14+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Vera Politkovskaja: “La Russia ha cancellato ogni traccia di mia madre. Ma la verità sul suo omicidio verrà a galla”",
+   "link": "https://www.repubblica.it/cultura/2026/12/06/news/vera_politkovskaja_anna_madre_putin_russia_verita_assassinio_piu_libri_piu_liberi-425776516/",
+   "data": "2026-12-06T14:08:48+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Sospetto omicidio nel veronese: cadavere del titolare di un’officina di Cerea trovato a terra con traumi alla testa",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/06/sospetto-omicidio-nel-veronese-cadavere-del-titolare-di-unofficina-di-cerea-trovato-a-terra-con-traumi-alla-testa/8594600/",
+   "data": "2026-12-06T14:06:47+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Contro il carovita basta filetto, si torni alle interiora. Più verdure, pesce azzurro e un’attenzione in più in cucina”: così Barbieri, Cannavacciuolo e Locatelli a “MasterChef Italia”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/06/contro-il-carovita-basta-filetto-si-torni-alle-interiora-piu-verdure-e-pesce-azzurro-cosi-barbieri-cannavacciuolo-e-locatelli-a-masterchef-italia/8589896/",
+   "data": "2026-12-06T13:00:16+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Meloni attacca il campo largo e promette 2,5 miliardi contro il caro bollette",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/05/meloni-ad-atreju-fdi-non-si-riposiziona-in-base-agli-ospiti-vuole-influenzarli_29d7e9c7-1986-4f3c-864f-0ba71e1a015f.html",
+   "data": "2026-12-06T06:28:10+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "La candidata Gualmini boccia il maxi condono: \"Premiata la cultura dell’illegalità\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/politica/la-candidata-boccia-il-maxi-5fb3bb50",
+   "data": "2026-12-06T05:31:32+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Corticelli: \"Sostengo Gualmini, può fare breccia\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/corticelli-sostengo-gualmini-puo-fare-4fa215d0",
+   "data": "2026-12-06T05:22:53+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Daniele Corticelli: \"Sostengo Gualmini, può fare breccia\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/politica/corticelli-sostengo-gualmini-puo-fare-4fa215d0",
+   "data": "2026-12-06T05:22:53+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Affittare una scrivania e fingere di avere un lavoro (sperando di trovarne uno)",
+   "link": "https://www.lastampa.it/specchio/rubriche/societa/2026/12/06/news/affittare_una_scrivania_e_fingere_di_avere_un_lavoro_sperando_di_trovarne_uno-15816639/",
+   "data": "2026-12-05T23:00:00+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Elettricità futura, 'spiace che Meloni veda elettrico unico responsabile caro energia'",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/05/elettricita-futura-spiace-che-meloni-veda-elettrico-unico-responsabile-caro_436159ac-d12e-4c4e-9284-7d9d0e2970d4.html",
+   "data": "2026-12-05T19:15:59+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Meloni, in arrivo un nuovo intervento da 2,5 miliardi contro il caro bollette",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/05/meloni-in-arrivo-un-nuovo-intervento-da-25-miliardi-contro-il-caro-bollette_3bd7e1fa-c580-40fc-ba88-db5a247600fb.html",
+   "data": "2026-12-05T18:07:41+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Meloni: a fine legislatura l’Italia fuori dalla procedura Ue. Presto 2,5 miliardi contro il caro bollette",
+   "link": "https://www.ilsole24ore.com/art/meloni-fine-legislatura-l-italia-fuori-procedura-ue-deficit-eccessivo-AJUIBOdC",
+   "data": "2026-12-05T17:49:00+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Il paracadute del welfare tra salari fermi e demografia: torna il talk A&F Live",
+   "link": "https://www.repubblica.it/dossier/economia/a-f-live-welfare-2026/2026/12/06/news/il_paracadute_del_welfare_tra_salari_fermi_e_demografia_torna_il_talk_af_live-425771770/",
+   "data": "2026-12-05T17:00:00+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "A Milano l’affitto arriva a mangiarsi il 76% dello stipendio. Cinque ricette per la sostenibilità",
+   "link": "https://www.repubblica.it/economia/2026/12/05/news/a_milano_l_affitto_arriva_a_mangiarsi_il_76_dello_stipendio_cinque_ricette_per_la_sostenibilita-425772517/?rss",
+   "data": "2026-12-05T14:00:00+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "stipendi",
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Zanni e un civismo diffuso a cui non crede: \"Troppi veti da tutti, sono io quello reale\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/zanni-e-un-civismo-diffuso-ce7c659a",
+   "data": "2026-12-05T05:54:46+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Favia-Gualmini, è scontro sul sondaggio",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/favia-gualmini-e-scontro-sul-sondaggio-bfe0be59",
+   "data": "2026-12-05T05:53:56+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Ugolini, il nome divide Forza Italia: \"Gestione di pochi, così non va. Il partito rischia di implodere\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/ugolini-il-nome-divide-forza-6677e4b2",
+   "data": "2026-12-05T05:46:36+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Stretta sugli affitti brevi: \"In calo di 270 unità. Ma ora regole più severe\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/stretta-sugli-affitti-brevi-in-bbd98a5f",
+   "data": "2026-12-05T04:56:56+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Sciopero oggi a Bologna: decine di treni e aerei cancellati. Il corteo è arrivato in piazza Liber Paradisus: “Stop al carovita”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/sciopero-oggi-bologna-oav30pad",
+   "data": "2026-12-04T08:23:43+00:00",
+   "visto": "2026-12-06T15:16:59.616519+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": true,
+   "confronto": null,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  }
+ ],
+ "regole": "Solo titolo, link e data degli articoli. Nessun verdetto automatico: il confronto con il dato ufficiale è una segnalazione da controllare."
+}
