@@ -370,6 +370,9 @@ def popolazione(scarica_json):
     return {"stato": "non_disponibile", "note": note}
 
 
+DS_CONFINI_NOTO = "quartieri-di-bologna"
+
+
 def confini_quartieri(scarica_json):
     """Cerca nel catalogo una tabella con le FORME dei quartieri (poligoni) e la
     scarica in GeoJSON. Deve contenere tra 5 e 9 elementi."""
@@ -380,8 +383,12 @@ def confini_quartieri(scarica_json):
                  if any(f.get("type") == "geo_shape" for f in d["fields"])
                  and (d["righe"] is None or 5 <= d["righe"] <= 9)]
     candidati.sort(key=lambda d: 0 if "quartier" in norm(d["titolo"] + " " + d["id"]) else 1)
+    # la tabella che ha sempre funzionato va provata per prima, anche se la ricerca nel catalogo
+    # (che a volte restituisce risultati diversi) non la trova
+    if not any(d["id"] == DS_CONFINI_NOTO for d in candidati):
+        candidati.insert(0, {"id": DS_CONFINI_NOTO, "titolo": "Quartieri di Bologna", "righe": None, "fields": []})
     note.append(f"candidati: {[(d['id'], d['righe']) for d in candidati][:12]}")
-    if not candidati:
+    if len(candidati) == 1:
         forme = [(d["id"], d["righe"]) for d in trovati if any(f.get("type") == "geo_shape" for f in d["fields"])]
         note.append(f"tabelle con forme trovate ma con un numero di elementi diverso da 5-9: {forme[:15]}")
     if not candidati:
@@ -410,7 +417,7 @@ def confini_quartieri(scarica_json):
                     {"stato": "ok", "dataset": ds, "url": PORTALE.format(ds), "campo_nome": nome, "note": note})
         except Exception as e:
             note.append(f"{ds}: {e}")
-    return None, {"stato": "non_disponibile", "note": note}
+    return aree_per_quartiere(scarica_json, trovati, note)
 
 
 def aree_per_quartiere(scarica_json, trovati, note):

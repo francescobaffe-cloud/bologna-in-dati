@@ -329,7 +329,8 @@ def main():
         with open(FILE_QUARTIERI, "w", encoding="utf-8") as f:
             json.dump(gj, f, ensure_ascii=False)
     elif os.path.exists(FILE_QUARTIERI):
-        info_q["stato"] = "non_aggiornato"
+        vq = precedente.get("bologna", {}).get("quartieri") or {}
+        info_q = dict(vq, stato="non_aggiornato", note=info_q.get("note", []))
 
     # ---- Europa: tutti i paesi UE
     ass_def = {i["id"]: i["assoluto"] for i in INDICATORI if i.get("assoluto")}
