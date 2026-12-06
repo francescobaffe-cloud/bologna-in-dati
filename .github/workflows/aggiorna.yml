@@ -3,6 +3,7 @@ name: Aggiorna i dati e pubblica il sito
 on:
   schedule:
     - cron: "17 4 * * *"   # ogni giorno alle 04:17 UTC (05:17 o 06:17 in Italia)
+    - cron: "47 11 * * *"  # secondo giro alle 11:47 UTC: se il primo è fallito, il sito si sistema da solo
   workflow_dispatch:        # permette di lanciarlo a mano dal tab "Actions"
   push:
     branches: [main]        # e ogni volta che si modifica il sito
@@ -21,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.pubblica.outputs.page_url }}
+      url: ${{ steps.pubblica.outputs.page_url || steps.pubblica2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,5 +52,16 @@ jobs:
         with:
           path: .
 
+      # Pubblicazione: se GitHub Pages dà un errore temporaneo si riprova dopo un minuto
       - id: pubblica
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Attesa prima del secondo tentativo
+        if: steps.pubblica.outcome == 'failure'
+        run: sleep 60
+
+      - id: pubblica2
+        if: steps.pubblica.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
