@@ -321,16 +321,69 @@
   var BANDIERA_PAGINA = { italia: "italia", casa: "italia", governo: "italia", bologna: "bologna", mappa: "bologna", elezioni: "bologna", europa: "europa" };
   function bandierina(chi) { return EMBLEMI[chi] ? '<span class="bandierina" aria-hidden="true">' + EMBLEMI[chi] + "</span>" : ""; }
 
+  // Menu: voci principali con pannello a tendina (gruppi di sotto-argomenti)
+  var MENU = [
+    { nome: "Home", url: "index.html", pagine: ["home"] },
+    { nome: "Italia", url: "italia.html", bandiera: "italia", pagine: ["italia", "casa"], gruppi: [
+      ["Soldi", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"]]],
+      ["Economia", [["Crescita", "italia.html#crescita"], ["Lavoro", "italia.html#lavoro"], ["Conti pubblici e finanza", "italia.html#conti-pubblici-e-finanza"]]],
+      ["Società", [["Popolazione e salute", "italia.html#societa"], ["Sicurezza", "italia.html#sicurezza"]]],
+      ["Vedi anche", [["Confronto con l'UE", "europa.html"], ["Calcolatrice", "calcolatrice.html"], ["Chi decide cosa", "chi-decide.html"]]]] },
+    { nome: "Bologna", url: "bologna.html", bandiera: "bologna", pagine: ["bologna", "mappa"], gruppi: [
+      ["La città", [["Residenti ed età", "bologna.html"], ["Quartieri e zone (mappa)", "bologna.html#quartieri"], ["Abitazioni per quartiere", "bologna.html#quartieri"]]],
+      ["Sicurezza", [["Sicurezza stradale", "bologna.html#incidenti"]]],
+      ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Radar)", "verifica.html"]]]] },
+    { nome: "Europa", url: "europa.html", bandiera: "europa", pagine: ["europa"], gruppi: [
+      ["Soldi", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
+      ["Economia", [["Crescita", "europa.html#crescita"], ["Lavoro", "europa.html#lavoro"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza"]]],
+      ["Società", [["Popolazione e salute", "europa.html#societa"], ["Sicurezza", "europa.html#sicurezza"]]],
+      ["Mappa", [["Mappa dei 27 paesi", "europa.html#mappa-ue"]]]] },
+    { nome: "Elezioni", url: "elezioni.html", pagine: ["elezioni", "governo"], gruppi: [
+      ["Sindaco Bo. 2027", [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Dati del 2021", "elezioni.html#dati-2021"], ["Programmi", "elezioni.html#programmi"], ["Confronto dei programmi", "elezioni.html#confronto"]]],
+      ["Elezioni Gov. 2027", [["Elezioni politiche 2027", "governo.html"]]]] },
+    { nome: "Strumenti", url: "analisi.html", pagine: ["analisi", "calcolatrice", "chi-decide"], gruppi: [
+      ["Analisi", [["Curva di Phillips", "analisi.html#phillips"], ["Legge di Okun", "analisi.html#okun"], ["Energia e inflazione", "analisi.html#energia"]]],
+      ["Calcolatrice", [["Quanto valgono i tuoi soldi", "calcolatrice.html"]]],
+      ["Chi decide cosa", [["Comune, Regione, Stato, UE", "chi-decide.html"]]]] },
+    { nome: "Radar", url: "verifica.html", pagine: ["verifica"] }
+  ];
   function testata() {
-    var nav = PAGINE.map(function (p) {
-      return '<a href="' + p[0] + '"' + (p[2] === PAGINA ? ' aria-current="page"' : "") + ">" + (["italia", "bologna", "europa"].indexOf(p[2]) >= 0 ? bandierina(p[2]) : "") + esc(p[1]) + "</a>";
+    var nav = MENU.map(function (v, i) {
+      var attiva = v.pagine.indexOf(PAGINA) >= 0;
+      var testa = '<a class="voce-link" href="' + v.url + '"' + (attiva ? ' aria-current="page"' : "") + (v.gruppi ? ' aria-haspopup="true" aria-expanded="false"' : "") + ">" +
+        (v.bandiera ? bandierina(v.bandiera) : "") + esc(v.nome) + (v.gruppi ? '<span class="freccia" aria-hidden="true">▾</span>' : "") + "</a>";
+      var pann = v.gruppi ? '<div class="pannello"><div class="contenitore pannello-griglia">' + v.gruppi.map(function (g) {
+        return '<div class="gruppo"><div class="gruppo-titolo">' + esc(g[0]) + "</div>" + g[1].map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join("") + "</div>";
+      }).join("") + '<div class="gruppo gruppo-principale"><a class="vai" href="' + v.url + '">Vai a ' + esc(v.nome) + " →</a></div></div></div>" : "";
+      return '<div class="voce' + (v.gruppi ? " con-pannello" : "") + '">' + testa + pann + "</div>";
     }).join("");
     document.getElementById("testata").innerHTML =
       '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI.bologna + EMBLEMI.italia + EMBLEMI.europa + "</span><span>Bologna, Italia e UE: un po\' di dati</span></a>" +
       '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. Sito personale, non ufficiale. <span id="aggiornato"></span></p></div>' +
       '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
       '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
-      '<nav class="contenitore menu" aria-label="Pagine del sito">' + nav + "</nav>";
+      '<button type="button" class="menu-apri" aria-expanded="false" aria-controls="menu-principale">☰ Menu</button>' +
+      '<nav class="menu-mega" id="menu-principale" aria-label="Sezioni del sito"><div class="contenitore menu-riga">' + nav + "</div></nav>";
+    var navEl = document.getElementById("menu-principale");
+    var voci = navEl.querySelectorAll(".voce.con-pannello");
+    function chiudi(tranne) { voci.forEach(function (x) { if (x !== tranne) { x.classList.remove("aperta"); x.querySelector(".voce-link").setAttribute("aria-expanded", "false"); } }); }
+    var touch = window.matchMedia && window.matchMedia("(hover: none), (max-width: 860px)").matches;
+    voci.forEach(function (v) {
+      var l = v.querySelector(".voce-link");
+      // su telefono e tablet il primo tocco apre il pannello, il secondo va alla pagina
+      l.addEventListener("click", function (e) {
+        var stretto = touch || window.innerWidth <= 860;
+        if (stretto && !v.classList.contains("aperta")) { e.preventDefault(); chiudi(v); v.classList.add("aperta"); l.setAttribute("aria-expanded", "true"); }
+      });
+      v.addEventListener("mouseenter", function () { if (window.innerWidth > 860) l.setAttribute("aria-expanded", "true"); });
+      v.addEventListener("mouseleave", function () { if (window.innerWidth > 860) { l.setAttribute("aria-expanded", "false"); v.classList.remove("aperta"); } });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { chiudi(null); if (document.activeElement) document.activeElement.blur(); } });
+    document.addEventListener("click", function (e) { if (!navEl.contains(e.target)) chiudi(null); });
+    var bott = document.querySelector(".menu-apri");
+    bott.addEventListener("click", function () { var a = navEl.classList.toggle("aperto"); bott.setAttribute("aria-expanded", String(a)); });
+    // chi clicca una voce del pannello che porta alla stessa pagina: chiudi il pannello
+    navEl.querySelectorAll(".pannello a").forEach(function (a) { a.addEventListener("click", function () { chiudi(null); navEl.classList.remove("aperto"); }); });
   }
 
   function collegati(voci) {
@@ -978,6 +1031,7 @@
   }
   function avviaAnalisi() {
     fetch("data/analisi.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      setTimeout(function () { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }, 30);
       document.getElementById("analisi-elenco").innerHTML = d.analisi.map(schedaAnalisi).join("") +
         '<p class="periodo">Analisi calcolate il ' + esc(String(d.generato || "").slice(0, 10)) + ". Serie usate: " + esc((d.note || []).join(" · ")) + "</p>";
     }).catch(function () {
