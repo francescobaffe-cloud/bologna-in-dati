@@ -299,7 +299,7 @@
     ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
     ["elezioni.html", "Sindaco Bo. 2027", "elezioni"],
     ["governo.html", "Elezioni Gov. 2027", "governo"],
-    ["metodo.html", "Metodo e fonti", "metodo"]
+
   ];
   var PAGINA = document.body.getAttribute("data-pagina") || "home";
   var DATI = null;
@@ -409,7 +409,7 @@
       '<div id="nastro-box"></div>' +
       '<section class="sezione" id="radar">' + intestazione("Tutti i titoli", "Gli ultimi 14 giorni, dal più recente.", "lente") +
       '<p class="periodo">Nessun verdetto automatico. Per ogni titolo trovi i dati ufficiali più recenti sul tema; se il titolo o il sommario contengono un numero su un indicatore del sito, lo mettiamo accanto al dato ufficiale e diciamo solo se coincide o no: un valore diverso è un invito a controllare, non la prova di un errore. Le dichiarazioni dei politici sono segnalate. Del giornale riportiamo solo titolo e link.</p><div id="radar-corpo"><p class="caricamento">Caricamento…</p></div></section>' +
-      collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["metodo.html#radar", "Come funziona il radar", "info", ""]]);
+      collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["#metodo-radar", "Come funziona il radar", "info", "in fondo alla pagina"]]);
   }
 
   // ---------------------------------------------------------- RADAR
@@ -1238,9 +1238,22 @@
   }
 
   // ---------------------------------------------------------- METODO
-  function paginaMetodo() {
-    var m = document.getElementById("metodo-statico");
-    return m ? m.innerHTML : "";
+  // Metodo e fonti: non è una pagina, si apre in fondo a ogni pagina
+  var METODO_HTML = "<section class=\"sezione\">\n    <div class=\"metodo\">\n      <p><strong>Da dove vengono i numeri.</strong> I dati su Italia e Unione europea arrivano da <a href=\"https://ec.europa.eu/eurostat\">Eurostat</a>, l'ufficio statistico dell'UE, che pubblica i dati trasmessi dall'Istat in forma armonizzata: così Italia e media UE sono confrontabili. Ogni scheda indica il codice della tabella e, in modalità esperto, il link all'interrogazione esatta. I dati su Bologna (residenti, abitazioni, quartieri, elezioni) arrivano dal portale open data del Comune; i pochi inseriti a mano, come la sicurezza stradale, riportano fonte e data di verifica.</p>\n      <p><strong>Come si aggiorna.</strong> Ogni notte un programma scarica di nuovo tutte le tabelle. Quasi nessun dato cambia ogni giorno: i prezzi escono ogni mese, il PIL ogni trimestre, nascite, morti e reati ogni anno e con mesi di ritardo. Per questo ogni scheda dice a quale periodo si riferisce il dato.</p>\n      <p><strong>Quando qualcosa non funziona.</strong> Se una fonte non risponde, il sito non inventa nulla: mostra l'ultimo dato buono con l'etichetta «non aggiornato», oppure «non disponibile».</p>\n      <p><strong>Chi decide cosa.</strong> Le indicazioni su quale livello di governo ha la leva principale su ogni dato sono una sintesi semplificata: molte competenze sono condivise. La pagina <a href=\"chi-decide.html\">Chi decide cosa</a> spiega i dettagli.</p>\n      <p><strong>Bologna.</strong> I dati del Comune vengono letti dal portale open data. Prima di essere pubblicati passano un controllo di plausibilità (per esempio, la somma dei residenti dei quartieri deve coincidere con il totale e risultare credibile per Bologna); se il controllo fallisce, il dato non viene mostrato.</p>\n      <p><strong>Cosa il sito non fa.</strong> Non dà giudizi su partiti o persone e non pubblica verdetti automatici su articoli o dichiarazioni.</p>\n      <p id=\"metodo-radar\"><strong>Come funziona il Radar.</strong> Ogni notte il sito legge i feed RSS pubblici di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e prende solo titolo, link e data degli articoli. Tiene i titoli che parlano di temi misurati dal sito, riconosciuti da parole chiave, e li conserva per 14 giorni. Per ogni titolo mostra i dati ufficiali più recenti sul tema. Se il titolo, o il breve sommario che la testata allega al feed, contiene un numero su un indicatore del sito, lo confronta con il dato ufficiale e dice solo se coincide, se coincide con un dato precedente o se è diverso: un valore diverso può dipendere da una misura, un periodo o un territorio diversi, ed è un invito a controllare, non un errore accertato. Previsioni, dati di altri paesi o di singole regioni sono segnati come non confrontabili. Il sommario serve solo a cercare il numero e non viene ripubblicato. «In evidenza oggi» mostra un titolo per ciascuno dei temi più presenti nella settimana, scelto preferendo quelli con un numero da confrontare o con una dichiarazione.</p>\n      <p><strong>Limiti da conoscere.</strong> Le definizioni europee a volte differiscono da quelle citate nei comunicati Istat (le note lo segnalano). I dati recenti sono spesso provvisori e vengono rivisti. I reati denunciati non sono tutti i reati commessi.</p>\n    </div>\n  </section>";
+  function impostaMetodo() {
+    var d = document.getElementById("metodo");
+    if (!d) return;
+    var riempi = function () { var c = d.querySelector(".metodo-corpo"); if (c && !c.innerHTML) c.innerHTML = METODO_HTML; };
+    d.addEventListener("toggle", riempi);
+    var apri = function () {
+      var h = location.hash.slice(1);
+      if (h === "metodo" || h.indexOf("metodo-") === 0) {
+        d.open = true; riempi();
+        setTimeout(function () { var el = document.getElementById(h); if (el) el.scrollIntoView(); }, 50);
+      }
+    };
+    window.addEventListener("hashchange", apri);
+    apri();
   }
 
   // ---------------------------------------------------------- avvio
@@ -1253,7 +1266,7 @@
 
   var RENDER = {
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
-    europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno, metodo: paginaMetodo
+    europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno
   };
   var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
@@ -1267,6 +1280,7 @@
   }
 
   testata();
+  impostaMetodo();
   var salvato = null;
   try { salvato = localStorage.getItem("livello"); } catch (e) { /* non disponibile */ }
   impostaLivello(salvato === "esperto");

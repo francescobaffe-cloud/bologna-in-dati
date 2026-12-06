@@ -523,3 +523,11 @@ body[data-pagina="verifica"] { --fondo: #FCFDFE; --fondo-testata: rgba(252,253,2
   .nastro-binario { animation: none; flex-wrap: wrap; width: auto; } .nastro-copia { display: none; } .nastro-finestra { -webkit-mask-image: none; mask-image: none; }
   .nastro-carta { margin-bottom: 12px; }
 }
+
+/* Metodo e fonti in fondo alla pagina */
+.metodo-piede { margin-top: 8px; }
+.metodo-piede summary { cursor: pointer; font: 600 13px var(--font-ui); color: var(--inchiostro); display: inline-block; }
+.metodo-piede summary::marker, .metodo-piede summary::-webkit-details-marker { color: var(--grigio); }
+.metodo-piede[open] summary { margin-bottom: 10px; }
+.metodo-piede .metodo-corpo { font-size: 15px; color: var(--inchiostro); max-width: 860px; }
+.metodo-piede .metodo-corpo p { margin: 0 0 12px; }
