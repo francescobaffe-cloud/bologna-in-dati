@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T15:50:01.865648+00:00",
+ "generato": "2026-12-06T16:07:53.967014+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 59,
+   "titoli": 57,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
