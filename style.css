@@ -917,20 +917,20 @@ body[data-pagina="home"] .metro-testa h2 { font: 900 34px "Doto", "IBM Plex Mono
   .tel-tit small { display: none; }
 }
 
-/* ===== Home (computer): la testata si appiattisce scorrendo ===== */
+/* ===== Tutte le pagine (computer): la testata si appiattisce scorrendo ===== */
 @media (min-width: 761px) {
-  body[data-pagina="home"] .testata-riga { transition: padding .25s ease; }
-  body[data-pagina="home"] .titolo-sito { transition: font-size .25s ease, gap .25s ease; }
-  body[data-pagina="home"] .emblemi svg { transition: height .25s ease; }
-  body[data-pagina="home"] .sottotitolo { max-height: 40px; overflow: hidden; transition: max-height .25s ease, opacity .2s ease, margin .25s ease; }
-  body[data-pagina="home"] .interruttore button { transition: padding .25s ease, min-height .25s ease, font-size .25s ease; }
-  body.testata-compatta[data-pagina="home"] .testata-riga { padding-top: 6px; padding-bottom: 6px; }
-  body.testata-compatta[data-pagina="home"] .titolo-sito { font-size: 19px; gap: 8px; }
-  body.testata-compatta[data-pagina="home"] .emblemi svg { height: 11px; }
-  body.testata-compatta[data-pagina="home"] .sottotitolo { max-height: 0; opacity: 0; margin: 0; }
-  body.testata-compatta[data-pagina="home"] .livello-etichetta { display: none; }
-  body.testata-compatta[data-pagina="home"] .interruttore { padding: 3px; }
-  body.testata-compatta[data-pagina="home"] .interruttore button { padding: 4px 12px; min-height: 28px; font-size: 13px; }
+  body .testata-riga { transition: padding .25s ease; }
+  body .titolo-sito { transition: font-size .25s ease, gap .25s ease; }
+  body .emblemi svg { transition: height .25s ease; }
+  body .sottotitolo { max-height: 40px; overflow: hidden; transition: max-height .25s ease, opacity .2s ease, margin .25s ease; }
+  body .interruttore button { transition: padding .25s ease, min-height .25s ease, font-size .25s ease; }
+  body.testata-compatta .testata-riga { padding-top: 6px; padding-bottom: 6px; }
+  body.testata-compatta .titolo-sito { font-size: 19px; gap: 8px; }
+  body.testata-compatta .emblemi svg { height: 11px; }
+  body.testata-compatta .sottotitolo { max-height: 0; opacity: 0; margin: 0; }
+  body.testata-compatta .livello-etichetta { display: none; }
+  body.testata-compatta .interruttore { padding: 3px; }
+  body.testata-compatta .interruttore button { padding: 4px 12px; min-height: 28px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-pagina="home"] .testata-riga, body[data-pagina="home"] .titolo-sito, body[data-pagina="home"] .sottotitolo, body[data-pagina="home"] .interruttore button, body[data-pagina="home"] .emblemi svg { transition: none !important; }
@@ -1029,3 +1029,66 @@ a.mc-fe:hover, a.mc-fe:focus-visible { text-decoration: underline; color: #fff; 
 @media (prefers-color-scheme: dark) { .bo-pin text { fill: #fff; stroke: #1d1d1b; } .reg-svg path.reg { stroke: #222; } }
 
 .metro-hub .hub-gr { font-size: 10px; letter-spacing: .04em; }
+
+.mc-fe > span { line-height: 1.2; }
+
+/* Pagine interne: scorrendo anche la linea della metro si assottiglia (icone più piccole, nomi nascosti) */
+@media (min-width: 900px) {
+  .linea-metro .ln { transition: padding .25s ease; }
+  .linea-metro .ln-binario { transition: height .25s ease; }
+  .mc-st i { transition: transform .25s ease; }
+  .mc-st span, .mc-st .freccia, .mc-aiuto { transition: opacity .2s ease; }
+  .linea-metro .ln-nome { transition: bottom .25s ease, transform .25s ease; transform-origin: left bottom; }
+  .linea-metro a.ln-stazione { transition: height .25s ease, font-size .25s ease, margin .25s ease; }
+  body.testata-compatta .linea-metro .ln { padding-bottom: 8px; }
+  body.testata-compatta .linea-metro .ln-binario { height: 40px; }
+  body.testata-compatta .mc-st i { transform: scale(.72); }
+  body.testata-compatta .mc-st span, body.testata-compatta .mc-st .freccia, body.testata-compatta .mc-aiuto { opacity: 0; }
+  body.testata-compatta .mc-st:hover span { opacity: 1; }
+  body.testata-compatta .linea-metro .ln-nome { bottom: 24px; transform: scale(.8); }
+  body.testata-compatta .linea-metro a.ln-stazione { height: 32px; font-size: 10.5px; margin-bottom: 1px; }
+  body.testata-compatta .mc-treno { transform: scale(.85); }
+}
+
+.mc-ramo .ff { white-space: normal; }
+.mc-ramo .mc-fe > span { overflow-wrap: break-word; }
+.mc-ramo.stretto .mc-fe { font-size: 13px; gap: 8px; }
+
+.mc-st span { text-align: center; line-height: 1.15; }
+.mc-ramo .mc-fe { font-size: 14px; }
+
+/* ===== Italia: stile base (consegna 52) - avorio, cartelli verdi M1, numeri a LED ===== */
+body[data-pagina="italia"] {
+  --fondo: #FBF7EE; --fondo-testata: #F6EFE0; --carta: #FFFDF8; --fondo-tenue: #F3EBDA; --bordo: #E6DAC4;
+  --inchiostro: #2B2218; --grigio: #7A6A55; --testo-intro: #3E3226; --fondo-interruttore: #EADFC9;
+  --font-titolo: "Playfair Display", Georgia, serif; --font-testo: "Lora", Georgia, serif; --font-ui: "Work Sans", system-ui, sans-serif; --font-sottotitolo: "Work Sans", system-ui, sans-serif;
+  --accento: #00703C; --accento-tenue: #DDEBDD;
+}
+body[data-pagina="italia"] .titolo-pagina { color: #000; font-family: "Playfair Display", Georgia, serif; }
+body[data-pagina="italia"] .intro-pagina { font-family: "Lora", Georgia, serif; }
+body[data-pagina="italia"] .sezione-testa h2 { font-family: "Playfair Display", Georgia, serif; color: #000; }
+body[data-pagina="italia"] .sezione-testa .icona { color: #00703C; background: #E4EFE3; }
+body[data-pagina="italia"] .scheda h3 { font-family: "Playfair Display", Georgia, serif; color: #000; font-size: 18px; }
+body[data-pagina="italia"] .scheda p, body[data-pagina="italia"] .scheda { font-family: "Lora", Georgia, serif; }
+body[data-pagina="italia"] .valore { font-family: "Work Sans", system-ui, sans-serif; font-weight: 600; }
+body[data-pagina="italia"] .periodo, body[data-pagina="italia"] .confronti, body[data-pagina="italia"] .andamento b, body[data-pagina="italia"] .fonte { font-family: "Work Sans", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { body[data-pagina="italia"] { --fondo: #FBF7EE; --carta: #FFFDF8; --inchiostro: #2B2218; --grigio: #7A6A55; --bordo: #E6DAC4; --fondo-testata: #F6EFE0; --fondo-tenue: #F3EBDA; color-scheme: light; } body[data-pagina="italia"] .linea-metro .ln-nome span, body[data-pagina="italia"] .mc-st.qui span { filter: none; } body[data-pagina="italia"] .mc-st i { background: #fff; } body[data-pagina="italia"] .mc-st.qui i { background: var(--c); } body[data-pagina="italia"] .mc-st span { color: #3a3731; } body[data-pagina="italia"] .mc-st:not(.qui) i { color: var(--c); } }
+body[data-pagina="italia"] .sezione-testa { background: #00703C; color: #fff; border-radius: 14px; padding: 12px 18px; align-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+body[data-pagina="italia"] .sezione-testa h2 { color: #fff; font-family: "Work Sans", sans-serif; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 22px; }
+body[data-pagina="italia"] .sezione-testa h2::before { content: "M1"; display: inline-block; background: #fff; color: #00703C; border-radius: 6px; padding: 1px 8px; margin-right: 12px; font-size: 16px; vertical-align: 3px; }
+body[data-pagina="italia"] .sezione-testa p { color: #DDEFE2; font-family: "Lora", serif; }
+body[data-pagina="italia"] .sezione-testa .icona { background: rgba(255,255,255,.15); color: #fff; }
+body[data-pagina="italia"] .valore { background: #0B0B0B; color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 46px; letter-spacing: .04em; padding: 12px 16px; border-radius: 12px; text-shadow: 0 0 8px rgba(255,180,0,.45); box-shadow: inset 0 0 0 3px #1E1E1E; display: inline-flex; align-items: baseline; gap: 8px; align-self: flex-start; }
+body[data-pagina="italia"] .valore small { color: #E8E8E8; font-family: "IBM Plex Mono", monospace; font-size: 13px; text-shadow: none; letter-spacing: 0; }
+body[data-pagina="italia"] .confronti strong { font-family: "IBM Plex Mono", monospace; }
+body[data-pagina="italia"] .confronti .ue strong { color: #2346A8; }
+
+body[data-pagina="italia"] .scheda { border: 2px solid #2B2218; border-radius: 14px; }
+body[data-pagina="italia"] .scheda h3 { align-self: flex-start; padding: 7px 14px 7px 10px; background: #00703C; color: #fff; border: 2px solid #00552D; border-radius: 10px; font: 700 14px "Work Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 #00552D; }
+body[data-pagina="italia"] .scheda h3::before { content: "M1"; background: #fff; color: #00703C; border-radius: 5px; padding: 0 6px; font-size: 12px; font-weight: 800; }
+
+
+body[data-pagina="italia"] .valore .pc { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 800; font-size: .92em; line-height: 1; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.35); letter-spacing: 0; margin-left: 3px; -webkit-font-smoothing: antialiased; }
+
+body[data-pagina="italia"] .valore small { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 600; font-size: 13px; color: #F1E9D8; text-shadow: none; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+body[data-pagina="italia"] .mappa-regioni .avviso { border: 2px solid #00703C; border-left-width: 6px; background: #FFFDF8; color: #2B2218; border-radius: 12px; }

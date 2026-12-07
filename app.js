@@ -177,7 +177,7 @@
 
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
-      '<div class="valore">' + numero(v, ind.decimali) + unitaBreve + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
+      '<div class="valore">' + numero(v, ind.decimali) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
       (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
@@ -611,13 +611,15 @@
   function htmlLineaMetro() {
     var l = lineaPagina(); if (!l) return "";
     var g = macroFermate(l), ic = function (n) { return iconaMenu(ICONA_GRUPPO[n] || (n === "Notizie" ? "radar" : "freccia")); };
-    var fe = function (f) { return f[1] ? '<a class="mc-fe" href="' + f[1] + '">' + esc(f[0]) + "</a>" : '<span class="mc-fe presto">' + esc(f[0]) + "<em>in arrivo</em></span>"; };
+    // nomi in due parti («Redditi e bollette»): si va a capo dopo la «e», così i rami vicini non si accavallano
+    var nomeRamo = function (t) { return esc(t).replace(" e ", " e<br>"); };
+    var fe = function (f) { return f[1] ? '<a class="mc-fe" href="' + f[1] + '"><span>' + nomeRamo(f[0]) + "</span></a>" : '<span class="mc-fe presto"><span>' + nomeRamo(f[0]) + "</span><em>in arrivo</em></span>"; };
     var cambia = '<div class="ln-cambia"><button type="button" aria-expanded="false">⇄ Cambia linea</button><div class="ln-elenco"><div class="ln-tit">Scegli un\'altra linea</div>' +
       reteHome().map(function (m) { return '<a href="' + m.u + '"><b style="background:' + m.c + '">' + m.s + "</b>" + esc(m.n) + (m.s === l.s ? "<i>sei qui</i>" : "") + "</a>"; }).join("") + "</div></div>";
     return '<div class="linea-metro" id="linea-metro" style="--c:' + l.c + '"><div class="contenitore ln">' +
       '<a class="ln-stazione" href="index.html">ARCHIVIO DATI</a>' +
       '<div class="ln-binario"><a class="ln-nome" href="' + l.u + '"><b>' + l.s + "</b><span>" + esc(l.n) + "</span></a>" +
-      g.map(function (x, i) { return '<button type="button" class="mc-st" data-g="' + i + '" aria-expanded="false"><span>' + esc(x[0]) + "</span><i>" + ic(x[0]) + '</i><b class="freccia" aria-hidden="true">▼</b></button>'; }).join("") +
+      g.map(function (x, i) { return '<button type="button" class="mc-st" data-g="' + i + '" aria-expanded="false"><span>' + esc(x[0]).replace(" e ", " e<br>") + "</span><i>" + ic(x[0]) + '</i><b class="freccia" aria-hidden="true">▼</b></button>'; }).join("") +
       '<span class="mc-treno" aria-hidden="true"></span><span class="mc-aiuto">passa o tocca ▾</span></div>' + cambia +
       '<div class="mc-rami">' + g.map(function (x, i) { return '<div class="mc-ramo" data-g="' + i + '"><span class="gamba"></span><div class="ff">' + x[1].map(fe).join("") + "</div></div>"; }).join("") + "</div>" +
       '</div></div><div class="mc-velo"></div><button type="button" class="mc-chiudi">Chiudi ▲</button>';
@@ -644,6 +646,13 @@
         var x = n === 1 ? x0 + 40 : x0 + (x1 - x0) * i / (n - 1);
         b.style.left = x + "px"; rami[i].style.left = (off + x - 7) + "px";
         if (i === gq) tr.style.left = (x - 34) + "px";
+      });
+      // ogni ramo non può essere più largo dello spazio fino al ramo dopo: i nomi lunghi vanno a capo invece di accavallarsi
+      var xs = [].map.call(st, function (b) { return parseFloat(b.style.left); });
+      rami.forEach(function (m, i) {
+        var spazio = i < n - 1 ? xs[i + 1] - xs[i] - 14 : W - xs[i] + 150;
+        m.querySelector(".ff").style.maxWidth = Math.max(70, spazio) + "px";
+        m.classList.toggle("stretto", spazio < 125);
       });
       tr.style.display = gq >= 0 ? "" : "none";
     };
@@ -797,7 +806,6 @@
     controlla();
   }
   function avviaHome() {
-    testataCheSiAppiattisce();
     var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
     if (!mappa) return;
     disegnaHub(mappa.querySelector(".metro-hub"));
@@ -1898,6 +1906,7 @@
   testata();
   impostaMetodo();
   avviaBiglietti();
+  testataCheSiAppiattisce();
   var salvato = null;
   try { salvato = localStorage.getItem("livello"); } catch (e) { /* non disponibile */ }
   impostaLivello(salvato === "esperto");
