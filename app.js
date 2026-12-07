@@ -76,7 +76,7 @@
   function grafico(ind) {
     var paesi = Object.keys(ind.serie || {});
     if (!paesi.length) return "";
-    var it = paesi[0] === "IT" ? "IT" : paesi[0];
+    var it = paesi.indexOf("IT") >= 0 ? "IT" : paesi[0];
     var tempi = (ind.serie[it] || []).map(function (r) { return r[0]; });
     if (tempi.length < 2) return "";
     var W = 320, H = 120, ml = 34, mr = 6, mt = 8, mb = 20;
@@ -115,12 +115,432 @@
     return '<div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(etichetta) + '">' + zero + linee + assi + '</svg><div class="legenda">' + legenda + "</div></div>";
   }
 
+  // ---------------------------------------------------------- definizioni «da libro» e lettura del dato
+  // Definizioni: testo fisso, scritto a mano. Lettura: frasi costruite SOLO con i numeri della scheda
+  // (valore, anno prima, media UE): descrivono il dato, non ne spiegano le cause.
+  var DEFINIZIONI = {
+    inflazione: "L'inflazione è l'aumento generale dei prezzi di beni e servizi comprati dalle famiglie. Si misura con un indice dei prezzi al consumo, che segue nel tempo il costo di un «paniere» rappresentativo dei consumi: il tasso d'inflazione è la variazione percentuale di quell'indice rispetto allo stesso mese dell'anno prima.",
+    inflazione_fondo: "L'inflazione di fondo (in inglese «core inflation») è l'inflazione calcolata escludendo le voci di prezzo più instabili, cioè energia e alimentari. Serve a vedere la tendenza dei prezzi al netto degli sbalzi temporanei di petrolio, gas e raccolti.",
+    inflazione_energia: "È la variazione dei prezzi al consumo dei prodotti energetici comprati dalle famiglie (elettricità, gas, combustibili per il riscaldamento, carburanti) rispetto allo stesso mese dell'anno prima. È la parte più instabile dell'inflazione, perché segue i prezzi internazionali di petrolio e gas.",
+    inflazione_alimentari: "È la variazione dei prezzi al consumo dei prodotti alimentari (bevande escluse) rispetto allo stesso mese dell'anno prima. È una componente dell'indice generale dei prezzi.",
+    disoccupazione: "Il tasso di disoccupazione è la quota di disoccupati sulle forze di lavoro, cioè su chi lavora più chi cerca lavoro. Per la definizione internazionale (ILO) è disoccupato chi non ha un lavoro, lo ha cercato attivamente nelle ultime quattro settimane ed è disponibile a iniziare entro due.",
+    disoccupazione_giovani: "È il tasso di disoccupazione dei giovani tra 15 e 24 anni: i disoccupati di quell'età divisi per le forze di lavoro della stessa età. Chi studia e non cerca lavoro non fa parte delle forze di lavoro, quindi non entra nel calcolo.",
+    occupazione: "Il tasso di occupazione è la quota di persone che lavorano sulla popolazione di una certa età, qui tra 20 e 64 anni. Per la definizione internazionale è occupato chi, nella settimana di riferimento, ha fatto almeno un'ora di lavoro retribuito, o ha un lavoro da cui è assente solo temporaneamente.",
+    debito: "Il debito pubblico è l'insieme dei debiti delle amministrazioni pubbliche (Stato, enti locali, enti di previdenza) verso chi ha prestato loro denaro, per esempio comprando titoli di Stato. Si misura in rapporto al PIL, il valore di quanto il paese produce in un anno, per poterlo confrontare nel tempo e tra paesi.",
+    deficit: "Il saldo di bilancio è la differenza tra entrate e spese delle amministrazioni pubbliche in un anno. Se le spese superano le entrate il saldo è negativo e si parla di deficit (indebitamento netto): va coperto con nuovi prestiti e quindi fa crescere il debito. Le regole europee indicano come soglia di riferimento un deficit del 3% del PIL.",
+    btp10: "È il tasso d'interesse annuo che lo Stato paga, ai prezzi di mercato, a chi compra i suoi titoli di debito con scadenza a 10 anni (in Italia i BTP). Lo spread è la differenza tra questo rendimento e quello dei titoli tedeschi della stessa durata."
+  };
+
+  // ctx: v, t, p (anno prima o null), ue {v, t, stesso} o null, de (solo btp), N(x) numero con unità, P(x) punti
+  function confrontoUE(ctx, piuAlto, piuBasso, nome) {
+    if (!ctx.ue) return "";
+    var d = ctx.v - ctx.ue.v, quando = ctx.ue.stesso ? "stesso periodo" : periodo(ctx.ue.t) + ", periodo diverso: confronto indicativo";
+    var s = "La media UE (" + quando + ") è " + ctx.N(ctx.ue.v) + ". ";
+    if (Math.abs(d) < (ctx.eps || 0.05)) return s + "Il valore dell'Italia è uguale.";
+    return s + (nome || "Il valore dell'Italia") + " è più " + (d > 0 ? "alto" : "basso") + " di " + ctx.P(Math.abs(d)) + (d > 0 ? piuAlto : piuBasso);
+  }
+  function prezzi(voce, nome) {
+    return function (c) {
+      var f = [];
+      f.push((c.v >= 0 ? nome + " del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " " + voce + " costavano in media il " + c.N(c.v) + " in più che " + quando(annoPrima(c.t)) + "."
+        : nome + " del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " " + voce + " costavano in media il " + c.N(-c.v) + " in meno che " + quando(annoPrima(c.t)) + "."));
+      f.push(confrontoUE(c, ": in Italia questi prezzi sono cresciuti più in fretta che nella media europea.", ": in Italia questi prezzi sono cresciuti più piano che nella media europea."));
+      if (c.p != null) f.push("Un anno prima era " + c.N(c.p) + ": " + (c.v > c.p + 0.05 ? (c.p >= 0 ? "l'aumento dei prezzi è più veloce di un anno fa." : "i prezzi sono passati dal calo all'aumento.")
+        : c.v < c.p - 0.05 ? (c.v > 0 ? "i prezzi salgono più piano di un anno fa, ma salgono ancora." : "i prezzi sono passati dall'aumento al calo.") : "il ritmo è quasi uguale."));
+      return f;
+    };
+  }
+  var LETTURA = {
+    inflazione: prezzi("i prezzi al consumo", "Un'inflazione"),
+    inflazione_fondo: prezzi("i prezzi esclusi energia e alimentari", "Un'inflazione di fondo"),
+    inflazione_energia: prezzi("i prodotti energetici", "Una variazione"),
+    inflazione_alimentari: prezzi("i prodotti alimentari", "Una variazione"),
+    disoccupazione: function (c) {
+      return ["Un tasso del " + c.N(c.v) + " vuol dire che " + quando(c.t) + ", ogni 100 persone che lavorano o cercano lavoro, " + numero(c.v, 1) + " cercavano lavoro senza trovarlo.",
+        confrontoUE(c, ": in Italia la quota di chi cerca lavoro senza trovarlo è più alta che nella media europea.", ": in Italia la quota di chi cerca lavoro senza trovarlo è più bassa che nella media europea."),
+        c.p != null ? "Un anno prima era " + c.N(c.p) + ": la quota è " + (c.v > c.p + 0.05 ? "salita." : c.v < c.p - 0.05 ? "scesa." : "quasi uguale.") : ""];
+    },
+    disoccupazione_giovani: function (c) {
+      return ["Un tasso del " + c.N(c.v) + " vuol dire che " + quando(c.t) + ", ogni 100 giovani tra 15 e 24 anni che lavorano o cercano lavoro, " + numero(c.v, 1) + " cercavano lavoro senza trovarlo. Non vuol dire " + numero(c.v, 1) + " giovani su 100 in totale: chi studia e non cerca lavoro non è contato.",
+        confrontoUE(c, ": in Italia è più alto che nella media europea.", ": in Italia è più basso che nella media europea."),
+        c.p != null ? "Un anno prima era " + c.N(c.p) + ": il tasso è " + (c.v > c.p + 0.05 ? "salito." : c.v < c.p - 0.05 ? "sceso." : "quasi uguale.") : ""];
+    },
+    occupazione: function (c) {
+      return ["Un tasso del " + c.N(c.v) + " vuol dire che " + quando(c.t) + ", ogni 100 persone tra 20 e 64 anni, " + numero(c.v, 1) + " lavoravano.",
+        confrontoUE(c, ": in Italia lavora una quota più alta di persone che nella media europea.", ": in Italia lavora una quota più bassa di persone che nella media europea."),
+        c.p != null ? "Un anno prima era " + c.N(c.p) + ": la quota è " + (c.v > c.p + 0.05 ? "salita." : c.v < c.p - 0.05 ? "scesa." : "quasi uguale.") : "",
+        "L'obiettivo che l'UE si è data per il 2030 è il 78%: " + (c.v >= 78 ? "l'Italia lo ha già raggiunto." : "all'Italia mancano " + c.P(78 - c.v) + ".")];
+    },
+    debito: function (c) {
+      var mesi = Math.round(c.v / 100 * 12);
+      return ["Un debito del " + c.N(c.v) + " vuol dire che nel " + periodo(c.t) + " il debito pubblico valeva quanto circa " + mesi + " mesi di tutto ciò che il paese produce (il PIL di un anno sono 12 mesi).",
+        confrontoUE(c, ": rispetto a quanto producono, i conti pubblici italiani hanno più debito della media europea.", ": rispetto a quanto producono, i conti pubblici italiani hanno meno debito della media europea.", "Il rapporto dell'Italia"),
+        c.p != null ? "Un anno prima era " + c.N(c.p) + ": il rapporto è " + (c.v > c.p + 0.05 ? "salito" : c.v < c.p - 0.05 ? "sceso" : "quasi uguale") + ". Il rapporto cambia sia se cambia il debito sia se cambia il PIL: i valori in euro sono nella riga «In numeri»." : ""];
+    },
+    deficit: function (c) {
+      var sp = c.v < 0;
+      var f = [(sp ? "Un saldo del " + c.N(c.v) + " vuol dire che nel " + periodo(c.t) + " le amministrazioni pubbliche hanno speso più di quanto hanno incassato, per una cifra pari al " + c.N(-c.v) + " del PIL."
+        : "Un saldo del " + c.N(c.v) + " vuol dire che nel " + periodo(c.t) + " le amministrazioni pubbliche hanno incassato più di quanto hanno speso.")];
+      if (c.ue) {
+        var d = c.v - c.ue.v;
+        f.push("La media UE (" + (c.ue.stesso ? "stesso periodo" : periodo(c.ue.t)) + ") è " + c.N(c.ue.v) + ". " + (Math.abs(d) < 0.05 ? "Il saldo dell'Italia è uguale." : "Il saldo dell'Italia è " + (d > 0 ? "migliore" : "peggiore") + " di " + c.P(Math.abs(d)) + "."));
+      }
+      if (c.p != null) f.push("Un anno prima era " + c.N(c.p) + ": " + (c.v > c.p + 0.05 ? "il saldo è migliorato." : c.v < c.p - 0.05 ? "il saldo è peggiorato." : "quasi uguale."));
+      if (sp) f.push("La soglia di riferimento europea è un deficit del 3%: questo valore è " + (-c.v > 3.05 ? "sopra la soglia di " + c.P(-c.v - 3) + "." : -c.v < 2.95 ? "sotto la soglia." : "praticamente sulla soglia."));
+      return f;
+    },
+    btp10: function (c) {
+      var f = ["Un rendimento del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " chi prestava denaro allo Stato per 10 anni riceveva in media un interesse del " + c.N(c.v) + " all'anno."];
+      if (c.de) { var d = c.v - c.de.v; f.push("La Germania" + (c.de.stesso ? ", stesso mese," : " (" + periodo(c.de.t) + ")") + " pagava " + c.N(c.de.v) + ": la differenza, lo spread, è di " + c.P(Math.abs(d)) + ", cioè " + numero(Math.abs(d) * 100, 0) + " punti base."); }
+      if (c.p != null) f.push("Un anno prima era " + c.N(c.p) + ": prendere prestiti a 10 anni " + (c.v > c.p + 0.005 ? "costava allo Stato meno di oggi." : c.v < c.p - 0.005 ? "costava allo Stato più di oggi." : "costava quasi lo stesso."));
+      return f;
+    }
+  };
+
+  function migliaia(v) { return (v < 0 ? "-" : "") + String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  // articoli davanti ai numeri: «dello 0,1%», «dell'8%», «l'11%», «allo 0,5%»
+  function articoli(s) {
+    return s.replace(/\b(del|il|al) (?=(0[,.]|8|11?(?![\d.])))/g, function (m, a, n) {
+      if (n.charAt(0) === "0") return { del: "dello ", il: "lo ", al: "allo " }[a];
+      return { del: "dell'", il: "l'", al: "all'" }[a];
+    });
+  }
+  // «a novembre 2026», «nel III trimestre 2026», «nel 2025», «nel 1° semestre 2026»
+  function quando(t) { var p = scomponi(t); return (p && p.mese ? "a " : "nel ") + periodo(t); }
+  function cent(x) { return numero(x * 100, 1) + " centesimi"; }
+  function mediaSerie(s) { var v = s.map(function (r) { return r[1]; }); return v.reduce(function (a, b) { return a + b; }, 0) / v.length; }
+  // Indice dei prezzi (IPCA, base 2025 = 100): media annua, solo anni completi
+  function indiceAnnuo() {
+    var ip = (DATI.indicatori || []).filter(function (i) { return i.id === "indice_prezzi"; })[0];
+    if (!ip || !ip.serie || !ip.serie.IT) return null;
+    var g = {}; ip.serie.IT.forEach(function (r) { var p = scomponi(r[0]); if (p) (g[p.anno] = g[p.anno] || []).push(r[1]); });
+    var o = {}, ultimo = null;
+    Object.keys(g).forEach(function (a) { if (g[a].length === 12) { o[a] = g[a].reduce(function (x, y) { return x + y; }, 0) / 12; ultimo = Math.max(ultimo || 0, +a); } });
+    return { anni: o, base: ultimo };
+  }
+  // anno del reddito: per il reddito mediano (indagine EU-SILC) è l'anno precedente all'indagine
+  var SFASAMENTO_REDDITO = { reddito_mediano: 1, stipendio_netto: 0 };
+  function variazioneReale(id, t, v, tp, p) {
+    var I = indiceAnnuo(); if (!I) return null;
+    var s = SFASAMENTO_REDDITO[id] || 0, a = +t - s, b = +tp - s;
+    if (!I.anni[a] || !I.anni[b]) return null;
+    return ((v / p) / (I.anni[a] / I.anni[b]) - 1) * 100;
+  }
+  function frasePrima(c, sale, scende, uguale) {
+    if (c.p == null) return "";
+    return "Un anno prima era " + c.N(c.p) + ": " + (c.v > c.p + c.eps ? sale : c.v < c.p - c.eps ? scende : (uguale || "quasi uguale."));
+  }
+  function quota(c, cosa) { return "vuol dire che " + quando(c.t) + " circa " + numero(Math.round(c.v), 0) + " " + cosa; }
+
+  // Differenze espresse nell'unità giusta (per le % sono «punti»)
+  var DIFF = {
+    speranza_vita: function (x) { return numero(x, 1) + " anni"; },
+    natalita: function (x) { return numero(x, 1) + " nati ogni 1.000 abitanti"; },
+    mortalita: function (x) { return numero(x, 1) + " morti ogni 1.000 abitanti"; },
+    reddito_mediano: function (x) { return migliaia(x) + " €"; }, stipendio_netto: function (x) { return migliaia(x) + " €"; },
+    prezzo_luce: function (x) { return cent(x) + " per kWh"; }, prezzo_gas: function (x) { return cent(x) + " per kWh"; },
+    rifiuti_abitante: function (x) { return numero(x, 0) + " kg"; }
+  };
+  var UNITA_N = { fiducia_consumatori: "", gini: "", pil_pro_capite: "", natalita: " ogni 1.000 abitanti", mortalita: " ogni 1.000 abitanti", rifiuti_abitante: " kg", omicidi: " ogni 100.000 abitanti" };
+
+  Object.assign(DEFINIZIONI, {
+    pil_trimestre: "Il prodotto interno lordo (PIL) è il valore di tutti i beni e servizi finali prodotti nel paese in un periodo. Questa variazione «congiunturale» confronta il PIL di un trimestre con quello del trimestre precedente, a prezzi costanti (cioè togliendo l'effetto dell'aumento dei prezzi) e al netto delle differenze stagionali.",
+    pil_anno: "È la variazione del PIL rispetto allo stesso trimestre dell'anno prima, a prezzi costanti. Confrontando trimestri uguali di anni diversi mostra la tendenza dell'economia, meno influenzata dalle oscillazioni di un singolo trimestre.",
+    pil_pro_capite: "Il PIL pro capite è il PIL diviso per il numero di abitanti. Qui è espresso in standard di potere d'acquisto (PPS), una moneta comune che corregge le differenze di prezzo tra paesi, e messo in rapporto alla media UE, fatta uguale a 100.",
+    fiducia_consumatori: "L'indice di fiducia dei consumatori riassume un sondaggio mensile della Commissione europea: si chiede alle famiglie come vanno e come andranno i loro soldi, come andrà l'economia del paese e se pensano di fare grandi acquisti. Per ogni domanda si sottrae la percentuale di risposte negative da quella di risposte positive e poi si fa la media: il risultato è un «saldo».",
+    natalita: "Il tasso di natalità è il numero di bambini nati vivi in un anno ogni 1.000 abitanti. È un tasso «grezzo»: dipende sia da quanti figli fanno in media le donne sia da quante persone sono nell'età per averne.",
+    mortalita: "Il tasso di mortalità è il numero di morti in un anno ogni 1.000 abitanti. È un tasso «grezzo»: non tiene conto dell'età della popolazione, quindi un paese con più anziani ha più morti per abitante anche se la salute è buona.",
+    speranza_vita: "La speranza di vita alla nascita è il numero medio di anni che vivrebbe un neonato se, per tutta la vita, la probabilità di morire a ogni età restasse quella osservata in quell'anno. È una misura sintetica della mortalità dell'anno.",
+    poverta: "L'indicatore europeo di rischio di povertà o esclusione sociale (AROPE) conta le persone che si trovano in almeno una di tre condizioni: reddito sotto il 60% del reddito mediano del paese; grave deprivazione materiale e sociale, cioè non potersi permettere diverse spese essenziali; vivere in una famiglia in cui gli adulti lavorano pochissimo.",
+    neet: "I NEET (dall'inglese «Not in Education, Employment or Training») sono i giovani che non lavorano e non frequentano scuola, università o corsi di formazione. Il tasso è la loro quota su tutti i giovani della stessa età, qui tra 15 e 29 anni.",
+    gini: "L'indice di Gini misura quanto i redditi sono distribuiti in modo diseguale in una popolazione: vale 0 se tutti hanno lo stesso reddito e 100 se una sola persona ha tutto. Qui si calcola sui redditi netti delle famiglie, dopo tasse e trasferimenti, resi confrontabili tra famiglie di dimensioni diverse.",
+    omicidi: "È il numero di omicidi volontari registrati dalle forze dell'ordine in un anno, ogni 100.000 abitanti. Gli omicidi sono il reato misurato meglio, perché quasi tutti vengono scoperti e registrati.",
+    reddito_mediano: "Il reddito mediano è il valore che divide a metà la popolazione: metà delle persone ha un reddito più alto, metà più basso. Qui è il reddito netto «equivalente»: il reddito della famiglia diviso secondo una scala che tiene conto di quante persone ci vivono, così da confrontare famiglie di dimensioni diverse.",
+    stipendio_netto: "È lo stipendio annuo dopo tasse e contributi di un lavoratore «tipo»: a tempo pieno, single, senza figli, con un salario lordo pari alla media del paese. È un caso costruito per confrontare paesi e anni, non la media degli stipendi veri.",
+    prezzo_luce: "È il prezzo medio che una famiglia paga per ogni kilowattora (kWh) di elettricità, tasse e oneri compresi, con un consumo annuo tipico tra 2.500 e 5.000 kWh. Il kWh è l'unità di energia che si legge in bolletta.",
+    prezzo_gas: "È il prezzo medio che una famiglia paga per ogni kilowattora (kWh) di gas, tasse comprese, con un consumo tipico (tra 20 e 200 gigajoule l'anno). In bolletta il gas si misura in metri cubi: un metro cubo corrisponde a circa 10,5 kWh.",
+    risparmio_famiglie: "Il tasso di risparmio delle famiglie è la parte del reddito disponibile (quello che resta dopo tasse e contributi, più i trasferimenti ricevuti come le pensioni) che non viene spesa in consumi.",
+    prezzi_case: "È la variazione dei prezzi delle abitazioni comprate dalle famiglie, nuove ed esistenti, rispetto allo stesso trimestre dell'anno prima. È un indice nazionale calcolato dall'Istat con regole comuni a tutta l'UE.",
+    affitti: "È la variazione degli affitti pagati dalle famiglie per la casa in cui vivono rispetto allo stesso mese dell'anno prima. Riguarda tutti i contratti in corso, non solo quelli nuovi.",
+    mix_energia: "L'energia lorda disponibile è tutta l'energia di cui un paese dispone in un anno: quella prodotta più quella importata, meno quella esportata, tenendo conto delle scorte. Questa scheda mostra da quali fonti arriva; il numero grande è la quota di gas, petrolio e carbone, le fonti fossili.",
+    rinnovabili: "È la quota dei consumi finali di energia (elettricità, calore, carburanti) coperta da fonti rinnovabili: sole, vento, acqua, calore della terra, biomasse e biocarburanti. Si calcola con il metodo fissato dalla direttiva europea sulle rinnovabili.",
+    rinnovabili_elettricita: "È la quota dell'elettricità consumata nel paese prodotta da fonti rinnovabili: idroelettrico, eolico, solare, geotermico e bioenergie. Riguarda solo l'elettricità, che è una parte di tutta l'energia usata.",
+    dipendenza_energetica: "La dipendenza energetica è la parte dell'energia disponibile in un paese coperta da importazioni nette, cioè importazioni meno esportazioni. Si calcola sul totale di tutte le fonti: gas, petrolio, carbone, elettricità e altre.",
+    produzione_energia: "È il rapporto tra l'energia prodotta dentro il paese (produzione primaria: gas e petrolio estratti, rinnovabili, nucleare) e tutta l'energia disponibile in un anno. Il sito lo calcola dai bilanci energetici Eurostat.",
+    riciclo_rifiuti: "Il tasso di riciclo dei rifiuti urbani è la quota dei rifiuti di case, negozi e uffici che viene davvero riciclata (trasformata in nuovi materiali) o compostata, sul totale dei rifiuti urbani prodotti. Non coincide con la raccolta differenziata, che misura ciò che viene raccolto separatamente.",
+    rifiuti_abitante: "Sono i rifiuti urbani (di case, negozi, uffici e piccole attività, raccolti dai servizi pubblici) prodotti in un anno, divisi per il numero di abitanti.",
+    emissioni_abitante: "Sono le emissioni nette di gas serra (anidride carbonica, metano, protossido di azoto e gas fluorurati) prodotte nel paese in un anno, convertite in tonnellate di CO₂ equivalente e divise per il numero di abitanti. «Nette» vuol dire che si tolgono le quantità assorbite da foreste e suoli."
+  });
+
+  function semplice(prima, ueAlto, ueBasso, sale, scende, extra) {
+    return function (c) { return [prima(c), confrontoUE(c, ueAlto, ueBasso), frasePrima(c, sale, scende), extra ? extra(c) : ""]; };
+  }
+  Object.assign(LETTURA, {
+    pil_trimestre: function (c) {
+      var s = c.serie, pr = s.length > 1 ? s[s.length - 2] : null;
+      return [(c.v >= 0 ? "Una variazione del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " l'economia italiana ha prodotto il " + c.N(c.v) + " in più che nel trimestre precedente, a prezzi costanti."
+        : "Una variazione del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " l'economia italiana ha prodotto il " + c.N(-c.v) + " in meno che nel trimestre precedente, a prezzi costanti."),
+        confrontoUE(c, ": nel trimestre l'economia italiana è andata meglio della media europea.", ": nel trimestre l'economia italiana è andata peggio della media europea."),
+        pr ? "Il trimestre prima (" + periodo(pr[0]) + ") la variazione era " + c.N(pr[1]) + "." : "",
+        pr && pr[1] < 0 && c.v < 0 ? "Sono due trimestri di fila in calo: è la definizione giornalistica di recessione." : ""];
+    },
+    pil_anno: semplice(function (c) { return "Una variazione del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " l'economia italiana ha prodotto il " + c.N(Math.abs(c.v)) + (c.v >= 0 ? " in più" : " in meno") + " che nello stesso trimestre dell'anno prima, a prezzi costanti."; },
+      ": l'economia italiana cresce più in fretta della media europea.", ": l'economia italiana cresce più piano della media europea.", "il ritmo di crescita è più alto di un anno fa.", "il ritmo di crescita è più basso di un anno fa."),
+    pil_pro_capite: function (c) {
+      var f = ["Un valore di " + numero(c.v, 0) + " vuol dire che " + quando(c.t) + " il PIL per abitante dell'Italia, a parità di potere d'acquisto, era " + (Math.abs(c.v - 100) < 0.5 ? "pari alla media UE." : "il " + numero(Math.abs(c.v - 100), 1) + "% " + (c.v > 100 ? "sopra" : "sotto") + " la media UE (100).")];
+      var e = DATI.europa && DATI.europa.pil_pro_capite;
+      if (e && e.valori && e.valori.IT) {
+        var paesi = Object.keys(e.valori).filter(function (p) { return p !== "EU27_2020"; }).sort(function (a, b) { return e.valori[b][1] - e.valori[a][1]; });
+        f.push("Tra i " + paesi.length + " paesi UE l'Italia è " + (paesi.indexOf("IT") + 1) + "ª, contando dal valore più alto (" + periodo(e.valori.IT[0]) + ").");
+      }
+      f.push(frasePrima(c, "la posizione rispetto alla media UE è migliorata.", "la posizione rispetto alla media UE è peggiorata."));
+      if (c.p != null && c.p < 100 && c.v > 100) f[f.length - 1] = "Un anno prima era " + numero(c.p, 0) + ": l'Italia è passata sopra la media UE.";
+      return f;
+    },
+    fiducia_consumatori: function (c) {
+      var m = mediaSerie(c.serie);
+      return [(c.v >= 0 ? "Un saldo di " + numero(c.v, 1) + " vuol dire che " + quando(c.t) + " le risposte ottimiste superavano quelle pessimiste, in media, di " + numero(c.v, 1) + " punti percentuali." : "Un saldo di " + numero(c.v, 1) + " vuol dire che " + quando(c.t) + " le risposte pessimiste superavano quelle ottimiste, in media, di " + numero(Math.abs(c.v), 1) + " punti percentuali."),
+        confrontoUE(c, ": le famiglie italiane sono meno pessimiste della media europea.", ": le famiglie italiane sono più pessimiste della media europea.", "Il saldo dell'Italia"),
+        frasePrima(c, "la fiducia è salita.", "la fiducia è scesa."),
+        "La media di tutti i mesi da " + periodo(c.serie[0][0]) + " è " + numero(m, 1) + ": il valore di oggi è " + (c.v > m + 0.5 ? "sopra" : c.v < m - 0.5 ? "sotto" : "vicino a") + " la media del periodo."];
+    },
+    natalita: semplice(function (c) { return "Un tasso di " + numero(c.v, 1) + " vuol dire che " + quando(c.t) + " in Italia sono nati " + numero(c.v, 1) + " bambini ogni 1.000 abitanti."; },
+      ": in Italia nascono più bambini per abitante che nella media europea.", ": in Italia nascono meno bambini per abitante che nella media europea.", "le nascite per abitante sono aumentate.", "le nascite per abitante sono calate."),
+    mortalita: semplice(function (c) { return "Un tasso di " + numero(c.v, 1) + " vuol dire che " + quando(c.t) + " in Italia sono morte " + numero(c.v, 1) + " persone ogni 1.000 abitanti."; },
+      ": in Italia ci sono più decessi per abitante che nella media europea (conta anche l'età della popolazione).", ": in Italia ci sono meno decessi per abitante che nella media europea.", "i decessi per abitante sono aumentati.", "i decessi per abitante sono calati."),
+    speranza_vita: semplice(function (c) { return "Una speranza di vita di " + numero(c.v, 1) + " anni vuol dire che, con i rischi di morte registrati in Italia " + quando(c.t) + ", un neonato vivrebbe in media " + numero(c.v, 1) + " anni."; },
+      ": in Italia si vive in media più a lungo che nella media europea.", ": in Italia si vive in media meno a lungo che nella media europea.", "la speranza di vita è aumentata.", "la speranza di vita è diminuita."),
+    poverta: semplice(function (c) { return "Un valore del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " circa " + numero(Math.round(c.v), 0) + " persone su 100 in Italia si trovavano in almeno una delle tre condizioni."; },
+      ": in Italia la quota è più alta che nella media europea.", ": in Italia la quota è più bassa che nella media europea.", "la quota è salita.", "la quota è scesa.",
+      function () { return "Il dato si basa su un'indagine: i redditi si riferiscono all'anno prima di quello indicato."; }),
+    neet: semplice(function (c) { return "Un tasso del " + c.N(c.v) + " " + quota(c, "giovani su 100 tra 15 e 29 anni non lavoravano e non studiavano."); },
+      ": in Italia la quota di NEET è più alta che nella media europea.", ": in Italia la quota di NEET è più bassa che nella media europea.", "la quota è salita.", "la quota è scesa.",
+      function (c) { return "L'obiettivo UE per il 2030 è sotto il 9%: " + (c.v < 9 ? "l'Italia è già sotto." : "all'Italia mancano " + c.P(c.v - 9) + "."); }),
+    gini: semplice(function (c) { return "Un indice di " + numero(c.v, 1) + " vuol dire che " + quando(c.t) + " la distribuzione dei redditi in Italia stava a " + numero(c.v, 1) + " sulla scala che va da 0 (tutti uguali) a 100 (una persona ha tutto). I redditi sono quelli dell'anno precedente."; },
+      ": in Italia i redditi sono distribuiti in modo più diseguale che nella media europea.", ": in Italia i redditi sono distribuiti in modo meno diseguale che nella media europea.", "la disuguaglianza è salita.", "la disuguaglianza è scesa."),
+    omicidi: function (c) {
+      return ["Un tasso di " + numero(c.v, 2) + " vuol dire che " + quando(c.t) + " in Italia ci sono stati " + numero(c.v, 2) + " omicidi volontari ogni 100.000 abitanti, cioè circa uno ogni " + numeroGrande(Math.round(100000 / c.v / 1000) * 1000) + " abitanti.",
+        frasePrima(c, "il tasso è salito.", "il tasso è sceso."),
+        "Per questo dato il sito non ha una media UE calcolata da Eurostat: il confronto con gli altri paesi è nella pagina Europa."];
+    },
+    reddito_mediano: function (c) {
+      var r = c.p != null ? variazioneReale("reddito_mediano", c.t, c.v, c.tp, c.p) : null;
+      return ["Un reddito mediano di " + euro(c.v) + " vuol dire che nell'indagine del " + c.t + " (redditi del " + (c.t - 1) + ") metà delle persone in Italia aveva un reddito netto equivalente inferiore a " + euro(c.v) + " l'anno, e metà superiore.",
+        confrontoUE(c, ": il reddito mediano italiano è più alto della media europea.", ": il reddito mediano italiano è più basso della media europea.", "Quello dell'Italia"),
+        c.p != null ? "Un anno prima era " + euro(c.p) + ": in euro dell'epoca è cambiato del " + numero((c.v / c.p - 1) * 100, 1) + "%" + (r != null ? "; tenendo conto dell'aumento dei prezzi (indice armonizzato Eurostat) il potere d'acquisto è cambiato del " + numero(r, 1) + "%." : ".") : ""];
+    },
+    stipendio_netto: function (c) {
+      var r = c.p != null ? variazioneReale("stipendio_netto", c.t, c.v, c.tp, c.p) : null;
+      return ["Uno stipendio netto di " + euro(c.v) + " vuol dire che nel " + c.t + " un lavoratore single a tempo pieno con salario medio teneva in tasca " + euro(c.v) + " l'anno, in media " + migliaia(c.v / 12) + " € al mese su 12 mesi.",
+        confrontoUE(c, ": il netto del lavoratore tipo italiano è più alto della media europea.", ": il netto del lavoratore tipo italiano è più basso della media europea.", "Quello dell'Italia"),
+        c.p != null ? "Un anno prima era " + euro(c.p) + ": in euro dell'epoca è cambiato del " + numero((c.v / c.p - 1) * 100, 1) + "%" + (r != null ? "; tenendo conto dell'aumento dei prezzi (indice armonizzato Eurostat) il potere d'acquisto è cambiato del " + numero(r, 1) + "%." : ".") : ""];
+    },
+    prezzo_luce: function (c) {
+      return ["Un prezzo di " + numero(c.v, 3) + " € per kWh vuol dire che " + quando(c.t) + " una famiglia italiana pagava in media " + cent(c.v) + " per ogni kWh di elettricità, tasse incluse.",
+        c.ue ? confrontoUE(c, " (+" + numero((c.v / c.ue.v - 1) * 100, 0) + "%): in Italia l'elettricità costa di più che nella media europea.", " (" + numero((c.v / c.ue.v - 1) * 100, 0) + "%): in Italia l'elettricità costa di meno che nella media europea.", "Il prezzo italiano") : "",
+        c.p != null ? "Un anno prima era " + numero(c.p, 3) + " €: il prezzo è " + (c.v > c.p ? "salito" : "sceso") + " di " + cent(Math.abs(c.v - c.p)) + " per kWh (" + numero((c.v / c.p - 1) * 100, 1) + "%)." : ""];
+    },
+    prezzo_gas: function (c) {
+      return ["Un prezzo di " + numero(c.v, 3) + " € per kWh vuol dire che " + quando(c.t) + " una famiglia italiana pagava in media " + cent(c.v) + " per ogni kWh di gas, tasse incluse: circa " + numero(c.v * 10.5, 2) + " € per metro cubo (1 m³ ≈ 10,5 kWh).",
+        c.ue ? confrontoUE(c, " (+" + numero((c.v / c.ue.v - 1) * 100, 0) + "%): in Italia il gas costa di più che nella media europea.", " (" + numero((c.v / c.ue.v - 1) * 100, 0) + "%): in Italia il gas costa di meno che nella media europea.", "Il prezzo italiano") : "",
+        c.p != null ? "Un anno prima era " + numero(c.p, 3) + " €: il prezzo è " + (c.v > c.p ? "salito" : "sceso") + " di " + cent(Math.abs(c.v - c.p)) + " per kWh (" + numero((c.v / c.p - 1) * 100, 1) + "%)." : ""];
+    },
+    risparmio_famiglie: semplice(function (c) { return "Un tasso del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " le famiglie italiane hanno messo da parte circa " + numero(c.v, 1) + " euro ogni 100 di reddito disponibile."; },
+      ": le famiglie italiane risparmiano una parte maggiore del reddito rispetto alla media europea.", ": le famiglie italiane risparmiano una parte minore del reddito rispetto alla media europea.", "si risparmia una parte maggiore del reddito.", "si risparmia una parte minore del reddito."),
+    prezzi_case: prezzi("le abitazioni", "Una variazione"),
+    affitti: prezzi("gli affitti", "Una variazione"),
+    mix_energia: semplice(function (c) { return "Un valore del " + c.N(c.v) + " " + quota(c, "unità di energia su 100 disponibili in Italia arrivavano da gas, petrolio e carbone."); },
+      ": l'Italia dipende dalle fonti fossili più della media europea.", ": l'Italia dipende dalle fonti fossili meno della media europea.", "la quota fossile è salita.", "la quota fossile è scesa."),
+    rinnovabili: semplice(function (c) { return "Un valore del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " " + numero(c.v, 1) + " unità su 100 dell'energia consumata in Italia venivano da fonti rinnovabili."; },
+      ": in Italia la quota di rinnovabili è più alta che nella media europea.", ": in Italia la quota di rinnovabili è più bassa che nella media europea.", "la quota è salita.", "la quota è scesa.",
+      function () { return "L'obiettivo che l'UE si è data per il 2030 riguarda tutta l'Unione: 42,5% di rinnovabili sui consumi."; }),
+    rinnovabili_elettricita: semplice(function (c) { return "Un valore del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " " + numero(c.v, 1) + " kWh su 100 di elettricità consumata in Italia venivano da fonti rinnovabili."; },
+      ": in Italia la quota è più alta che nella media europea.", ": in Italia la quota è più bassa che nella media europea.", "la quota è salita.", "la quota è scesa."),
+    dipendenza_energetica: semplice(function (c) { return "Un valore del " + c.N(c.v) + " " + quota(c, "unità di energia su 100 disponibili in Italia arrivavano, al netto, dall'estero."); },
+      ": l'Italia dipende dall'estero per l'energia più della media europea.", ": l'Italia dipende dall'estero per l'energia meno della media europea.", "la dipendenza è salita.", "la dipendenza è scesa."),
+    produzione_energia: semplice(function (c) { return "Un valore del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " l'energia prodotta in Italia era pari a circa " + numero(Math.round(c.v), 0) + " unità ogni 100 di energia disponibile."; },
+      ": l'Italia produce in casa una quota della sua energia più alta della media europea.", ": l'Italia produce in casa una quota della sua energia più bassa della media europea.", "la quota prodotta in casa è salita.", "la quota prodotta in casa è scesa."),
+    riciclo_rifiuti: semplice(function (c) { return "Un valore del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " " + numero(c.v, 1) + " kg ogni 100 kg di rifiuti urbani prodotti in Italia sono stati riciclati o compostati."; },
+      ": in Italia si ricicla una quota più alta che nella media europea.", ": in Italia si ricicla una quota più bassa che nella media europea.", "la quota riciclata è salita.", "la quota riciclata è scesa.",
+      function (c) { return "Gli obiettivi UE sono il 55% al 2025 e il 60% al 2030: " + (c.v >= 60 ? "il valore è già sopra entrambi." : c.v >= 55 ? "il valore è sopra il primo, al secondo mancano " + c.P(60 - c.v) + "." : "al primo mancano " + c.P(55 - c.v) + ", al secondo " + c.P(60 - c.v) + "."); }),
+    rifiuti_abitante: semplice(function (c) { return "Un valore di " + numero(c.v, 0) + " kg vuol dire che " + quando(c.t) + " ogni abitante in Italia ha prodotto in media " + numero(c.v, 0) + " kg di rifiuti urbani, circa " + numero(c.v / 365, 1) + " kg al giorno."; },
+      ": in Italia si producono più rifiuti per abitante che nella media europea.", ": in Italia si producono meno rifiuti per abitante che nella media europea.", "i rifiuti per abitante sono aumentati.", "i rifiuti per abitante sono diminuiti."),
+    emissioni_abitante: semplice(function (c) { return "Un valore di " + numero(c.v, 1) + " vuol dire che " + quando(c.t) + " a ogni abitante in Italia corrispondevano in media " + numero(c.v, 1) + " tonnellate di gas serra (CO₂ equivalente)."; },
+      ": in Italia le emissioni per abitante sono più alte della media europea.", ": in Italia le emissioni per abitante sono più basse della media europea.", "le emissioni per abitante sono aumentate.", "le emissioni per abitante sono diminuite.")
+  });
+
+  // --- grafici storici speciali (scelti con l'autore del sito)
+  var STORICO = { pil_trimestre: "periodi", pil_pro_capite: "classifica", mix_energia: "impilato", reddito_mediano: "reale", stipendio_netto: "reale" };
+  function assiY(W, H, ml, mr, y, lo, hi, dd) {
+    return '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#B9AE98"/>' +
+      '<text x="' + (ml - 4) + '" y="' + (y(hi) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(hi, dd) + "</text>" +
+      (lo < 0 ? '<text x="' + (ml - 4) + '" y="' + (y(lo) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(lo, dd) + "</text>" : "") +
+      '<text x="' + (ml - 4) + '" y="' + (y(0) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">0</text>';
+  }
+  function storicoSpeciale(ind) {
+    var tipo = STORICO[ind.id], W = 320, H = 130, ml = 34, mr = 6, mt = 10, mb = 20;
+    if (tipo === "periodi") {
+      var s = ind.serie.IT, vals = s.map(function (r) { return r[1]; });
+      var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
+      var bw = (W - ml - mr) / s.length, y = function (v) { return mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo)); };
+      var b = s.map(function (r, i) { return '<rect x="' + (ml + i * bw).toFixed(2) + '" y="' + y(Math.max(r[1], 0)).toFixed(1) + '" width="' + Math.max(bw * 0.8, 0.8).toFixed(2) + '" height="' + Math.max(Math.abs(y(r[1]) - y(0)), 0.6).toFixed(1) + '" fill="' + (r[1] < 0 ? "#C0392B" : "#00703C") + '"><title>' + esc(periodo(r[0])) + ": " + numero(r[1], 1) + "%</title></rect>"; }).join("");
+      var neg2 = 0; s.forEach(function (r, i) { if (i && r[1] < 0 && s[i - 1][1] < 0) neg2++; });
+      return '<div class="g-titolo">La serie storica <span>' + esc(periodo(s[0][0])) + " → " + esc(periodo(s[s.length - 1][0])) + '</span></div><div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="PIL, variazione di ogni trimestre">' + assiY(W, H, ml, mr, y, lo, hi, 1) + b +
+        '<text x="' + ml + '" y="' + (H - 4) + '" font-size="10" fill="#7A6A55">' + s[0][0].slice(0, 4) + '</text><text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + s[s.length - 1][0].slice(0, 4) + "</text></svg>" +
+        '<div class="legenda"><span><i style="background:#00703C"></i>Trimestre in crescita</span><span><i style="background:#C0392B"></i>Trimestre in calo</span></div></div>' +
+        '<p class="g-nota">Una barretta per trimestre (' + s.length + " trimestri), valori come pubblicati dalla fonte. Trimestri in calo subito dopo un altro trimestre in calo: " + neg2 + ".</p>";
+    }
+    if (tipo === "classifica") {
+      var e = DATI.europa && DATI.europa.pil_pro_capite; if (!e || !e.valori) return "";
+      var paesi = Object.keys(e.valori).filter(function (p) { return p !== "EU27_2020"; }).sort(function (a, b) { return e.valori[b][1] - e.valori[a][1]; });
+      var mx = e.valori[paesi[0]][1];
+      return '<div class="g-titolo">Classifica UE <span>' + esc(periodo(e.valori[paesi[0]][0])) + ", UE = 100</span></div>" +
+        '<div class="classifica">' + paesi.map(function (p, i) { var v = e.valori[p][1]; return '<div class="cl-riga' + (p === "IT" ? " it" : "") + '"><span class="cl-pos">' + (i + 1) + '</span><span class="cl-nome">' + esc(NOMI_UE[p] || p) + '</span><span class="cl-bar"><i class="cl-cento" style="left:' + (100 / mx * 100).toFixed(1) + '%"></i><b style="width:' + (v / mx * 100).toFixed(1) + '%"></b></span><span class="cl-val">' + numero(v, 0) + "</span></div>"; }).join("") + "</div>" +
+        '<p class="g-nota">La linea verticale è la media UE (100). Al posto della serie storica: questo indice serve a confrontare i paesi nello stesso anno, non a misurare la crescita nel tempo (avvertenza Eurostat).</p>';
+    }
+    if (tipo === "impilato") {
+      var m = (ind.mix || {}).IT || []; if (m.length < 3) return "";
+      var comp = ind.componenti || [], bw2 = (W - ml - mr) / m.length, y2 = function (v) { return mt + (H - mt - mb) * (1 - v / 100); };
+      var barre = m.map(function (r, i) {
+        var acc = 0, out = "";
+        comp.forEach(function (c) { var q = Math.max(0, r[1][c.id] || 0); if (!q) return; out += '<rect x="' + (ml + i * bw2).toFixed(2) + '" y="' + y2(acc + q).toFixed(1) + '" width="' + (bw2 * 0.82).toFixed(2) + '" height="' + (y2(acc) - y2(acc + q)).toFixed(1) + '" fill="' + COLORI_MIX[c.id] + '"><title>' + r[0] + " · " + esc(c.etichetta) + ": " + numero(q, 1) + "%</title></rect>"; acc += q; });
+        if (acc < 100) out += '<rect x="' + (ml + i * bw2).toFixed(2) + '" y="' + y2(100).toFixed(1) + '" width="' + (bw2 * 0.82).toFixed(2) + '" height="' + (y2(acc) - y2(100)).toFixed(1) + '" fill="' + COLORI_MIX.altro + '"><title>' + r[0] + " · Altro: " + numero(100 - acc, 1) + "%</title></rect>";
+        return out;
+      }).join("");
+      return '<div class="g-titolo">La serie storica <span>' + m[0][0] + " → " + m[m.length - 1][0] + '</span></div><div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Fonti di energia in Italia per anno">' + barre +
+        '<text x="' + (ml - 4) + '" y="' + (y2(100) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">100%</text><text x="' + (ml - 4) + '" y="' + (y2(0) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">0</text>' +
+        '<text x="' + ml + '" y="' + (H - 4) + '" font-size="10" fill="#7A6A55">' + m[0][0] + '</text><text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + m[m.length - 1][0] + "</text></svg>" +
+        '<div class="legenda">' + comp.map(function (c) { return '<span><i style="background:' + COLORI_MIX[c.id] + '"></i>' + esc(c.etichetta) + "</span>"; }).join("") + '<span><i style="background:' + COLORI_MIX.altro + '"></i>Altro</span></div></div>' +
+        '<p class="g-nota">Italia, una barra per anno: quota di ogni fonte sull\'energia lorda disponibile, calcolata dal sito sui bilanci energetici Eurostat. Le voci negative (esportazioni nette) non sono disegnate.</p>';
+    }
+    if (tipo === "reale") {
+      var I = indiceAnnuo(), sf = SFASAMENTO_REDDITO[ind.id] || 0, sr = ind.serie.IT; if (!I) return "";
+      var pts = sr.map(function (r) { var a = +r[0] - sf; return I.anni[a] ? [+r[0], r[1], r[1] * I.anni[I.base] / I.anni[a]] : [+r[0], r[1], null]; });
+      var hi2 = Math.max.apply(null, pts.map(function (p) { return Math.max(p[1], p[2] || 0); })) * 1.06;
+      var a0 = pts[0][0], a1 = pts[pts.length - 1][0], bw3 = (W - ml - mr) / (a1 - a0 + 1), x3 = function (a) { return ml + (a - a0) * bw3; }, y3 = function (v) { return mt + (H - mt - mb) * (1 - v / hi2); };
+      var bb = pts.map(function (p) { return '<rect x="' + (x3(p[0]) + bw3 * 0.15).toFixed(1) + '" y="' + y3(p[1]).toFixed(1) + '" width="' + (bw3 * 0.7).toFixed(1) + '" height="' + (y3(0) - y3(p[1])).toFixed(1) + '" fill="#00703C" opacity=".85"><title>' + p[0] + ": " + esc(euro(p[1])) + " (euro dell'epoca)</title></rect>"; }).join("");
+      var ln = pts.filter(function (p) { return p[2] != null; }).map(function (p) { return (x3(p[0]) + bw3 / 2).toFixed(1) + "," + y3(p[2]).toFixed(1); }).join(" ");
+      return '<div class="g-titolo">La serie storica <span>' + a0 + " → " + a1 + '</span></div><div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ind.titolo) + ' in euro dell\'epoca e in euro del ' + I.base + '">' +
+        '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y3(0) + '" y2="' + y3(0) + '" stroke="#B9AE98"/>' + bb + '<polyline fill="none" stroke="#C0392B" stroke-width="2" points="' + ln + '"/>' +
+        '<text x="' + (ml - 4) + '" y="' + (y3(hi2 / 1.06) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(Math.round(hi2 / 1.06 / 1000), 0) + 'k</text>' +
+        '<text x="' + ml + '" y="' + (H - 4) + '" font-size="10" fill="#7A6A55">' + a0 + '</text><text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + a1 + "</text></svg>" +
+        '<div class="legenda"><span><i style="background:#00703C"></i>Euro dell\'epoca</span><span><i style="background:#C0392B"></i>In euro del ' + I.base + "</span></div></div>" +
+        '<p class="g-nota">Linea rossa: lo stesso valore riportato ai prezzi del ' + I.base + ", cioè moltiplicato per (indice dei prezzi medio del " + I.base + " ÷ indice medio dell'anno del reddito). Indice armonizzato dei prezzi al consumo per l'Italia, Eurostat prc_hicp_minr; media dei 12 mesi calcolata dal sito." +
+        (sf ? " Per il reddito mediano l'anno del reddito è quello prima dell'indagine." : "") + "</p>";
+    }
+    return "";
+  }
+
+  // Temi del Radar (verifica.html) collegati a ogni indicatore
+  var TEMI_RADAR = {
+    inflazione: ["inflazione"], inflazione_fondo: ["inflazione"], inflazione_alimentari: ["inflazione"], inflazione_energia: ["inflazione_energia"],
+    disoccupazione: ["disoccupazione"], disoccupazione_giovani: ["disoccupazione_giovani"], occupazione: ["occupazione"],
+    pil_trimestre: ["pil"], pil_anno: ["pil"], debito: ["debito"], deficit: ["deficit"], btp10: ["spread"],
+    poverta: ["poverta"], natalita: ["natalita"], stipendio_netto: ["stipendi"], reddito_mediano: ["stipendi"], affitti: ["affitti"], prezzi_case: ["case"], omicidi: ["sicurezza"]
+  };
+
+  // Confronto a barre: Italia ora, Italia un anno prima, media UE (o Germania)
+  function barreConfronto(righe, dec, ub) {
+    righe = righe.filter(function (r) { return r && r.v != null; });
+    if (righe.length < 2) return "";
+    var vals = righe.map(function (r) { return r.v; });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
+    if (hi === lo) hi = lo + 1;
+    var z = (0 - lo) / (hi - lo) * 100;
+    return '<div class="cfr">' + righe.map(function (r) {
+      var a = (Math.min(r.v, 0) - lo) / (hi - lo) * 100, w = Math.abs(r.v) / (hi - lo) * 100;
+      return '<div class="cfr-riga ' + r.cls + (r.v < 0 ? " neg" : "") + '"><span class="cfr-chi">' + esc(r.chi) + '<small>' + esc(r.quando) + '</small></span>' +
+        '<span class="cfr-binario"><i class="cfr-zero" style="left:' + z.toFixed(1) + '%"></i><b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.6).toFixed(1) + '%"></b></span>' +
+        '<span class="cfr-val">' + numero(r.v, dec) + ub + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  // Periodo in tre caselle: inizio, minimo, massimo
+  function periodoSchema(it, dec, ub, t) {
+    if (it.length < 3) return "";
+    var primo = it[0], mn = it[0], mx = it[0];
+    it.forEach(function (r) { if (r[1] < mn[1]) mn = r; if (r[1] > mx[1]) mx = r; });
+    var c = function (nome, r) { return '<div><span>' + nome + "</span><b>" + numero(r[1], dec) + ub + "</b><small>" + esc(periodo(r[0])) + "</small></div>"; };
+    return '<div class="ps"><div class="ps-testa">Nel periodo <span>' + esc(periodo(primo[0])) + " → " + esc(periodo(t)) + " · " + it.length + " dati</span></div>" +
+      '<div class="ps-caselle">' + c("Inizio", primo) + c("Minimo", mn) + c("Massimo", mx) + "</div></div>";
+  }
+
+  // Grafico recente: ultimi 5 anni (mensili/trimestrali) o 10 anni (annuali), Italia linea piena verde
+  function graficoRecente(ind) {
+    var it = ind.serie.IT || [];
+    if (it.length < 3) return "";
+    var anni = /-/.test(it[it.length - 1][0]) ? 5 : 10;
+    var ultimo = scomponi(it[it.length - 1][0]).anno, da = ultimo - anni + 1;
+    var copia = { titolo: ind.titolo, decimali: ind.decimali, serie: {} };
+    ["IT"].concat(Object.keys(ind.serie).filter(function (p) { return p !== "IT"; })).forEach(function (p) {
+      copia.serie[p] = ind.serie[p].filter(function (r) { return scomponi(r[0]) && scomponi(r[0]).anno >= da; });
+    });
+    return '<div class="g-titolo">Gli ultimi ' + anni + ' anni <span>' + esc(periodo(copia.serie.IT[0][0])) + " → " + esc(periodo(it[it.length - 1][0])) + "</span></div>" + grafico(copia);
+  }
+
+  // Grafico storico: un valore per anno su tutto il periodo (media dei valori dell'anno se mensili o trimestrali)
+  function graficoStorico(ind) {
+    if (STORICO[ind.id]) return storicoSpeciale(ind);
+    var medie = function (s) {
+      var g = {}; (s || []).forEach(function (r) { var p = scomponi(r[0]); if (!p || r[1] == null) return; (g[p.anno] = g[p.anno] || []).push(r[1]); });
+      var att = /-/.test((s || [[""]])[s.length - 1][0]) ? (/Q/.test(s[s.length - 1][0]) ? 4 : /S/.test(s[s.length - 1][0]) ? 2 : 12) : 1;
+      return Object.keys(g).sort().filter(function (a) { return g[a].length === att; }).map(function (a) { return [+a, g[a].reduce(function (x, y) { return x + y; }, 0) / g[a].length]; });
+    };
+    var it = medie(ind.serie.IT), altro = ind.serie.EU27_2020 ? "EU27_2020" : ind.serie.DE ? "DE" : null, ue = altro ? medie(ind.serie[altro]) : [];
+    if (it.length < 6) return "";
+    var mensile = /-/.test(ind.serie.IT[0][0]);
+    var W = 320, H = 130, ml = 30, mr = 6, mt = 10, mb = 20;
+    var tutti = it.concat(ue).map(function (r) { return r[1]; });
+    var lo = Math.min(0, Math.min.apply(null, tutti)), hi = Math.max(0, Math.max.apply(null, tutti)), pad = (hi - lo) * 0.06; hi += pad; if (lo < 0) lo -= pad;
+    var a0 = it[0][0], a1 = it[it.length - 1][0], n = a1 - a0 + 1, bw = (W - ml - mr) / n;
+    var dd = hi - lo < 10 ? 1 : 0;
+    var x = function (a) { return ml + (a - a0) * bw; }, y = function (v) { return mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo)); };
+    var barre = it.map(function (r) { var y0 = y(Math.max(r[1], 0)), h = Math.abs(y(r[1]) - y(0)); return '<rect x="' + (x(r[0]) + bw * 0.15).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + Math.max(h, 0.8).toFixed(1) + '" fill="#00703C" opacity=".85"><title>' + r[0] + ": " + numero(r[1], 1) + "</title></rect>"; }).join("");
+    var linea = ue.filter(function (r) { return r[0] >= a0 && r[0] <= a1; }).map(function (r) { return (x(r[0]) + bw / 2).toFixed(1) + "," + y(r[1]).toFixed(1); }).join(" ");
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ind.titolo) + ", un valore per anno dal " + a0 + " al " + a1 + '">' +
+      '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#B9AE98"/>' + barre +
+      (linea ? '<polyline fill="none" stroke="#2346A8" stroke-width="1.6" points="' + linea + '"/>' : "") +
+      '<text x="' + (ml - 4) + '" y="' + (y(hi - pad) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(hi - pad, dd) + "</text>" +
+      (lo < 0 && y(lo + pad) - y(0) > 12 ? '<text x="' + (ml - 4) + '" y="' + (y(lo + pad) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(lo + pad, dd) + "</text>" : "") +
+      '<text x="' + (ml - 4) + '" y="' + (y(0) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">0</text>' +
+      '<text x="' + ml + '" y="' + (H - 4) + '" font-size="10" fill="#7A6A55">' + a0 + "</text>" +
+      '<text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + a1 + "</text></svg>";
+    return '<div class="g-titolo">La serie storica <span>' + a0 + " → " + a1 + "</span></div>" +
+      '<div class="grafico">' + svg + '<div class="legenda"><span><i style="background:#00703C"></i>Italia</span>' + (linea ? '<span><i style="background:#2346A8"></i>' + esc(NOMI_PAESI[altro] || altro) + "</span>" : "") + "</div></div>" +
+      '<p class="g-nota">' + (mensile ? "Un valore per anno: media dei valori " + (/Q/.test(ind.serie.IT[0][0]) ? "trimestrali" : /S/.test(ind.serie.IT[0][0]) ? "semestrali" : "mensili") + " pubblicati, calcolata dal sito; solo anni completi." : "Valori annuali come pubblicati dalla fonte.") + "</p>";
+  }
+
+  // Mini tabellone del Radar: si riempie dopo, quando arriva data/radar.json
+  function radarMini(ind) {
+    var temi = TEMI_RADAR[ind.id];
+    if (!temi) return "";
+    return '<div class="radar-mini" data-temi="' + esc(temi.join(",")) + '"><div class="rm-testa"><span class="rm-linea">M6</span> RADAR <span class="rm-ferm">fermata: Tutti i titoli</span></div><div class="rm-righe"><p class="rm-vuoto">Caricamento…</p></div>' +
+      '<div class="rm-piede"><a href="verifica.html">M6 Radar · In evidenza oggi</a><a href="verifica.html#radar">Tutti i titoli →</a></div></div>';
+  }
+  function riempiRadarMini() {
+    var box = document.querySelectorAll(".radar-mini");
+    if (!box.length) return;
+    fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
+      [].forEach.call(box, function (b) {
+        var temi = b.getAttribute("data-temi").split(",");
+        var tit = (R.titoli || []).filter(function (t) { return !t.altro_paese && (t.temi || []).some(function (x) { return temi.indexOf(x) >= 0; }); })
+          .sort(function (a, c) { return a.data < c.data ? 1 : -1; }).slice(0, 4);
+        b.querySelector(".rm-righe").innerHTML = tit.length ? tit.map(function (t) {
+          var d = new Date(t.data), g = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2);
+          return '<a class="rm-riga" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow"><span class="rm-ora">' + g + '</span><span class="rm-test">' + esc(t.testata) + '</span><span class="rm-tit">' + esc(t.titolo) + (t.dichiarazione ? ' <em>dichiarazione</em>' : "") + "</span></a>";
+        }).join("") : '<p class="rm-vuoto">Nessun titolo sull\'Italia su questo tema negli ultimi 14 giorni.</p>';
+      });
+    }).catch(function () { [].forEach.call(box, function (b) { b.querySelector(".rm-righe").innerHTML = '<p class="rm-vuoto">Radar non disponibile in questo momento.</p>'; }); });
+  }
+
   // ---------------------------------------------------------- scheda indicatore
   function scheda(ind, generato) {
     var unita = ind.unita || "";
     var unitaBreve = /^%/.test(unita) ? "%" : "";                       // "% del PIL" -> 41,2% del PIL
     var unitaLunga = unita && unita !== "%" ? unita.replace(/^%\s*/, "") : "";
-    var fonte = '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">' + esc(ind.fonte.nome) + ", tabella " + esc(ind.fonte.dataset) + "</a></div>";
+    var fonte = '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">' + esc(ind.fonte.nome) + ", tabella " + esc(ind.fonte.dataset) + "</a>" +
+      (ind.api_url ? '<span class="solo-esperto-inline"> · <a href="' + esc(ind.api_url) + '">Interrogazione esatta (JSON)</a></span>' : "") +
+      (ind.aggiornato_fonte ? '<span class="solo-esperto-inline"> · tabella aggiornata dalla fonte il ' + esc(String(ind.aggiornato_fonte).slice(0, 10).split("-").reverse().join("/")) + "</span>" : "") + "</div>";
 
     if (ind.stato === "non_disponibile" || !ind.serie || !ind.serie.IT) {
       return '<article class="scheda non-disp" id="' + esc(ind.id) + '"><h3>' + esc(ind.titolo) + '</h3>' +
@@ -175,26 +595,52 @@
       return "<tr><td>" + esc(periodo(r[0])) + (r[2] ? ' <span class="etichetta">' + esc(statoTesto(r[2])) + "</span>" : "") + "</td><td>" + numero(r[1], ind.decimali) + unitaBreve + "</td></tr>";
     }).join("");
 
+    // --- confronto a barre (base)
+    var ueSerie = ind.serie.EU27_2020 ? "EU27_2020" : ind.serie.DE ? "DE" : null, ueInfo = null;
+    if (ueSerie) {
+      var st = trova(ind.serie[ueSerie], t), ul = ind.serie[ueSerie][ind.serie[ueSerie].length - 1];
+      ueInfo = st ? { v: st[1], t: t, stesso: true } : ul ? { v: ul[1], t: ul[0], stesso: false } : null;
+    }
+    var ub = unitaBreve;
+    var cfr = barreConfronto([
+      { chi: "Italia", quando: periodo(t), v: v, cls: "it" },
+      prima ? { chi: "Italia, un anno prima", quando: periodo(prima[0]), v: prima[1], cls: "prima" } : null,
+      ueInfo ? { chi: ueSerie === "DE" ? "Germania" : "Media UE", quando: ueInfo.stesso ? "stesso periodo" : periodo(ueInfo.t), v: ueInfo.v, cls: "ue" } : null
+    ], ind.decimali, ub);
+    var spreadRiga = "";
+    if (ind.spread && ind.spread.length) {
+      var s2 = ind.spread[ind.spread.length - 1], s2p = trova(ind.spread, annoPrima(s2[0]));
+      spreadRiga = '<p class="cfr-nota">Spread con la Germania (' + esc(periodo(s2[0])) + "): <b>" + numero(s2[1], 0) + " punti base</b>" + (s2p ? " · un anno prima " + numero(s2p[1], 0) : "") + "</p>";
+    }
+    // --- come leggerlo: frasi sul dato
+    var ctx = { v: v, t: t, p: prima ? prima[1] : null, tp: prima ? prima[0] : null, serie: it, eps: Math.pow(10, -(+ind.decimali || 0)) / 2,
+      ue: ueSerie === "EU27_2020" ? ueInfo : null, de: ueSerie === "DE" ? ueInfo : null,
+      N: function (x) { return numero(x, ind.decimali) + (ind.id in UNITA_N ? UNITA_N[ind.id] : (ub || (unitaLunga ? " " + unitaLunga : ""))); },
+      P: function (x) { if (DIFF[ind.id]) return DIFF[ind.id](x); var s = numero(x, ind.decimali > 1 ? 2 : 1); return s + (s === "1" || s === "1,0" ? " punto" : " punti"); } };
+    var lettura = LETTURA[ind.id] ? LETTURA[ind.id](ctx).filter(Boolean) : null;
+    var come = lettura ? '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>"
+      : '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>";
+    var definizione = DEFINIZIONI[ind.id] ? '<p class="definizione"><b>Che cos\'è</b> ' + esc(DEFINIZIONI[ind.id]) + "</p>" : '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>";
+
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
       '<div class="valore">' + numero(v, ind.decimali) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
-      '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
-      (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
-      (ind.mix ? barreMix(ind) : "") + andamento +
+      definizione + cfr + spreadRiga +
+      (ind.mix ? barreMix(ind) : "") + periodoSchema(it, ind.decimali, ub, t) +
       (ind.esempio_euro && v != null && ind.unita === "%" ? '<p class="in-numeri"><b>In euro</b> Con una variazione del ' + numero(v, ind.decimali) + "% in un anno, " + esc(ind.esempio_euro.testo) + " oggi " + (v >= 0 ? "costerebbe" : "costerebbe invece") + " in media <strong>" + esc(euro(ind.esempio_euro.base * (1 + v / 100))) + "</strong>" + ' <span class="periodo">(' + (v >= 0 ? "+" : "−") + esc(euro(Math.abs(ind.esempio_euro.base * v / 100))) + "). Esempio di calcolo: non è un prezzo medio rilevato.</span></p>" : "") +
       (ind.esempio_consumo && v != null ? '<p class="in-numeri"><b>In euro</b> Per ' + esc(ind.esempio_consumo.testo) + ": circa <strong>" + esc(euro(v * ind.esempio_consumo.quantita)) + "</strong> l'anno di elettricità, tasse incluse " + '<span class="periodo">(prezzo medio × consumo: esempio di calcolo)</span></p>' : "") +
       (ind.assoluto && ind.assoluto.valore != null ? '<p class="in-numeri"><b>In numeri</b> ' + esc(numeroGrande(ind.assoluto.valore)) + " " + esc(ind.assoluto.etichetta) + " (" + esc(periodo(ind.assoluto.periodo)) + ")" +
         (ind.assoluto.anno_prima != null ? '<span class="periodo"> · un anno prima ' + esc(numeroGrande(ind.assoluto.anno_prima)) + "</span>" : "") + "</p>" : "") +
-      '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>" +
-      (ind.chi_decide ? '<p class="chi"><span>Chi decide:</span> <b>' + esc(ind.chi_decide.chi) + '</b><span class="solo-esperto-inline"> — ' + esc(ind.chi_decide.testo) + "</span></p>" : "") +
-      '<div class="solo-esperto">' + grafico(ind) + "</div>" +
-      '<div class="dettagli solo-esperto"><table><tr><th>Ultimi valori, Italia</th><th></th></tr>' + righe + "</table>" +
-      "<p>" + esc(ind.nota_esperto) + "</p>" +
-      "<p>Tabella Eurostat <code>" + esc(ind.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(ind.fonte.filtri)) + ". " +
-      (ind.aggiornato_fonte ? "Tabella aggiornata dalla fonte il " + esc(String(ind.aggiornato_fonte).slice(0, 10)) + ". " : "") +
-      (ind.api_url ? '<a href="' + esc(ind.api_url) + '">Interrogazione esatta (JSON)</a>' : "") + "</p>" +
-      (ind.avvisi && ind.avvisi.length ? "<p>Note tecniche: " + esc(ind.avvisi.join(" · ")) + "</p>" : "") + "</div>" +
+      come +
+      '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div>' +
+      (ind.chi_decide ? '<p class="chi"><span>Chi decide:</span> <b>' + esc(ind.chi_decide.chi) + "</b> — " + esc(ind.chi_decide.testo) + "</p>" : "") +
+      graficoRecente(ind) + graficoStorico(ind) +
+      '<div class="dettagli"><p class="nota-dati"><b>I dati</b> ' + esc(ind.nota_esperto) + "</p>" +
+      (lettura ? '<p class="nota-dati"><b>Da sapere</b> ' + esc(ind.come_leggerlo) + "</p>" : "") +
+      (ind.avvisi && ind.avvisi.length ? '<p class="nota-dati"><b>Note tecniche</b> ' + esc(ind.avvisi.join(" · ")) + "</p>" : "") +
+      '<table><tr><th>Ultimi valori, Italia</th><th></th></tr>' + righe + "</table></div>" +
+      radarMini(ind) + "</div>" +
       fonte + "</article>";
   }
 
@@ -922,7 +1368,7 @@
     var forme = gj.features.map(function (ft) { return { c: ft.properties.codice, d: percorso(ft.geometry) }; });
     var bo = P(BOLOGNA_LL);
     var scelto = 0, selez = null;
-    var PAL = ["#E7EEF8", "#BBD0EA", "#86ACD8", "#4F7FBF", "#24518F"];
+    var PAL = ["#E6F1E6", "#B5D6B8", "#7DB487", "#3F8F55", "#00703C"];
     function classi(vals) {
       var v = vals.slice().sort(function (a, b) { return a - b; }), q = [];
       for (var i = 1; i < 5; i++) q.push(v[Math.min(v.length - 1, Math.floor(v.length * i / 5))]);
@@ -1891,7 +2337,7 @@
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
     europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno
   };
-  var DOPO = { italia: avviaMappaRegioni, home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
+  var DOPO = { italia: function () { avviaMappaRegioni(); riempiRadarMini(); }, home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");
