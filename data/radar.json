@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T16:14:29.387318+00:00",
+ "generato": "2026-12-07T17:03:14.953310+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 130,
+   "titoli": 133,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 58,
+   "titoli": 59,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -96,6 +96,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 6,
+   "precedenti_7": 0
+  },
+  {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
@@ -107,13 +114,6 @@
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
    "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
-   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -161,6 +161,21 @@
  ],
  "titoli": [
   {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Morti sul lavoro in aumento: nei primi 10 mesi del 2026 sono arrivate all’Inail 673 denunce, 21 in più del 2025",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/07/morti-sul-lavoro-in-aumento-nei-primi-10-mesi-del-2026-sono-arrivate-allinail-673-denunce-21-in-piu-del-2025/8595579/",
+   "data": "2026-12-07T16:53:28+00:00",
+   "visto": "2026-12-07T17:03:14.953310+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Morti",
+   "dichiarazione": true
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Russia, la guerra costa 2.670 euro a cittadino: spesa militare su di 207 miliardi, tagli a scuola e sanità. Dilaga la \"pre-povertà\"",
    "link": "https://www.ilmessaggero.it/mondo/russia_guerra_quanto_costa_cittadini_pre_poverta-9937169.html",
@@ -173,7 +188,10 @@
    "confronto": null,
    "altro_paese": true,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "ANSA",
@@ -188,7 +206,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
