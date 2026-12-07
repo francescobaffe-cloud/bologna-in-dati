@@ -804,10 +804,11 @@ body[data-pagina="home"] .intro-sito { margin-left: auto; margin-right: auto; te
 
 /* ===== Linea della metro al posto della barra (pagine interne, computer) ===== */
 .linea-metro { display: none; }
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   body:not([data-pagina="home"]) .linea-metro { display: block; }
   body:not([data-pagina="home"]) .menu-mega { display: none !important; }
   body:not([data-pagina="home"]) .schede-argomento { display: none !important; }
+  body:not([data-pagina="home"]) .menu-apri { display: none !important; }
 }
 .linea-metro .ln { display: flex; align-items: flex-end; padding-bottom: 18px; font-family: "Work Sans", var(--font-ui), sans-serif; }
 .linea-metro a { text-decoration: none; color: inherit; }
@@ -976,7 +977,7 @@ a.mc-fe:hover, a.mc-fe:focus-visible { text-decoration: underline; color: #fff; 
 .mc-velo.aperto { opacity: 1; pointer-events: auto; }
 .mc-chiudi { position: fixed; right: 28px; bottom: 28px; z-index: 502; font: 600 13px "Work Sans", var(--font-ui), sans-serif; background: #FBF7EE; color: #1d1d1b; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .mc-chiudi.on { opacity: 1; pointer-events: auto; }
-@media (max-width: 899px) { .mc-velo, .mc-chiudi { display: none; } }
+@media (max-width: 599px) { .mc-velo, .mc-chiudi { display: none; } }
 @media (prefers-color-scheme: dark) {
   .mc-st i { background: #1d1d1b; } .mc-st.qui i { background: var(--c); }
   .mc-st span { color: #E8E4DA; }
@@ -1033,7 +1034,7 @@ a.mc-fe:hover, a.mc-fe:focus-visible { text-decoration: underline; color: #fff; 
 .mc-fe > span { line-height: 1.2; }
 
 /* Pagine interne: scorrendo anche la linea della metro si assottiglia (icone più piccole, nomi nascosti) */
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .linea-metro .ln { transition: padding .25s ease; }
   .linea-metro .ln-binario { transition: height .25s ease; }
   .mc-st i { transition: transform .25s ease; }
@@ -1179,3 +1180,37 @@ body[data-pagina="italia"] .esperto-blocco .cl-riga.it b { background: #FFC21A; 
 body[data-pagina="italia"] .esperto-blocco .cl-cento { background: #8FA6FF; }
 body[data-pagina="italia"] .esperto-blocco .grafico rect[fill="#C0392B"] { fill: #FF6B5B; }
 body[data-pagina="italia"] .esperto-blocco .grafico polyline[stroke="#C0392B"] { stroke: #FF6B5B; }
+
+/* Finestra stretta o zoom alto (600-899 px): la linea resta, in versione compatta.
+   Icone più piccole, nomi delle fermate visibili solo passando sopra; il menu di prima solo sotto i 600 px */
+@media (min-width: 600px) and (max-width: 899px) {
+  body:not([data-pagina="home"]) .testata { position: sticky; }
+  .mc-ramo.stretto .mc-fe { font-size: 12px; gap: 6px; }
+  .linea-metro .ln { padding-bottom: 8px; }
+  .linea-metro .ln-binario { height: 40px; margin-right: 10px; }
+  .mc-st i { transform: scale(.72); }
+  .mc-st:hover i, .mc-st:focus-visible i { transform: scale(.85); }
+  .mc-st span, .mc-st .freccia, .mc-aiuto { opacity: 0; }
+  .mc-st:hover span, .mc-st:focus-visible span { opacity: 1; background: var(--fondo-testata, #F6EFE0); padding: 1px 4px; border-radius: 4px; z-index: 5; }
+  .linea-metro .ln-nome { bottom: 24px; transform: scale(.8); transform-origin: left bottom; }
+  .linea-metro a.ln-stazione, .linea-metro a.ln-stazione:visited { height: 32px; padding: 0 12px; font-size: 0; letter-spacing: 0; margin-bottom: 1px; }
+  .linea-metro a.ln-stazione::before { content: "ARCHIVIO"; font-size: 10.5px; letter-spacing: .18em; }
+  .linea-metro .ln-cambia > button { font-size: 0; width: 34px; padding: 0; justify-content: center; }
+  .linea-metro .ln-cambia > button::before { content: "⇄"; font-size: 15px; }
+  .mc-treno { transform: scale(.85); }
+}
+
+/* treno in partenza sotto il nome della linea (pagina aperta senza argomento) */
+.mc-treno.al-nome { bottom: 11px; }
+
+/* ===== Trenino dentro la fermata (stessa linea) ===== */
+.mc-treno { transition-property: left; transition-timing-function: cubic-bezier(.45,.05,.35,1); }
+.mc-treno.dentro { bottom: 11px; z-index: 4; }
+.mc-treno.indietro { transform: scaleX(-1); }
+body.testata-compatta .mc-treno.indietro { transform: scale(-.85, .85); }
+.mc-st.con-treno i { background: transparent !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); transition: background .15s; }
+.mc-st.con-treno i svg { opacity: 0; }
+.mc-st i svg { transition: opacity .15s; }
+.mc-treno.scossa { animation: mc-scossa .3s ease; }
+@keyframes mc-scossa { 0%,100% { margin-left: -15px; } 25% { margin-left: -18px; } 50% { margin-left: -12px; } 75% { margin-left: -16px; } }
+

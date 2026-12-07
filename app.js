@@ -1078,20 +1078,21 @@
     var file = location.pathname.split("/").pop() || "index.html";
     // dove sono: sottofermata (dalla scheda scelta o dall'indirizzo) e quindi la sua macro fermata
     var tutte = box.querySelectorAll(".mc-fe[href]"), sel = document.querySelector('.schede-argomento a[aria-selected="true"]'), qui = null;
+    // arrivo dalla linea (es. «Italia» dalla home, senza un argomento): il treno aspetta sotto il nome della linea
+    var partenza = !location.hash && !window.ANTEPRIMA_HASH;
     var cerca = [file + (sel ? sel.getAttribute("href") : location.hash), file + location.hash, file];
-    for (var k = 0; k < cerca.length && !qui; k++) for (var j = 0; j < tutte.length; j++) if (tutte[j].getAttribute("href") === cerca[k]) { qui = tutte[j]; break; }
-    if (!qui) for (j = 0; j < tutte.length; j++) if (tutte[j].getAttribute("href").split("#")[0] === file) { qui = tutte[j]; break; }
+    for (var k = 0; k < cerca.length && !qui && !partenza; k++) for (var j = 0; j < tutte.length; j++) if (tutte[j].getAttribute("href") === cerca[k]) { qui = tutte[j]; break; }
+    if (!qui && !partenza) for (j = 0; j < tutte.length; j++) if (tutte[j].getAttribute("href").split("#")[0] === file) { qui = tutte[j]; break; }
     var gq = qui ? +qui.closest(".mc-ramo").getAttribute("data-g") : -1;
     if (qui) qui.classList.add("qui");
     if (gq >= 0) st[gq].classList.add("qui");
     var disponi = function () {
       var W = bin.clientWidth, n = st.length; if (!W) return;
-      var x0 = nome.offsetLeft + nome.offsetWidth + 90, x1 = W - 60;
+      var x0 = nome.offsetLeft + nome.offsetWidth + (W < 620 ? 45 : 90), x1 = W - (W < 620 ? 30 : 60);
       var off = bin.getBoundingClientRect().left - box.querySelector(".contenitore").getBoundingClientRect().left;
       st.forEach(function (b, i) {
         var x = n === 1 ? x0 + 40 : x0 + (x1 - x0) * i / (n - 1);
         b.style.left = x + "px"; rami[i].style.left = (off + x - 7) + "px";
-        if (i === gq) tr.style.left = (x - 34) + "px";
       });
       // ogni ramo non può essere più largo dello spazio fino al ramo dopo: i nomi lunghi vanno a capo invece di accavallarsi
       var xs = [].map.call(st, function (b) { return parseFloat(b.style.left); });
@@ -1100,7 +1101,9 @@
         m.querySelector(".ff").style.maxWidth = Math.max(70, spazio) + "px";
         m.classList.toggle("stretto", spazio < 125);
       });
-      tr.style.display = gq >= 0 ? "" : "none";
+      if (gq >= 0 && !tr.classList.contains("corre")) { tr.style.left = x0 + (n === 1 ? 40 : (x1 - x0) * gq / (n - 1)) + "px"; tr.classList.add("dentro"); st[gq].classList.add("con-treno"); }
+      if (partenza && !tr.classList.contains("corre")) { tr.style.left = (nome.offsetLeft + nome.offsetWidth / 2) + "px"; tr.classList.add("al-nome"); }
+      tr.style.display = gq >= 0 || partenza ? "" : "none";
     };
     disponi();
     window.addEventListener("resize", disponi);
@@ -1124,7 +1127,27 @@
     v.addEventListener("click", chiudi); ch.addEventListener("click", chiudi);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
     window.addEventListener("scroll", function () { if (r.classList.contains("aperti")) v.style.top = box.getBoundingClientRect().bottom + "px"; }, { passive: true });
-    tutte.forEach(function (a) { a.addEventListener("click", function () { chiudi(); }); });
+    tutte.forEach(function (a) { a.addEventListener("click", function (e) {
+      chiudi();
+      var href = a.getAttribute("href");
+      if (href.split("#")[0] !== file || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      e.preventDefault(); e.stopPropagation();
+      corsa(+a.closest(".mc-ramo").getAttribute("data-g"), href);
+    }); });
+    // il trenino corre fino alla macro fermata scelta (stessa linea), poi si apre l'argomento
+    function corsa(gi, href) {
+      var x = function (i) { return parseFloat(st[i].style.left); }, rapido = giaViaggiato(), dur, attesa = rapido ? 90 : 160;
+      if (gi === gq) { tr.classList.add("scossa"); return saltabile(href, rapido ? 220 : 360); }
+      var da = gq >= 0 ? gq : -0.6;
+      dur = Math.min(560, 220 + Math.abs(gi - da) * 85) * (rapido ? 0.6 : 1);
+      if (gq >= 0) st[gq].classList.remove("con-treno", "qui");
+      tr.classList.remove("al-nome"); tr.classList.add("dentro", "corre"); tr.classList.toggle("indietro", gi < gq);
+      tr.style.transitionDuration = Math.round(dur) + "ms"; tr.getBoundingClientRect();
+      tr.style.left = x(gi) + "px";
+      setTimeout(function () { tr.classList.remove("corre"); st[gi].classList.add("con-treno"); }, dur);
+      saltabile(href, dur + attesa);
+    }
     var c = box.querySelector(".ln-cambia"), cb = c.querySelector("button");
     cb.addEventListener("click", function (e) { e.stopPropagation(); chiudi(); var ap = c.classList.toggle("aperto"); cb.setAttribute("aria-expanded", String(ap)); });
     document.addEventListener("click", function (e) { if (!c.contains(e.target)) { c.classList.remove("aperto"); cb.setAttribute("aria-expanded", "false"); } });
@@ -1162,7 +1185,18 @@
     v.getBoundingClientRect(); v.classList.add("on");
     var sch = v.querySelector(".vg-schermo"), spia = v.querySelector(".vg-spia");
     setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 650 : 640);
-    setTimeout(function () { vai(href); }, mini ? 950 : 960);
+    saltabile(href, mini ? 950 : 960);
+  }
+  // la prima animazione della visita è completa, le successive più corte
+  function giaViaggiato() {
+    var n = 0; try { n = +sessionStorage.getItem("viaggi") || 0; sessionStorage.setItem("viaggi", n + 1); } catch (e) { n = window.__viaggi || 0; window.__viaggi = n + 1; }
+    return n > 0;
+  }
+  // un clic o un tasto durante l'animazione apre subito la pagina
+  function saltabile(href, ms) {
+    var fatto = false, via = function () { if (fatto) return; fatto = true; clearTimeout(t); document.removeEventListener("pointerdown", via, true); document.removeEventListener("keydown", via, true); vai(href); };
+    var t = setTimeout(via, ms);
+    setTimeout(function () { document.addEventListener("pointerdown", via, true); document.addEventListener("keydown", via, true); }, 60);
   }
   function avviaBiglietti() {
     var riduci = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
