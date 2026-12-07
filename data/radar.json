@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T05:28:20.067733+00:00",
+ "generato": "2026-12-07T12:44:00.966302+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 102,
+   "titoli": 127,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 66,
+   "titoli": 58,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,7 +92,14 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 8,
+   "ultimi_7": 10,
+   "precedenti_7": 0
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 6,
    "precedenti_7": 0
   },
   {
@@ -103,17 +110,17 @@
    "precedenti_7": 0
   },
   {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 5,
-   "precedenti_7": 0
-  },
-  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
    "ultimi_7": 4,
+   "precedenti_7": 0
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 3,
    "precedenti_7": 0
   },
   {
@@ -124,6 +131,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 2,
+   "precedenti_7": 0
+  },
+  {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
@@ -131,16 +145,9 @@
    "precedenti_7": 0
   },
   {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 2,
-   "precedenti_7": 0
-  },
-  {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "id": "pil",
+   "nome": "Crescita (PIL)",
+   "pagina": "italia.html#crescita",
    "ultimi_7": 1,
    "precedenti_7": 0
   },
@@ -154,6 +161,116 @@
  ],
  "titoli": [
   {
+   "testata": "ANSA",
+   "titolo": "Poco mosso il petrolio a 83,07 dollari, in netto calo il prezzo del gas a 76,26 euro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/poco-mosso-il-petrolio-a-8307-dollari-in-netto-calo-il-prezzo-del-gas_08a241eb-95d2-4b65-be6a-943004ead22d.html",
+   "data": "2026-12-07T12:27:13+00:00",
+   "visto": "2026-12-07T12:44:00.966302+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Il Pil dell’Eurozona cresce dello 0,4% nel terzo trimestre. Avanza la Spagna, Francia in calo",
+   "link": "https://www.repubblica.it/economia/2026/12/07/news/pil_eurozona_terzo_trimestre-425778186/?rss",
+   "data": "2026-12-07T11:03:08+00:00",
+   "visto": "2026-12-07T12:44:00.966302+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 0.4,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Mercedes trova l’intesa con i lavoratori: aumenta l’orario di 2,5 ore a parità di salario",
+   "link": "https://www.ilsole24ore.com/art/mercedes-trova-l-intesa-i-lavoratori-ora-tocca-volkswagen-AJKYkJeC",
+   "data": "2026-12-07T10:21:00+00:00",
+   "visto": "2026-12-07T12:44:00.966302+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Mercedes",
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund apre in calo a 99 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/lo-spread-tra-btp-e-bund-apre-in-calo-a-99-punti_60ce50f4-9b16-41dd-ac27-4b328727916e.html",
+   "data": "2026-12-07T07:41:50+00:00",
+   "visto": "2026-12-07T12:44:00.966302+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 99.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas apre in rialzo a 80,92 euro al megawattora",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/il-prezzo-del-gas-apre-in-rialzo-a-8092-euro-al-megawattora_7697884d-8f68-48e6-a75a-d47352c5c453.html",
+   "data": "2026-12-07T07:14:45+00:00",
+   "visto": "2026-12-07T12:44:00.966302+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Tredicesime da record, ma l’inflazione si mangia il guadagno: quando arriva. Cautela sui regali",
+   "link": "https://www.repubblica.it/economia/2026/12/07/news/tredicesima_quando_arriva_quanto_vale-425776679/?rss",
+   "data": "2026-12-07T04:00:00+00:00",
+   "visto": "2026-12-07T12:44:00.966302+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
    "testata": "La Stampa",
    "titolo": "Dividere le compresse per prolungare la cura: la piaga della povertà sanitaria e la Torino solidale",
    "link": "https://www.lastampa.it/torino/rubriche/un-mondo-di-salute/2026/12/07/news/dividere_le_compresse_per_prolungare_la_cura_la_piaga_della_poverta_sanitaria_e_la_torino_solidale-15819542/",
@@ -166,7 +283,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -196,7 +316,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
