@@ -760,7 +760,7 @@ body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
 .vg-palco { position: absolute; }
 #viaggio.grande .vg-palco { left: 50%; top: 50%; width: 260px; margin: -150px 0 0 -130px; }
 .vg-macc { position: relative; z-index: 2; border-radius: 18px; background: linear-gradient(#F2B632, #D9941A); box-shadow: 0 12px 26px rgba(0,0,0,.35), inset 0 -5px 0 rgba(0,0,0,.12); }
-#viaggio.grande .vg-macc { width: 260px; height: 128px; animation: vg-giu .2s ease-out both; }
+#viaggio.grande .vg-macc { width: 260px; height: 128px; animation: vg-giu .15s ease-out both; }
 .vg-schermo { position: absolute; left: 20px; right: 20px; top: 18px; height: 46px; background: #0B0B0B; border-radius: 9px; display: flex; align-items: center; justify-content: center; font: 900 15px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.5); letter-spacing: .05em; }
 .vg-spia { position: absolute; right: 22px; top: 76px; width: 12px; height: 12px; border-radius: 50%; background: #7a2a20; transition: background .15s, box-shadow .15s; }
 .vg-spia.ok { background: #3ddc84; box-shadow: 0 0 10px #3ddc84; }
@@ -769,7 +769,7 @@ body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
 #viaggio.grande .vg-uscita { margin: -20px 22px 0; padding: 0 6px 20px; }
 .vg-bigl { background: #FFFDF5; color: #1d1d1b; border-radius: 0 0 10px 10px; box-shadow: 0 10px 22px rgba(0,0,0,.3); font-family: "Work Sans", sans-serif;
   background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 2px, transparent 2px 4px); }
-#viaggio.grande .vg-bigl { padding-top: 18px; animation: vg-stampa .72s .2s both; }
+#viaggio.grande .vg-bigl { padding-top: 18px; animation: vg-stampa .5s .12s both; }
 .vg-fascia { height: 6px; }
 .vg-corpo { padding: 10px 14px 12px; }
 .vg-testa { font: 600 9.5px "IBM Plex Mono", monospace; letter-spacing: .12em; color: #6b665a; }
@@ -782,13 +782,13 @@ body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
 @keyframes vg-stampa { 0% { transform: translateY(-100%); } 28% { transform: translateY(-66%); } 36% { transform: translateY(-66%); } 64% { transform: translateY(-30%); } 72% { transform: translateY(-30%); } 100% { transform: none; } }
 
 /* mini: in alto a destra, stampa di lato */
-#viaggio.mini .vg-palco { top: 12px; right: 16px; display: flex; flex-direction: row-reverse; align-items: center; animation: vg-giu .25s ease-out both; }
+#viaggio.mini .vg-palco { top: 12px; right: 16px; display: flex; flex-direction: row-reverse; align-items: center; animation: vg-giu .15s ease-out both; }
 #viaggio.mini .vg-macc { width: 62px; height: 78px; border-radius: 14px; }
 #viaggio.mini .vg-schermo { left: 10px; right: 10px; top: 10px; height: 26px; font-size: 14px; border-radius: 6px; }
 #viaggio.mini .vg-spia { right: 25px; top: 46px; width: 10px; height: 10px; }
 #viaggio.mini .vg-fessura { left: 6px; right: auto; top: 18px; bottom: 18px; width: 6px; height: auto; }
 #viaggio.mini .vg-uscita { margin-right: -8px; padding: 6px 0 14px 14px; }
-#viaggio.mini .vg-bigl { width: 220px; border-radius: 10px 0 0 10px; display: flex; animation: vg-lato .75s .2s both; }
+#viaggio.mini .vg-bigl { width: 220px; border-radius: 10px 0 0 10px; display: flex; animation: vg-lato .5s .12s both; }
 #viaggio.mini .vg-fascia { width: 5px; height: auto; }
 #viaggio.mini .vg-corpo { padding: 7px 18px 7px 10px; }
 #viaggio.mini .vg-testa { display: none; }
@@ -872,3 +872,47 @@ body[data-pagina="home"] .metro-testa h2 { color: #000; }
 
 /* Titolo DataSubway: carattere a puntini come il tabellone */
 body[data-pagina="home"] .metro-testa h2 { font: 900 34px "Doto", "IBM Plex Mono", monospace; letter-spacing: .04em; color: #000; }
+
+/* ===== Home sul telefono: mappa prima, poi tabellone a palette ===== */
+.tabellone-tel, .tel-aiuto { display: none; }
+@media (max-width: 760px) {
+  body[data-pagina="home"] .metro-testa h2 { font-size: 24px; }
+  body[data-pagina="home"] .metro-scatola { display: flex; flex-direction: column; gap: 14px; }
+  body[data-pagina="home"] #tabellone { display: none; }
+  .tel-aiuto { display: block; order: 1; margin: -8px 0 0; font: 500 12px "Work Sans", var(--font-ui), sans-serif; color: #8a8578; text-align: center; }
+  .tabellone-tel { display: block; order: 2; background: #0B0B0B; border-radius: 18px; padding: 12px 10px; box-shadow: inset 0 0 0 4px #1E1E1E, inset 0 0 0 6px #050505; }
+  .tel-tit { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 4px 10px; border-bottom: 2px solid #262626; margin-bottom: 10px; }
+  .tel-tit b { font: 700 20px Arial, Helvetica, sans-serif; color: #fff; } .tel-tit small { font: 400 10px Arial, sans-serif; color: #A9A9A9; }
+  .tabellone-tel .led { font: 900 14px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; letter-spacing: .05em; text-shadow: 0 0 6px rgba(255,180,0,.45); }
+  .tabellone-tel .led.att { animation: lampeggio 1.6s steps(1) infinite; }
+  .tel-schermo { perspective: 600px; }
+  .tel-pal { background: #151515; border-radius: 12px; padding: 14px; box-shadow: inset 0 2px 0 #262626; min-height: var(--alt-pal, 0px); box-sizing: border-box; }
+  .tel-pal.gira { animation: tel-gira .45s ease-in-out; }
+  @keyframes tel-gira { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+  .tel-pal .r { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tel-pal .r i { font: italic 400 10px Arial, sans-serif; color: #9a9a9a; }
+  .tel-pal .tess { display: flex; gap: 4px 12px; flex-wrap: wrap; }
+  .tel-pal .tess .parola { display: inline-flex; gap: 3px; white-space: nowrap; font-weight: inherit; }
+  .tel-pal .tess span { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 24px; background: #0B0B0B; border-radius: 3px; font: 700 15px "IBM Plex Mono", monospace; color: #FFB21A; position: relative; }
+  .tel-pal .tess span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; }
+  .tel-pal .tess.bianco span { color: #fff; }
+  .tel-pal .ferm { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tel-pal .ferm a { background: #232323; border: 1px solid #333; border-radius: 999px; padding: 7px 11px; color: #E8E8E8; text-decoration: none; font: 500 12.5px "IBM Plex Mono", monospace; }
+  .tel-pal .vai { display: block; text-align: center; margin-top: 12px; background: #FFC21A; color: #1d1d1b; border-radius: 999px; padding: 10px; font: 700 13px "Work Sans", var(--font-ui), sans-serif; text-decoration: none; }
+  .tel-linee { display: flex; justify-content: space-between; margin-top: 12px; }
+  .tel-linee button { width: 44px; height: 34px; border-radius: 8px; border: 0; color: #fff; font: 700 13px "Work Sans", var(--font-ui), sans-serif; opacity: .45; cursor: pointer; }
+  .tel-linee button.on { opacity: 1; outline: 2px solid #FFC21A; outline-offset: 2px; }
+  .tel-piede { display: flex; align-items: center; gap: 10px; margin-top: 12px; background: #1C1C1C; border-radius: 10px; padding: 8px 12px; box-shadow: inset 0 2px 0 #262626, inset 0 -2px 0 #111; }
+  .tel-piede .orologio { background: none; box-shadow: none; height: auto; padding: 0; font: 900 20px "Doto", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.45); flex: none; }
+  .tel-nastro { flex: 1; overflow: hidden; white-space: nowrap; }
+  .tel-scorre { display: inline-block; padding-left: 100%; font: 900 13px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; letter-spacing: .05em; text-shadow: 0 0 6px rgba(255,180,0,.45); animation: tab-scorri 16s linear infinite; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .tel-nastro { white-space: normal; } .tel-scorre { animation: none; padding-left: 0; }
+}
+@media (max-width: 360px) {
+  .tel-pal { padding: 12px 10px; }
+  .tel-pal .r { grid-template-columns: 74px 1fr; }
+  .tel-pal .tess span { width: 13px; height: 22px; font-size: 13px; }
+  .tel-tit small { display: none; }
+}

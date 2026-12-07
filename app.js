@@ -650,8 +650,8 @@
     v.innerHTML = '<div class="vg-palco"><div class="vg-macc"><div class="vg-schermo">' + (mini ? "" : "STAMPA IN CORSO…") + '</div><span class="vg-spia"></span><span class="vg-fessura"></span></div><div class="vg-uscita">' + bigl + "</div></div>";
     v.getBoundingClientRect(); v.classList.add("on");
     var sch = v.querySelector(".vg-schermo"), spia = v.querySelector(".vg-spia");
-    setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 950 : 880);
-    setTimeout(function () { vai(href); }, mini ? 1350 : 1300);
+    setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 650 : 640);
+    setTimeout(function () { vai(href); }, mini ? 950 : 960);
   }
   function avviaBiglietti() {
     var riduci = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -661,7 +661,7 @@
       var a = e.target.closest ? e.target.closest("a") : null; if (!a) return;
       var h = a.getAttribute("href") || ""; if (!h || h.charAt(0) === "#" || /^[a-z]+:/i.test(h) || a.target === "_blank") return;
       var file = h.split("#")[0] || qui;
-      if (PAGINA === "home" && a.closest("#metro-mappa, #tabellone")) { e.preventDefault(); obliteratrice(h, a.textContent, false); return; }
+      if (PAGINA === "home" && a.closest("#metro-mappa, #tabellone, #tabellone-tel")) { e.preventDefault(); obliteratrice(h, a.textContent, false); return; }
       if (PAGINA !== "home" && a.closest("#menu-principale, #linea-metro") && file !== qui) { e.preventDefault(); obliteratrice(h, a.textContent, true); }
     });
     window.addEventListener("pageshow", function (e) { var v = document.getElementById("viaggio"); if (v && e.persisted) { v.className = ""; v.innerHTML = ""; } });
@@ -695,7 +695,38 @@
       '<div class="tabellone" id="tabellone"><div class="tab-titolo"><b>Partenze da Home</b><small>Departures from home</small></div>' +
       '<div class="partenza intestazione" aria-hidden="true"><span>linea<i>line</i></span><span>destinazione<i>destination</i></span><span>fermate<i>stops</i></span><span>stato<i>status</i></span></div>' + righe +
       '<div class="tab-piede"><span class="cella orologio" id="tabellone-ora"></span><span class="cella scorrevole"><span class="scorre led avviso-led">ATTENZIONE! I DATI DI QUESTO SITO SI AGGIORNANO DA SOLI OGNI GIORNO. OGNI NUMERO HA LA SUA FONTE: ISTAT, EUROSTAT, COMUNE DI BOLOGNA, MINISTERO DELL\'INTERNO.</span></span></div>' +
-      "</div></div></section>";
+      "</div>" +
+      '<p class="tel-aiuto">Pizzica la mappa o usa + e − per ingrandirla</p>' +
+      '<div class="tabellone-tel" id="tabellone-tel"><div class="tel-tit"><b>Partenze da Home</b><small>cambia da sola ogni 5 s</small></div>' +
+      '<div class="tel-schermo"><div class="tel-pal"></div></div><div class="tel-linee">' +
+      LINEE.map(function (l, i) { return '<button type="button" data-i="' + i + '" style="background:' + l[2] + '" aria-label="Linea ' + l[0] + '">' + l[0] + "</button>"; }).join("") + "</div>" +
+      '<div class="tel-piede"><span class="orologio" id="tabellone-ora-tel"></span><span class="tel-nastro"><span class="tel-scorre">I DATI SI AGGIORNANO AUTOMATICAMENTE OGNI GIORNO · OGNI NUMERO HA LA SUA FONTE</span></span></div></div>' +
+      "</div></section>";
+  }
+  // Telefono: tabellone a palette che girano, una linea alla volta
+  function avviaPalette() {
+    var box = document.getElementById("tabellone-tel"); if (!box) return;
+    var pal = box.querySelector(".tel-pal"), R = reteHome(), k = 0, timer = null;
+    var riduci = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var tess = function (t, cl) { return '<div class="tess ' + (cl || "") + '">' + t.split(" ").map(function (w) { return '<b class="parola">' + w.split("").map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</b>"; }).join("") + "</div>"; };
+    var stato = function (i) { var c = document.querySelector('#tabellone .partenza[data-i="' + i + '"] .stato'); return { t: c ? c.textContent.trim() : "", att: !!(c && c.classList.contains("att")) }; };
+    var mostra = function (i, anima) {
+      k = i; var l = R[i], st = stato(i), f = [];
+      l.g.forEach(function (g) { g[1].forEach(function (x) { f.push(x); }); });
+      var fai = function () {
+        pal.innerHTML = '<div class="r"><i>linea / line</i>' + tess(l.s, "bianco") + '</div><div class="r"><i>destinazione</i>' + tess(l.n.toUpperCase()) + "</div>" +
+          '<div class="r"><i>stato / status</i><span class="led' + (st.att ? " att" : "") + '">' + esc(st.t) + "</span></div>" +
+          '<div class="ferm">' + f.map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join("") + '</div><a class="vai" href="' + l.u + '">Parti con la linea ' + l.s + " →</a>";
+      };
+      if (anima && !riduci) { pal.classList.remove("gira"); pal.getBoundingClientRect(); pal.classList.add("gira"); setTimeout(fai, 220); } else fai();
+      box.querySelectorAll(".tel-linee button").forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); });
+    };
+    box.querySelectorAll(".tel-linee button").forEach(function (b, j) { b.addEventListener("click", function () { clearInterval(timer); timer = null; mostra(j, true); }); });
+    // stessa altezza per tutte le linee, così la pagina sotto non salta a ogni cambio
+    var alta = function () { var h = 0; pal.style.removeProperty("--alt-pal"); for (var j = 0; j < R.length; j++) { mostra(j, false); h = Math.max(h, pal.offsetHeight); } pal.style.setProperty("--alt-pal", h + "px"); mostra(k, false); };
+    k = 0; alta(); window.addEventListener("resize", function () { if (pal.offsetWidth) alta(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (pal.offsetWidth) alta(); });
+    if (!riduci && window.matchMedia && matchMedia("(max-width: 760px)").matches) timer = setInterval(function () { mostra((k + 1) % R.length, true); }, 5000);
   }
   function avviaHome() {
     var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
@@ -734,6 +765,9 @@
     });
     var due = function (n) { return (n < 10 ? "0" : "") + n; };
     var ora = function () { var d = new Date(), el = document.getElementById("tabellone-ora"); if (el) el.innerHTML = due(d.getHours()) + ":" + due(d.getMinutes()) + " <small>" + due(d.getDate()) + "-" + due(d.getMonth() + 1) + "-" + String(d.getFullYear()).slice(2) + "</small>"; };
+    var oraTel = function () { var d = new Date(), el = document.getElementById("tabellone-ora-tel"); if (el) el.textContent = due(d.getHours()) + ":" + due(d.getMinutes()); };
+    oraTel(); setInterval(oraTel, 15000);
+    avviaPalette();
     ora(); setInterval(ora, 15000);
     fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (R) {
       var sett = Date.now() - 7 * 86400000;
