@@ -728,7 +728,20 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (pal.offsetWidth) alta(); });
     if (!riduci && window.matchMedia && matchMedia("(max-width: 760px)").matches) timer = setInterval(function () { mostra((k + 1) % R.length, true); }, 5000);
   }
+  // Home: scorrendo, la testata si appiattisce (titolo più piccolo, niente sottotitolo) così mappa e tabellone stanno in una schermata
+  function testataCheSiAppiattisce() {
+    var b = document.body, compatta = false, attesa = false;
+    var controlla = function () {
+      attesa = false;
+      var y = window.scrollY || window.pageYOffset;
+      if (!compatta && y > 80) { compatta = true; b.classList.add("testata-compatta"); }
+      else if (compatta && y < 10) { compatta = false; b.classList.remove("testata-compatta"); }
+    };
+    window.addEventListener("scroll", function () { if (!attesa) { attesa = true; requestAnimationFrame(controlla); } }, { passive: true });
+    controlla();
+  }
   function avviaHome() {
+    testataCheSiAppiattisce();
     var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
     if (!mappa) return;
     disegnaHub(mappa.querySelector(".metro-hub"));

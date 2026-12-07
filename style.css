@@ -868,7 +868,7 @@ body[data-pagina="home"] .metro-testa h2 { color: #000; }
 }
 
 /* Home (computer): il tabellone delle partenze viene prima della mappa */
-@media (min-width: 761px) { body[data-pagina="home"] .metro-scatola { display: flex; flex-direction: column; } body[data-pagina="home"] .tabellone { order: -1; } }
+@media (min-width: 761px) { body[data-pagina="home"] .metro-scatola { display: flex; flex-direction: column; } body[data-pagina="home"] .tabellone { order: 2; } }
 
 /* Titolo DataSubway: carattere a puntini come il tabellone */
 body[data-pagina="home"] .metro-testa h2 { font: 900 34px "Doto", "IBM Plex Mono", monospace; letter-spacing: .04em; color: #000; }
@@ -916,3 +916,25 @@ body[data-pagina="home"] .metro-testa h2 { font: 900 34px "Doto", "IBM Plex Mono
   .tel-pal .tess span { width: 13px; height: 22px; font-size: 13px; }
   .tel-tit small { display: none; }
 }
+
+/* ===== Home (computer): la testata si appiattisce scorrendo ===== */
+@media (min-width: 761px) {
+  body[data-pagina="home"] .testata-riga { transition: padding .25s ease; }
+  body[data-pagina="home"] .titolo-sito { transition: font-size .25s ease, gap .25s ease; }
+  body[data-pagina="home"] .emblemi svg { transition: height .25s ease; }
+  body[data-pagina="home"] .sottotitolo { max-height: 40px; overflow: hidden; transition: max-height .25s ease, opacity .2s ease, margin .25s ease; }
+  body[data-pagina="home"] .interruttore button { transition: padding .25s ease, min-height .25s ease, font-size .25s ease; }
+  body.testata-compatta[data-pagina="home"] .testata-riga { padding-top: 6px; padding-bottom: 6px; }
+  body.testata-compatta[data-pagina="home"] .titolo-sito { font-size: 19px; gap: 8px; }
+  body.testata-compatta[data-pagina="home"] .emblemi svg { height: 11px; }
+  body.testata-compatta[data-pagina="home"] .sottotitolo { max-height: 0; opacity: 0; margin: 0; }
+  body.testata-compatta[data-pagina="home"] .livello-etichetta { display: none; }
+  body.testata-compatta[data-pagina="home"] .interruttore { padding: 3px; }
+  body.testata-compatta[data-pagina="home"] .interruttore button { padding: 4px 12px; min-height: 28px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-pagina="home"] .testata-riga, body[data-pagina="home"] .titolo-sito, body[data-pagina="home"] .sottotitolo, body[data-pagina="home"] .interruttore button, body[data-pagina="home"] .emblemi svg { transition: none !important; }
+}
+
+/* Home (computer): prima la mappa, un po' più compatta, poi il tabellone */
+@media (min-width: 761px) { body[data-pagina="home"] .metro-mappa .zoom-tela svg { max-width: 900px; margin: 0 auto; } body[data-pagina="home"] .metro-mappa { padding: 6px 18px 2px; } }
