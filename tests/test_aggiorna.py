@@ -553,3 +553,30 @@ if __name__ == "__main__":
         if nome.startswith("test_"):
             f()
             print("ok", nome)
+
+
+def test_europa_serie_e_derivati():
+    import europa
+    serie = {"IT": [["2024", 1.0, None], ["2025", 2.0, "p"]], "DE": [["2023", 5.0, None], ["2025", 6.0, None]]}
+    c = europa.compatta(serie)
+    assert c["t"] == ["2023", "2024", "2025"] and c["geo"]["IT"] == [None, 1.0, 2.0] and c["geo"]["DE"] == [5.0, None, 6.0]
+    m = europa.compatta({"IT": [["2025-10", 1.0], ["2024-12", 2.0], ["2025-02", 3.0]]})
+    assert m["t"] == ["2024-12", "2025-02", "2025-10"]
+    assert europa._ultimi(serie)["IT"] == ["2025", 2.0, "p", 1.0]
+
+    chiamate = []
+    def finto_derivato(d):
+        chiamate.append(d["paesi"])
+        return {"serie": {"IT": [["2023", 70.0, None], ["2024", 75.0, None]], "FR": [["2024", 45.0, None]]},
+                "mix": {"IT": [["2023", {"gas": 40.0}], ["2024", {"gas": 41.0}]]}, "componenti": [{"id": "gas", "etichetta": "Gas"}],
+                "dataset_usato": "nrg_bal_c", "filtri_usati": {}}
+    st = {}
+    out, note = europa.derivati(finto_derivato, [{"id": "mix_energia", "tipo": "mix"}],
+                                [{"id": "mix_energia", "stato": "ok", "titolo": "Mix", "sezione": "Energia", "fonte": {"url": "u"}}], st)
+    assert len(chiamate[0]) == 28 and chiamate[0][0] == "IT" and chiamate[0][-1] == "EU27_2020"
+    assert out["mix_energia"]["valori"]["IT"] == ["2024", 75.0, None, 70.0]
+    assert out["mix_energia"]["mix"]["IT"] == ["2024", {"gas": 41.0}]
+    assert "BE" in out["mix_energia"]["mancanti"] and st["mix_energia"]["geo"]["FR"] == [None, 45.0]
+    # un indicatore che per l'Italia non è riuscito non si calcola per gli altri paesi
+    out2, _ = europa.derivati(finto_derivato, [{"id": "x", "tipo": "mix"}], [{"id": "x", "stato": "non_disponibile"}])
+    assert out2 == {}
