@@ -373,7 +373,8 @@
       '<button type="button" class="menu-apri" aria-expanded="false" aria-controls="menu-principale">☰ Menu</button>' +
       '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
       '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
-      '<nav class="menu-mega" id="menu-principale" aria-label="Sezioni del sito"><div class="contenitore menu-riga">' + nav + "</div></nav>";
+      '<nav class="menu-mega" id="menu-principale" aria-label="Sezioni del sito"><div class="contenitore menu-riga">' + nav + "</div></nav>" +
+      (PAGINA !== "home" ? htmlLineaMetro() : "");
     var navEl = document.getElementById("menu-principale");
     var voci = navEl.querySelectorAll(".voce.con-pannello");
     function chiudi(tranne) { voci.forEach(function (x) { if (x !== tranne) { x.classList.remove("aperta"); x.querySelector(".voce-link").setAttribute("aria-expanded", "false"); } }); }
@@ -545,6 +546,81 @@
     io.observe(svg);
   }
 
+  // ---------------------------------------------------------- LINEA DELLA METRO (pagine interne, computer)
+  // Al posto della barra: la stazione «Archivio dati», la linea della sezione con le sue fermate e il trenino.
+  var SIGLE = { "Conti pubblici e finanza": "Conti pubblici", "Popolazione e salute": "Popolazione", "Mappa dei 27 paesi": "Mappa UE",
+    "Abitazioni per quartiere": "Abitazioni", "Sicurezza stradale": "Incidenti", "Confronto dei programmi": "Confronto",
+    "Elezioni politiche 2027": "Politiche 2027", "Energia e inflazione": "Energia", "Quanto valgono i tuoi soldi": "Calcolatrice",
+    "Comune, Regione, Stato, UE": "Chi decide" };
+  function lineaPagina() {
+    var r = reteHome();
+    for (var i = 0; i < r.length; i++) { var v = MENU.filter(function (m) { return m.nome === LINEE[i][1]; })[0]; if (v && v.pagine.indexOf(PAGINA) >= 0) return r[i]; }
+    return null;
+  }
+  function htmlLineaMetro() {
+    var l = lineaPagina(); if (!l) return "";
+    var f = []; l.g.forEach(function (g) { g[1].forEach(function (x) { f.push(x); }); });
+    var cambia = '<div class="ln-cambia"><button type="button" aria-expanded="false">⇄ Cambia linea</button><div class="ln-elenco"><div class="ln-tit">Scegli un\'altra linea</div>' +
+      reteHome().map(function (m) { return '<a href="' + m.u + '"><b style="background:' + m.c + '">' + m.s + "</b>" + esc(m.n) + (m.s === l.s ? "<i>sei qui</i>" : "") + "</a>"; }).join("") + "</div></div>";
+    return '<div class="linea-metro" id="linea-metro" style="--c:' + l.c + '"><div class="contenitore ln">' +
+      '<a class="ln-stazione" href="index.html">ARCHIVIO DATI</a>' +
+      '<div class="ln-binario"><a class="ln-nome" href="' + l.u + '"><b>' + l.s + "</b><span>" + esc(l.n) + '</span></a><span class="treno" aria-hidden="true"></span>' +
+      f.map(function (x) { var c = SIGLE[x[0]]; return '<a class="fe" href="' + x[1] + '"' + (c ? ' title="' + esc(x[0]) + '" aria-label="' + esc(x[0]) + '"' : "") + "><span>" + esc(c || x[0]) + "</span><i></i></a>"; }).join("") +
+      "</div>" + cambia + "</div></div>";
+  }
+  function avviaLineaMetro() {
+    var box = document.getElementById("linea-metro"); if (!box) return;
+    var bin = box.querySelector(".ln-binario"), tr = box.querySelector(".treno"), fe = box.querySelectorAll(".fe");
+    var file = location.pathname.split("/").pop() || "index.html";
+    var quale = function () {
+      var sel = document.querySelector('.schede-argomento a[aria-selected="true"]');
+      var cerca = [file + (sel ? sel.getAttribute("href") : location.hash), file + location.hash, file];
+      for (var k = 0; k < cerca.length; k++) for (var j = 0; j < fe.length; j++) if (fe[j].getAttribute("href") === cerca[k]) return fe[j];
+      for (j = 0; j < fe.length; j++) if (fe[j].getAttribute("href").split("#")[0] === file) return fe[j];
+      return null;
+    };
+    var metti = function (a, anima) {
+      if (!a) { tr.style.display = "none"; return; }
+      tr.style.display = "";
+      if (!anima) tr.style.transition = "none";
+      var r = a.getBoundingClientRect(), b = bin.getBoundingClientRect();
+      tr.style.left = (r.left - b.left + r.width / 2) + "px";
+      tr.getBoundingClientRect(); tr.style.transition = "";
+    };
+    // fermate distanziate secondo la lunghezza dei nomi, così le scritte non si toccano
+    var disponi = function () {
+      var W = bin.clientWidth, n = fe.length; if (!W || !n) return;
+      var w = [].map.call(fe, function (a) { return a.querySelector("span").offsetWidth * 1.08; });
+      var nome = box.querySelector(".ln-nome"), x0 = nome.offsetLeft + nome.offsetWidth + 18 + w[0] / 2;
+      var fine = W - Math.max(8, w[n - 1] / 2 - 28), gap = [], tot = 0;
+      for (var i = 0; i < n - 1; i++) { gap.push((w[i] + w[i + 1]) / 2 + 16); tot += gap[i]; }
+      var extra = n > 1 ? Math.max(0, (fine - x0 - tot) / (n - 1)) : 0, x = x0;
+      fe.forEach(function (a, k) { a.style.position = "absolute"; a.style.bottom = "0"; a.style.left = (x - 8) + "px"; if (k < n - 1) x += gap[k] + extra; });
+      metti(box.querySelector(".fe.qui"), false);
+    };
+    var segna = function (a, anima) { fe.forEach(function (x) { x.classList.toggle("qui", x === a); }); metti(a, anima); };
+    segna(quale(), false);
+    disponi();
+    window.addEventListener("resize", disponi);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(disponi);
+    window.addEventListener("hashchange", function () { segna(quale(), true); });
+    fe.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var h = a.getAttribute("href");
+        if (h.split("#")[0] !== file || e.metaKey || e.ctrlKey || e.shiftKey) return;   // altra pagina: ci pensa l'obliteratrice
+        e.preventDefault();
+        if (a.classList.contains("qui")) return;
+        segna(a, true);
+        setTimeout(function () { location.href = h; }, 600);
+      });
+    });
+    var c = box.querySelector(".ln-cambia"), cb = c.querySelector("button");
+    cb.addEventListener("click", function (e) { e.stopPropagation(); var ap = c.classList.toggle("aperto"); cb.setAttribute("aria-expanded", String(ap)); });
+    document.addEventListener("click", function (e) { if (!c.contains(e.target)) { c.classList.remove("aperto"); cb.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") c.classList.remove("aperto"); });
+    c.querySelectorAll(".ln-elenco a").forEach(function (a) { a.addEventListener("click", function () { c.classList.remove("aperto"); }); });
+  }
+
   // ---------------------------------------------------------- BIGLIETTO (obliteratrice)
   function destinazione(href, testo) {
     var file = href.split("#")[0] || "index.html", base = file.replace(/\.html$/, ""), nome = null, linea = null;
@@ -586,7 +662,7 @@
       var h = a.getAttribute("href") || ""; if (!h || h.charAt(0) === "#" || /^[a-z]+:/i.test(h) || a.target === "_blank") return;
       var file = h.split("#")[0] || qui;
       if (PAGINA === "home" && a.closest("#metro-mappa, #tabellone")) { e.preventDefault(); obliteratrice(h, a.textContent, false); return; }
-      if (PAGINA !== "home" && a.closest("#menu-principale") && file !== qui) { e.preventDefault(); obliteratrice(h, a.textContent, true); }
+      if (PAGINA !== "home" && a.closest("#menu-principale, #linea-metro") && file !== qui) { e.preventDefault(); obliteratrice(h, a.textContent, true); }
     });
     window.addEventListener("pageshow", function (e) { var v = document.getElementById("viaggio"); if (v && e.persisted) { v.className = ""; v.innerHTML = ""; } });
   }
@@ -1609,6 +1685,7 @@
     var h1 = main.querySelector(".titolo-pagina");
     if (h1 && BANDIERA_PAGINA[PAGINA] && PAGINA !== "governo") h1.insertAdjacentHTML("afterbegin", bandierina(BANDIERA_PAGINA[PAGINA]));
     if (DOPO[PAGINA]) DOPO[PAGINA]();
+    avviaLineaMetro();
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el && PAGINA !== "italia" && PAGINA !== "bologna") el.scrollIntoView(); }
   }
 
