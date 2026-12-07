@@ -512,20 +512,44 @@
     var righe = LINEE.map(function (l, i) {
       var v = MENU.filter(function (m) { return m.nome === l[1]; })[0] || {};
       var st = statoLinea(l[1]);
-      return '<div class="partenza" data-i="' + i + '"><span class="sigla-tab" style="background:' + l[2] + '">' + l[0] + "</span>" +
-        '<a class="destinazione" href="' + v.url + '">' + esc((NOMI_LINEA[l[1]] || l[1]).toUpperCase()) + "</a>" +
-        '<span class="fermate">' + fermateLinea(l[1]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(" · ") + "</span>" +
-        '<span class="stato ' + st[0] + '">' + st[1] + "</span></div>";
+      var rit = "animation-delay:-" + (i * 1.5).toFixed(1) + "s";
+      return '<div class="partenza" data-i="' + i + '">' +
+        '<span class="cella"><span class="sigla-tab" style="background:' + l[2] + '">' + l[0] + "</span></span>" +
+        '<span class="cella"><a class="destinazione" href="' + v.url + '">' + esc((NOMI_LINEA[l[1]] || l[1]).toUpperCase()) + "</a></span>" +
+        '<span class="cella scorrevole"><span class="scorre lento" style="animation-delay:-' + (i * 4) + 's">' + fermateLinea(l[1]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join('<span class="sep"> · </span>') + "</span></span>" +
+        '<span class="cella scorrevole stato ' + st[0] + '"><span class="scorre led" style="' + rit + '">' + st[1].replace(/^● /, "") + "</span></span></div>";
     }).join("");
     return introSito() +
       '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa"><h2 id="metro-titolo">In questo sito</h2><span>sei linee, partono tutte da qui</span></div>' +
-      '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa">' + svgMetro("larga") + svgMetro("stretta") + "</div>" +
-      '<div class="tabellone" id="tabellone"><div class="tabellone-testa"><span>PARTENZE DA HOME</span><span id="tabellone-ora"></span></div>' +
-      '<div class="partenza intestazione" aria-hidden="true"><span>LINEA</span><span>DESTINAZIONE</span><span>FERMATE</span><span>STATO</span></div>' + righe + "</div></div></section>";
+      '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa"><div class="zoom-comandi" aria-label="Ingrandisci la mappa"><button type="button" data-z="1" aria-label="Ingrandisci">+</button><button type="button" data-z="-1" aria-label="Rimpicciolisci">−</button><button type="button" data-z="0" aria-label="Dimensione originale">↺</button></div><div class="zoom-area" id="zoom-area"><div class="zoom-tela" id="zoom-tela">' + svgMetro("larga") + "</div></div></div>" +
+      '<div class="tabellone" id="tabellone"><div class="tab-titolo"><b>Partenze da Home</b><small>Departures from home</small></div>' +
+      '<div class="partenza intestazione" aria-hidden="true"><span>linea<i>line</i></span><span>destinazione<i>destination</i></span><span>fermate<i>stops</i></span><span>stato<i>status</i></span></div>' + righe +
+      '<div class="tab-piede"><span class="cella orologio" id="tabellone-ora"></span><span class="cella scorrevole"><span class="scorre led avviso-led">ATTENZIONE! I DATI DI QUESTO SITO SI AGGIORNANO DA SOLI OGNI GIORNO. OGNI NUMERO HA LA SUA FONTE: ISTAT, EUROSTAT, COMUNE DI BOLOGNA, MINISTERO DELL\'INTERNO.</span></span></div>' +
+      "</div></div></section>";
   }
   function avviaHome() {
     var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
     if (!mappa) return;
+    // Mappa sul telefono: si ingrandisce con i pulsanti o con due dita, e si sposta col dito
+    var area = document.getElementById("zoom-area"), tela = document.getElementById("zoom-tela"), scala = 1;
+    var imposta = function (z, cx, cy) {
+      z = Math.max(1, Math.min(4, z));
+      var r = area.getBoundingClientRect(), px = cx == null ? r.width / 2 : cx - r.left, py = cy == null ? r.height / 2 : cy - r.top;
+      var fx = (area.scrollLeft + px) / scala, fy = (area.scrollTop + py) / scala;
+      scala = z; tela.style.width = (100 * z) + "%";
+      area.scrollLeft = fx * z - px; area.scrollTop = fy * z - py;
+      area.classList.toggle("ingrandita", z > 1);
+    };
+    document.querySelectorAll(".zoom-comandi button").forEach(function (b) {
+      b.addEventListener("click", function () { var d = +b.getAttribute("data-z"); imposta(d === 0 ? 1 : scala * (d > 0 ? 1.5 : 1 / 1.5)); });
+    });
+    var dist0 = null, scala0 = 1;
+    var distanza = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
+    area.addEventListener("touchstart", function (e) { if (e.touches.length === 2) { dist0 = distanza(e.touches); scala0 = scala; } }, { passive: true });
+    area.addEventListener("touchmove", function (e) {
+      if (e.touches.length === 2 && dist0) { e.preventDefault(); imposta(scala0 * distanza(e.touches) / dist0, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); }
+    }, { passive: false });
+    area.addEventListener("touchend", function (e) { if (e.touches.length < 2) dist0 = null; });
     var accendi = function (i) {
       mappa.classList.add("focus");
       mappa.querySelectorAll(".linea").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-i") === i); });
@@ -537,7 +561,28 @@
       g.addEventListener("mouseenter", function () { accendi(g.getAttribute("data-i")); }); g.addEventListener("mouseleave", spegni);
       g.addEventListener("focus", function () { accendi(g.getAttribute("data-i")); }); g.addEventListener("blur", spegni);
     });
-    var ora = function () { var d = new Date(), el = document.getElementById("tabellone-ora"); if (el) el.textContent = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); };
+    // Mappa sul telefono: si ingrandisce con i pulsanti o con due dita, e si sposta col dito
+    var area = document.getElementById("zoom-area"), tela = document.getElementById("zoom-tela"), scala = 1;
+    var imposta = function (z, cx, cy) {
+      z = Math.max(1, Math.min(4, z));
+      var r = area.getBoundingClientRect(), px = cx == null ? r.width / 2 : cx - r.left, py = cy == null ? r.height / 2 : cy - r.top;
+      var fx = (area.scrollLeft + px) / scala, fy = (area.scrollTop + py) / scala;
+      scala = z; tela.style.width = (100 * z) + "%";
+      area.scrollLeft = fx * z - px; area.scrollTop = fy * z - py;
+      area.classList.toggle("ingrandita", z > 1);
+    };
+    document.querySelectorAll(".zoom-comandi button").forEach(function (b) {
+      b.addEventListener("click", function () { var d = +b.getAttribute("data-z"); imposta(d === 0 ? 1 : scala * (d > 0 ? 1.5 : 1 / 1.5)); });
+    });
+    var dist0 = null, scala0 = 1;
+    var distanza = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
+    area.addEventListener("touchstart", function (e) { if (e.touches.length === 2) { dist0 = distanza(e.touches); scala0 = scala; } }, { passive: true });
+    area.addEventListener("touchmove", function (e) {
+      if (e.touches.length === 2 && dist0) { e.preventDefault(); imposta(scala0 * distanza(e.touches) / dist0, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); }
+    }, { passive: false });
+    area.addEventListener("touchend", function (e) { if (e.touches.length < 2) dist0 = null; });
+    var due = function (n) { return (n < 10 ? "0" : "") + n; };
+    var ora = function () { var d = new Date(), el = document.getElementById("tabellone-ora"); if (el) el.innerHTML = due(d.getHours()) + ":" + due(d.getMinutes()) + " <small>" + due(d.getDate()) + "-" + due(d.getMonth() + 1) + "-" + String(d.getFullYear()).slice(2) + "</small>"; };
     ora(); setInterval(ora, 15000);
     fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (R) {
       var sett = Date.now() - 7 * 86400000;
