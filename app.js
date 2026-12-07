@@ -8,7 +8,7 @@
   var NOMI_PAESI = { IT: "Italia", EU27_2020: "Media UE", DE: "Germania", BO: "Bologna" };
   var COLORI = { IT: "var(--verde)", EU27_2020: "var(--ue-blu)", DE: "var(--grigio)", BO: "var(--rosso)" };
   var STATI = { p: "provvisorio", e: "stimato", b: "discontinuità nella serie", d: "definizione diversa", u: "bassa affidabilità", c: "riservato" };
-  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Casa", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza"];
+  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Casa", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza", "Energia", "Ambiente"];
 
   function statoTesto(f) { return String(f).split("").map(function (c) { return STATI[c] || c; }).join(", "); }
   function esc(s) {
@@ -118,8 +118,8 @@
   // ---------------------------------------------------------- scheda indicatore
   function scheda(ind, generato) {
     var unita = ind.unita || "";
-    var unitaBreve = unita === "%" ? "%" : "";
-    var unitaLunga = unita && unita !== "%" ? unita : "";
+    var unitaBreve = /^%/.test(unita) ? "%" : "";                       // "% del PIL" -> 41,2% del PIL
+    var unitaLunga = unita && unita !== "%" ? unita.replace(/^%\s*/, "") : "";
     var fonte = '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">' + esc(ind.fonte.nome) + ", tabella " + esc(ind.fonte.dataset) + "</a></div>";
 
     if (ind.stato === "non_disponibile" || !ind.serie || !ind.serie.IT) {
@@ -161,6 +161,16 @@
       avviso = '<div><span class="etichetta">Non aggiornato</span> <span class="periodo">ultimo scarico riuscito: ' + esc((ind.scaricato || "").slice(0, 10)) + "</span></div>";
     }
 
+    // Andamento su tutto il periodo disponibile: primo valore, minimo e massimo, con le date.
+    var andamento = "";
+    if (it.length > 2) {
+      var primo = it[0], mn = it[0], mx = it[0];
+      it.forEach(function (r) { if (r[1] < mn[1]) mn = r; if (r[1] > mx[1]) mx = r; });
+      var f = function (r) { return "<strong>" + numero(r[1], ind.decimali) + unitaBreve + "</strong> (" + esc(periodo(r[0])) + ")"; };
+      andamento = '<p class="andamento"><b>Nel periodo</b> Dati da ' + esc(periodo(primo[0])) + " a " + esc(periodo(t)) + ": all'inizio " + f(primo) +
+        ", minimo " + f(mn) + ", massimo " + f(mx) + ".</p>";
+    }
+
     var righe = it.slice(-6).reverse().map(function (r) {
       return "<tr><td>" + esc(periodo(r[0])) + (r[2] ? ' <span class="etichetta">' + esc(statoTesto(r[2])) + "</span>" : "") + "</td><td>" + numero(r[1], ind.decimali) + unitaBreve + "</td></tr>";
     }).join("");
@@ -171,6 +181,7 @@
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
       (confronti ? '<div class="confronti">' + confronti + "</div>" : "") +
+      (ind.mix ? barreMix(ind) : "") + andamento +
       (ind.esempio_euro && v != null && ind.unita === "%" ? '<p class="in-numeri"><b>In euro</b> Con una variazione del ' + numero(v, ind.decimali) + "% in un anno, " + esc(ind.esempio_euro.testo) + " oggi " + (v >= 0 ? "costerebbe" : "costerebbe invece") + " in media <strong>" + esc(euro(ind.esempio_euro.base * (1 + v / 100))) + "</strong>" + ' <span class="periodo">(' + (v >= 0 ? "+" : "−") + esc(euro(Math.abs(ind.esempio_euro.base * v / 100))) + "). Esempio di calcolo: non è un prezzo medio rilevato.</span></p>" : "") +
       (ind.esempio_consumo && v != null ? '<p class="in-numeri"><b>In euro</b> Per ' + esc(ind.esempio_consumo.testo) + ": circa <strong>" + esc(euro(v * ind.esempio_consumo.quantita)) + "</strong> l'anno di elettricità, tasse incluse " + '<span class="periodo">(prezzo medio × consumo: esempio di calcolo)</span></p>' : "") +
       (ind.assoluto && ind.assoluto.valore != null ? '<p class="in-numeri"><b>In numeri</b> ' + esc(numeroGrande(ind.assoluto.valore)) + " " + esc(ind.assoluto.etichetta) + " (" + esc(periodo(ind.assoluto.periodo)) + ")" +
@@ -185,6 +196,33 @@
       (ind.api_url ? '<a href="' + esc(ind.api_url) + '">Interrogazione esatta (JSON)</a>' : "") + "</p>" +
       (ind.avvisi && ind.avvisi.length ? "<p>Note tecniche: " + esc(ind.avvisi.join(" · ")) + "</p>" : "") + "</div>" +
       fonte + "</article>";
+  }
+
+  // Barre «di che cosa è fatta l'energia»: Italia oggi, Italia all'inizio della serie, media UE oggi
+  var COLORI_MIX = { gas: "#E0A030", petrolio: "#6B4F3A", carbone: "#3A3A3A", rinnovabili: "#2E9E5B", nucleare: "#7B5EA7", elettricita: "#3B82C4", altro: "#BDB6A6" };
+  function barreMix(ind) {
+    var comp = ind.componenti || [];
+    var riga = function (geo, quale) {
+      var s = (ind.mix || {})[geo] || []; if (!s.length) return "";
+      var r = quale === "primo" ? s[0] : s[s.length - 1], q = r[1], somma = 0, pezzi = "";
+      comp.forEach(function (c) {
+        if (q[c.id] == null) return;
+        var v = Math.max(0, q[c.id]); somma += q[c.id];
+        pezzi += '<span style="width:' + v.toFixed(2) + "%;background:" + COLORI_MIX[c.id] + '" title="' + esc(c.etichetta) + ": " + numero(q[c.id], 1) + '%"></span>';
+      });
+      var altro = 100 - somma;
+      if (altro > 0.05) pezzi += '<span style="width:' + altro.toFixed(2) + "%;background:" + COLORI_MIX.altro + '" title="Altro: ' + numero(altro, 1) + '%"></span>';
+      return '<div class="mix-riga"><div class="mix-chi">' + esc(NOMI_PAESI[geo] || geo) + " · " + esc(periodo(r[0])) + '</div><div class="mix-barra">' + pezzi + "</div></div>";
+    };
+    var ultimo = ((ind.mix.IT || []).slice(-1)[0] || [null, {}])[1];
+    var somma = 0;
+    var leg = comp.filter(function (c) { return ultimo[c.id] != null; }).map(function (c) {
+      somma += ultimo[c.id];
+      return '<span><i style="background:' + COLORI_MIX[c.id] + '"></i>' + esc(c.etichetta) + " <b>" + numero(ultimo[c.id], 1) + "%</b></span>";
+    }).join("");
+    if (Math.abs(100 - somma) > 0.05) leg += '<span><i style="background:' + COLORI_MIX.altro + '"></i>Altro <b>' + numero(100 - somma, 1) + "%</b></span>";
+    return '<div class="mix">' + riga("IT", "ultimo") + riga("IT", "primo") + riga("EU27_2020", "ultimo") +
+      '<div class="mix-legenda"><span class="mix-nota">Italia, ultimo anno:</span>' + leg + "</div></div>";
   }
 
   // ---------------------------------------------------------- Bologna (dati manuali)
@@ -233,7 +271,7 @@
     lente: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     citta: '<path d="M3 21V10l5-3v14M8 21V5l7-2v18M15 21V9l6 3v9M3 21h18"/>'
   };
-  var ICONE_SEZIONI = { "Casa": "casa", "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza" };
+  var ICONE_SEZIONI = { "Casa": "casa", "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza", "Energia": "fulmine", "Ambiente": "foglia" };
   var DESCRIZIONI = {
     "Prezzi": "Quanto aumenta il costo della vita, e da dove viene l'aumento. Italia e media UE.",
     "Crescita": "Quanto produce l'economia e come si confronta con il resto d'Europa.",
@@ -241,9 +279,13 @@
     "Casa": "Prezzi delle case e affitti: come cambiano e chi può intervenire.",
     "Lavoro": "Chi lavora, chi cerca lavoro e chi è fuori dal mercato. Italia e media UE.",
     "Conti pubblici e finanza": "Debito, deficit e quanto costa allo Stato indebitarsi.",
-    "Società": "Nascite, morti, salute e povertà: i cambiamenti lenti che contano di più.",
-    "Sicurezza": "I dati sui reati più confrontabili tra paesi."
+    "Società": "Nascite, salute, giovani, povertà e disuguaglianze: i cambiamenti lenti che contano di più.",
+    "Sicurezza": "I dati sui reati più confrontabili tra paesi.",
+    "Energia": "Da dove arriva l'energia, quanta se ne produce in casa e quanta se ne compra all'estero.",
+    "Ambiente": "Rifiuti, riciclo ed emissioni di gas serra: come cambiano negli anni."
   };
+  ICONE.fulmine = '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>';
+  ICONE.foglia = '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>';
   ICONE.home = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
   ICONE.chiave = '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5l2.3 2.3 2-2z"/><path d="M6 18l-2 2"/>';
   ICONE.urna = '<path d="M4 11h16v9H4z"/><path d="M8 11V5h8v6"/><path d="M10 8h4"/><path d="M9 15h6"/>';
@@ -336,6 +378,8 @@
       ["Moneta", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"]]],
       ["Economia", [["Crescita", "italia.html#crescita"], ["Lavoro", "italia.html#lavoro"], ["Conti pubblici e finanza", "italia.html#conti-pubblici-e-finanza"]]],
       ["Società", [["Popolazione e salute", "italia.html#societa"], ["Sicurezza", "italia.html#sicurezza"]]],
+      ["Energia e ambiente", [["Energia", "italia.html#energia"], ["Ambiente", "italia.html#ambiente"]]],
+      ["Mappa", [["Mappa delle regioni", "italia.html#mappa-delle-regioni"]]],
       ["Vedi anche", [["Confronto con l'UE", "europa.html"], ["Calcolatrice", "calcolatrice.html"], ["Chi decide cosa", "chi-decide.html"]]]] },
     { nome: "Bologna", url: "bologna.html", bandiera: "bologna", pagine: ["bologna", "mappa"], gruppi: [
       ["La città", [["Residenti ed età", "bologna.html#residenti"], ["Quartieri e zone", "bologna.html#quartieri"], ["Abitazioni per quartiere", "bologna.html#abitazioni"]]],
@@ -345,6 +389,7 @@
       ["Moneta", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
       ["Economia", [["Crescita", "europa.html#crescita"], ["Lavoro", "europa.html#lavoro"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza"]]],
       ["Società", [["Popolazione e salute", "europa.html#societa"], ["Sicurezza", "europa.html#sicurezza"]]],
+      ["Energia e ambiente", [["Energia", "europa.html#energia"], ["Ambiente", "europa.html#ambiente"]]],
       ["Mappa", [["Mappa dei 27 paesi", "europa.html#mappa-ue"]]]] },
     { nome: "Elezioni", url: "elezioni.html", icona: "urna", pagine: ["elezioni", "governo"], gruppi: [
       ["Sindaco Bo. 2027", [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Dati del 2021", "elezioni.html#dati-2021"], ["Programmi", "elezioni.html#programmi"], ["Confronto dei programmi", "elezioni.html#confronto"]]],
@@ -356,7 +401,7 @@
     { nome: "Radar", url: "verifica.html", icona: "radar", pagine: ["verifica"] }
   ];
   var ICONA_GRUPPO = { "Moneta": "moneta", "Economia": "crescita", "Società": "societa", "Vedi anche": "freccia", "La città": "citta", "Sicurezza": "sicurezza",
-    "Mappa": "mappa", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "Chi decide cosa": "bilancia" };
+    "Mappa": "mappa", "Energia e ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "Chi decide cosa": "bilancia" };
   function testata() {
     var nav = MENU.map(function (v, i) {
       var attiva = v.pagine.indexOf(PAGINA) >= 0;
@@ -509,7 +554,7 @@
   }
   function aCapo(t, n) { var w = t.split(" "), r = [], c = ""; w.forEach(function (x) { if (c && (c + " " + x).length > n) { r.push(c); c = x; } else c = c ? c + " " + x : x; }); if (c) r.push(c); return r; }
   function svgHub() {
-    var R = reteHome(), W = 1240, CW = 134, LG = 34, PY = 372, PH = 34, s = "";
+    var R = reteHome(), W = 1440, CW = 130, LG = 34, PY = 372, PH = 34, s = "";
     function meta(ids, su) {
       var col = 0; ids.forEach(function (i) { col += R[i].g.length; });
       var x = (W - (col * CW + (ids.length - 1) * LG)) / 2 + CW / 2 - 50;
@@ -556,7 +601,6 @@
   }
   function macroFermate(l) {
     var g = l.g.map(function (x) { return [x[0], x[1].slice()]; });
-    if (l.s === "M1") g.push(["Mappa", [["Mappa delle regioni", ""]]]);            // la mappa dell'Italia non c'è ancora
     if (l.s === "M2") {                                                               // Bologna: la mappa dei quartieri diventa la fermata «Mappa»
       var mappa = null;
       g.forEach(function (x) { x[1] = x[1].filter(function (f) { if (/#quartieri$/.test(f[1])) { mappa = f; return false; } return true; }); });
@@ -818,17 +862,120 @@
       if (i.nascosto) return;
       (gruppi[i.sezione] = gruppi[i.sezione] || []).push(i);
     });
-    var sezioni = ORDINE_SEZIONI.filter(function (s) { return gruppi[s]; });
+    var sezioni = ORDINE_SEZIONI.filter(function (s) { return gruppi[s]; }).concat(["Mappa delle regioni"]);
     var scelta = decodeURIComponent((location.hash || "").slice(1));
     var attiva = sezioni.filter(function (s) { return slug(s) === scelta; })[0] || sezioni[0];
+    if (attiva === "Mappa delle regioni") {
+      return '<h1 class="titolo-pagina">Italia</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' +
+        '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + sezioni.map(function (s) {
+          return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s] || "mappa") + esc(s) + "</a>";
+        }).join("") + "</div>" +
+        '<section class="sezione pannello">' + intestazione("Mappa delle regioni", "Le regioni italiane a confronto, con l\'Italia e la media UE. Dati annuali Eurostat.", "mappa") +
+        '<div id="mappa-regioni" class="mappa-regioni"><p class="caricamento">Caricamento della mappa…</p></div></section>';
+    }
     var schede = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + sezioni.map(function (s) {
-      return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s]) + esc(s) + "</a>";
+      return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s] || "mappa") + esc(s) + "</a>";
     }).join("") + "</div>";
     return '<h1 class="titolo-pagina">Italia</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' + schede +
       '<section class="sezione pannello">' + intestazione(attiva, DESCRIZIONI[attiva] || "", ICONE_SEZIONI[attiva]) + grigliaIndicatori(gruppi[attiva]) +
       (attiva === "Casa" ? '<div class="sezione"><h3 class="sottotitolo-tabella">Chi decide sulla casa</h3><div class="esempi"><div><b>Comune</b>: urbanistica (dove e quanto costruire), IMU, case popolari con ACER, accordi locali per i canoni concordati.</div><div><b>Regione</b>: programmi e fondi per l\'edilizia sociale e il sostegno all\'affitto.</div><div><b>Stato</b>: fisco sugli immobili e sugli affitti, bonus edilizi, regole sui contratti e, in gran parte, sugli affitti brevi.</div></div>' +
         '<p class="periodo">Affitti medi e prezzi di compravendita in euro per zona: non sono pubblicati come dati aperti da Istat o Eurostat; i dati di Bologna sulle abitazioni per quartiere sono nella <a href="bologna.html#abitazioni">pagina Bologna</a>.</p></div>' : "") +
       collegati(COLLEGAMENTI[attiva]) + "</section>";
+  }
+
+  // ---------------------------------------------------------- MAPPA DELLE REGIONI
+  // Coropletica in SVG: confini GISCO (Eurostat), dati Eurostat per regione (NUTS 2).
+  // Colori a 5 classi con gli stessi intervalli per tutte le regioni; nessun giudizio nei colori.
+  var BOLOGNA_LL = [11.343, 44.494];
+  function avviaMappaRegioni() {
+    var box = document.getElementById("mappa-regioni"); if (!box) return;
+    Promise.all([
+      fetch("data/regioni.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch("data/italia_regioni.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    ]).then(function (x) { disegnaRegioni(box, x[0], x[1]); }).catch(function () {
+      box.innerHTML = '<p class="avviso">La mappa delle regioni non è ancora disponibile: i dati vengono scaricati da Eurostat al prossimo aggiornamento automatico del sito. Il sito preferisce non mostrare nulla piuttosto che dati incompleti.</p>';
+    });
+  }
+  function disegnaRegioni(box, D, gj) {
+    var inds = (D.indicatori || []).filter(function (i) { return i.valori && Object.keys(i.valori).length; });
+    if (!inds.length || !gj.features || !gj.features.length) { box.innerHTML = '<p class="avviso">Dati delle regioni non disponibili in questo momento.</p>'; return; }
+    var nomi = D.nomi || {};
+    // proiezione semplice: longitudine schiacciata del coseno della latitudine media dell'Italia
+    var k = Math.cos(42 * Math.PI / 180), minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    var giro = function (c, f) { if (typeof c[0] === "number") f(c); else c.forEach(function (x) { giro(x, f); }); };
+    gj.features.forEach(function (ft) { giro(ft.geometry.coordinates, function (p) { var x = p[0] * k, y = -p[1]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }); });
+    var W = 520, sc = W / (maxX - minX), H = Math.round((maxY - minY) * sc);
+    var P = function (p) { return [((p[0] * k - minX) * sc).toFixed(1), ((-p[1] - minY) * sc).toFixed(1)]; };
+    var percorso = function (g) {
+      var poli = g.type === "Polygon" ? [g.coordinates] : g.coordinates, d = "";
+      poli.forEach(function (pol) { pol.forEach(function (anello) { d += "M" + anello.map(function (p) { return P(p).join(","); }).join("L") + "Z"; }); });
+      return d;
+    };
+    var forme = gj.features.map(function (ft) { return { c: ft.properties.codice, d: percorso(ft.geometry) }; });
+    var bo = P(BOLOGNA_LL);
+    var scelto = 0, selez = null;
+    var PAL = ["#E7EEF8", "#BBD0EA", "#86ACD8", "#4F7FBF", "#24518F"];
+    function classi(vals) {
+      var v = vals.slice().sort(function (a, b) { return a - b; }), q = [];
+      for (var i = 1; i < 5; i++) q.push(v[Math.min(v.length - 1, Math.floor(v.length * i / 5))]);
+      return q;
+    }
+    function disegna() {
+      var ind = inds[scelto], vals = [], suf = ind.unita === "%" ? "%" : "";
+      Object.keys(ind.valori).forEach(function (c) { if (ind.valori[c][0] === ind.anno) vals.push(ind.valori[c][1]); });
+      var q = classi(vals), colore = function (v) { var i = 0; while (i < 4 && v >= q[i]) i++; return PAL[i]; };
+      var val = function (c) { var r = ind.valori[c]; return r && r[0] === ind.anno ? r[1] : null; };
+      var svg = forme.map(function (f) {
+        var v = val(f.c);
+        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + (v == null ? "#E4E0D8" : colore(v)) + '" class="reg' + (f.c === selez ? " sel" : "") + '"><title>' + esc(nomi[f.c] || f.c) + ": " + (v == null ? "dato non disponibile" : numero(v, ind.decimali) + suf) + "</title></path>";
+      }).join("") + '<g class="bo-pin" aria-hidden="true"><circle cx="' + bo[0] + '" cy="' + bo[1] + '" r="4.5"/><text x="' + (+bo[0] + 8) + '" y="' + (+bo[1] + 4) + '">Bologna</text></g>';
+      var it = (ind.italia || []).filter(function (r) { return r[0] === ind.anno; })[0], ue = (ind.ue || []).filter(function (r) { return r[0] === ind.anno; })[0];
+      var soglie = [Math.min.apply(null, vals)].concat(q).concat([Math.max.apply(null, vals)]);
+      var legenda = PAL.map(function (c, i) { return '<span><i style="background:' + c + '"></i>' + numero(soglie[i], ind.decimali) + "–" + numero(soglie[i + 1], ind.decimali) + suf + "</span>"; }).join("") + '<span><i style="background:#E4E0D8"></i>dato non disponibile</span>';
+      var ordinate = Object.keys(ind.valori).filter(function (c) { return val(c) != null; }).sort(function (a, b) { return val(b) - val(a); });
+      var tabella = '<details class="reg-tabella"><summary>Tutte le regioni in tabella (' + esc(ind.anno) + ")</summary><table><tr><th>Regione</th><th>" + esc(ind.titolo) + "</th></tr>" +
+        ordinate.map(function (c) { return "<tr><td>" + esc(nomi[c] || c) + "</td><td>" + numero(val(c), ind.decimali) + suf + "</td></tr>"; }).join("") + "</table></details>";
+      box.innerHTML = '<div class="reg-scelte" role="group" aria-label="Dato da mostrare">' + inds.map(function (x, i) {
+          return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === scelto) + '">' + esc(x.titolo) + "</button>"; }).join("") + "</div>" +
+        '<div class="reg-corpo"><svg viewBox="-6 -6 ' + (W + 60) + " " + (H + 12) + '" class="reg-svg" role="img" aria-label="Mappa delle regioni italiane: ' + esc(ind.titolo) + " " + esc(ind.anno) + '">' + svg + "</svg>" +
+        '<div class="reg-lato"><h3>' + esc(ind.titolo) + " · " + esc(ind.anno) + '</h3><p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
+        '<div class="confronti">' + (it ? "<span>Italia: <strong>" + numero(it[1], ind.decimali) + suf + "</strong></span>" : "") + (ue ? '<span class="ue">Media UE: <strong>' + numero(ue[1], ind.decimali) + suf + "</strong></span>" : "") + "</div>" +
+        '<div id="reg-dettaglio" class="reg-dettaglio">' + (selez ? "" : '<p class="periodo">Passa sopra una regione o toccala per vederne i dati e l\'andamento.</p>') + "</div>" +
+        '<div class="reg-legenda">' + legenda + "</div>" +
+        '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>" +
+        '<p class="periodo">I colori dividono le regioni in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio. ' +
+        (ind.regioni_ultimo_anno < forme.length ? "Per alcune aree il dato " + esc(ind.anno) + " non c\'è ancora: restano in grigio. " : "") + "</p>" +
+        '<div class="dettagli solo-esperto"><p>' + esc(ind.nota) + "</p><p>Tabella Eurostat <code>" + esc(ind.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(ind.fonte.filtri)) +
+        '. Serie disponibile dal ' + esc(ind.da) + '. <a href="' + esc(ind.fonte.api_url) + '">Interrogazione esatta (JSON)</a></p></div>' +
+        '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">' + esc(ind.fonte.nome) + ", tabella " + esc(ind.fonte.dataset) + '</a>; confini: Eurostat GISCO.</div></div></div>' + tabella;
+      box.querySelectorAll(".reg-scelte button").forEach(function (b) { b.addEventListener("click", function () { scelto = +b.getAttribute("data-i"); disegna(); }); });
+      var det = box.querySelector("#reg-dettaglio");
+      var mostra = function (c) {
+        var s = ind.serie[c] || [], v = val(c);
+        var sp = minigrafico(s, (ind.italia || []), ind.decimali);
+        det.innerHTML = "<h4>" + esc(nomi[c] || c) + "</h4>" + (v == null ? '<p class="periodo">Dato ' + esc(ind.anno) + " non disponibile.</p>" :
+          '<div class="valore piccolo">' + numero(v, ind.decimali) + suf + "</div>") +
+          (s.length > 1 ? '<p class="periodo">Dal ' + esc(s[0][0]) + " al " + esc(s[s.length - 1][0]) + ": da " + numero(s[0][1], ind.decimali) + suf + " a " + numero(s[s.length - 1][1], ind.decimali) + suf + "</p>" + sp : "");
+      };
+      box.querySelectorAll("path.reg").forEach(function (p) {
+        var c = p.getAttribute("data-c");
+        p.addEventListener("mouseenter", function () { mostra(c); });
+        p.addEventListener("click", function () { selez = c; box.querySelectorAll("path.reg").forEach(function (x) { x.classList.toggle("sel", x === p); }); mostra(c); });
+      });
+      if (selez) mostra(selez);
+    }
+    disegna();
+  }
+  // piccolo grafico: la regione (linea piena) e l'Italia (tratteggio)
+  function minigrafico(s, it, dec) {
+    if (s.length < 2) return "";
+    var W = 240, H = 70, tutti = s.map(function (r) { return r[1]; }).concat(it.map(function (r) { return r[1]; }));
+    var mn = Math.min.apply(null, tutti), mx = Math.max.apply(null, tutti); if (mx === mn) { mx += 1; mn -= 1; }
+    var anni = s.map(function (r) { return r[0]; }), x = function (t) { var i = anni.indexOf(t); return i < 0 ? null : 4 + (W - 8) * i / (anni.length - 1); };
+    var y = function (v) { return 6 + (H - 12) * (1 - (v - mn) / (mx - mn)); };
+    var linea = function (serie) { return serie.map(function (r) { var xx = x(r[0]); return xx == null ? null : xx.toFixed(1) + "," + y(r[1]).toFixed(1); }).filter(Boolean).join(" "); };
+    return '<svg class="reg-mini" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Andamento della regione e dell\'Italia"><polyline fill="none" stroke="var(--grigio)" stroke-width="1.5" stroke-dasharray="4 3" points="' + linea(it) + '"/>' +
+      '<polyline fill="none" stroke="#24518F" stroke-width="2.2" points="' + linea(s) + '"/></svg><div class="legenda"><span><i style="background:#24518F"></i>Regione</span><span><i style="background:var(--grigio)"></i>Italia</span></div>';
   }
 
   // ---------------------------------------------------------- VERIFICA
@@ -1736,7 +1883,7 @@
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
     europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno
   };
-  var DOPO = { home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
+  var DOPO = { italia: avviaMappaRegioni, home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");
