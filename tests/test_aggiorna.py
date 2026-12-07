@@ -471,6 +471,83 @@ def test_radar_confronti():
     assert r["testate"]["A"]["stato"] == "ok" and r["testate"]["B"]["feed"] == ["atom"]
 
 
+
+# ---------------------------------------------------------------- indicatori calcolati (rapporto e mix)
+def _js_geo(per_geo):
+    """per_geo: {geo: [(tempo, valore), ...]} con gli stessi tempi per tutti."""
+    geos = list(per_geo)
+    tempi = [t for t, _ in per_geo[geos[0]]]
+    val = {}
+    for gi, g in enumerate(geos):
+        for ti, (_, v) in enumerate(per_geo[g]):
+            if v is not None:
+                val[str(gi * len(tempi) + ti)] = v
+    return {"id": ["geo", "time"], "size": [len(geos), len(tempi)],
+            "dimension": {"geo": {"category": {"index": {g: i for i, g in enumerate(geos)}}},
+                          "time": {"category": {"index": {t: i for i, t in enumerate(tempi)}}}},
+            "value": val}
+
+
+def test_rapporto_e_mix():
+    import datetime as _dt
+    anno = str(_dt.date.today().year - 1)
+    risposte = {
+        "PPRD": _js_geo({"IT": [("2000", 30.0), (anno, 40.0)], "EU27_2020": [("2000", 500.0), (anno, 600.0)]}),
+        "GAE&siec=TOTAL": _js_geo({"IT": [("2000", 150.0), (anno, 100.0)], "EU27_2020": [("2000", 1000.0), (anno, 1000.0)]}),
+        "siec=G3000": _js_geo({"IT": [("2000", 50.0), (anno, 40.0)], "EU27_2020": [("2000", 200.0), (anno, 250.0)]}),
+        "siec=O4000XBIO": _js_geo({"IT": [("2000", 75.0), (anno, 35.0)], "EU27_2020": [("2000", 400.0), (anno, 350.0)]}),
+        "siec=RA000": _js_geo({"IT": [("2000", 15.0), (anno, 20.0)], "EU27_2020": [("2000", 100.0), (anno, 200.0)]}),
+    }
+    def finta(url, **kw):
+        for k, js in risposte.items():
+            if all(p in url for p in k.split("&")):
+                return js
+        raise RuntimeError("HTTP Error 400")
+    originale = aggiorna.scarica_json
+    try:
+        aggiorna.scarica_json = finta
+        r = aggiorna.scarica_indicatore({"id": "p", "tipo": "rapporto", "dataset": "nrg_bal_c", "filtri": {"siec": "TOTAL"},
+                                         "numeratore": {"nrg_bal": "PPRD"}, "denominatore": {"nrg_bal": "GAE"}, "da": "2000"})
+        assert r["serie"]["IT"] == [["2000", 20.0, None], [anno, 40.0, None]], r["serie"]
+        assert r["serie"]["EU27_2020"][-1][1] == 60.0
+        m = aggiorna.scarica_indicatore({"id": "m", "tipo": "mix", "dataset": "nrg_bal_c", "filtri": {"nrg_bal": "GAE"},
+                                         "totale": {"siec": "TOTAL"}, "da": "2000", "componenti": [
+                                             {"id": "gas", "etichetta": "Gas", "siec": "G3000", "fossile": True},
+                                             {"id": "petrolio", "etichetta": "Petrolio", "siec": "O4000XBIO", "fossile": True},
+                                             {"id": "rinn", "etichetta": "Rinnovabili", "siec": "RA000"},
+                                             {"id": "nuc", "etichetta": "Nucleare", "siec": "N900H"}]})
+        # quota fossili Italia: (40+35)/100 nell'ultimo anno, (50+75)/150 nel 2000
+        assert m["serie"]["IT"][-1][1] == 75.0 and round(m["serie"]["IT"][0][1], 2) == 83.33, m["serie"]["IT"]
+        assert m["mix"]["IT"][-1][1] == {"gas": 40.0, "petrolio": 35.0, "rinn": 20.0}
+        assert any("Nucleare" in a for a in m["avvisi"])    # componente senza dati: detto, non inventato
+    finally:
+        aggiorna.scarica_json = originale
+
+
+def test_regioni():
+    import regioni
+    def finta(url, **kw):
+        if "geoLevel=nuts2" in url:
+            regs = {f"IT{c}{n}": [("2023", 5.0 + i), ("2024", 6.0 + i)] for i, (c, n) in enumerate(
+                [(c, n) for c in "CFGHI" for n in "12345"][:21])}
+            regs["FR10"] = [("2023", 7.0), ("2024", 7.5)]          # altre nazioni: scartate
+            return _js_geo(regs)
+        return _js_geo({"IT": [("2023", 6.5), ("2024", 6.1)], "EU27_2020": [("2023", 6.0), ("2024", 5.9)]})
+    r = regioni.scarica_indicatore(regioni.INDICATORI[0], finta, aggiorna.leggi_jsonstat)
+    assert len(r["valori"]) == 21 and "FR10" not in r["valori"] and r["anno"] == "2024"
+    assert r["italia"][-1] == ["2024", 6.1] and r["ue"][-1] == ["2024", 5.9]
+    # troppe poche regioni: rifiutato
+    def poche(url, **kw):
+        return _js_geo({"ITC1": [("2024", 1.0)], "IT": [("2024", 1.0)]})
+    try:
+        regioni.scarica_indicatore(regioni.INDICATORI[0], poche, aggiorna.leggi_jsonstat)
+        assert False
+    except RuntimeError as e:
+        assert "regioni" in str(e)
+    gj = {"features": [{"properties": {"codice": "ITH2", "nome": "Provincia Autonoma di Trento"}},
+                       {"properties": {"codice": "ITC2", "nome": "Valle d'Aosta/Vallée d'Aoste"}}]}
+    assert regioni.nomi_puliti(gj) == {"ITH2": "Trento", "ITC2": "Valle d'Aosta"}
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("test_"):
