@@ -34,6 +34,7 @@ FILE_MANUALE = os.path.join(RADICE, "data", "manuale.json")
 FILE_CATALOGO = os.path.join(RADICE, "data", "catalogo_bologna.json")
 FILE_QUARTIERI = os.path.join(RADICE, "data", "quartieri.geojson")
 FILE_EUROPA = os.path.join(RADICE, "data", "europa.geojson")
+FILE_EUROPA_SERIE = os.path.join(RADICE, "data", "europa_serie.json")
 FILE_ANALISI = os.path.join(RADICE, "data", "analisi.json")
 FILE_ELEZIONI = os.path.join(RADICE, "data", "elezioni.json")
 FILE_RADAR = os.path.join(RADICE, "data", "radar.json")
@@ -415,12 +416,27 @@ def main():
 
     # ---- Europa: tutti i paesi UE
     ass_def = {i["id"]: i["assoluto"] for i in INDICATORI if i.get("assoluto")}
-    ue, note_ue = europa.confronto(prova_variante, usciti, ass_def)
+    storiche = {}
+    ue, note_ue = europa.confronto(prova_variante, usciti, ass_def, storiche)
+    try:
+        der, note_der = europa.derivati(scarica_derivato, [i for i in INDICATORI if i.get("tipo") in ("rapporto", "mix")], usciti, storiche)
+        ue.update(der)
+        note_ue += note_der
+    except Exception as e:
+        note_ue.append(f"indicatori calcolati: {str(e)[:200]}")
     print(f"Europa: {len(ue)} indicatori confrontati con i 27 paesi")
     for n in note_ue:
         print("        " + n)
     if not ue:
         ue = precedente.get("europa", {})
+    # serie storiche di tutti i paesi, in un file a parte (si carica solo nella pagina Europa, in modalità esperto)
+    if storiche:
+        vecchie = carica(FILE_EUROPA_SERIE, {}).get("indicatori", {})
+        for k, v in vecchie.items():
+            storiche.setdefault(k, v)              # se oggi un indicatore non risponde, resta quello del giorno prima
+        with open(FILE_EUROPA_SERIE, "w", encoding="utf-8") as f:
+            json.dump({"generato": adesso, "indicatori": storiche}, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"Europa serie storiche: {len(storiche)} indicatori")
     gj_ue, info_ue = europa.confini(scarica_json)
     print(f"Europa confini: {info_ue['stato']}")
     for n in info_ue.get("note", []):
