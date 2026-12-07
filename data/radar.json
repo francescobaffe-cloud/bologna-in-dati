@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T17:36:35.084419+00:00",
+ "generato": "2026-12-07T18:29:06.619094+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 136,
+   "titoli": 137,
    "errori": []
   },
   "Corriere della Sera": {
@@ -191,7 +191,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
