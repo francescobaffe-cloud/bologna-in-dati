@@ -614,3 +614,18 @@ body[data-pagina="verifica"] { --fondo: #FCFDFE; --fondo-testata: rgba(252,253,2
 @media (prefers-color-scheme: dark) { .colore-blu .sommario-num { color: #8FA8EC; } .colore-verde .sommario-num { color: #5FC08A; } }
 @media (max-width: 760px) { .sommario-elenco { grid-template-columns: 1fr; } .sommario-num { font-size: 36px; min-width: 30px; } }
 @media (max-width: 760px) { .sommario-testa { flex-direction: column; gap: 2px; } }
+.intro-sito .intro-saluto { font-style: italic; font-size: 19px; }
+.metodo-piede [id], .metodo-piede { scroll-margin-top: 160px; }
+
+/* Home: titolo e occhiello; Metodo e fonti come pulsante */
+.intro-sito h1 { margin-bottom: 2px; }
+.intro-occhiello { font: 600 13px var(--font-ui) !important; text-transform: uppercase; letter-spacing: .08em; color: var(--grigio); margin: 0 0 14px !important; }
+.metodo-piede summary { list-style: none; display: inline-block; margin-top: 6px; }
+.metodo-piede summary::-webkit-details-marker { display: none; }
+.bottone-metodo { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--inchiostro); border-radius: 2px;
+  font: 600 14px var(--font-ui); color: var(--inchiostro); background: var(--carta); cursor: pointer; }
+.bottone-metodo::after { content: "▾"; font-size: 11px; transition: transform .15s; }
+.metodo-piede[open] .bottone-metodo { background: var(--inchiostro); color: var(--fondo); }
+.metodo-piede[open] .bottone-metodo::after { transform: rotate(180deg); }
+.bottone-metodo:hover { background: var(--fondo-tenue); }
+.metodo-piede[open] .metodo-corpo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--bordo); }
