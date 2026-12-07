@@ -937,7 +937,7 @@ body[data-pagina="home"] .metro-testa h2 { font: 900 34px "Doto", "IBM Plex Mono
 }
 
 /* Home (computer): prima la mappa, un po' più compatta, poi il tabellone */
-@media (min-width: 761px) { body[data-pagina="home"] .metro-mappa .zoom-tela svg { max-width: 900px; margin: 0 auto; } body[data-pagina="home"] .metro-mappa { padding: 6px 18px 2px; } }
+@media (min-width: 761px) { body[data-pagina="home"] .metro-mappa .zoom-tela svg { max-width: 1100px; margin: 0 auto; } body[data-pagina="home"] .metro-mappa { padding: 6px 18px 2px; } }
 
 /* ===== Linea della metro con le macro fermate (icone) e i rami che scendono ===== */
 .linea-metro .ln-binario { height: 66px; padding-left: 0; }
@@ -989,3 +989,43 @@ a.mc-fe:hover, a.mc-fe:focus-visible { text-decoration: underline; color: #fff; 
 .mc-ramo .mc-fe.qui { color: #FFC21A !important; }
 .mc-ramo .mc-fe.presto { color: #9a9488 !important; }
 @media (prefers-color-scheme: dark) { .mc-st:not(.qui) i { color: #E8E4DA; } }
+
+/* ===== Schede: andamento nel periodo e mix energetico ===== */
+.andamento { font-size: 13px; color: var(--grigio); margin: 8px 0 0; line-height: 1.5; }
+.andamento b { display: inline-block; font: 600 11px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro); margin-right: 6px; }
+.andamento strong { color: var(--inchiostro); }
+.mix { margin: 10px 0 4px; }
+.mix-riga { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; margin: 5px 0; }
+.mix-chi { font: 500 12px var(--font-ui); color: var(--grigio); }
+.mix-barra { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: #EEE9DF; }
+.mix-barra span { display: block; height: 100%; }
+.mix-legenda { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font: 12px var(--font-ui); }
+.mix-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.mix-nota { color: var(--grigio); width: 100%; }
+
+/* ===== Mappa delle regioni ===== */
+.reg-scelte { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.reg-scelte button { font: 600 13px var(--font-ui); border: 1px solid var(--bordo); background: var(--carta); color: var(--inchiostro); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.reg-scelte button[aria-pressed="true"] { background: var(--inchiostro); color: #fff; border-color: var(--inchiostro); }
+.reg-corpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.reg-svg { width: 100%; height: auto; display: block; max-height: 760px; }
+.reg-svg path.reg { stroke: #fff; stroke-width: .8; cursor: pointer; transition: opacity .15s; }
+.reg-svg path.reg:hover { opacity: .8; }
+.reg-svg path.reg.sel { stroke: #1d1d1b; stroke-width: 2; }
+.bo-pin circle { fill: #C8102E; stroke: #fff; stroke-width: 1.5; }
+.bo-pin text { font: 700 11px var(--font-ui); fill: #1d1d1b; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.reg-lato h3 { margin: 0 0 6px; }
+.reg-dettaglio { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 14px; margin: 12px 0; min-height: 60px; }
+.reg-dettaglio h4 { margin: 0 0 4px; font-size: 16px; }
+.valore.piccolo { font-size: 28px; }
+.reg-mini { width: 100%; max-width: 260px; height: auto; display: block; margin-top: 6px; }
+.reg-legenda { display: flex; flex-wrap: wrap; gap: 6px 12px; font: 12px var(--font-ui); margin: 10px 0; }
+.reg-legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.08); }
+.reg-tabella { margin-top: 18px; }
+.reg-tabella summary { cursor: pointer; font: 600 14px var(--font-ui); }
+.reg-tabella table { border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.reg-tabella td, .reg-tabella th { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--bordo); text-align: left; }
+@media (max-width: 860px) { .reg-corpo { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { .bo-pin text { fill: #fff; stroke: #1d1d1b; } .reg-svg path.reg { stroke: #222; } }
+
+.metro-hub .hub-gr { font-size: 10px; letter-spacing: .04em; }
