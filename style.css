@@ -654,8 +654,8 @@ body[data-pagina="home"] {
   --inchiostro: #2B2218; --grigio: #7A6A55; --testo-intro: #3E3226; --fondo-interruttore: #EADFC9;
   --font-titolo: "Playfair Display", Georgia, serif; --font-testo: "Lora", Georgia, serif; --font-ui: "Work Sans", system-ui, sans-serif; --font-sottotitolo: "Work Sans", system-ui, sans-serif;
 }
-body[data-pagina="home"] .intro-sito h1 { color: #000; }
-@media (prefers-color-scheme: dark) { body[data-pagina="home"] .intro-sito h1 { color: #fff; } }
+body[data-pagina="home"] .intro-sito h1, body[data-pagina="home"] .intro-sito h1 * { color: #000 !important; }
+
 
 /* =========================== Tabellone da stazione =========================== */
 .metro-scatola { border-radius: 18px; overflow: hidden; }
@@ -728,3 +728,73 @@ body[data-pagina="home"] .intro-sito h1 { color: #000; }
   .scorre.lento a { flex: 0 0 auto; scroll-snap-align: start; border: 1px solid #3A3A3A; border-bottom: 1px solid #3A3A3A;
     background: #151515; border-radius: 999px; padding: 7px 12px; }
 }
+
+/* ===== Home senza barra: la mappa "stazione centrale" è l'indice del sito ===== */
+body[data-pagina="home"] .menu-mega, body[data-pagina="home"] .menu-apri { display: none !important; }
+.metro-hub { width: 100%; height: auto; display: block; }
+.metro-hub text { font-family: "Work Sans", var(--font-ui), sans-serif; }
+.metro-hub .alone { paint-order: stroke; stroke: #FFFDF8; stroke-width: 5px; stroke-linejoin: round; }
+.metro-hub .hub-et { font-size: 14px; fill: #1d1d1b; }
+.metro-hub .hub-gr { font-size: 10.5px; letter-spacing: .08em; fill: #8a8578; font-weight: 600; text-transform: uppercase; }
+.metro-hub .hub-nm { font: 700 20px "Playfair Display", Georgia, serif; }
+.metro-hub .hub-sg { fill: #fff; font-weight: 700; font-size: 12px; }
+.metro-hub a { cursor: pointer; }
+.metro-hub .hub-fe circle { fill: #fff; stroke-width: 4; transition: r .15s; }
+.metro-hub .hub-fe:hover circle, .metro-hub .hub-fe:focus circle { r: 9; }
+.metro-hub .hub-fe:hover .hub-et, .metro-hub .hub-fe:focus .hub-et { font-weight: 600; text-decoration: underline; }
+.metro-hub .hub-capo:hover .hub-nm { text-decoration: underline; }
+.metro-hub .bin { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.metro-hub.pronta .bin { stroke-dasharray: var(--l); stroke-dashoffset: var(--l); }
+.metro-hub.pronta .hub-fe, .metro-hub.pronta .hub-gr, .metro-hub.pronta .hub-capo { opacity: 0; }
+.metro-hub.disegna .bin { animation: hub-dis 1.1s ease-out forwards; animation-delay: var(--d, 0s); }
+.metro-hub.disegna .hub-fe, .metro-hub.disegna .hub-gr, .metro-hub.disegna .hub-capo { animation: hub-app .35s ease-out forwards; animation-delay: var(--d, 0s); }
+@keyframes hub-dis { to { stroke-dashoffset: 0; } }
+@keyframes hub-app { to { opacity: 1; } }
+body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
+
+/* ===== Biglietto: obliteratrice che stampa ===== */
+#viaggio { position: fixed; inset: 0; z-index: 1000; pointer-events: none; display: none; }
+#viaggio.on { display: block; }
+#viaggio.grande { background: rgba(22, 20, 16, .45); backdrop-filter: blur(2px); pointer-events: auto; animation: vg-velo .2s ease-out; }
+@keyframes vg-velo { from { opacity: 0; } }
+.vg-palco { position: absolute; }
+#viaggio.grande .vg-palco { left: 50%; top: 50%; width: 260px; margin: -150px 0 0 -130px; }
+.vg-macc { position: relative; z-index: 2; border-radius: 18px; background: linear-gradient(#F2B632, #D9941A); box-shadow: 0 12px 26px rgba(0,0,0,.35), inset 0 -5px 0 rgba(0,0,0,.12); }
+#viaggio.grande .vg-macc { width: 260px; height: 128px; animation: vg-giu .28s ease-out both; }
+.vg-schermo { position: absolute; left: 20px; right: 20px; top: 18px; height: 46px; background: #0B0B0B; border-radius: 9px; display: flex; align-items: center; justify-content: center; font: 900 15px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.5); letter-spacing: .05em; }
+.vg-spia { position: absolute; right: 22px; top: 76px; width: 12px; height: 12px; border-radius: 50%; background: #7a2a20; transition: background .15s, box-shadow .15s; }
+.vg-spia.ok { background: #3ddc84; box-shadow: 0 0 10px #3ddc84; }
+.vg-fessura { position: absolute; left: 34px; right: 34px; bottom: 16px; height: 8px; border-radius: 4px; background: #1b1b1b; }
+.vg-uscita { position: relative; z-index: 1; overflow: hidden; }
+#viaggio.grande .vg-uscita { margin: -20px 22px 0; padding: 0 6px 20px; }
+.vg-bigl { background: #FFFDF5; color: #1d1d1b; border-radius: 0 0 10px 10px; box-shadow: 0 10px 22px rgba(0,0,0,.3); font-family: "Work Sans", sans-serif;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 2px, transparent 2px 4px); }
+#viaggio.grande .vg-bigl { padding-top: 18px; animation: vg-stampa 1s .3s both; }
+.vg-fascia { height: 6px; }
+.vg-corpo { padding: 10px 14px 12px; }
+.vg-testa { font: 600 9.5px "IBM Plex Mono", monospace; letter-spacing: .12em; color: #6b665a; }
+.vg-linea { display: flex; align-items: center; gap: 7px; margin: 7px 0 4px; font: 700 15px "Playfair Display", serif; }
+.vg-linea b { color: #fff; font: 700 11px "Work Sans", sans-serif; padding: 3px 6px; border-radius: 5px; }
+.vg-a i { display: block; font: 500 9.5px "IBM Plex Mono", monospace; letter-spacing: .1em; color: #8a8578; font-style: normal; text-transform: uppercase; }
+.vg-a strong { font: 700 19px "Playfair Display", serif; line-height: 1.15; }
+.vg-ora { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #cfc8b6; font: 700 10px "IBM Plex Mono", monospace; letter-spacing: .08em; color: #5B3FA8; }
+@keyframes vg-giu { from { transform: translateY(-70px); opacity: 0; } }
+@keyframes vg-stampa { 0% { transform: translateY(-100%); } 28% { transform: translateY(-66%); } 36% { transform: translateY(-66%); } 64% { transform: translateY(-30%); } 72% { transform: translateY(-30%); } 100% { transform: none; } }
+
+/* mini: in alto a destra, stampa di lato */
+#viaggio.mini .vg-palco { top: 12px; right: 16px; display: flex; flex-direction: row-reverse; align-items: center; animation: vg-giu .25s ease-out both; }
+#viaggio.mini .vg-macc { width: 62px; height: 78px; border-radius: 14px; }
+#viaggio.mini .vg-schermo { left: 10px; right: 10px; top: 10px; height: 26px; font-size: 14px; border-radius: 6px; }
+#viaggio.mini .vg-spia { right: 25px; top: 46px; width: 10px; height: 10px; }
+#viaggio.mini .vg-fessura { left: 6px; right: auto; top: 18px; bottom: 18px; width: 6px; height: auto; }
+#viaggio.mini .vg-uscita { margin-right: -8px; padding: 6px 0 14px 14px; }
+#viaggio.mini .vg-bigl { width: 220px; border-radius: 10px 0 0 10px; display: flex; animation: vg-lato .75s .2s both; }
+#viaggio.mini .vg-fascia { width: 5px; height: auto; }
+#viaggio.mini .vg-corpo { padding: 7px 18px 7px 10px; }
+#viaggio.mini .vg-testa { display: none; }
+#viaggio.mini .vg-linea { margin: 0 0 2px; font-size: 12px; }
+#viaggio.mini .vg-a strong { font-size: 15px; }
+#viaggio.mini .vg-a i { font-size: 8.5px; }
+#viaggio.mini .vg-ora { margin-top: 4px; padding-top: 3px; font-size: 8.5px; }
+@keyframes vg-lato { 0% { transform: translateX(100%); } 30% { transform: translateX(62%); } 40% { transform: translateX(62%); } 70% { transform: translateX(22%); } 78% { transform: translateX(22%); } 100% { transform: none; } }
+@media (prefers-color-scheme: dark) { .vg-bigl { color: #1d1d1b; } }

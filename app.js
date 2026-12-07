@@ -496,6 +496,100 @@
     s += '<circle cx="' + hx + '" cy="' + hy + '" r="15" class="nodo-home"/><text x="' + hx + '" y="' + (forma === "stretta" ? hy - 22 : hy + 31) + '" text-anchor="middle" class="nome-home">Home</text>';
     return '<svg class="metro-' + forma + '" viewBox="' + F.box + '" role="img" aria-label="Mappa delle sezioni del sito come una metropolitana">' + s + "</svg>";
   }
+  // ---------------------------------------------------------- MAPPA "STAZIONE CENTRALE" (home)
+  function lineaDi(nome) { return LINEE.filter(function (l) { return l[1] === nome; })[0]; }
+  function reteHome() {
+    return LINEE.map(function (l, i) {
+      var v = MENU.filter(function (m) { return m.nome === l[1]; })[0] || {};
+      var gr = (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche"; });
+      if (!gr.length) gr = [["Notizie", fermateLinea(l[1])]];
+      return { i: i, s: l[0], n: NOMI_LINEA[l[1]] || l[1], c: l[2], u: v.url, g: gr };
+    });
+  }
+  function aCapo(t, n) { var w = t.split(" "), r = [], c = ""; w.forEach(function (x) { if (c && (c + " " + x).length > n) { r.push(c); c = x; } else c = c ? c + " " + x : x; }); if (c) r.push(c); return r; }
+  function svgHub() {
+    var R = reteHome(), W = 1240, CW = 134, LG = 34, PY = 372, PH = 34, s = "";
+    function meta(ids, su) {
+      var col = 0; ids.forEach(function (i) { col += R[i].g.length; });
+      var x = (W - (col * CW + (ids.length - 1) * LG)) / 2 + CW / 2 - 50;
+      ids.forEach(function (i, n) {
+        var l = R[i], d = "--d:" + (n * 0.2 + (su ? 0 : 0.1)).toFixed(2) + "s", xs = [], g = "";
+        l.g.forEach(function () { xs.push(x); x += CW; }); x += LG;
+        var tx = (xs[0] + xs[xs.length - 1]) / 2, sg = su ? -1 : 1, y0 = PY + sg * PH / 2, yF = PY + sg * (PH / 2 + 78);
+        g += '<path class="bin" style="' + d + '" stroke="' + l.c + '" d="M' + tx + " " + y0 + " V" + yF + '"/>';
+        l.g.forEach(function (gr, j) {
+          var x0 = xs[j], yE = yF + sg * (44 + (gr[1].length - 1) * 48), r = Math.min(14, Math.abs(x0 - tx) / 2);
+          var h = x0 === tx ? "" : " H" + (x0 + (x0 > tx ? -r : r)) + " Q" + x0 + " " + yF + " " + x0 + " " + (yF + sg * r);
+          g += '<path class="bin" style="' + d + '" stroke="' + l.c + '" d="M' + tx + " " + yF + h + " V" + yE + '"/>';
+          g += '<text class="hub-gr alone" style="--d:' + (n * 0.2 + 0.5).toFixed(2) + 's" x="' + (x0 + 12) + '" y="' + (yF + sg * 16 + (su ? 0 : 4)) + '">' + esc(gr[0]) + "</text>";
+          gr[1].forEach(function (f, q) {
+            var y = yF + sg * (44 + q * 48), rr = aCapo(f[0], 15), et = "";
+            rr.forEach(function (t, m) { et += '<text class="hub-et alone" x="' + (x0 + 14) + '" y="' + (y + 5 + (m - (rr.length - 1) / 2) * 16) + '">' + esc(t) + "</text>"; });
+            g += '<a class="hub-fe" style="--d:' + (n * 0.2 + 0.6 + q * 0.08).toFixed(2) + 's" href="' + f[1] + '"><circle cx="' + x0 + '" cy="' + y + '" r="7" stroke="' + l.c + '"/>' + et + "</a>";
+          });
+        });
+        var cx = tx + 14, cy = PY + sg * (PH / 2 + 44) + 6, w = 36;
+        g += '<a class="hub-capo" style="' + d + '" href="' + l.u + '"><rect x="' + cx + '" y="' + (cy - 16) + '" width="' + w + '" height="22" rx="5" fill="' + l.c + '"/><text class="hub-sg" x="' + (cx + w / 2) + '" y="' + (cy - 1) + '" text-anchor="middle">' + l.s + '</text><text class="hub-nm alone" x="' + (cx + w + 8) + '" y="' + (cy + 1) + '" fill="' + l.c + '">' + esc(l.n) + "</text></a>";
+        s += '<g class="linea" data-i="' + l.i + '">' + g + "</g>";
+      });
+    }
+    meta([0, 1, 3], true); meta([2, 4, 5], false);
+    s += '<rect x="30" y="' + (PY - PH / 2) + '" width="' + (W - 60) + '" height="' + PH + '" rx="17" fill="#1d1d1b"/><text x="' + W / 2 + '" y="' + (PY + 5) + '" text-anchor="middle" fill="#FBF7EE" font-weight="700" font-size="14" letter-spacing="7">HOME - ARCHIVIO DATI</text>';
+    return '<svg class="metro-hub" viewBox="0 14 ' + W + ' 676" role="img" aria-label="Mappa del sito: ogni linea è una sezione, ogni fermata un argomento">' + s + "</svg>";
+  }
+  function disegnaHub(svg) {
+    if (!svg || !window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    svg.querySelectorAll(".bin").forEach(function (p) { p.style.setProperty("--l", Math.ceil(p.getTotalLength())); });
+    svg.classList.add("pronta");
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); svg.classList.add("disegna"); } }, { threshold: 0.2 });
+    io.observe(svg);
+  }
+
+  // ---------------------------------------------------------- BIGLIETTO (obliteratrice)
+  function destinazione(href, testo) {
+    var file = href.split("#")[0] || "index.html", base = file.replace(/\.html$/, ""), nome = null, linea = null;
+    MENU.forEach(function (v) {
+      var tocca = v.url === file || (v.pagine || []).indexOf(base) >= 0;
+      if (tocca && !linea) linea = lineaDi(v.nome);
+      (v.gruppi || []).forEach(function (g) { if (g[0] === "Vedi anche") return; g[1].forEach(function (x) { if (x[1] === href && !nome) { nome = x[0]; linea = lineaDi(v.nome) || linea; } }); });
+    });
+    if (!linea) linea = ["", "Home", "#1d1d1b"];
+    if (!nome) { var m = MENU.filter(function (v) { return v.url === href; })[0]; nome = m ? m.nome : (testo || "").trim() || linea[1]; }
+    if (nome === "Elezioni") nome = "Elezioni 2027";
+    return { nome: nome, sigla: linea[0], colore: linea[2], linea: NOMI_LINEA[linea[1]] || linea[1] };
+  }
+  function vai(u) { if (window.ANTEPRIMA_VAI) return window.ANTEPRIMA_VAI(u); location.href = u; }
+  function adessoBreve() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return z(d.getDate()) + "." + z(d.getMonth() + 1) + "." + String(d.getFullYear()).slice(2) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); }
+  function obliteratrice(href, testo, mini) {
+    var d = destinazione(href, testo), v = document.getElementById("viaggio");
+    var da = (MENU.filter(function (m) { return (m.pagine || []).indexOf(PAGINA) >= 0; })[0] || { nome: "Home" }).nome;
+    if (!v) { v = document.createElement("div"); v.id = "viaggio"; v.setAttribute("aria-live", "polite"); document.body.appendChild(v); }
+    var badge = d.sigla ? '<b style="background:' + d.colore + '">' + d.sigla + "</b>" : "";
+    var bigl = '<div class="vg-bigl"><div class="vg-fascia" style="background:' + d.colore + '"></div><div class="vg-corpo">' +
+      '<div class="vg-testa">BIGLIETTO · CORSA SINGOLA</div>' +
+      '<div class="vg-linea">' + badge + '<span style="color:' + d.colore + '">' + esc(d.linea) + "</span></div>" +
+      '<div class="vg-a"><i>da ' + esc(da) + ' a</i><strong>' + esc(d.nome) + "</strong></div>" +
+      '<div class="vg-ora">' + adessoBreve() + (d.sigla ? " · " + d.sigla : "") + " · CONVALIDATO</div></div></div>";
+    v.className = mini ? "mini" : "grande";
+    v.innerHTML = '<div class="vg-palco"><div class="vg-macc"><div class="vg-schermo">' + (mini ? "" : "STAMPA IN CORSO…") + '</div><span class="vg-spia"></span><span class="vg-fessura"></span></div><div class="vg-uscita">' + bigl + "</div></div>";
+    v.getBoundingClientRect(); v.classList.add("on");
+    var sch = v.querySelector(".vg-schermo"), spia = v.querySelector(".vg-spia");
+    setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 950 : 1150);
+    setTimeout(function () { vai(href); }, mini ? 1350 : 1650);
+  }
+  function avviaBiglietti() {
+    var riduci = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var qui = (location.pathname.split("/").pop() || "index.html");
+    document.addEventListener("click", function (e) {
+      if (riduci || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest("a") : null; if (!a) return;
+      var h = a.getAttribute("href") || ""; if (!h || h.charAt(0) === "#" || /^[a-z]+:/i.test(h) || a.target === "_blank") return;
+      var file = h.split("#")[0] || qui;
+      if (PAGINA === "home" && a.closest("#metro-mappa, #tabellone")) { e.preventDefault(); obliteratrice(h, a.textContent, false); return; }
+      if (PAGINA !== "home" && a.closest("#menu-principale") && file !== qui) { e.preventDefault(); obliteratrice(h, a.textContent, true); }
+    });
+    window.addEventListener("pageshow", function (e) { var v = document.getElementById("viaggio"); if (v && e.persisted) { v.className = ""; v.innerHTML = ""; } });
+  }
   function statoLinea(nome) {
     var oggi = new Date().toISOString().slice(0, 10);
     var gen = String(DATI.generato || "").slice(0, 10);
@@ -521,7 +615,7 @@
     }).join("");
     return introSito() +
       '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa"><h2 id="metro-titolo">In questo sito</h2><span>sei linee, partono tutte da qui</span></div>' +
-      '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa"><div class="zoom-comandi" aria-label="Ingrandisci la mappa"><button type="button" data-z="1" aria-label="Ingrandisci">+</button><button type="button" data-z="-1" aria-label="Rimpicciolisci">−</button><button type="button" data-z="0" aria-label="Dimensione originale">↺</button></div><div class="zoom-area" id="zoom-area"><div class="zoom-tela" id="zoom-tela">' + svgMetro("larga") + "</div></div></div>" +
+      '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa"><div class="zoom-comandi" aria-label="Ingrandisci la mappa"><button type="button" data-z="1" aria-label="Ingrandisci">+</button><button type="button" data-z="-1" aria-label="Rimpicciolisci">−</button><button type="button" data-z="0" aria-label="Dimensione originale">↺</button></div><div class="zoom-area" id="zoom-area"><div class="zoom-tela" id="zoom-tela">' + svgHub() + "</div></div></div>" +
       '<div class="tabellone" id="tabellone"><div class="tab-titolo"><b>Partenze da Home</b><small>Departures from home</small></div>' +
       '<div class="partenza intestazione" aria-hidden="true"><span>linea<i>line</i></span><span>destinazione<i>destination</i></span><span>fermate<i>stops</i></span><span>stato<i>status</i></span></div>' + righe +
       '<div class="tab-piede"><span class="cella orologio" id="tabellone-ora"></span><span class="cella scorrevole"><span class="scorre led avviso-led">ATTENZIONE! I DATI DI QUESTO SITO SI AGGIORNANO DA SOLI OGNI GIORNO. OGNI NUMERO HA LA SUA FONTE: ISTAT, EUROSTAT, COMUNE DI BOLOGNA, MINISTERO DELL\'INTERNO.</span></span></div>' +
@@ -530,6 +624,7 @@
   function avviaHome() {
     var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
     if (!mappa) return;
+    disegnaHub(mappa.querySelector(".metro-hub"));
     // Mappa sul telefono: si ingrandisce con i pulsanti o con due dita, e si sposta col dito
     var area = document.getElementById("zoom-area"), tela = document.getElementById("zoom-tela"), scala = 1;
     var imposta = function (z, cx, cy) {
@@ -561,26 +656,6 @@
       g.addEventListener("mouseenter", function () { accendi(g.getAttribute("data-i")); }); g.addEventListener("mouseleave", spegni);
       g.addEventListener("focus", function () { accendi(g.getAttribute("data-i")); }); g.addEventListener("blur", spegni);
     });
-    // Mappa sul telefono: si ingrandisce con i pulsanti o con due dita, e si sposta col dito
-    var area = document.getElementById("zoom-area"), tela = document.getElementById("zoom-tela"), scala = 1;
-    var imposta = function (z, cx, cy) {
-      z = Math.max(1, Math.min(4, z));
-      var r = area.getBoundingClientRect(), px = cx == null ? r.width / 2 : cx - r.left, py = cy == null ? r.height / 2 : cy - r.top;
-      var fx = (area.scrollLeft + px) / scala, fy = (area.scrollTop + py) / scala;
-      scala = z; tela.style.width = (100 * z) + "%";
-      area.scrollLeft = fx * z - px; area.scrollTop = fy * z - py;
-      area.classList.toggle("ingrandita", z > 1);
-    };
-    document.querySelectorAll(".zoom-comandi button").forEach(function (b) {
-      b.addEventListener("click", function () { var d = +b.getAttribute("data-z"); imposta(d === 0 ? 1 : scala * (d > 0 ? 1.5 : 1 / 1.5)); });
-    });
-    var dist0 = null, scala0 = 1;
-    var distanza = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
-    area.addEventListener("touchstart", function (e) { if (e.touches.length === 2) { dist0 = distanza(e.touches); scala0 = scala; } }, { passive: true });
-    area.addEventListener("touchmove", function (e) {
-      if (e.touches.length === 2 && dist0) { e.preventDefault(); imposta(scala0 * distanza(e.touches) / dist0, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); }
-    }, { passive: false });
-    area.addEventListener("touchend", function (e) { if (e.touches.length < 2) dist0 = null; });
     var due = function (n) { return (n < 10 ? "0" : "") + n; };
     var ora = function () { var d = new Date(), el = document.getElementById("tabellone-ora"); if (el) el.innerHTML = due(d.getHours()) + ":" + due(d.getMinutes()) + " <small>" + due(d.getDate()) + "-" + due(d.getMonth() + 1) + "-" + String(d.getFullYear()).slice(2) + "</small>"; };
     ora(); setInterval(ora, 15000);
@@ -1539,6 +1614,7 @@
 
   testata();
   impostaMetodo();
+  avviaBiglietti();
   var salvato = null;
   try { salvato = localStorage.getItem("livello"); } catch (e) { /* non disponibile */ }
   impostaLivello(salvato === "esperto");
