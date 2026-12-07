@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T17:03:14.953310+00:00",
+ "generato": "2026-12-07T17:10:16.970729+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 133,
+   "titoli": 134,
    "errori": []
   },
   "Corriere della Sera": {
@@ -117,6 +117,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 3,
+   "precedenti_7": 0
+  },
+  {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
@@ -138,13 +145,6 @@
    "precedenti_7": 0
   },
   {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 2,
-   "precedenti_7": 0
-  },
-  {
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
@@ -161,6 +161,21 @@
  ],
  "titoli": [
   {
+   "testata": "ANSA",
+   "titolo": "Lo spread Btp-Bund a 99,4 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/lo-spread-btp-bund-a-994-punti_e59d5686-0121-4eed-85a4-1e54edd5dc0b.html",
+   "data": "2026-12-07T17:03:52+00:00",
+   "visto": "2026-12-07T17:10:16.970729+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
    "testata": "Il Fatto Quotidiano",
    "titolo": "Morti sul lavoro in aumento: nei primi 10 mesi del 2026 sono arrivate all’Inail 673 denunce, 21 in più del 2025",
    "link": "https://www.ilfattoquotidiano.it/2026/12/07/morti-sul-lavoro-in-aumento-nei-primi-10-mesi-del-2026-sono-arrivate-allinail-673-denunce-21-in-piu-del-2025/8595579/",
@@ -173,7 +188,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Morti",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "Il Messaggero",

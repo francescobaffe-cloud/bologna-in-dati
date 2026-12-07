@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T17:00:28Z",
+ "generato": "2026-12-07T17:07:06Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -6649,7 +6649,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -7634,7 +7634,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -8623,7 +8623,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -8975,7 +8975,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -9340,7 +9340,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -9507,7 +9507,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -10503,7 +10503,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -11501,7 +11501,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -11861,7 +11861,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2026-Q2",
     "valore": 23337000,
@@ -12078,7 +12078,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -12293,7 +12293,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -13666,7 +13666,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -13914,7 +13914,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -14173,7 +14173,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -14426,7 +14426,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -14578,7 +14578,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -14704,7 +14704,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -14920,7 +14920,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -15110,7 +15110,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -15330,7 +15330,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -15548,7 +15548,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -16052,7 +16052,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -17036,7 +17036,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   },
   {
@@ -18929,7 +18929,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-07T17:00:28Z",
+   "scaricato": "2026-12-07T17:07:06Z",
    "stato": "ok"
   }
  ],
