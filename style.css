@@ -629,3 +629,36 @@ body[data-pagina="verifica"] { --fondo: #FCFDFE; --fondo-testata: rgba(252,253,2
 .metodo-piede[open] .bottone-metodo::after { transform: rotate(180deg); }
 .bottone-metodo:hover { background: var(--fondo-tenue); }
 .metodo-piede[open] .metodo-corpo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--bordo); }
+
+/* =========================== Home: metro + tabellone =========================== */
+.metro { border-top: 2px solid var(--inchiostro); padding-top: 12px; }
+.metro-scatola { border: 1px solid var(--bordo); border-radius: 2px; overflow: hidden; }
+.metro-mappa { background: var(--carta); padding: 8px 6px 4px; }
+.metro-mappa svg { width: 100%; height: auto; display: block; }
+.metro-stretta { display: none !important; }
+.metro-mappa .linea { cursor: pointer; transition: opacity .2s; outline: none; }
+.metro-mappa.focus .linea { opacity: .18; } .metro-mappa.focus .linea.on { opacity: 1; }
+.metro-mappa .capolinea { fill: var(--carta); }
+.metro-mappa .sigla { font: 700 10.5px var(--font-ui); fill: #fff; }
+.metro-mappa .capo { font: 700 15px var(--font-titolo); }
+.metro-mappa .nodo-home { fill: var(--inchiostro); stroke: var(--carta); stroke-width: 3; }
+.metro-mappa .nome-home { font: 700 12px var(--font-ui); fill: var(--inchiostro); }
+.tabellone { background: #101820; color: #F3C64B; font-family: "Courier New", Courier, monospace; padding: 10px 14px 12px; }
+.tabellone-testa { display: flex; justify-content: space-between; color: #8FA3B8; font-size: 11px; letter-spacing: .12em; padding: 2px 6px 8px; }
+.partenza { display: grid; grid-template-columns: 40px 170px 1fr 220px; gap: 12px; align-items: center; padding: 7px 6px; border-bottom: 1px solid #2A3644; font-size: 14px; transition: background .15s; }
+.partenza.on, .partenza[data-i]:hover { background: #1B2733; }
+.partenza.intestazione { color: #8FA3B8; font-size: 11px; letter-spacing: .1em; }
+.sigla-tab { display: inline-flex; width: 32px; height: 28px; border-radius: 4px; align-items: center; justify-content: center; color: #fff; font: 700 12px var(--font-ui); }
+.destinazione { color: #F3C64B; text-decoration: none; font-weight: 700; letter-spacing: .04em; } .destinazione:hover { text-decoration: underline; }
+.fermate { color: #E8EEF4; font-size: 12.5px; line-height: 1.7; }
+.fermate a { color: #E8EEF4; text-decoration: none; border-bottom: 1px dotted #5B6B7D; } .fermate a:hover { color: #F3C64B; border-color: #F3C64B; }
+.stato { font-size: 12px; letter-spacing: .04em; } .stato.ok { color: #5FD38D; } .stato.att { color: #F3C64B; animation: lampeggio 1.6s steps(1) infinite; }
+@keyframes lampeggio { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .stato.att { animation: none; } }
+@media (max-width: 760px) {
+  .metro-larga { display: none !important; } .metro-stretta { display: block !important; }
+  .partenza { grid-template-columns: 36px 1fr; grid-template-areas: "s d" "s f" "s t"; gap: 2px 10px; padding: 9px 4px; }
+  .partenza .sigla-tab { grid-area: s; align-self: start; } .partenza .destinazione { grid-area: d; } .partenza .fermate { grid-area: f; } .partenza .stato { grid-area: t; }
+  .partenza.intestazione { display: none; }
+}
+.metro-mappa .tronco { stroke: var(--inchiostro); } .metro-mappa .tronco-fermata { stroke: var(--inchiostro); }

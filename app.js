@@ -453,33 +453,97 @@
       '<p class="intro-saluto">Beh… buona lettura!</p></section>';
   }
 
+  // ---------------------------------------------------------- HOME: mappa della metro + tabellone delle partenze
+  var LINEE = [
+    ["M1", "Italia", "#00703C"], ["M2", "Bologna", "#C8102E"], ["M3", "Europa", "#2346A8"],
+    ["M4", "Elezioni", "#534AB7"], ["M5", "Strumenti", "#6B6A64"], ["M6", "Radar", "#0F7A5F"]
+  ];
+  var NOMI_LINEA = { Elezioni: "Elezioni 2027" };
+  // percorsi: [larga (computer), stretta (telefono)]; il primo punto è la Home
+  var PERCORSI = {
+    larga: { box: "0 0 680 250", home: [340, 120], p: [
+      [[340, 120], [420, 120], [460, 80], [540, 80]], [[340, 120], [260, 120], [220, 160], [140, 160]], [[340, 120], [340, 70], [300, 30], [220, 30]],
+      [[340, 120], [340, 170], [380, 210], [460, 210]], [[340, 120], [400, 160], [470, 160]], [[340, 120], [280, 80], [200, 80]]] },
+    stretta: { box: "0 0 360 330", home: [180, 40], p: [
+      [[180, 40], [180, 70], [120, 110], [60, 110]], [[180, 40], [180, 70], [240, 110], [300, 110]], [[180, 40], [180, 150], [120, 190], [60, 190]],
+      [[180, 40], [180, 150], [240, 190], [300, 190]], [[180, 40], [180, 230], [120, 270], [60, 270]], [[180, 40], [180, 230], [240, 270], [300, 270]]] }
+  };
+  function fermateLinea(nome) {
+    var v = MENU.filter(function (m) { return m.nome === nome; })[0];
+    if (!v) return [];
+    if (!v.gruppi) return nome === "Radar" ? [["In evidenza oggi", "verifica.html"], ["Tutti i titoli", "verifica.html#radar"]] : [];
+    var out = [], visti = {};
+    v.gruppi.forEach(function (g) { if (g[0] === "Vedi anche") return; g[1].forEach(function (x) { if (!visti[x[1]]) { visti[x[1]] = 1; out.push(x); } }); });
+    return out.slice(0, 6);
+  }
+  function svgMetro(forma) {
+    var F = PERCORSI[forma], hx = F.home[0], hy = F.home[1], s = "";
+    if (forma === "stretta") s += '<line x1="' + hx + '" y1="' + hy + '" x2="' + hx + '" y2="230" class="tronco" stroke-width="7" stroke-linecap="round"/>' +
+      [70, 150, 230].map(function (y) { return '<circle cx="' + hx + '" cy="' + y + '" r="6" class="capolinea tronco-fermata" stroke-width="3"/>'; }).join("");
+    LINEE.forEach(function (l, i) {
+      var p = F.p[i], f = p[p.length - 1], destra = f[0] > hx || (forma === "stretta" && f[0] > hx);
+      var url = (MENU.filter(function (m) { return m.nome === l[1]; })[0] || {}).url || "#";
+      var tratto = forma === "stretta" ? p.slice(1) : p;   // sul telefono le linee partono dal tronco comune
+      s += '<a href="' + url + '" class="linea" data-i="' + i + '" aria-label="Linea ' + l[0] + ": " + esc(NOMI_LINEA[l[1]] || l[1]) + '"><polyline fill="none" stroke="' + l[2] + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" points="' + tratto.map(function (q) { return q.join(","); }).join(" ") + '"/>';
+      (forma === "stretta" ? p.slice(2, -1) : p.slice(1, -1)).forEach(function (q) { s += '<line x1="' + q[0] + '" y1="' + (q[1] - 5) + '" x2="' + q[0] + '" y2="' + (q[1] + 5) + '" stroke="' + l[2] + '" stroke-width="3"/>'; });
+      var bx = destra ? f[0] + 14 : f[0] - 44, tx = destra ? f[0] + 50 : f[0] - 50;
+      if (forma === "stretta") { bx = f[0] - 15; tx = f[0]; }
+      s += '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="9" class="capolinea" stroke="' + l[2] + '" stroke-width="4"/>' +
+        '<rect x="' + bx + '" y="' + (forma === "stretta" ? f[1] - 34 : f[1] - 10) + '" width="30" height="20" rx="4" fill="' + l[2] + '"/>' +
+        '<text x="' + (bx + 15) + '" y="' + (forma === "stretta" ? f[1] - 20 : f[1] + 4) + '" text-anchor="middle" class="sigla">' + l[0] + "</text>" +
+        '<text x="' + tx + '" y="' + (forma === "stretta" ? f[1] + 28 : f[1] + 5) + '" text-anchor="' + (forma === "stretta" ? "middle" : destra ? "start" : "end") + '" class="capo" fill="' + l[2] + '">' + esc(NOMI_LINEA[l[1]] || l[1]) + "</text></a>";
+    });
+    s += '<circle cx="' + hx + '" cy="' + hy + '" r="15" class="nodo-home"/><text x="' + hx + '" y="' + (forma === "stretta" ? hy - 22 : hy + 31) + '" text-anchor="middle" class="nome-home">Home</text>';
+    return '<svg class="metro-' + forma + '" viewBox="' + F.box + '" role="img" aria-label="Mappa delle sezioni del sito come una metropolitana">' + s + "</svg>";
+  }
+  function statoLinea(nome) {
+    var oggi = new Date().toISOString().slice(0, 10);
+    var gen = String(DATI.generato || "").slice(0, 10);
+    var dati = gen === oggi ? ["ok", "● AGGIORNATO OGGI"] : ["att", "● DATI AL " + dataIt(gen).toUpperCase()];
+    if (nome === "Elezioni") {
+      var e = (DATI.manuale && DATI.manuale.elezioni_2027) || {}, agg = e.aggiornato || "";
+      var giorni = agg ? (new Date(oggi) - new Date(agg)) / 86400000 : 99;
+      return [giorni > 7 ? "att" : "ok", "● CANDIDATI AL " + dataIt(agg).toUpperCase().replace(/ \d{4}$/, "")];
+    }
+    if (nome === "Radar") return ["ok", '● <span id="stato-radar">RADAR ATTIVO</span>'];
+    return dati;
+  }
   function paginaHome() {
-    // Sommario come in prima pagina: numero, titolo, una riga, e i sotto-argomenti presi dal menu
-    var VOCI = [
-      ["Italia", "italia.html", "verde", "Prezzi, lavoro, crescita, conti pubblici e società, confrontati con la media UE.", "Italia"],
-      ["Bologna", "bologna.html", "rosso", "Residenti ed età, quartieri e zone su una mappa, abitazioni, sicurezza stradale.", "Bologna"],
-      ["Europa", "europa.html", "blu", "L'Italia tra i 27 paesi dell'Unione, tema per tema e su una mappa.", "Europa"],
-      ["Elezioni 2027", "elezioni.html", "inchiostro", "Chi si candida a sindaco di Bologna, chi lo sostiene, i dati del 2021; poi le politiche.", "Elezioni"],
-      ["Strumenti", "analisi.html", "inchiostro", "Analisi sui dati dei 27 paesi, la calcolatrice dell'inflazione, chi decide cosa.", "Strumenti"],
-      ["Radar", "verifica.html", "inchiostro", "Cosa scrivono 8 testate sui temi del sito, con i dati ufficiali accanto.", "Radar"]
-    ];
-    var sotto = function (nome) {
-      var v = MENU.filter(function (m) { return m.nome === nome; })[0];
-      if (!v || !v.gruppi) return nome === "Radar" ? [["In evidenza oggi", "verifica.html"], ["Tutti i titoli", "verifica.html#radar"]] : [];
-      var out = [], visti = {};
-      v.gruppi.forEach(function (g) { if (g[0] === "Vedi anche") return; g[1].forEach(function (x) { if (!visti[x[1]]) { visti[x[1]] = 1; out.push(x); } }); });
-      return out.slice(0, 6);
+    var righe = LINEE.map(function (l, i) {
+      var v = MENU.filter(function (m) { return m.nome === l[1]; })[0] || {};
+      var st = statoLinea(l[1]);
+      return '<div class="partenza" data-i="' + i + '"><span class="sigla-tab" style="background:' + l[2] + '">' + l[0] + "</span>" +
+        '<a class="destinazione" href="' + v.url + '">' + esc((NOMI_LINEA[l[1]] || l[1]).toUpperCase()) + "</a>" +
+        '<span class="fermate">' + fermateLinea(l[1]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(" · ") + "</span>" +
+        '<span class="stato ' + st[0] + '">' + st[1] + "</span></div>";
+    }).join("");
+    return introSito() +
+      '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa"><h2 id="metro-titolo">In questo sito</h2><span>sei linee, partono tutte da qui</span></div>' +
+      '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa">' + svgMetro("larga") + svgMetro("stretta") + "</div>" +
+      '<div class="tabellone" id="tabellone"><div class="tabellone-testa"><span>PARTENZE DA HOME</span><span id="tabellone-ora"></span></div>' +
+      '<div class="partenza intestazione" aria-hidden="true"><span>LINEA</span><span>DESTINAZIONE</span><span>FERMATE</span><span>STATO</span></div>' + righe + "</div></div></section>";
+  }
+  function avviaHome() {
+    var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
+    if (!mappa) return;
+    var accendi = function (i) {
+      mappa.classList.add("focus");
+      mappa.querySelectorAll(".linea").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-i") === i); });
+      tab.querySelectorAll(".partenza[data-i]").forEach(function (r) { r.classList.toggle("on", r.getAttribute("data-i") === i); });
     };
-    var html = introSito() + inBreve(perId());
-    html += '<section class="sezione sommario"><div class="sommario-testa"><h2>In questo sito</h2><span>Sei sezioni, un clic per entrare</span></div><ol class="sommario-elenco">' +
-      VOCI.map(function (v, i) {
-        var m = MENU.filter(function (x) { return x.nome === v[4]; })[0] || {};
-        return '<li class="sommario-voce colore-' + v[2] + '"><span class="sommario-num">' + (i + 1) + "</span><div>" +
-          '<a class="sommario-titolo" href="' + v[1] + '">' + (m.bandiera ? bandierina(m.bandiera) : iconaMenu(m.icona)) + esc(v[0]) + "</a>" +
-          '<p class="sommario-riga">' + esc(v[3]) + "</p>" +
-          '<p class="sommario-link">' + sotto(v[4]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(" · ") + "</p></div></li>";
-      }).join("") + "</ol></section>";
-    return html;
+    var spegni = function () { mappa.classList.remove("focus"); tab.querySelectorAll(".partenza").forEach(function (r) { r.classList.remove("on"); }); };
+    tab.querySelectorAll(".partenza[data-i]").forEach(function (r) { r.addEventListener("mouseenter", function () { accendi(r.getAttribute("data-i")); }); r.addEventListener("mouseleave", spegni); });
+    mappa.querySelectorAll(".linea").forEach(function (g) {
+      g.addEventListener("mouseenter", function () { accendi(g.getAttribute("data-i")); }); g.addEventListener("mouseleave", spegni);
+      g.addEventListener("focus", function () { accendi(g.getAttribute("data-i")); }); g.addEventListener("blur", spegni);
+    });
+    var ora = function () { var d = new Date(), el = document.getElementById("tabellone-ora"); if (el) el.textContent = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); };
+    ora(); setInterval(ora, 15000);
+    fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (R) {
+      var sett = Date.now() - 7 * 86400000;
+      var n = (R.titoli || []).filter(function (t) { return new Date(t.data) >= sett; }).length;
+      var el = document.getElementById("stato-radar"); if (el) el.textContent = n + (n === 1 ? " TITOLO" : " TITOLI") + " IN 7 GIORNI";
+    }).catch(function () {});
   }
 
   // ---------------------------------------------------------- ITALIA (a schede)
@@ -1417,7 +1481,7 @@
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
     europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno
   };
-  var DOPO = { bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
+  var DOPO = { home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");
