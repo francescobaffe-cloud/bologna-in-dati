@@ -650,8 +650,8 @@
     v.innerHTML = '<div class="vg-palco"><div class="vg-macc"><div class="vg-schermo">' + (mini ? "" : "STAMPA IN CORSO…") + '</div><span class="vg-spia"></span><span class="vg-fessura"></span></div><div class="vg-uscita">' + bigl + "</div></div>";
     v.getBoundingClientRect(); v.classList.add("on");
     var sch = v.querySelector(".vg-schermo"), spia = v.querySelector(".vg-spia");
-    setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 950 : 1150);
-    setTimeout(function () { vai(href); }, mini ? 1350 : 1650);
+    setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 950 : 880);
+    setTimeout(function () { vai(href); }, mini ? 1350 : 1300);
   }
   function avviaBiglietti() {
     var riduci = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -690,7 +690,7 @@
         '<span class="cella scorrevole stato ' + st[0] + '"><span class="scorre led" style="' + rit + '">' + st[1].replace(/^● /, "") + "</span></span></div>";
     }).join("");
     return introSito() +
-      '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa"><h2 id="metro-titolo">In questo sito</h2><span>sei linee, partono tutte da qui</span></div>' +
+      '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa metro-testa"><h2 id="metro-titolo">DataSubway M1 - M6</h2></div>' +
       '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa"><div class="zoom-comandi" aria-label="Ingrandisci la mappa"><button type="button" data-z="1" aria-label="Ingrandisci">+</button><button type="button" data-z="-1" aria-label="Rimpicciolisci">−</button><button type="button" data-z="0" aria-label="Dimensione originale">↺</button></div><div class="zoom-area" id="zoom-area"><div class="zoom-tela" id="zoom-tela">' + svgHub() + "</div></div></div>" +
       '<div class="tabellone" id="tabellone"><div class="tab-titolo"><b>Partenze da Home</b><small>Departures from home</small></div>' +
       '<div class="partenza intestazione" aria-hidden="true"><span>linea<i>line</i></span><span>destinazione<i>destination</i></span><span>fermate<i>stops</i></span><span>stato<i>status</i></span></div>' + righe +

@@ -760,7 +760,7 @@ body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
 .vg-palco { position: absolute; }
 #viaggio.grande .vg-palco { left: 50%; top: 50%; width: 260px; margin: -150px 0 0 -130px; }
 .vg-macc { position: relative; z-index: 2; border-radius: 18px; background: linear-gradient(#F2B632, #D9941A); box-shadow: 0 12px 26px rgba(0,0,0,.35), inset 0 -5px 0 rgba(0,0,0,.12); }
-#viaggio.grande .vg-macc { width: 260px; height: 128px; animation: vg-giu .28s ease-out both; }
+#viaggio.grande .vg-macc { width: 260px; height: 128px; animation: vg-giu .2s ease-out both; }
 .vg-schermo { position: absolute; left: 20px; right: 20px; top: 18px; height: 46px; background: #0B0B0B; border-radius: 9px; display: flex; align-items: center; justify-content: center; font: 900 15px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.5); letter-spacing: .05em; }
 .vg-spia { position: absolute; right: 22px; top: 76px; width: 12px; height: 12px; border-radius: 50%; background: #7a2a20; transition: background .15s, box-shadow .15s; }
 .vg-spia.ok { background: #3ddc84; box-shadow: 0 0 10px #3ddc84; }
@@ -769,7 +769,7 @@ body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
 #viaggio.grande .vg-uscita { margin: -20px 22px 0; padding: 0 6px 20px; }
 .vg-bigl { background: #FFFDF5; color: #1d1d1b; border-radius: 0 0 10px 10px; box-shadow: 0 10px 22px rgba(0,0,0,.3); font-family: "Work Sans", sans-serif;
   background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 2px, transparent 2px 4px); }
-#viaggio.grande .vg-bigl { padding-top: 18px; animation: vg-stampa 1s .3s both; }
+#viaggio.grande .vg-bigl { padding-top: 18px; animation: vg-stampa .72s .2s both; }
 .vg-fascia { height: 6px; }
 .vg-corpo { padding: 10px 14px 12px; }
 .vg-testa { font: 600 9.5px "IBM Plex Mono", monospace; letter-spacing: .12em; color: #6b665a; }
@@ -844,3 +844,31 @@ body[data-pagina="home"] .intro-sito { margin-left: auto; margin-right: auto; te
   .linea-metro .fe i { background: #1d1d1b; }
 }
 @media (prefers-reduced-motion: reduce) { .linea-metro .treno { transition: none; } }
+
+/* Home: titolo della mappa centrato */
+body[data-pagina="home"] .metro-testa { justify-content: center; text-align: center; margin-bottom: 12px; }
+body[data-pagina="home"] .metro-testa h2 { color: #000; }
+
+/* Tabellone più piccolo (computer) */
+@media (min-width: 761px) {
+  .tabellone { padding: 12px 14px 10px; }
+  .tab-titolo { padding: 0 6px 8px; margin-bottom: 8px; }
+  .tab-titolo b { font-size: 22px; }
+  .tab-titolo small { font-size: 10px; }
+  .partenza { grid-template-columns: 52px 160px minmax(0, 1fr) 200px; gap: 6px; padding: 3px 0; }
+  .partenza.intestazione { font-size: 11px; } .partenza.intestazione i { font-size: 9px; }
+  .cella { height: 32px; border-radius: 8px; padding: 0 10px; }
+  .sigla-tab { width: 30px; height: 22px; font-size: 11px; }
+  .destinazione { font-size: 13px; }
+  .scorre.lento { font-size: 12px; }
+  .scorre.led { font-size: 14px; }
+  .tab-piede { grid-template-columns: 160px minmax(0, 1fr); gap: 6px; margin-top: 8px; }
+  .orologio { font-size: 20px; } .orologio small { font-size: 11px; }
+  .avviso-led { font-size: 13px !important; }
+}
+
+/* Home (computer): il tabellone delle partenze viene prima della mappa */
+@media (min-width: 761px) { body[data-pagina="home"] .metro-scatola { display: flex; flex-direction: column; } body[data-pagina="home"] .tabellone { order: -1; } }
+
+/* Titolo DataSubway: carattere a puntini come il tabellone */
+body[data-pagina="home"] .metro-testa h2 { font: 900 34px "Doto", "IBM Plex Mono", monospace; letter-spacing: .04em; color: #000; }
