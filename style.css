@@ -586,3 +586,31 @@ body[data-pagina="verifica"] { --fondo: #FCFDFE; --fondo-testata: rgba(252,253,2
 @media (max-width: 600px) { .titolo-parte { display: block; } .titolo-parte + .titolo-parte { font-weight: 400; font-style: italic; font-size: .86em; } }
 .icona-menu { width: 15px; height: 15px; flex: 0 0 15px; margin-right: 3px; color: var(--accento); }
 .gruppo-titolo { display: flex; align-items: center; gap: 4px; } .gruppo-titolo .icona-menu { width: 14px; height: 14px; }
+
+/* Home: perché questo sito; testata: conto alla rovescia */
+.intro-sito { max-width: 820px; margin: 6px 0 26px; padding: 18px 0 6px; border-bottom: 1px solid var(--bordo); }
+.intro-sito h1 { font: 600 34px var(--font-titolo); margin: 0 0 12px; }
+.intro-sito p { font-size: 19px; line-height: 1.6; margin: 0 0 12px; }
+.intro-sito .intro-nota { font: 14px var(--font-ui); color: var(--grigio); }
+.sottotitolo .timer { font-variant-numeric: tabular-nums; font-weight: 600; }
+.sottotitolo .previsto { color: var(--grigio); }
+@media (max-width: 600px) { .intro-sito h1 { font-size: 26px; } .intro-sito p { font-size: 17px; } }
+
+/* Home: sommario di giornale */
+.sommario { border-top: 2px solid var(--inchiostro); padding-top: 12px; }
+.sommario-testa { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.sommario-testa h2 { margin: 0; font: 600 26px var(--font-titolo); } .sommario-testa span { font: 13px var(--font-ui); color: var(--grigio); }
+.sommario-elenco { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.sommario-voce { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--bordo); }
+.sommario-num { font: 600 46px/0.9 var(--font-titolo); min-width: 38px; color: var(--inchiostro); }
+.colore-verde .sommario-num { color: var(--verde); } .colore-rosso .sommario-num { color: var(--rosso); } .colore-blu .sommario-num { color: var(--ue-blu); }
+.sommario-titolo { display: inline-flex; align-items: center; gap: 6px; font: 600 22px var(--font-titolo); color: var(--inchiostro); text-decoration: none; }
+.sommario-titolo:hover { text-decoration: underline; }
+.sommario-titolo .bandierina svg { height: 14px; } .sommario-titolo .icona-menu { width: 18px; height: 18px; color: var(--inchiostro); }
+.sommario-riga { margin: 4px 0 6px; font-size: 16px; line-height: 1.5; }
+.sommario-link { margin: 0; font: 13px/1.7 var(--font-ui); color: var(--grigio); }
+.sommario-link a { color: var(--grigio); text-decoration: underline; text-decoration-color: var(--bordo); text-underline-offset: 3px; }
+.sommario-link a:hover { color: var(--inchiostro); text-decoration-color: var(--inchiostro); }
+@media (prefers-color-scheme: dark) { .colore-blu .sommario-num { color: #8FA8EC; } .colore-verde .sommario-num { color: #5FC08A; } }
+@media (max-width: 760px) { .sommario-elenco { grid-template-columns: 1fr; } .sommario-num { font-size: 36px; min-width: 30px; } }
+@media (max-width: 760px) { .sommario-testa { flex-direction: column; gap: 2px; } }

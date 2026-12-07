@@ -369,7 +369,7 @@
     }).join("");
     document.getElementById("testata").innerHTML =
       '<div class="contenitore testata-riga"><div><a class="titolo-sito" href="index.html"><span class="emblemi" aria-hidden="true">' + EMBLEMI.bologna + EMBLEMI.italia + EMBLEMI.europa + "</span><span><span class=\"titolo-parte\">Bologna, Italia e UE:</span> <span class=\"titolo-parte\">un po\' di dati</span></span></a>" +
-      '<p class="sottotitolo">Numeri ufficiali, spiegati. Ogni dato ha la sua fonte. Sito personale, non ufficiale. <span id="aggiornato"></span></p></div>' +
+      '<p class="sottotitolo"><span id="aggiornato"></span> <span id="prossimo"></span></p></div>' +
       '<button type="button" class="menu-apri" aria-expanded="false" aria-controls="menu-principale">☰ Menu</button>' +
       '<div class="livello" role="group" aria-label="Livello di lettura"><span class="livello-etichetta">Livello di lettura</span>' +
       '<div class="interruttore"><button type="button" id="btn-base" aria-pressed="true">Base</button><button type="button" id="btn-esperto" aria-pressed="false">Esperto</button></div></div></div>' +
@@ -415,24 +415,70 @@
   }
 
   // ---------------------------------------------------------- HOME
+  // Prossimo controllo delle fonti: il programma parte ogni giorno alle 04:17 e alle 11:47 (ora UTC).
+  // GitHub può partire con qualche minuto di ritardo: per questo è «previsto».
+  var ORARI_UTC = [[4, 17], [11, 47]];
+  function prossimoControllo(ora) {
+    var c = [];
+    for (var g = 0; g < 2; g++) ORARI_UTC.forEach(function (o) {
+      var d = new Date(Date.UTC(ora.getUTCFullYear(), ora.getUTCMonth(), ora.getUTCDate() + g, o[0], o[1]));
+      if (d > ora) c.push(d);
+    });
+    return c.sort(function (a, b) { return a - b; })[0];
+  }
+  function contoAllaRovescia(ultimo) {
+    var el = document.getElementById("prossimo");
+    if (!el) return;
+    var due = function (n) { return (n < 10 ? "0" : "") + n; };
+    var giro = function () {
+      var ora = new Date(), p = prossimoControllo(ora), ms = p - ora;
+      var precedente = new Date(p.getTime() - (p.getUTCHours() === 4 ? 16.5 : 7.5) * 3600 * 1000);
+      if (ultimo < precedente && ora - precedente < 2 * 3600 * 1000) {
+        el.textContent = "· Controllo in corso: i dati nuovi arrivano a breve.";
+        return;
+      }
+      var h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
+      el.innerHTML = '· Prossimo controllo tra <b class="timer">' + h + " h " + due(m) + " min " + due(sec) + " s</b>" +
+        ' <span class="previsto">(alle ' + p.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + ", circa)</span>";
+    };
+    giro();
+    setInterval(giro, 1000);
+  }
+
+  function introSito() {
+    return '<section class="intro-sito"><h1>Perché questo sito</h1>' +
+      "<p>Lo scopo di questo sito è avere <b>in un posto solo i numeri ufficiali su Bologna, sull'Italia e sull'Unione europea</b>: per capire come stanno davvero le cose e giudicare da soli quello che si sente dire, soprattutto in vista delle elezioni del 2027, comunali a Bologna e politiche in Italia.</p>" +
+      "<p>I dati arrivano solo da fonti pubbliche e autorevoli (Istat, Eurostat, Comune di Bologna, Ministero dell'Interno) e <b>si aggiornano da soli ogni giorno</b>. Ogni numero ha la sua fonte, è spiegato in parole semplici e, quando serve, è confrontato con il resto d'Europa.</p>" +
+      "<p>Il sito <b>non dice per chi votare</b> e non trae conclusioni che i dati non permettono: mostra i numeri, spiega come leggerli e lascia il giudizio a chi legge.</p>" +
+      '<p class="intro-nota">In alto a destra scegli il livello di lettura: <b>Base</b> per l\'essenziale, <b>Esperto</b> per grafici, tabelle e note di metodo.</p></section>';
+  }
+
   function paginaHome() {
-    var tess = [
-      ["italia.html", "Italia", "italia", "Prezzi, crescita, lavoro, conti pubblici, società e sicurezza, confrontati con la media UE."],
-      ["bologna.html", "Bologna", "citta", "Quartieri e zone su una mappa interattiva, residenti, incidenti."],
-      ["europa.html", "Europa", "europa", "L'Italia a confronto con i 27 paesi dell'Unione, su una mappa interattiva."],
-      ["italia.html#casa", "Casa", "casa", "Prezzi delle case e affitti: come cambiano e chi può farci qualcosa."],
-      ["analisi.html", "Analisi", "grafico", "Phillips, Okun, energia e inflazione: relazioni dell'economia verificate sui dati, replicabili in Stata."],
-      ["verifica.html", "Radar", "lente", "Cosa scrivono 8 testate sui temi del sito, con i dati ufficiali accanto. Si aggiorna ogni notte."],
-      ["chi-decide.html", "Chi decide cosa", "bilancia", "Comune, Regione, Stato, UE e BCE: chi ha davvero in mano ogni leva."],
-      ["calcolatrice.html", "Calcolatrice", "calcolatrice", "Quanto valgono oggi i soldi di ieri? Il tuo stipendio è cresciuto davvero?"],
-      ["elezioni.html", "Sindaco Bo. 2027", "voto", "Chi si candida a sindaco di Bologna, chi lo sostiene, i dati ufficiali del 2021."],
-      ["governo.html", "Elezioni Gov. 2027", "voto", "Le elezioni politiche del 2027. Pagina in preparazione."]
+    // Sommario come in prima pagina: numero, titolo, una riga, e i sotto-argomenti presi dal menu
+    var VOCI = [
+      ["Italia", "italia.html", "verde", "Prezzi, lavoro, crescita, conti pubblici e società, confrontati con la media UE.", "Italia"],
+      ["Bologna", "bologna.html", "rosso", "Residenti ed età, quartieri e zone su una mappa, abitazioni, sicurezza stradale.", "Bologna"],
+      ["Europa", "europa.html", "blu", "L'Italia tra i 27 paesi dell'Unione, tema per tema e su una mappa.", "Europa"],
+      ["Elezioni 2027", "elezioni.html", "inchiostro", "Chi si candida a sindaco di Bologna, chi lo sostiene, i dati del 2021; poi le politiche.", "Elezioni"],
+      ["Strumenti", "analisi.html", "inchiostro", "Analisi sui dati dei 27 paesi, la calcolatrice dell'inflazione, chi decide cosa.", "Strumenti"],
+      ["Radar", "verifica.html", "inchiostro", "Cosa scrivono 8 testate sui temi del sito, con i dati ufficiali accanto.", "Radar"]
     ];
-    var html = inBreve(perId());
-    html += '<section class="sezione"><div class="sezione-testa">' + icona("info") + "<div><h2>Esplora</h2><p>Ogni argomento ha la sua pagina. Scegli da dove partire.</p></div></div>" +
-      '<div class="esplora">' + tess.map(function (t) {
-        return '<a class="porta" href="' + t[0] + '">' + icona(t[2]) + "<b>" + esc(t[1]) + "</b><span>" + esc(t[3]) + "</span></a>";
-      }).join("") + "</div></section>";
+    var sotto = function (nome) {
+      var v = MENU.filter(function (m) { return m.nome === nome; })[0];
+      if (!v || !v.gruppi) return nome === "Radar" ? [["In evidenza oggi", "verifica.html"], ["Tutti i titoli", "verifica.html#radar"]] : [];
+      var out = [], visti = {};
+      v.gruppi.forEach(function (g) { if (g[0] === "Vedi anche") return; g[1].forEach(function (x) { if (!visti[x[1]]) { visti[x[1]] = 1; out.push(x); } }); });
+      return out.slice(0, 6);
+    };
+    var html = introSito() + inBreve(perId());
+    html += '<section class="sezione sommario"><div class="sommario-testa"><h2>In questo sito</h2><span>Sei sezioni, un clic per entrare</span></div><ol class="sommario-elenco">' +
+      VOCI.map(function (v, i) {
+        var m = MENU.filter(function (x) { return x.nome === v[4]; })[0] || {};
+        return '<li class="sommario-voce colore-' + v[2] + '"><span class="sommario-num">' + (i + 1) + "</span><div>" +
+          '<a class="sommario-titolo" href="' + v[1] + '">' + (m.bandiera ? bandierina(m.bandiera) : iconaMenu(m.icona)) + esc(v[0]) + "</a>" +
+          '<p class="sommario-riga">' + esc(v[3]) + "</p>" +
+          '<p class="sommario-link">' + sotto(v[4]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(" · ") + "</p></div></li>";
+      }).join("") + "</ol></section>";
     return html;
   }
 
@@ -1399,6 +1445,7 @@
         document.getElementById("aggiornato").textContent = "Ultimo controllo delle fonti: " +
           dt.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) + ", " +
           dt.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + ".";
+        contoAllaRovescia(dt);
       }
       mostra();
       if (PAGINA === "italia" || PAGINA === "europa" || PAGINA === "bologna") window.addEventListener("hashchange", function () { location.reload(); });
