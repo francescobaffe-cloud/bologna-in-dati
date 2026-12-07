@@ -76,7 +76,7 @@
   function grafico(ind) {
     var paesi = Object.keys(ind.serie || {});
     if (!paesi.length) return "";
-    var it = paesi.indexOf("IT") >= 0 ? "IT" : paesi[0];
+    var it = ind.principale && ind.serie[ind.principale] ? ind.principale : paesi.indexOf("IT") >= 0 ? "IT" : paesi[0];
     var tempi = (ind.serie[it] || []).map(function (r) { return r[0]; });
     if (tempi.length < 2) return "";
     var W = 320, H = 120, ml = 34, mr = 6, mt = 8, mb = 20;
@@ -94,7 +94,7 @@
       var pts = [];
       ind.serie[p].forEach(function (r) { var i = tempi.indexOf(r[0]); if (i >= 0) pts.push(x(i).toFixed(1) + "," + y(r[1]).toFixed(1)); });
       var principale = p === it;
-      var col = COLORI[p] || "var(--grigio)";
+      var col = COLORI[p] || (principale ? "#B5651D" : "var(--grigio)");
       if (principale && pts.length > 1) {
         var base = (H - mb).toFixed(1);
         linee += '<polygon style="fill:' + col + '" fill-opacity="0.09" points="' + pts[0].split(",")[0] + "," + base + " " + pts.join(" ") + " " + pts[pts.length - 1].split(",")[0] + "," + base + '"/>';
@@ -110,7 +110,7 @@
       '<text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#5B6470">' + esc(periodo(tempi[tempi.length - 1])) + '</text>';
     var etichetta = ind.titolo + ": andamento da " + periodo(tempi[0]) + " a " + periodo(tempi[tempi.length - 1]);
     var legenda = paesi.map(function (p) {
-      return '<span><i style="background:' + (COLORI[p] || "var(--grigio)") + '"></i>' + esc(NOMI_PAESI[p] || p) + "</span>";
+      return '<span><i style="background:' + (COLORI[p] || (p === it ? "#B5651D" : "var(--grigio)")) + '"></i>' + esc(NOMI_PAESI[p] || NOMI_UE[p] || p) + "</span>";
     }).join("");
     return '<div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(etichetta) + '">' + zero + linee + assi + '</svg><div class="legenda">' + legenda + "</div></div>";
   }
@@ -467,15 +467,15 @@
 
   // Grafico recente: ultimi 5 anni (mensili/trimestrali) o 10 anni (annuali), Italia linea piena verde
   function graficoRecente(ind) {
-    var it = ind.serie.IT || [];
+    var pr = ind.principale || "IT", it = ind.serie[pr] || [];
     if (it.length < 3) return "";
     var anni = /-/.test(it[it.length - 1][0]) ? 5 : 10;
     var ultimo = scomponi(it[it.length - 1][0]).anno, da = ultimo - anni + 1;
-    var copia = { titolo: ind.titolo, decimali: ind.decimali, serie: {} };
-    ["IT"].concat(Object.keys(ind.serie).filter(function (p) { return p !== "IT"; })).forEach(function (p) {
+    var copia = { titolo: ind.titolo, decimali: ind.decimali, serie: {}, principale: pr };
+    [pr].concat(Object.keys(ind.serie).filter(function (p) { return p !== pr; })).forEach(function (p) {
       copia.serie[p] = ind.serie[p].filter(function (r) { return scomponi(r[0]) && scomponi(r[0]).anno >= da; });
     });
-    return '<div class="g-titolo">Gli ultimi ' + anni + ' anni <span>' + esc(periodo(copia.serie.IT[0][0])) + " → " + esc(periodo(it[it.length - 1][0])) + "</span></div>" + grafico(copia);
+    return '<div class="g-titolo">Gli ultimi ' + anni + ' anni <span>' + esc(periodo(copia.serie[pr][0][0])) + " → " + esc(periodo(it[it.length - 1][0])) + "</span></div>" + grafico(copia);
   }
 
   // Grafico storico: un valore per anno su tutto il periodo (media dei valori dell'anno se mensili o trimestrali)
@@ -486,35 +486,37 @@
       var att = /-/.test((s || [[""]])[s.length - 1][0]) ? (/Q/.test(s[s.length - 1][0]) ? 4 : /S/.test(s[s.length - 1][0]) ? 2 : 12) : 1;
       return Object.keys(g).sort().filter(function (a) { return g[a].length === att; }).map(function (a) { return [+a, g[a].reduce(function (x, y) { return x + y; }, 0) / g[a].length]; });
     };
-    var it = medie(ind.serie.IT), altro = ind.serie.EU27_2020 ? "EU27_2020" : ind.serie.DE ? "DE" : null, ue = altro ? medie(ind.serie[altro]) : [];
+    var pr = ind.principale || "IT";
+    var it = medie(ind.serie[pr]), altro = pr !== "IT" ? (ind.serie.IT && ind.serie.IT.length ? "IT" : null) : ind.serie.EU27_2020 ? "EU27_2020" : ind.serie.DE ? "DE" : null, ue = altro ? medie(ind.serie[altro]) : [];
     if (it.length < 6) return "";
-    var mensile = /-/.test(ind.serie.IT[0][0]);
+    var mensile = /-/.test(ind.serie[pr][0][0]);
+    var colB = pr === "EU27_2020" ? "#2346A8" : "#00703C", colL = altro === "IT" ? "#00703C" : "#2346A8";
     var W = 320, H = 130, ml = 30, mr = 6, mt = 10, mb = 20;
     var tutti = it.concat(ue).map(function (r) { return r[1]; });
     var lo = Math.min(0, Math.min.apply(null, tutti)), hi = Math.max(0, Math.max.apply(null, tutti)), pad = (hi - lo) * 0.06; hi += pad; if (lo < 0) lo -= pad;
     var a0 = it[0][0], a1 = it[it.length - 1][0], n = a1 - a0 + 1, bw = (W - ml - mr) / n;
     var dd = hi - lo < 10 ? 1 : 0;
     var x = function (a) { return ml + (a - a0) * bw; }, y = function (v) { return mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo)); };
-    var barre = it.map(function (r) { var y0 = y(Math.max(r[1], 0)), h = Math.abs(y(r[1]) - y(0)); return '<rect x="' + (x(r[0]) + bw * 0.15).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + Math.max(h, 0.8).toFixed(1) + '" fill="#00703C" opacity=".85"><title>' + r[0] + ": " + numero(r[1], 1) + "</title></rect>"; }).join("");
+    var barre = it.map(function (r) { var y0 = y(Math.max(r[1], 0)), h = Math.abs(y(r[1]) - y(0)); return '<rect x="' + (x(r[0]) + bw * 0.15).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + Math.max(h, 0.8).toFixed(1) + '" fill="' + colB + '" opacity=".85"><title>' + r[0] + ": " + numero(r[1], 1) + "</title></rect>"; }).join("");
     var linea = ue.filter(function (r) { return r[0] >= a0 && r[0] <= a1; }).map(function (r) { return (x(r[0]) + bw / 2).toFixed(1) + "," + y(r[1]).toFixed(1); }).join(" ");
     var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ind.titolo) + ", un valore per anno dal " + a0 + " al " + a1 + '">' +
       '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#B9AE98"/>' + barre +
-      (linea ? '<polyline fill="none" stroke="#2346A8" stroke-width="1.6" points="' + linea + '"/>' : "") +
+      (linea ? '<polyline fill="none" stroke="' + colL + '" stroke-width="1.6" points="' + linea + '"/>' : "") +
       '<text x="' + (ml - 4) + '" y="' + (y(hi - pad) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(hi - pad, dd) + "</text>" +
       (lo < 0 && y(lo + pad) - y(0) > 12 ? '<text x="' + (ml - 4) + '" y="' + (y(lo + pad) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + numero(lo + pad, dd) + "</text>" : "") +
       '<text x="' + (ml - 4) + '" y="' + (y(0) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7A6A55">0</text>' +
       '<text x="' + ml + '" y="' + (H - 4) + '" font-size="10" fill="#7A6A55">' + a0 + "</text>" +
       '<text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#7A6A55">' + a1 + "</text></svg>";
     return '<div class="g-titolo">La serie storica <span>' + a0 + " → " + a1 + "</span></div>" +
-      '<div class="grafico">' + svg + '<div class="legenda"><span><i style="background:#00703C"></i>Italia</span>' + (linea ? '<span><i style="background:#2346A8"></i>' + esc(NOMI_PAESI[altro] || altro) + "</span>" : "") + "</div></div>" +
-      '<p class="g-nota">' + (mensile ? "Un valore per anno: media dei valori " + (/Q/.test(ind.serie.IT[0][0]) ? "trimestrali" : /S/.test(ind.serie.IT[0][0]) ? "semestrali" : "mensili") + " pubblicati, calcolata dal sito; solo anni completi." : "Valori annuali come pubblicati dalla fonte.") + "</p>";
+      '<div class="grafico">' + svg + '<div class="legenda"><span><i style="background:' + colB + '"></i>' + esc(NOMI_PAESI[pr] || pr) + "</span>" + (linea ? '<span><i style="background:' + colL + '"></i>' + esc(NOMI_PAESI[altro] || altro) + "</span>" : "") + "</div></div>" +
+      '<p class="g-nota">' + (mensile ? "Un valore per anno: media dei valori " + (/Q/.test(ind.serie[pr][0][0]) ? "trimestrali" : /S/.test(ind.serie[pr][0][0]) ? "semestrali" : "mensili") + " pubblicati, calcolata dal sito; solo anni completi." : "Valori annuali come pubblicati dalla fonte.") + "</p>";
   }
 
   // Mini tabellone del Radar: si riempie dopo, quando arriva data/radar.json
-  function radarMini(ind) {
+  function radarMini(ind, estero) {
     var temi = TEMI_RADAR[ind.id];
     if (!temi) return "";
-    return '<div class="radar-mini" data-temi="' + esc(temi.join(",")) + '"><div class="rm-testa"><span class="rm-linea">M6</span> RADAR <span class="rm-ferm">fermata: Tutti i titoli</span></div><div class="rm-righe"><p class="rm-vuoto">Caricamento…</p></div>' +
+    return '<div class="radar-mini" data-temi="' + esc(temi.join(",")) + '"' + (estero ? ' data-estero="1"' : "") + '><div class="rm-testa"><span class="rm-linea">M6</span> RADAR <span class="rm-ferm">' + (estero ? "notizie da altri paesi" : "fermata: Tutti i titoli") + '</span></div><div class="rm-righe"><p class="rm-vuoto">Caricamento…</p></div>' +
       '<div class="rm-piede"><a href="verifica.html">M6 Radar · In evidenza oggi</a><a href="verifica.html#radar">Tutti i titoli →</a></div></div>';
   }
   function riempiRadarMini() {
@@ -522,13 +524,13 @@
     if (!box.length) return;
     fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
       [].forEach.call(box, function (b) {
-        var temi = b.getAttribute("data-temi").split(",");
-        var tit = (R.titoli || []).filter(function (t) { return !t.altro_paese && (t.temi || []).some(function (x) { return temi.indexOf(x) >= 0; }); })
+        var temi = b.getAttribute("data-temi").split(","), estero = b.getAttribute("data-estero") === "1";
+        var tit = (R.titoli || []).filter(function (t) { return (estero ? !!t.altro_paese : !t.altro_paese) && (t.temi || []).some(function (x) { return temi.indexOf(x) >= 0; }); })
           .sort(function (a, c) { return a.data < c.data ? 1 : -1; }).slice(0, 4);
         b.querySelector(".rm-righe").innerHTML = tit.length ? tit.map(function (t) {
           var d = new Date(t.data), g = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2);
           return '<a class="rm-riga" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow"><span class="rm-ora">' + g + '</span><span class="rm-test">' + esc(t.testata) + '</span><span class="rm-tit">' + esc(t.titolo) + (t.dichiarazione ? ' <em>dichiarazione</em>' : "") + "</span></a>";
-        }).join("") : '<p class="rm-vuoto">Nessun titolo sull\'Italia su questo tema negli ultimi 14 giorni.</p>';
+        }).join("") : '<p class="rm-vuoto">' + (estero ? "Nessun titolo su altri paesi su questo tema negli ultimi 14 giorni." : "Nessun titolo sull'Italia su questo tema negli ultimi 14 giorni.") + "</p>";
       });
     }).catch(function () { [].forEach.call(box, function (b) { b.querySelector(".rm-righe").innerHTML = '<p class="rm-vuoto">Radar non disponibile in questo momento.</p>'; }); });
   }
@@ -667,7 +669,7 @@
       return '<span><i style="background:' + COLORI_MIX[c.id] + '"></i>' + esc(c.etichetta) + " <b>" + numero(ultimo[c.id], 1) + "%</b></span>";
     }).join("");
     if (Math.abs(100 - somma) > 0.05) leg += '<span><i style="background:' + COLORI_MIX.altro + '"></i>Altro <b>' + numero(100 - somma, 1) + "%</b></span>";
-    return '<div class="mix">' + riga("IT", "ultimo") + riga("IT", "primo") + riga("EU27_2020", "ultimo") +
+    return '<div class="mix">' + (ind.soloUltimo ? riga("EU27_2020", "ultimo") + riga("IT", "ultimo") : riga("IT", "ultimo") + riga("IT", "primo") + riga("EU27_2020", "ultimo")) +
       '<div class="mix-legenda"><span class="mix-nota">Italia, ultimo anno:</span>' + leg + "</div></div>";
   }
 
@@ -1354,7 +1356,7 @@
     var scelta = decodeURIComponent((location.hash || "").slice(1));
     var attiva = sezioni.filter(function (s) { return slug(s) === scelta; })[0] || sezioni[0];
     if (attiva === "Mappa delle regioni") {
-      return '<h1 class="titolo-pagina">Italia</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' +
+      return '<h1 class="titolo-pagina">Italia</h1>' +
         '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + sezioni.map(function (s) {
           return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s] || "mappa") + esc(s) + "</a>";
         }).join("") + "</div>" +
@@ -1364,7 +1366,7 @@
     var schede = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + sezioni.map(function (s) {
       return '<a role="tab" href="#' + slug(s) + '"' + (s === attiva ? ' aria-selected="true"' : ' aria-selected="false"') + ">" + icona(ICONE_SEZIONI[s] || "mappa") + esc(s) + "</a>";
     }).join("") + "</div>";
-    return '<h1 class="titolo-pagina">Italia</h1><p class="intro-pagina">Italia confrontata con la media dell\'Unione europea. Scegli un argomento.</p>' + schede +
+    return '<h1 class="titolo-pagina">Italia</h1>' + schede +
       '<section class="sezione pannello">' + intestazione(attiva, DESCRIZIONI[attiva] || "", ICONE_SEZIONI[attiva]) + grigliaIndicatori(gruppi[attiva]) +
       (attiva === "Casa" ? '<div class="sezione"><h3 class="sottotitolo-tabella">Chi decide sulla casa</h3><div class="esempi"><div><b>Comune</b>: urbanistica (dove e quanto costruire), IMU, case popolari con ACER, accordi locali per i canoni concordati.</div><div><b>Regione</b>: programmi e fondi per l\'edilizia sociale e il sostegno all\'affitto.</div><div><b>Stato</b>: fisco sugli immobili e sugli affitti, bonus edilizi, regole sui contratti e, in gran parte, sugli affitti brevi.</div></div>' +
         '<p class="periodo">Affitti medi e prezzi di compravendita in euro per zona: non sono pubblicati come dati aperti da Istat o Eurostat; i dati di Bologna sulle abitazioni per quartiere sono nella <a href="bologna.html#abitazioni">pagina Bologna</a>.</p></div>' : "") +
@@ -1853,124 +1855,286 @@
 
   // ---------------------------------------------------------- EUROPA
   var NOMI_UE = { AT: "Austria", BE: "Belgio", BG: "Bulgaria", CY: "Cipro", CZ: "Cechia", DE: "Germania", DK: "Danimarca", EE: "Estonia", EL: "Grecia", ES: "Spagna", FI: "Finlandia", FR: "Francia", HR: "Croazia", HU: "Ungheria", IE: "Irlanda", IT: "Italia", LT: "Lituania", LU: "Lussemburgo", LV: "Lettonia", MT: "Malta", NL: "Paesi Bassi", PL: "Polonia", PT: "Portogallo", RO: "Romania", SE: "Svezia", SI: "Slovenia", SK: "Slovacchia", EU27_2020: "Media UE" };
+  // Chi decide, a livello europeo e nazionale (sintesi semplificata: molte competenze sono condivise)
+  var CHI_UE = {
+    inflazione: ["BCE e Stati", "Per i paesi dell'euro la politica monetaria (i tassi d'interesse) la decide la BCE; gli altri paesi UE hanno la propria banca centrale. IVA e accise le decide ogni Stato, dentro regole comuni UE."],
+    inflazione_fondo: ["BCE e Stati", "Per i paesi dell'euro conta la politica monetaria della BCE; gli altri paesi hanno la propria banca centrale. Salari e costi delle imprese si formano in ogni paese."],
+    inflazione_alimentari: ["Mercati e Stati", "I prezzi agricoli sono in parte internazionali; l'UE ha una politica agricola comune (PAC). L'IVA sugli alimentari la decide ogni Stato, dentro regole comuni."],
+    inflazione_energia: ["Mercati e Stati", "I prezzi all'ingrosso di gas e petrolio sono internazionali. L'UE fissa le regole del mercato dell'energia; accise, IVA e aiuti sulle bollette li decide ogni Stato."],
+    prezzo_luce: ["Mercati e Stati", "Il mercato all'ingrosso dell'elettricità ha regole europee; tasse, oneri e aiuti in bolletta li decide ogni Stato."],
+    prezzo_gas: ["Mercati e Stati", "Il gas si compra su mercati internazionali; l'UE fissa regole comuni e obiettivi di stoccaggio. Tasse e aiuti li decide ogni Stato."],
+    reddito_mediano: ["Stati e mercato", "I redditi dipendono da lavoro, pensioni e trasferimenti: tasse e sussidi li decide ogni Stato. L'UE fissa obiettivi comuni sulla povertà e finanzia programmi sociali."],
+    stipendio_netto: ["Imprese, sindacati e Stati", "I salari si contrattano in ogni paese; tasse e contributi li decide ogni Stato. L'UE ha una direttiva sui salari minimi adeguati."],
+    risparmio_famiglie: ["Famiglie", "Sono scelte delle famiglie; incidono i tassi d'interesse (BCE per i paesi dell'euro) e il fisco di ogni Stato."],
+    prezzi_case: ["Stati, enti locali e BCE", "Urbanistica, fisco sulla casa ed edilizia pubblica sono decisi da ogni Stato e dai suoi enti locali; nei paesi dell'euro i tassi della BCE incidono sui mutui."],
+    affitti: ["Stati ed enti locali", "Regole sugli affitti, fisco ed edilizia pubblica sono decisi da ogni Stato e dai suoi enti locali."],
+    pil_trimestre: ["Nessuno da solo", "Dipende da imprese, famiglie e commercio mondiale. Ogni Stato con tasse e spesa; l'UE con il mercato unico, regole di bilancio comuni e fondi come quelli per la ripresa."],
+    pil_anno: ["Nessuno da solo", "Dipende da imprese, famiglie e commercio mondiale. Ogni Stato con tasse e spesa; l'UE con il mercato unico, regole di bilancio comuni e fondi come quelli per la ripresa."],
+    pil_pro_capite: ["Nessuno da solo", "Riflette decenni di scelte e di andamento economico di ogni paese, non un singolo governo."],
+    fiducia_consumatori: ["Nessuno", "È un'opinione delle famiglie raccolta con un sondaggio: nessuno la decide direttamente."],
+    disoccupazione: ["Stati", "Regole del lavoro, sussidi e centri per l'impiego li decide ogni Stato. L'UE coordina le politiche e le finanzia in parte (Fondo sociale europeo)."],
+    disoccupazione_giovani: ["Stati", "Scuola, formazione e regole del lavoro li decide ogni Stato. L'UE coordina e finanzia programmi per i giovani."],
+    occupazione: ["Stati", "Regole del lavoro, fisco e servizi come i nidi li decide ogni Stato. L'UE si è data un obiettivo comune: 78% di occupati tra 20 e 64 anni entro il 2030."],
+    neet: ["Stati", "Scuola, formazione e lavoro li decide ogni Stato. L'UE si è data un obiettivo comune: meno del 9% di NEET entro il 2030."],
+    debito: ["Stati, con regole UE", "Ogni Stato decide entrate e spese; l'UE fissa regole comuni di bilancio (soglie di riferimento: 3% del PIL per il deficit, 60% per il debito) e ne controlla il rispetto."],
+    deficit: ["Stati, con regole UE", "Ogni Stato decide entrate e spese; l'UE fissa regole comuni di bilancio (soglie di riferimento: 3% del PIL per il deficit, 60% per il debito) e ne controlla il rispetto."],
+    btp10: ["Mercati", "Lo decidono i mercati, in base ai tassi della banca centrale e a quanto considerano rischioso prestare a ogni Stato."],
+    natalita: ["Stati", "Servizi per l'infanzia, congedi e aiuti alle famiglie li decide ogni Stato."],
+    mortalita: ["Stati", "La sanità la organizza ogni Stato; l'UE ha competenze limitate."],
+    speranza_vita: ["Stati", "La sanità la organizza ogni Stato; l'UE ha competenze limitate."],
+    poverta: ["Stati, con obiettivi UE", "Pensioni, sussidi e tasse li decide ogni Stato. L'UE si è data l'obiettivo di ridurre di 15 milioni le persone a rischio di povertà o esclusione entro il 2030."],
+    gini: ["Stati", "Tasse, pensioni e sussidi, che riducono le differenze tra i redditi, li decide ogni Stato."],
+    omicidi: ["Stati", "Polizia e giustizia sono di ogni Stato; l'UE coordina la cooperazione tra le polizie (Europol)."],
+    mix_energia: ["Stati, con obiettivi UE", "Ogni Stato sceglie da quali fonti prendere l'energia; l'UE fissa obiettivi comuni su rinnovabili ed emissioni e le regole del mercato."],
+    produzione_energia: ["Stati, con obiettivi UE", "Ogni Stato decide quali fonti sviluppare in casa; l'UE fissa obiettivi comuni e regole del mercato."],
+    rinnovabili: ["Stati, con obiettivi UE", "L'UE si è data l'obiettivo del 42,5% di rinnovabili sui consumi entro il 2030; ogni Stato decide come arrivarci."],
+    rinnovabili_elettricita: ["Stati, con obiettivi UE", "Ogni Stato autorizza e incentiva gli impianti; l'UE fissa obiettivi comuni sulle rinnovabili."],
+    dipendenza_energetica: ["Stati e UE", "Ogni Stato sceglie fonti e fornitori; l'UE coordina acquisti e scorte comuni di gas."],
+    riciclo_rifiuti: ["UE, Stati ed enti locali", "L'UE fissa gli obiettivi (55% di rifiuti urbani riciclati al 2025, 60% al 2030); Stati ed enti locali organizzano raccolta e impianti."],
+    rifiuti_abitante: ["UE, Stati ed enti locali", "L'UE fissa regole e obiettivi comuni; Stati ed enti locali organizzano raccolta e impianti."],
+    emissioni_abitante: ["UE e Stati", "L'UE fissa l'obiettivo comune (-55% di emissioni nette al 2030 rispetto al 1990) e il mercato delle emissioni; ogni Stato le politiche su trasporti, case e agricoltura."]
+  };
+
+  var SEZ_MAPPA_UE = "Mappa dei 27 paesi";
   function sezioniUE() {
     var ue = DATI.europa || {};
     var gruppi = {};
     Object.keys(ue).forEach(function (id) { (gruppi[ue[id].sezione] = gruppi[ue[id].sezione] || []).push(id); });
     var ordine = ORDINE_SEZIONI.filter(function (x) { return gruppi[x]; }).concat(Object.keys(gruppi).filter(function (x) { return ORDINE_SEZIONI.indexOf(x) < 0; }));
-    var scelta = decodeURIComponent((location.hash || "").slice(1));
-    var attiva = ordine.filter(function (x) { return slug(x) === scelta; })[0] || ordine[0];
+    // stesso ordine delle schede della pagina Italia
+    var pos = {}; (DATI.indicatori || []).forEach(function (i, k) { pos[i.id] = k; });
+    Object.keys(gruppi).forEach(function (s) { gruppi[s].sort(function (a, b) { return (pos[a] || 0) - (pos[b] || 0); }); });
+    var scelta = decodeURIComponent((location.hash || window.ANTEPRIMA_HASH || "").slice(1));
+    var attiva = scelta === "mappa-ue" ? SEZ_MAPPA_UE : ordine.filter(function (x) { return slug(x) === scelta; })[0] || ordine[0];
     return { gruppi: gruppi, ordine: ordine, attiva: attiva };
   }
-  function schedaUE(id) {
-    var d = DATI.europa[id], u = suffisso(d.unita);
-    var paesi = Object.keys(d.valori).filter(function (p) { return p !== "EU27_2020"; });
-    var ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
-    var it = d.valori.IT, media = d.valori.EU27_2020, pos = ord.indexOf("IT") + 1;
-    var alto = ord.slice(0, 3), basso = ord.slice(-3).reverse();
-    var ab = d.assoluto && d.assoluto.valori;
-    var nome = function (p) { return esc(NOMI_UE[p] || p) + " " + numero(d.valori[p][1], d.decimali) + u; };
-    return '<article class="scheda scheda-ue"><h3>' + esc(d.titolo) + "</h3>" +
-      '<div class="valore ue-valore">' + (media ? numero(media[1], d.decimali) + '<small>' + esc(u.trim() || d.unita || "") + "</small>" : "n.d.") + '</div><div class="periodo">media UE' + (media ? ", " + esc(periodo(media[0])) : "") + "</div>" +
-      (media && media[3] != null ? '<div class="confronti"><span>Un anno prima: <strong>' + numero(media[3], d.decimali) + u + "</strong></span></div>" : "") +
-      (it ? '<p class="frase">Italia: <b class="it">' + numero(it[1], d.decimali) + u + "</b>, " + pos + "ª su " + paesi.length + " (dal valore più alto)</p>" : "") +
-      (ab && ab.EU27_2020 ? '<p class="in-numeri"><b>In numeri</b> Tutta l\'UE: ' + esc(numeroGrande(ab.EU27_2020[1])) + " " + esc(d.assoluto.etichetta) + (ab.IT ? "; Italia: " + esc(numeroGrande(ab.IT[1])) : "") + "</p>" : "") +
-      '<div class="confronti"><span>Più alti: ' + alto.map(nome).join(" · ") + "</span><span>Più bassi: " + basso.map(nome).join(" · ") + "</span></div>" +
-      (d.come_leggerlo ? '<p class="come"><b>Come leggerlo</b>' + esc(d.come_leggerlo) + "</p>" : "") +
-      '<button type="button" class="bottone-mappa" data-ind="' + esc(id) + '">Mostra sulla mappa e in classifica</button>' +
-      '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a></div></article>";
+  function indIT(id) { return (DATI.indicatori || []).filter(function (i) { return i.id === id; })[0] || null; }
+  function paesiUE(d) { return Object.keys(d.valori).filter(function (p) { return p !== "EU27_2020"; }); }
+  function mediana(v) { var s = v.slice().sort(function (a, b) { return a - b; }), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; }
+
+  // Come leggerlo (Europa): frasi costruite con i valori dei 27 paesi; descrivono, non spiegano
+  function letturaUE(id, d, c, centro, centroNome) {
+    var paesi = paesiUE(d), ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
+    var f = [], diMedia = centroNome === "La media UE";
+    if (id === "pil_pro_capite") f.push("La media UE è per definizione 100: ogni paese è misurato rispetto a quella.");
+    else if (centro) f.push(centroNome + " è " + c.N(centro.v) + " (" + periodo(centro.t) + ")." + (c.p != null ? " Un anno prima era " + c.N(c.p) + ": " + (centro.v > c.p + c.eps ? "è salita." : centro.v < c.p - c.eps ? "è scesa." : "quasi uguale.") : ""));
+    if (ord.length > 1) {
+      var a = ord[0], b = ord[ord.length - 1], va = d.valori[a][1], vb = d.valori[b][1];
+      f.push("Tra i " + paesi.length + " paesi con il dato si va da " + c.N(vb) + " (" + (NOMI_UE[b] || b) + ") a " + c.N(va) + " (" + (NOMI_UE[a] || a) + "): una distanza di " + c.P(va - vb) + ".");
+    }
+    if (centro) {
+      var sopra = paesi.filter(function (p) { return d.valori[p][1] > centro.v + c.eps; }).length;
+      f.push("Sono sopra " + (diMedia ? "la media UE" : "la mediana") + " " + sopra + " paesi su " + paesi.length + ".");
+    }
+    if (d.valori.IT) {
+      var vi = d.valori.IT[1], pos = ord.indexOf("IT") + 1, s = "L'Italia, con " + c.N(vi) + " (" + periodo(d.valori.IT[0]) + "), è " + pos + "ª su " + paesi.length + " contando dal valore più alto";
+      if (centro) { var df = vi - centro.v; s += Math.abs(df) < c.eps ? ", uguale " + (diMedia ? "alla media UE." : "alla mediana.") : ", " + c.P(Math.abs(df)) + (df > 0 ? " sopra " : " sotto ") + (diMedia ? "la media UE." : "la mediana."); }
+      else s += ".";
+      f.push(s);
+    }
+    // periodo di riferimento: quello della media UE (o, senza media, il più frequente)
+    var tp = {}; paesi.forEach(function (p) { tp[d.valori[p][0]] = (tp[d.valori[p][0]] || 0) + 1; });
+    var rif = centro && !/mediana/.test(centroNome) ? centro.t : Object.keys(tp).sort(function (x, y) { return tp[y] - tp[x]; })[0];
+    var altri = {}; paesi.forEach(function (p) { if (d.valori[p][0] !== rif) (altri[d.valori[p][0]] = altri[d.valori[p][0]] || []).push(p); });
+    Object.keys(altri).sort().forEach(function (t) {
+      var g = altri[t], chi = g.length <= 6 ? g.map(function (p) { return NOMI_UE[p] || p; }).join(", ") : g.length + " paesi";
+      f.push("Per " + chi + " l'ultimo dato è di " + periodo(t) + ", " + (t > rif ? "più recente" : "meno recente") + " di quello di riferimento (" + periodo(rif) + "): in classifica e sulla mappa si usa l'ultimo dato di ogni paese, quindi il confronto è indicativo.");
+    });
+    if (d.mancanti && d.mancanti.length) f.push("Senza dato: " + d.mancanti.map(function (p) { return NOMI_UE[p] || p; }).join(", ") + ".");
+    return f;
   }
+
+  // Classifica dei paesi (barre orizzontali), Italia evidenziata, linea sulla media UE
+  function classificaUE(d, dec, u) {
+    var paesi = paesiUE(d).sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
+    var vals = paesi.map(function (p) { return d.valori[p][1]; }), lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
+    if (hi === lo) hi = lo + 1;
+    var X = function (v) { return (v - lo) / (hi - lo) * 100; }, med = d.valori.EU27_2020;
+    return '<div class="g-titolo">Classifica dei paesi <span>' + esc(periodo(d.valori[paesi[0]][0])) + "</span></div>" +
+      '<div class="classifica">' + paesi.map(function (p, i) {
+        var v = d.valori[p][1], a = X(Math.min(v, 0)), w = Math.abs(X(v) - X(0));
+        return '<div class="cl-riga' + (p === "IT" ? " it" : "") + '"><span class="cl-pos">' + (i + 1) + '</span><span class="cl-nome">' + esc(NOMI_UE[p] || p) + '</span><span class="cl-bar">' +
+          (med ? '<i class="cl-cento" style="left:' + X(med[1]).toFixed(1) + '%"></i>' : "") + '<b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.5).toFixed(1) + '%"></b></span><span class="cl-val">' + numero(v, dec) + u + "</span></div>";
+      }).join("") + "</div>" + (med ? '<p class="g-nota">La linea verticale è la media UE (' + numero(med[1], dec) + u + ").</p>" : "");
+  }
+  // Mix energetico di ogni paese (barre impilate), in ordine di quota fossile
+  function classificaMix(d) {
+    var comp = d.componenti || [], m = d.mix || {};
+    var paesi = paesiUE(d).filter(function (p) { return m[p]; }).sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
+    if (!paesi.length) return "";
+    var riga = function (p) {
+      var q = m[p][1], acc = 0, pezzi = comp.map(function (c) { var v = Math.max(0, q[c.id] || 0); acc += v; return v ? '<span style="width:' + v.toFixed(2) + "%;background:" + COLORI_MIX[c.id] + '" title="' + esc(c.etichetta) + ": " + numero(v, 1) + '%"></span>' : ""; }).join("");
+      if (acc < 100) pezzi += '<span style="width:' + (100 - acc).toFixed(2) + "%;background:" + COLORI_MIX.altro + '" title="Altro"></span>';
+      return '<div class="mix-riga' + (p === "IT" ? " it" : "") + '"><div class="mix-chi">' + esc(NOMI_UE[p] || p) + " · " + esc(periodo(m[p][0])) + '</div><div class="mix-barra">' + pezzi + "</div></div>";
+    };
+    return '<div class="g-titolo">Da dove arriva l\'energia, paese per paese <span>dal più fossile</span></div><div class="mix mix-paesi">' + paesi.map(riga).join("") +
+      '<div class="mix-legenda">' + comp.map(function (c) { return '<span><i style="background:' + COLORI_MIX[c.id] + '"></i>' + esc(c.etichetta) + "</span>"; }).join("") + '<span><i style="background:' + COLORI_MIX.altro + '"></i>Altro</span></div></div>';
+  }
+
+  // Serie storiche di tutti i paesi (file a parte, caricato solo quando serve)
+  var SERIE_UE = null, ATTESA_SERIE = null;
+  function serieUE() {
+    if (SERIE_UE) return Promise.resolve(SERIE_UE);
+    if (!ATTESA_SERIE) ATTESA_SERIE = fetch("data/europa_serie.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { SERIE_UE = j; return j; });
+    return ATTESA_SERIE;
+  }
+  function graficoPaese(id, paese, box) {
+    var d = DATI.europa[id];
+    serieUE().then(function (S) {
+      var s = (S.indicatori || {})[id];
+      if (!s || !s.geo[paese]) { box.innerHTML = '<p class="g-nota">Serie non disponibile per questo paese.</p>'; return; }
+      var serie = {};
+      [paese, "EU27_2020", "IT"].forEach(function (g) { if (s.geo[g] && !serie[g]) serie[g] = s.t.map(function (t, i) { return [t, s.geo[g][i]]; }).filter(function (r) { return r[1] != null; }); });
+      var copia = { titolo: (NOMI_UE[paese] || paese) + " · " + d.titolo, decimali: +d.decimali, serie: serie, principale: paese };
+      box.innerHTML = grafico(copia) + '<p class="g-nota">Tutto il periodo disponibile, ' + esc(periodo(serie[paese][0][0])) + " → " + esc(periodo(serie[paese][serie[paese].length - 1][0])) + ". Stessa tabella e stessi filtri usati per l'Italia.</p>";
+    }).catch(function () { box.innerHTML = '<p class="g-nota">Le serie storiche dei singoli paesi saranno disponibili dopo il prossimo aggiornamento automatico dei dati.</p>'; });
+  }
+
+  function schedaUE(id) {
+    var d = DATI.europa[id], ii = indIT(id) || {}, dec = +d.decimali;
+    var unita = d.unita || "", ub = /^%/.test(unita) ? "%" : "", ul = unita && unita !== "%" ? unita.replace(/^%\s*/, "") : "";
+    var paesi = paesiUE(d), med = d.valori.EU27_2020;
+    var centro = med ? { v: med[1], t: med[0] } : null, centroNome = "La media UE", stima = false;
+    if (!centro && paesi.length) { centro = { v: mediana(paesi.map(function (p) { return d.valori[p][1]; })), t: d.valori[paesi[0]][0] }; centroNome = "La mediana dei paesi"; stima = true; }
+    var prima = med ? med[3] : null;
+    var ctx = { p: prima, eps: Math.pow(10, -(dec || 0)) / 2,
+      N: function (x) { return numero(x, dec) + (id in UNITA_N ? UNITA_N[id] : (ub || (ul ? " " + ul : ""))); },
+      P: function (x) { if (DIFF[id]) return DIFF[id](x); var s = numero(x, dec > 1 ? 2 : 1); return s + (s === "1" || s === "1,0" ? " punto" : " punti"); } };
+    var cfr = barreConfronto([
+      centro ? { chi: stima ? "Mediana dei paesi" : "Media UE", quando: periodo(centro.t), v: centro.v, cls: "it" } : null,
+      prima != null ? { chi: "Media UE, un anno prima", quando: periodo(annoPrima(med[0])), v: prima, cls: "prima" } : null,
+      d.valori.IT ? { chi: "Italia", quando: periodo(d.valori.IT[0]) + (centro && d.valori.IT[0] !== centro.t ? " · periodo diverso" : ""), v: d.valori.IT[1], cls: "ita" } : null
+    ], dec, ub);
+    var sUE = (ii.serie || {}).EU27_2020;
+    var lettura = letturaUE(id, d, ctx, centro, centroNome);
+    var def = DEFINIZIONI[id] ? '<p class="definizione"><b>Che cos\'è</b> ' + esc(DEFINIZIONI[id]) + "</p>" : '<p class="frase">' + esc((d.frase || "").charAt(0).toUpperCase() + (d.frase || "").slice(1)) + ".</p>";
+    var mixBase = d.mix && d.componenti ? barreMix({ mix: { EU27_2020: d.mix.EU27_2020 ? [d.mix.EU27_2020] : [], IT: d.mix.IT ? [d.mix.IT] : [] }, componenti: d.componenti, soloUltimo: true }) : "";
+    var chi = CHI_UE[id];
+    var copiaRecente = sUE && (ii.serie || {}).IT ? { titolo: d.titolo, decimali: dec, serie: { EU27_2020: sUE, IT: ii.serie.IT }, principale: "EU27_2020" } : null;
+    var opz = paesi.slice().sort(function (a, b) { return (NOMI_UE[a] || a).localeCompare(NOMI_UE[b] || b); }).map(function (p) { return '<option value="' + p + '"' + (p === "DE" ? " selected" : "") + ">" + esc(NOMI_UE[p] || p) + "</option>"; }).join("");
+    return '<article class="scheda scheda-ue2" id="' + esc(id) + '">' +
+      "<h3>" + esc(d.titolo) + "</h3>" +
+      '<div class="valore">' + (centro ? numero(centro.v, dec) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
+      '<div class="periodo">' + (stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + "</div>" +
+      def + cfr + mixBase + (sUE ? periodoSchema(sUE, dec, ub, sUE[sUE.length - 1][0]).replace("Nel periodo <span>", "Nel periodo · media UE <span>") : "") +
+      '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div>' +
+      (chi ? '<p class="chi"><span>Chi decide:</span> <b>' + esc(chi[0]) + "</b> — " + esc(chi[1]) + "</p>" : "") +
+      (copiaRecente ? graficoRecente(copiaRecente) : "") +
+      (sUE && id !== "pil_pro_capite" && id !== "pil_trimestre" ? graficoStorico({ id: id + "_ue", titolo: d.titolo, decimali: dec, serie: { EU27_2020: sUE, IT: (ii.serie || {}).IT || [] }, principale: "EU27_2020" }) : "") +
+      classificaUE(d, dec, ub) + (d.mix ? classificaMix(d) : "") +
+      '<div class="g-titolo">Un paese nel tempo <span><select class="ue-paese" data-ind="' + esc(id) + '" aria-label="Scegli un paese">' + opz + "</select></span></div>" +
+      '<div class="ue-paese-grafico" data-ind="' + esc(id) + '"><p class="g-nota">Caricamento…</p></div>' +
+      '<div class="dettagli"><p class="nota-dati"><b>I dati</b> ' + esc(ii.nota_esperto || "") + " Per gli altri paesi si usano la stessa tabella e gli stessi filtri dell'Italia.</p>" +
+      (d.come_leggerlo ? '<p class="nota-dati"><b>Da sapere</b> ' + esc(d.come_leggerlo) + "</p>" : "") + "</div>" +
+      radarMini({ id: id }, "estero") + "</div>" +
+      '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a>" +
+      (ii.api_url ? '<span class="solo-esperto-inline"> · <a href="' + esc(ii.api_url) + '">Interrogazione esatta per Italia e UE (JSON)</a></span>' : "") + "</div></article>";
+  }
+
   function paginaEuropa() {
     var ue = DATI.europa || {};
     if (!Object.keys(ue).length) return '<h1 class="titolo-pagina">Europa</h1><p class="avviso">Il confronto con i paesi UE non è ancora disponibile: si attiverà da solo al prossimo aggiornamento dei dati.</p>';
     var st = sezioniUE();
-    var linguette = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + st.ordine.map(function (x) {
-      return '<a role="tab" href="#' + slug(x) + '" aria-selected="' + (x === st.attiva) + '">' + icona(ICONE_SEZIONI[x]) + esc(x) + "</a>";
+    var tutte = st.ordine.concat([SEZ_MAPPA_UE]);
+    var linguette = '<div class="schede-argomento" role="tablist" aria-label="Argomenti">' + tutte.map(function (x) {
+      var h = x === SEZ_MAPPA_UE ? "mappa-ue" : slug(x);
+      return '<a role="tab" href="#' + h + '" aria-selected="' + (x === st.attiva) + '">' + icona(ICONE_SEZIONI[x] || "mappa") + esc(x) + "</a>";
     }).join("") + "</div>";
-    var opzioni = st.gruppi[st.attiva].map(function (id) { return '<option value="' + esc(id) + '">' + esc(ue[id].titolo) + "</option>"; }).join("");
-    return '<h1 class="titolo-pagina">Europa</h1><p class="intro-pagina">I 27 paesi dell\'Unione europea a confronto, sugli stessi indicatori della pagina «Italia» e con la stessa fonte (Eurostat). Scegli un argomento; la mappa colora i paesi, le schede mostrano media UE, Italia e chi sta in cima e in fondo.</p>' + linguette +
-      '<section class="sezione">' + intestazione(st.attiva, (DESCRIZIONI[st.attiva] || "").replace("Italia e media UE.", "").trim() || "I paesi UE a confronto.", ICONE_SEZIONI[st.attiva]) +
-      '<div class="comandi-mappa"><label>Indicatore sulla mappa<select id="ue-ind">' + opzioni + "</select></label></div>" +
-      '<div class="mappa-riquadro ue"><div id="mappa-ue" role="region" aria-label="Mappa interattiva dei paesi UE"></div><aside id="ue-pannello" class="mappa-pannello"></aside></div>' +
-      '<div class="griglia" style="margin-top:18px">' + st.gruppi[st.attiva].map(schedaUE).join("") + "</div>" +
-      '<section class="sezione" id="ue-classifica"></section></section>' +
-      collegati([["italia.html#" + slug(st.attiva), "Italia: " + st.attiva, "italia", "la serie storica italiana"], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide l'UE e cosa no"]]);
+    if (st.attiva === SEZ_MAPPA_UE) {
+      return '<h1 class="titolo-pagina">Europa</h1>' + linguette +
+        '<section class="sezione pannello">' + intestazione(SEZ_MAPPA_UE, "I 27 paesi dell'Unione europea a confronto, indicatore per indicatore. Dati Eurostat.", "mappa") +
+        '<div id="mappa-ue27" class="mappa-regioni mappa-ue27"><p class="caricamento">Caricamento della mappa…</p></div></section>';
+    }
+    return '<h1 class="titolo-pagina">Europa</h1>' + linguette +
+      '<section class="sezione pannello">' + intestazione(st.attiva, ((DESCRIZIONI[st.attiva] || "").replace("Italia e media UE.", "").trim() + " I 27 paesi UE a confronto.").trim(), ICONE_SEZIONI[st.attiva]) +
+      '<div class="griglia">' + st.gruppi[st.attiva].map(schedaUE).join("") + "</div>" +
+      collegati([["italia.html#" + slug(st.attiva), "Italia: " + st.attiva, "italia", "la serie storica italiana"], ["europa.html#mappa-ue", SEZ_MAPPA_UE, "mappa", "la mappa interattiva"], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide l'UE e cosa no"]]) + "</section>";
   }
+
   function avviaEuropa() {
-    var ue = DATI.europa || {};
-    var ids = Object.keys(ue);
-    if (!ids.length) return;
-    var SCALA = ["#E6ECFA", "#B5C6F0", "#7A97E0", "#3F63C7", "#003399"];
-    var mappa = null, livello = null, gj = null;
-    if (typeof L !== "undefined") {
-      mappa = L.map("mappa-ue", { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([52, 14], 3.5);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 8, attribution: "&copy; OpenStreetMap, &copy; CARTO" }).addTo(mappa);
-    }
-    function unitaTxt(d) { return d.unita && d.unita !== "%" ? d.unita : ""; }
-    function mostraInd(id) {
-      var d = ue[id];
-      var u = suffisso(d.unita);
-      var paesi = Object.keys(d.valori).filter(function (p) { return p !== "EU27_2020"; });
+    // grafico «un paese nel tempo»: si carica solo in modalità esperto, quando serve
+    var sel = document.querySelectorAll(".ue-paese");
+    var carica = function () {
+      if (!document.body.classList.contains("esperto")) return;
+      [].forEach.call(sel, function (s) { var b = document.querySelector('.ue-paese-grafico[data-ind="' + s.getAttribute("data-ind") + '"]'); if (b && !b.getAttribute("data-fatto")) { b.setAttribute("data-fatto", "1"); graficoPaese(s.getAttribute("data-ind"), s.value, b); } });
+    };
+    [].forEach.call(sel, function (s) { s.addEventListener("change", function () { graficoPaese(s.getAttribute("data-ind"), s.value, document.querySelector('.ue-paese-grafico[data-ind="' + s.getAttribute("data-ind") + '"]')); }); });
+    carica();
+    var be = document.getElementById("btn-esperto"); if (be) be.addEventListener("click", function () { setTimeout(carica, 30); });
+    riempiRadarMini();
+    var box = document.getElementById("mappa-ue27"); if (!box) return;
+    fetch("data/europa.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (gj) { disegnaEuropa(box, gj); })
+      .catch(function () { box.innerHTML = '<p class="avviso">La mappa non è disponibile in questo momento.</p>'; });
+  }
+
+  // Mappa dei 27 paesi disegnata dal sito (confini Eurostat GISCO), colori a 5 classi di uguale numerosità
+  function disegnaEuropa(box, gj) {
+    var ue = DATI.europa, st = sezioniUE();
+    var ids = []; st.ordine.forEach(function (s) { st.gruppi[s].forEach(function (id) { ids.push(id); }); });
+    var k = Math.cos(52 * Math.PI / 180), minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    var giro = function (c, f) { if (typeof c[0] === "number") f(c); else c.forEach(function (x) { giro(x, f); }); };
+    var LON = [-12, 35], LAT = [34, 71.5];
+    var dentro = function (p) { return p[0] >= LON[0] && p[0] <= LON[1] && p[1] >= LAT[0] && p[1] <= LAT[1]; };
+    gj.features.forEach(function (ft) { if (!ft.properties.ue) return; giro(ft.geometry.coordinates, function (p) { if (!dentro(p)) return; var x = p[0] * k, y = -p[1]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }); });
+    var W = 620, sc = W / (maxX - minX), H = Math.round((maxY - minY) * sc);
+    var P = function (p) { return ((p[0] * k - minX) * sc).toFixed(1) + "," + ((-p[1] - minY) * sc).toFixed(1); };
+    var percorso = function (g) {
+      var poli = g.type === "Polygon" ? [g.coordinates] : g.coordinates, d = "";
+      poli.forEach(function (pol) { if (!pol[0].some(dentro)) return; pol.forEach(function (an) { d += "M" + an.map(P).join("L") + "Z"; }); });
+      return d;
+    };
+    var forme = gj.features.map(function (ft) { return { c: ft.properties.id, ue: ft.properties.ue, d: percorso(ft.geometry) }; }).filter(function (f) { return f.d; });
+    var PAL = ["#E6ECFA", "#B5C6F0", "#7A97E0", "#3F63C7", "#1B3A8C"];
+    var scelto = ids[0], selez = null;
+    var opz = st.ordine.map(function (s) { return '<optgroup label="' + esc(s) + '">' + st.gruppi[s].map(function (id) { return '<option value="' + id + '">' + esc(ue[id].titolo) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+    function disegna() {
+      var d = ue[scelto], dec = +d.decimali, u = suffisso(d.unita), paesi = paesiUE(d);
+      var vals = paesi.map(function (p) { return d.valori[p][1]; }).sort(function (a, b) { return a - b; }), q = [];
+      for (var i = 1; i < 5; i++) q.push(vals[Math.min(vals.length - 1, Math.floor(vals.length * i / 5))]);
+      var colore = function (v) { var j = 0; while (j < 4 && v >= q[j]) j++; return PAL[j]; };
       var ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
-      var posIt = ord.indexOf("IT") + 1;
-      var it = d.valori.IT, media = d.valori.EU27_2020;
-      var vals = paesi.map(function (p) { return d.valori[p][1]; });
-      var sc = scalaColori(vals, SCALA);
-      var periodiDiversi = paesi.filter(function (p) { return it && d.valori[p][0] !== it[0]; });
-      document.getElementById("ue-pannello").innerHTML = "<h2>" + esc(d.titolo) + "</h2>" +
-        (it ? '<div class="riga-pannello"><span>Italia</span><b class="it">' + numero(it[1], d.decimali) + u + "</b></div>" : "") +
-        (d.assoluto && d.assoluto.valori.IT ? '<p class="in-numeri"><b>In numeri</b> Italia: ' + esc(numeroGrande(d.assoluto.valori.IT[1])) + " " + esc(d.assoluto.etichetta) + " (" + esc(periodo(d.assoluto.valori.IT[0])) + ")" +
-          (d.assoluto.valori.EU27_2020 ? "<br>Tutta l\'UE: " + esc(numeroGrande(d.assoluto.valori.EU27_2020[1])) : "") + "</p>" : "") +
-        (media ? '<div class="riga-pannello"><span>Media UE</span><b class="ue-valore">' + numero(media[1], d.decimali) + u + "</b></div>" : "") +
-        (posIt ? '<p class="posizione">L\'Italia è <b>' + posIt + "ª su " + paesi.length + "</b> (dal valore più alto al più basso)</p>" : "") +
-        '<p class="periodo">Dato Italia: ' + esc(it ? periodo(it[0]) : "n.d.") + (unitaTxt(d) ? " · " + esc(unitaTxt(d)) : "") + "</p>" +
-        '<div class="legenda-mappa">' + SCALA.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + '</div><p class="periodo">da ' + numero(sc.min, d.decimali) + u + " a " + numero(sc.max, d.decimali) + u + "</p>" +
-        (d.come_leggerlo ? '<p class="come"><b>Come leggerlo</b>' + esc(d.come_leggerlo) + "</p>" : "");
-      var max = Math.max.apply(null, vals.map(Math.abs));
-      document.getElementById("ue-classifica").innerHTML = intestazione("Classifica: " + d.titolo, d.frase ? d.frase.charAt(0).toUpperCase() + d.frase.slice(1) + "." : "", "europa") +
-        '<div class="barre ue-barre">' + ord.map(function (p, i) {
-          var v = d.valori[p];
-          var ab = d.assoluto && d.assoluto.valori[p];
-          return '<div class="barra' + (p === "IT" ? " barra-it" : "") + '"><span class="barra-nome">' + (i + 1) + ". " + esc(NOMI_UE[p] || p) + '</span><span class="barra-traccia"><span style="width:' + (max ? (100 * Math.abs(v[1]) / max).toFixed(1) : 0) + '%"></span></span><span class="barra-valore">' + numero(v[1], d.decimali) + u +
-            (ab ? '<small class="conteggio">' + esc(numeroGrande(ab[1])) + "</small>" : "") + '<span class="solo-esperto-inline"> · ' + esc(periodo(v[0])) + (v[2] ? " (" + esc(statoTesto(v[2])) + ")" : "") + "</span></span></div>";
-        }).join("") + "</div>" +
-        (media ? '<p class="frase">Media UE: <b class="ue-valore">' + numero(media[1], d.decimali) + u + "</b> (" + esc(periodo(media[0])) + ")</p>" : "") +
-        '<div class="dettagli solo-esperto">' + (periodiDiversi.length ? "Attenzione: per " + periodiDiversi.length + " paesi l'ultimo dato disponibile si riferisce a un periodo diverso da quello italiano (indicato accanto al valore). " : "Tutti i paesi si riferiscono allo stesso periodo. ") +
-        (d.assoluto ? "Numeri assoluti: " + esc(d.assoluto.etichetta) + ", stessa fonte. " : "") +
-        (d.mancanti && d.mancanti.length ? "Senza dato: " + esc(d.mancanti.map(function (p) { return NOMI_UE[p] || p; }).join(", ")) + ". " : "") +
-        "Tabella Eurostat <code>" + esc(d.dataset) + "</code>, filtri " + esc(JSON.stringify(d.filtri)) + ".</div>" +
-        '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a>. Confini dei paesi: Eurostat GISCO.</div>";
-      if (mappa && gj) {
-        if (livello) mappa.removeLayer(livello);
-        livello = L.geoJSON(gj, {
-          style: function (f) {
-            var p = f.properties.id, v = d.valori[p];
-            if (!f.properties.ue) return { color: "#B8C0CA", weight: 0.5, fillColor: "#E3E7EC", fillOpacity: 0.6 };
-            return { color: p === "IT" ? "#00703C" : "#FFFFFF", weight: p === "IT" ? 3 : 0.8, fillColor: v ? sc.colore(v[1]) : "#C9D2DC", fillOpacity: 0.9 };
-          },
-          onEachFeature: function (f, layer) {
-            if (!f.properties.ue) return;
-            var p = f.properties.id, v = d.valori[p];
-            var ab = d.assoluto && d.assoluto.valori[p];
-            layer.bindPopup("<b>" + esc(NOMI_UE[p] || f.properties.nome) + "</b><br>" + (v ? numero(v[1], d.decimali) + u + " · " + esc(periodo(v[0])) + (ab ? "<br>" + esc(numeroGrande(ab[1])) + " " + esc(d.assoluto.etichetta) : "") + "<br>posizione " + (ord.indexOf(p) + 1) + " su " + paesi.length : "dato non disponibile"));
-          }
-        }).addTo(mappa);
-        livello.eachLayer(function (l) { if (l.feature.properties.id === "IT") l.bringToFront(); });
-      }
-    }
-    var sel = document.getElementById("ue-ind");
-    sel.addEventListener("change", function () { mostraInd(sel.value); });
-    Array.prototype.forEach.call(document.querySelectorAll(".bottone-mappa"), function (b) {
-      b.addEventListener("click", function () { sel.value = b.getAttribute("data-ind"); mostraInd(sel.value); document.getElementById("mappa-ue").scrollIntoView({ behavior: "smooth", block: "center" }); });
-    });
-    mostraInd(sel.value);
-    if (mappa) {
-      fetch("data/europa.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (g) {
-        gj = g; mostraInd(sel.value);
-      }).catch(function () {
-        document.getElementById("mappa-ue").insertAdjacentHTML("afterend", '<p class="avviso">I confini dei paesi non sono ancora disponibili: la classifica qui sotto è comunque completa.</p>');
+      var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="reg-svg" role="img" aria-label="Mappa dei paesi UE: ' + esc(d.titolo) + '">' + forme.map(function (f) {
+        var v = f.ue && d.valori[f.c] ? d.valori[f.c][1] : null;
+        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + (!f.ue ? "#EDE7DA" : v == null ? "#D6D0C4" : colore(v)) + '" class="' + (f.ue ? "reg" : "fuori") + (f.c === selez ? " sel" : "") + '">' + (f.ue ? "<title>" + esc(NOMI_UE[f.c] || f.c) + ": " + (v == null ? "dato non disponibile" : numero(v, dec) + u) + "</title>" : "") + "</path>";
+      }).join("") + "</svg>";
+      var lim = [vals[0]].concat(q).concat([vals[vals.length - 1]]);
+      var leg = PAL.map(function (c, j) { return '<span><i style="background:' + c + '"></i>' + numero(lim[j], dec) + "–" + numero(lim[j + 1], dec) + "</span>"; }).join("") + '<span><i style="background:#D6D0C4"></i>dato non disponibile</span>';
+      var med = d.valori.EU27_2020;
+      box.innerHTML = '<div class="comandi-mappa"><label>Indicatore <select id="ue27-ind">' + opz + "</select></label></div>" +
+        '<div class="reg-corpo"><div class="reg-mappa">' + svg + '</div><aside class="reg-lato"><h3>' + esc(d.titolo) + "</h3>" +
+        '<p class="reg-frase">' + esc((d.frase || "").charAt(0).toUpperCase() + (d.frase || "").slice(1)) + ".</p>" +
+        (med ? '<p class="reg-riga ue">Media UE: <b>' + numero(med[1], dec) + u + "</b> (" + esc(periodo(med[0])) + ")</p>" : "") +
+        (d.valori.IT ? '<p class="reg-riga it">Italia: <b>' + numero(d.valori.IT[1], dec) + u + "</b>, " + (ord.indexOf("IT") + 1) + "ª su " + paesi.length + "</p>" : "") +
+        '<div class="reg-dettaglio" id="ue27-dett"><p>Passa sopra un paese o toccalo per vederne il dato e l\'andamento.</p></div>' +
+        '<div class="reg-legenda">' + leg + "</div>" +
+        '<p class="g-nota">I colori dividono i paesi in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio.</p>' +
+        '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a>; confini: Eurostat GISCO.</div></aside></div>" +
+        '<details class="reg-tabella"><summary>Tutti i paesi in tabella</summary><table><tr><th>#</th><th>Paese</th><th>Valore</th><th>Periodo</th></tr>' +
+        ord.map(function (p, i) { return "<tr" + (p === "IT" ? ' class="it"' : "") + "><td>" + (i + 1) + "</td><td>" + esc(NOMI_UE[p] || p) + "</td><td>" + numero(d.valori[p][1], dec) + u + "</td><td>" + esc(periodo(d.valori[p][0])) + "</td></tr>"; }).join("") + "</table></details>";
+      var s = document.getElementById("ue27-ind"); s.value = scelto;
+      s.addEventListener("change", function () { scelto = s.value; disegna(); });
+      var dett = document.getElementById("ue27-dett");
+      var mostra = function (c) {
+        if (!d.valori[c]) { dett.innerHTML = "<p><b>" + esc(NOMI_UE[c] || c) + "</b>: dato non disponibile.</p>"; return; }
+        var r = d.valori[c];
+        dett.innerHTML = "<p><b>" + esc(NOMI_UE[c] || c) + "</b>: " + numero(r[1], dec) + u + " (" + esc(periodo(r[0])) + "), " + (ord.indexOf(c) + 1) + "ª su " + paesi.length +
+          (r[3] != null ? " · un anno prima " + numero(r[3], dec) + u : "") + '</p><div class="reg-mini"></div>';
+        serieUE().then(function (S) {
+          var x = (S.indicatori || {})[scelto], m = dett.querySelector(".reg-mini"); if (!m) return;
+          if (!x || !x.geo[c]) return;
+          var serie = {}; [c, "EU27_2020"].forEach(function (g) { if (x.geo[g]) serie[g] = x.t.map(function (t, i) { return [t, x.geo[g][i]]; }).filter(function (rr) { return rr[1] != null; }); });
+          m.innerHTML = grafico({ titolo: NOMI_UE[c] || c, decimali: dec, serie: serie, principale: c });
+        }).catch(function () { /* serie dei paesi non ancora disponibili */ });
+      };
+      [].forEach.call(box.querySelectorAll("path.reg"), function (p) {
+        p.addEventListener("mouseenter", function () { mostra(p.getAttribute("data-c")); });
+        p.addEventListener("click", function () { selez = p.getAttribute("data-c"); [].forEach.call(box.querySelectorAll("path.reg"), function (x) { x.classList.toggle("sel", x === p); }); mostra(selez); });
       });
+      if (selez) mostra(selez);
     }
+    disegna();
   }
 
   // ---------------------------------------------------------- CASA

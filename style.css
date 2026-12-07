@@ -1214,3 +1214,93 @@ body.testata-compatta .mc-treno.indietro { transform: scale(-.85, .85); }
 .mc-treno.scossa { animation: mc-scossa .3s ease; }
 @keyframes mc-scossa { 0%,100% { margin-left: -15px; } 25% { margin-left: -18px; } 50% { margin-left: -12px; } 75% { margin-left: -16px; } }
 
+
+/* Titolo con bandiera (Italia, Europa): bandiera centrata sull'altezza del titolo */
+body[data-pagina="italia"] .titolo-pagina, body[data-pagina="europa"] .titolo-pagina { display: flex; align-items: center; gap: 16px; }
+body[data-pagina="italia"] .titolo-pagina .bandierina, body[data-pagina="europa"] .titolo-pagina .bandierina { margin: 0; vertical-align: 0; display: inline-flex; align-items: center; }
+body[data-pagina="italia"] .titolo-pagina .bandierina svg, body[data-pagina="europa"] .titolo-pagina .bandierina svg { height: 30px; display: block; }
+
+/* ===== Europa: stesso stile della pagina Italia, in blu e giallo (generato dalle regole di Italia) ===== */
+body[data-pagina="europa"] {
+  --fondo: #FBF7EE; --fondo-testata: #F6EFE0; --carta: #FFFDF8; --fondo-tenue: #F3EBDA; --bordo: #E6DAC4;
+  --inchiostro: #2B2218; --grigio: #7A6A55; --testo-intro: #3E3226; --fondo-interruttore: #EADFC9;
+  --font-titolo: "Playfair Display", Georgia, serif; --font-testo: "Lora", Georgia, serif; --font-ui: "Work Sans", system-ui, sans-serif; --font-sottotitolo: "Work Sans", system-ui, sans-serif;
+  --accento: #2346A8; --accento-tenue: #DCE4F7;
+}
+body[data-pagina="europa"], body[data-pagina="casa"] { --striscia: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); }
+body[data-pagina="europa"], body[data-pagina="casa"], body[data-pagina="governo"],
+  body[data-pagina="europa"], body[data-pagina="casa"], body[data-pagina="governo"],
+body[data-pagina="europa"] .titolo-pagina { color: #000; font-family: "Playfair Display", Georgia, serif; }
+body[data-pagina="europa"] .intro-pagina { font-family: "Lora", Georgia, serif; }
+body[data-pagina="europa"] .sezione-testa h2 { font-family: "Playfair Display", Georgia, serif; color: #000; }
+body[data-pagina="europa"] .sezione-testa .icona { color: #2346A8; background: #E3E9F8; }
+body[data-pagina="europa"] .scheda h3 { font-family: "Playfair Display", Georgia, serif; color: #000; font-size: 18px; }
+body[data-pagina="europa"] .scheda p, body[data-pagina="europa"] .scheda { font-family: "Lora", Georgia, serif; }
+body[data-pagina="europa"] .valore { font-family: "Work Sans", system-ui, sans-serif; font-weight: 600; }
+body[data-pagina="europa"] .periodo, body[data-pagina="europa"] .confronti, body[data-pagina="europa"] .andamento b, body[data-pagina="europa"] .fonte { font-family: "Work Sans", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { body[data-pagina="europa"] { --fondo: #FBF7EE; --carta: #FFFDF8; --inchiostro: #2B2218; --grigio: #7A6A55; --bordo: #E6DAC4; --fondo-testata: #F6EFE0; --fondo-tenue: #F3EBDA; color-scheme: light; } body[data-pagina="europa"] .linea-metro .ln-nome span, body[data-pagina="europa"] .mc-st.qui span { filter: none; } body[data-pagina="europa"] .mc-st i { background: #fff; } body[data-pagina="europa"] .mc-st.qui i { background: var(--c); } body[data-pagina="europa"] .mc-st span { color: #3a3731; } body[data-pagina="europa"] .mc-st:not(.qui) i { color: var(--c); } }
+body[data-pagina="europa"] .sezione-testa { background: #2346A8; color: #fff; border-radius: 14px; padding: 12px 18px; align-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+body[data-pagina="europa"] .sezione-testa h2 { color: #fff; font-family: "Work Sans", sans-serif; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 22px; }
+body[data-pagina="europa"] .sezione-testa h2::before { content: "M3"; display: inline-block; background: #fff; color: #2346A8; border-radius: 6px; padding: 1px 8px; margin-right: 12px; font-size: 16px; vertical-align: 3px; }
+body[data-pagina="europa"] .sezione-testa p { color: #DCE4F7; font-family: "Lora", serif; }
+body[data-pagina="europa"] .sezione-testa .icona { background: rgba(255,255,255,.15); color: #fff; }
+body[data-pagina="europa"] .valore { background: #0B0B0B; color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 46px; letter-spacing: .04em; padding: 12px 16px; border-radius: 12px; text-shadow: 0 0 8px rgba(255,180,0,.45); box-shadow: inset 0 0 0 3px #1E1E1E; display: inline-flex; align-items: baseline; gap: 8px; align-self: flex-start; }
+body[data-pagina="europa"] .valore small { color: #E8E8E8; font-family: "IBM Plex Mono", monospace; font-size: 13px; text-shadow: none; letter-spacing: 0; }
+body[data-pagina="europa"] .confronti strong { font-family: "IBM Plex Mono", monospace; }
+body[data-pagina="europa"] .confronti .ue strong { color: #2346A8; }
+body[data-pagina="europa"] .scheda { border: 2px solid #2B2218; border-radius: 14px; }
+body[data-pagina="europa"] .scheda h3 { align-self: flex-start; padding: 7px 14px 7px 10px; background: #2346A8; color: #fff; border: 2px solid #17307A; border-radius: 10px; font: 700 14px "Work Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 #17307A; }
+body[data-pagina="europa"] .scheda h3::before { content: "M3"; background: #fff; color: #2346A8; border-radius: 5px; padding: 0 6px; font-size: 12px; font-weight: 800; }
+body[data-pagina="europa"] .valore .pc { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 800; font-size: .92em; line-height: 1; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.35); letter-spacing: 0; margin-left: 3px; -webkit-font-smoothing: antialiased; }
+body[data-pagina="europa"] .valore small { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 600; font-size: 13px; color: #F1E9D8; text-shadow: none; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+body[data-pagina="europa"] .mappa-regioni .avviso { border: 2px solid #2346A8; border-left-width: 6px; background: #FFFDF8; color: #2B2218; border-radius: 12px; }
+body[data-pagina="europa"] .scheda .definizione { font-size: 15px; }
+body[data-pagina="europa"] .cfr { background: #0B0B0B; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 12px 14px; }
+body[data-pagina="europa"] .cfr-chi { color: #EDE6D6; } body[data-pagina="europa"] .cfr-chi small { color: #8E8E8E; }
+body[data-pagina="europa"] .cfr-binario { height: 12px; background: repeating-linear-gradient(90deg, #262626 0 6px, transparent 6px 8px); border-radius: 2px; }
+body[data-pagina="europa"] .cfr-binario b { border-radius: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); box-shadow: 0 0 6px rgba(255,194,26,.35); }
+body[data-pagina="europa"] .cfr-riga.it b { background: #FFC21A; } body[data-pagina="europa"] .cfr-riga.prima b { background: #9A7A1F; } body[data-pagina="europa"] .cfr-riga.ue b { background: #6E8CFF; }
+body[data-pagina="europa"] .cfr-zero { background: #555; }
+body[data-pagina="europa"] .cfr-val { font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 18px; color: #FFC21A !important; text-shadow: 0 0 6px rgba(255,180,0,.4); }
+body[data-pagina="europa"] .cfr-riga.ue .cfr-val { color: #8FA6FF !important; text-shadow: 0 0 6px rgba(110,140,255,.4); }
+body[data-pagina="europa"] .ps { border: 0; background: #0B0B0B; border-radius: 12px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 0 0 10px; }
+body[data-pagina="europa"] .ps-testa { background: #2346A8; } body[data-pagina="europa"] .ps-testa, body[data-pagina="europa"] .ps-testa span { color: #fff !important; }
+body[data-pagina="europa"] .ps-caselle { gap: 8px; padding: 10px 10px 0; }
+body[data-pagina="europa"] .ps-caselle div { border: 0 !important; background: linear-gradient(#1C1C1C 49%, #000 49% 51%, #1C1C1C 51%); border-radius: 6px; align-items: center; padding: 8px 4px; }
+body[data-pagina="europa"] .ps-caselle span { color: #9A9A9A; } body[data-pagina="europa"] .ps-caselle small { color: #BDBDBD; }
+body[data-pagina="europa"] .ps-caselle b { color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 22px; text-shadow: 0 0 6px rgba(255,180,0,.4); }
+body[data-pagina="europa"] .scheda .lettura { background: #FFFBEA; border: 2px solid #2B2218; border-left: 2px solid #2B2218; border-radius: 12px; position: relative; padding-top: 30px; }
+body[data-pagina="europa"] .scheda .lettura > b { position: absolute; top: 0; left: 0; right: 0; background: #2B2218; color: #FFC21A; padding: 5px 12px; border-radius: 9px 9px 0 0; }
+body[data-pagina="europa"] .scheda .lettura > b::before { content: "▶ "; }
+body[data-pagina="europa"] .esperto-etichetta { background: #FFC21A; color: #000; }
+body[data-pagina="europa"] .esperto-blocco .grafico { background: #0B0B0B; border-radius: 10px; padding: 8px; }
+body[data-pagina="europa"] .esperto-blocco .grafico text { fill: #BDBDBD; } body[data-pagina="europa"] .esperto-blocco .grafico .legenda { color: #ddd; }
+body[data-pagina="europa"] .esperto-blocco .grafico:has(rect[fill="#2346A8"]) .legenda span:first-child i { background: #FFC21A !important; }
+body[data-pagina="europa"] .esperto-blocco .grafico rect[fill="#2346A8"] { fill: #FFC21A; } body[data-pagina="europa"] .esperto-blocco .grafico polyline[stroke="#2346A8"] { stroke: #8FA6FF; }
+body[data-pagina="europa"] .esperto-blocco .classifica { background: #0B0B0B; color: #ddd; border-radius: 10px; padding: 10px; }
+body[data-pagina="europa"] .esperto-blocco .cl-bar { background: #262626; } body[data-pagina="europa"] .esperto-blocco .cl-bar b { background: #6b6b6b; }
+body[data-pagina="europa"] .esperto-blocco .cl-riga.it b { background: #FFC21A; } body[data-pagina="europa"] .esperto-blocco .cl-riga.it .cl-nome, body[data-pagina="europa"] .esperto-blocco .cl-riga.it .cl-val { color: #FFC21A; }
+body[data-pagina="europa"] .esperto-blocco .cl-cento { background: #8FA6FF; }
+body[data-pagina="europa"] .esperto-blocco .grafico rect[fill="#C0392B"] { fill: #FF6B5B; }
+body[data-pagina="europa"] .esperto-blocco .grafico polyline[stroke="#C0392B"] { stroke: #FF6B5B; }
+/* Europa: Italia come confronto (verde), media UE come dato principale */
+body[data-pagina="europa"] .scheda .definizione b, body[data-pagina="europa"] .nota-dati b { color: #2346A8; }
+.cfr-riga.ita b { background: #00703C; } .cfr-riga.ita .cfr-val { color: #00703C; }
+body[data-pagina="europa"] .cfr-riga.ita b { background: #3DDC84; box-shadow: 0 0 6px rgba(61,220,132,.35); }
+body[data-pagina="europa"] .cfr-riga.ita .cfr-val { color: #7CF0AE !important; text-shadow: 0 0 6px rgba(61,220,132,.4); }
+body[data-pagina="europa"] .esperto-blocco .grafico rect[fill="#2346A8"] { fill: #FFC21A; }
+body[data-pagina="europa"] .esperto-blocco .grafico:has(rect[fill="#2346A8"]) .legenda span:first-child i { background: #FFC21A !important; }
+body[data-pagina="europa"] .esperto-blocco .grafico polyline[stroke="#00703C"] { stroke: #3DDC84; }
+body[data-pagina="europa"] .esperto-blocco .classifica .cl-riga.it b { background: #3DDC84; } body[data-pagina="europa"] .esperto-blocco .cl-riga.it .cl-nome, body[data-pagina="europa"] .esperto-blocco .cl-riga.it .cl-val { color: #7CF0AE; }
+body[data-pagina="europa"] .esperto-blocco .cl-bar b { background: #6E8CFF; }
+body[data-pagina="europa"] .cl-bar b { left: 0; }
+.cl-bar b { position: absolute; }
+body[data-pagina="europa"] .esperto-blocco .g-titolo select { font: 600 12px "Work Sans", sans-serif; border: 1.5px solid #2346A8; border-radius: 8px; padding: 2px 6px; background: #fff; color: #17307A; }
+.mix-paesi .mix-riga.it .mix-chi { font-weight: 700; color: #00703C; }
+body[data-pagina="europa"] .mappa-ue27 .reg-svg path.fuori { stroke: #fff; stroke-width: .6; }
+body[data-pagina="europa"] .mappa-ue27 .reg-riga.ue b { color: #2346A8; } body[data-pagina="europa"] .mappa-ue27 .reg-riga.it b { color: #00703C; }
+body[data-pagina="europa"] .mappa-ue27 .comandi-mappa select { font: 600 14px "Work Sans", sans-serif; border: 2px solid #2346A8; border-radius: 10px; padding: 6px 10px; background: #fff; margin-left: 8px; }
+body[data-pagina="europa"] .reg-tabella tr.it td { color: #00703C; font-weight: 700; }
+body[data-pagina="europa"] .esperto-blocco .grafico polyline[style*="ue-blu"] { stroke: #8FA6FF !important; }
+body[data-pagina="europa"] .esperto-blocco .grafico polygon[style*="ue-blu"] { fill: #8FA6FF !important; }
+body[data-pagina="europa"] .esperto-blocco .grafico .legenda i[style*="ue-blu"] { background: #8FA6FF !important; }
