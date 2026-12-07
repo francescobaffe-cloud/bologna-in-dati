@@ -611,10 +611,9 @@ INDICATORI = [
         "sezione": "Ambiente",
         "titolo": "Gas serra per abitante",
         "dataset": "sdg_13_10",
-        "filtri": {"unit": "T_HAB"},
+        "filtri": {"unit": "T_HAB", "src_crf": "TOTXMEMO"},
         "alternative": [
-            {"dataset": "sdg_13_10", "filtri": {"unit": "T_HAB", "src_crf": "TOTXMEMONIA"}},
-            {"dataset": "sdg_13_10", "filtri": {"unit": "T_HAB", "src_crf": "TOTX4_MEMONIA"}},
+            {"dataset": "sdg_13_10", "filtri": {"unit": "T_HAB", "src_crf": "TOTX4_MEMO"}},
         ],
         "unita": "tonnellate di CO₂ equivalente",
         "decimali": 1,
