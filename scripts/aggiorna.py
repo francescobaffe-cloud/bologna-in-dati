@@ -26,6 +26,7 @@ import europa  # noqa: E402
 import analisi  # noqa: E402
 import elezioni  # noqa: E402
 import radar  # noqa: E402
+import regioni  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE_DATI = os.path.join(RADICE, "data", "indicatori.json")
@@ -36,6 +37,8 @@ FILE_EUROPA = os.path.join(RADICE, "data", "europa.geojson")
 FILE_ANALISI = os.path.join(RADICE, "data", "analisi.json")
 FILE_ELEZIONI = os.path.join(RADICE, "data", "elezioni.json")
 FILE_RADAR = os.path.join(RADICE, "data", "radar.json")
+FILE_REGIONI = os.path.join(RADICE, "data", "regioni.json")
+FILE_CONFINI_REGIONI = os.path.join(RADICE, "data", "italia_regioni.geojson")
 
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=it"
@@ -185,9 +188,76 @@ def prova_variante(dataset, filtri, paesi, da):
             "dataset_usato": dataset, "filtri_usati": filtri, "da_usato": da}
 
 
+def _per_periodo(serie_geo):
+    return {t: v for t, v, _ in serie_geo}
+
+
+def scarica_derivato(ind):
+    """Indicatori calcolati dal sito su più serie della stessa tabella Eurostat:
+    - "rapporto": numeratore / denominatore × 100;
+    - "mix": quota di ogni componente sul totale (energia per prodotto).
+    Si usano solo i periodi in cui ci sono entrambe le serie: niente valori stimati."""
+    paesi = ind.get("paesi", PAESI)
+    base, da, ds = ind["filtri"], ind.get("da"), ind["dataset"]
+    avvisi, url = [], None
+    if ind["tipo"] == "rapporto":
+        num = prova_variante(ds, dict(base, **ind["numeratore"]), paesi, da)
+        den = prova_variante(ds, dict(base, **ind["denominatore"]), paesi, da)
+        url = num["api_url"]
+        serie = {}
+        for geo in paesi:
+            n, d = _per_periodo(num["serie"].get(geo, [])), _per_periodo(den["serie"].get(geo, []))
+            comuni = sorted((t for t in n if t in d and d[t]), key=chiave_tempo)
+            if comuni:
+                serie[geo] = [[t, round(n[t] / d[t] * 100, 2), None] for t in comuni]
+        aggiornato = num.get("aggiornato_fonte")
+        extra = {}
+    else:  # mix
+        tot = prova_variante(ds, dict(base, **ind["totale"]), paesi, da)
+        url, aggiornato = tot["api_url"], tot.get("aggiornato_fonte")
+        quote = {geo: {} for geo in paesi}          # geo -> periodo -> {componente: quota}
+        for c in ind["componenti"]:
+            try:
+                r = prova_variante(ds, dict(base, siec=c["siec"]), paesi, da)
+            except Exception as e:
+                avvisi.append(f"{c['etichetta']}: nessun dato ({str(e)[:120]})")
+                continue
+            for geo in paesi:
+                t_tot = _per_periodo(tot["serie"].get(geo, []))
+                for t, v, _ in r["serie"].get(geo, []):
+                    if t_tot.get(t):
+                        quote[geo].setdefault(t, {})[c["id"]] = round(v / t_tot[t] * 100, 2)
+        fossili = [c["id"] for c in ind["componenti"] if c.get("fossile")]
+        serie, mix = {}, {}
+        for geo in paesi:
+            periodi = sorted(quote[geo], key=chiave_tempo)
+            righe = []
+            for t in periodi:
+                q = quote[geo][t]
+                if all(f in q for f in fossili):
+                    righe.append([t, round(sum(q[f] for f in fossili), 2), None])
+            if righe:
+                serie[geo] = righe
+            mix[geo] = [[t, quote[geo][t]] for t in periodi]
+        extra = {"mix": mix, "componenti": [{"id": c["id"], "etichetta": c["etichetta"]} for c in ind["componenti"]]}
+    if not serie.get(paesi[0]):
+        raise RuntimeError("calcolo non riuscito: mancano i dati per " + paesi[0])
+    ultimo = serie[paesi[0]][-1][0]
+    risultato = {"serie": serie, "api_url": url, "aggiornato_fonte": aggiornato,
+                 "dataset_usato": ds, "filtri_usati": base, "da_usato": da, "derivato": True}
+    risultato.update(extra)
+    if serie_ferma(ultimo):
+        risultato["ferma"] = True
+    if avvisi:
+        risultato["avvisi"] = avvisi
+    return risultato
+
+
 def scarica_indicatore(ind):
     """Prova la fonte principale e poi le alternative, in ordine.
     Vince la prima che risponde con una serie non ferma."""
+    if ind.get("tipo") in ("rapporto", "mix"):
+        return scarica_derivato(ind)
     paesi = ind.get("paesi", PAESI)
     varianti = [{"dataset": ind["dataset"], "filtri": ind["filtri"], "da": ind.get("da")}]
     varianti += ind.get("alternative", [])
@@ -245,7 +315,7 @@ def main():
     usciti = []
     ok = 0
     for ind in INDICATORI:
-        voce = {k: v for k, v in ind.items() if k not in ("filtri", "da", "alternative", "assoluto")}
+        voce = {k: v for k, v in ind.items() if k not in ("filtri", "da", "alternative", "assoluto", "totale", "componenti", "numeratore", "denominatore")}
         try:
             r = scarica_indicatore(ind)
             voce.update(r)
@@ -358,6 +428,39 @@ def main():
     if gj_ue:
         with open(FILE_EUROPA, "w", encoding="utf-8") as f:
             json.dump(gj_ue, f, ensure_ascii=False, separators=(",", ":"))
+
+    # ---- Regioni italiane (mappa)
+    try:
+        ind_reg, note_reg = regioni.tutto(scarica_json, leggi_jsonstat)
+        for n in note_reg:
+            print("Regioni  " + n[:900])
+        gj_reg, info_reg = regioni.confini(scarica_json)
+        print(f"Regioni confini: {info_reg['stato']}" + (f" ({info_reg.get('url')})" if gj_reg else ""))
+        for n in info_reg.get("note", []):
+            print("        " + n)
+        vecchio = carica(FILE_REGIONI, {})
+        if gj_reg:
+            with open(FILE_CONFINI_REGIONI, "w", encoding="utf-8") as f:
+                json.dump(gj_reg, f, ensure_ascii=False, separators=(",", ":"))
+        nomi = regioni.nomi_puliti(gj_reg) if gj_reg else vecchio.get("nomi", {})
+        # un indicatore che oggi non risponde: si tiene quello del giorno prima, segnato
+        vecchi_reg = {x["id"]: x for x in vecchio.get("indicatori", [])}
+        nuovi_id = {x["id"] for x in ind_reg}
+        for vid, v in vecchi_reg.items():
+            if vid not in nuovi_id:
+                ind_reg.append(dict(v, stato="non_aggiornato"))
+        if gj_reg:
+            codici_mappa = set(nomi)
+            for x in ind_reg:
+                senza = sorted(codici_mappa - set(x["valori"]))
+                if senza:
+                    print(f"        {x['id']}: regioni della mappa senza dato: {senza}")
+        if ind_reg or not os.path.exists(FILE_REGIONI):
+            with open(FILE_REGIONI, "w", encoding="utf-8") as f:
+                json.dump({"generato": adesso, "indicatori": ind_reg, "nomi": nomi,
+                           "confini": info_reg if gj_reg else vecchio.get("confini", info_reg)}, f, ensure_ascii=False)
+    except Exception as e:
+        print(f"Regioni: errore ({e}); restano i dati del giorno prima")
 
     # ---- Analisi (Phillips, Okun, energia)
     try:

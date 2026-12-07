@@ -30,7 +30,7 @@ def confronto(prova_variante, indicatori_scaricati, assoluti=None):
     """indicatori_scaricati: le voci già scaricate per l'Italia (con dataset e filtri usati)."""
     out, note = {}, []
     for voce in indicatori_scaricati:
-        if voce.get("nascosto") or voce.get("stato") not in ("ok",) or not voce.get("dataset_usato"):
+        if voce.get("nascosto") or voce.get("derivato") or voce.get("stato") not in ("ok",) or not voce.get("dataset_usato"):
             continue
         try:
             r = prova_variante(voce["dataset_usato"], voce["filtri_usati"], ["IT"] + [p for p in UE27 if p != "IT"] + ["EU27_2020"],
