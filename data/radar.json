@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T18:17:13.090234+00:00",
+ "generato": "2026-12-07T05:28:20.067733+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 53,
+   "titoli": 66,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,7 +92,7 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 7,
+   "ultimi_7": 8,
    "precedenti_7": 0
   },
   {
@@ -124,6 +124,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 2,
+   "precedenti_7": 0
+  },
+  {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
@@ -146,6 +153,51 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "La Stampa",
+   "titolo": "Dividere le compresse per prolungare la cura: la piaga della povertà sanitaria e la Torino solidale",
+   "link": "https://www.lastampa.it/torino/rubriche/un-mondo-di-salute/2026/12/07/news/dividere_le_compresse_per_prolungare_la_cura_la_piaga_della_poverta_sanitaria_e_la_torino_solidale-15819542/",
+   "data": "2026-12-07T03:00:00+00:00",
+   "visto": "2026-12-07T05:28:20.067733+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Bollette, il bonus in cerca di fondi. Allo studio l’intervento sui gestori delle reti",
+   "link": "https://www.repubblica.it/economia/2026/12/07/news/bollette_luce_governo_meloni-425777323/",
+   "data": "2026-12-07T00:00:00+00:00",
+   "visto": "2026-12-07T05:28:20.067733+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Se dimenticare ci rende più poveri",
+   "link": "https://www.repubblica.it/commenti/2026/12/07/news/poverta_futuro_memoria_degregorio-425776794/",
+   "data": "2026-12-06T23:01:00+00:00",
+   "visto": "2026-12-07T05:28:20.067733+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "ANSA",
    "titolo": "Il caro-energia affolla l'agenda di governo, tra dl bollette bis e nuovo intervento",
