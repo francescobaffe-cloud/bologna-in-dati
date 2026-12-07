@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T14:38:50.785629+00:00",
+ "generato": "2026-12-07T16:14:29.387318+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 131,
+   "titoli": 130,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 59,
+   "titoli": 58,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -113,7 +113,14 @@
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 4,
+   "ultimi_7": 5,
+   "precedenti_7": 0
+  },
+  {
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 3,
    "precedenti_7": 0
   },
   {
@@ -138,13 +145,6 @@
    "precedenti_7": 0
   },
   {
-   "id": "poverta",
-   "nome": "Povertà",
-   "pagina": "italia.html#societa",
-   "ultimi_7": 2,
-   "precedenti_7": 0
-  },
-  {
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
@@ -160,6 +160,36 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Russia, la guerra costa 2.670 euro a cittadino: spesa militare su di 207 miliardi, tagli a scuola e sanità. Dilaga la \"pre-povertà\"",
+   "link": "https://www.ilmessaggero.it/mondo/russia_guerra_quanto_costa_cittadini_pre_poverta-9937169.html",
+   "data": "2026-12-07T16:14:29.387318+00:00",
+   "visto": "2026-12-07T16:14:29.387318+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Inail, in 10 mesi in aumento i morti sul lavoro, 673 denunce",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/inail-in-10-mesi-in-aumento-i-morti-sul-lavoro-673-denunce_bbf47468-0bbd-4f3d-b8e4-426d3ab326ca.html",
+   "data": "2026-12-07T16:12:05+00:00",
+   "visto": "2026-12-07T16:14:29.387318+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "ANSA",
    "titolo": "Poco mosso il petrolio a 83,07 dollari, in netto calo il prezzo del gas a 76,26 euro",
