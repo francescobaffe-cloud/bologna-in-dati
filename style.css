@@ -798,3 +798,6 @@ body[data-pagina="home"] .metro-mappa { padding: 18px 18px 10px; }
 #viaggio.mini .vg-ora { margin-top: 4px; padding-top: 3px; font-size: 8.5px; }
 @keyframes vg-lato { 0% { transform: translateX(100%); } 30% { transform: translateX(62%); } 40% { transform: translateX(62%); } 70% { transform: translateX(22%); } 78% { transform: translateX(22%); } 100% { transform: none; } }
 @media (prefers-color-scheme: dark) { .vg-bigl { color: #1d1d1b; } }
+
+/* Home: presentazione centrata nella pagina */
+body[data-pagina="home"] .intro-sito { margin-left: auto; margin-right: auto; text-align: center; }
