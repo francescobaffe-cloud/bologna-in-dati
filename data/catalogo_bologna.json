@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-08T18:04:30Z",
+ "generato": "2026-12-08T18:09:10Z",
  "risultati": {
   "quartieri": [
    {
@@ -299,22 +299,6 @@
     ]
    },
    {
-    "id": "sportelli-sociali-contatti-per-tipo-di-servizio",
-    "titolo": "Sportelli Sociali - Contatti per tipo di servizio",
-    "modificato": "2024-12-31T21:56:08+00:00",
-    "righe": 67,
-    "campi": [
-     "tipo_di_servizio:text",
-     "anno:date",
-     "borgo_panigale_reno:int",
-     "navile:int",
-     "porto_saragozza:int",
-     "san_donato_san_vitale:int",
-     "santo_stefano:int",
-     "savena:int"
-    ]
-   },
-   {
     "id": "occupazione_istruzione",
     "titolo": "Occupazione e istruzione a Bologna",
     "modificato": "2023-12-31T09:46:12+00:00",
@@ -361,6 +345,39 @@
      "shape_area:double",
      "uiu_abitaz:int",
      "data_ril:date"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2016-consigli-circoscrizionali-quartiere-navile",
+    "titolo": "Elezioni amministrative 2016. Consigli Circoscrizionali - Quartiere Navile",
+    "modificato": "2016-06-20T11:31:30+00:00",
+    "righe": 72,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "vecchia_denominazione_quartiere:text",
+     "centro_destra_graziella_tisselli:int",
+     "centro_destra_salvatore_amato:int",
+     "centro_destra_fabio_brinati:int",
+     "centro_destra_maurizio_callea:int",
+     "centro_destra_stefano_cava:int",
+     "centro_destra_domenico_gerardo:int",
+     "centro_destra_elena_gherardi:int",
+     "centro_destra_paola_girolami:int",
+     "centro_destra_massimo_guizzardi:int",
+     "centro_destra_antonio_lesce:int",
+     "centro_destra_valentina_lucia:int",
+     "centro_destra_francesco_nadalini:int",
+     "centro_destra_matteo_nanni:int",
+     "centro_destra_gabriele_nobile:int",
+     "centro_destra_paola_pollastri:int",
+     "partito_comunista_dei_lavoratori_federico_bacchiocchi:int",
+     "partito_comunista_dei_lavoratori_michele_terra:int",
+     "partito_comunista_dei_lavoratori_stefania_de_salvador:int",
+     "partito_comunista_dei_lavoratori_fabio_cacciamani:int",
+     "partito_comunista_dei_lavoratori_luca_dalle_donne:int"
     ]
    },
    {
@@ -416,36 +433,19 @@
     ]
    },
    {
-    "id": "elezioni-amministrative-2016-consigli-circoscrizionali-quartiere-navile",
-    "titolo": "Elezioni amministrative 2016. Consigli Circoscrizionali - Quartiere Navile",
-    "modificato": "2016-06-20T11:31:30+00:00",
-    "righe": 72,
+    "id": "sportelli-sociali-contatti-per-tipo-di-servizio",
+    "titolo": "Sportelli Sociali - Contatti per tipo di servizio",
+    "modificato": "2024-12-31T21:56:08+00:00",
+    "righe": 67,
     "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "vecchia_denominazione_quartiere:text",
-     "centro_destra_graziella_tisselli:int",
-     "centro_destra_salvatore_amato:int",
-     "centro_destra_fabio_brinati:int",
-     "centro_destra_maurizio_callea:int",
-     "centro_destra_stefano_cava:int",
-     "centro_destra_domenico_gerardo:int",
-     "centro_destra_elena_gherardi:int",
-     "centro_destra_paola_girolami:int",
-     "centro_destra_massimo_guizzardi:int",
-     "centro_destra_antonio_lesce:int",
-     "centro_destra_valentina_lucia:int",
-     "centro_destra_francesco_nadalini:int",
-     "centro_destra_matteo_nanni:int",
-     "centro_destra_gabriele_nobile:int",
-     "centro_destra_paola_pollastri:int",
-     "partito_comunista_dei_lavoratori_federico_bacchiocchi:int",
-     "partito_comunista_dei_lavoratori_michele_terra:int",
-     "partito_comunista_dei_lavoratori_stefania_de_salvador:int",
-     "partito_comunista_dei_lavoratori_fabio_cacciamani:int",
-     "partito_comunista_dei_lavoratori_luca_dalle_donne:int"
+     "tipo_di_servizio:text",
+     "anno:date",
+     "borgo_panigale_reno:int",
+     "navile:int",
+     "porto_saragozza:int",
+     "san_donato_san_vitale:int",
+     "santo_stefano:int",
+     "savena:int"
     ]
    }
   ],
@@ -544,22 +544,6 @@
     ]
    },
    {
-    "id": "sportelli-sociali-contatti-per-tipo-di-servizio",
-    "titolo": "Sportelli Sociali - Contatti per tipo di servizio",
-    "modificato": "2024-12-31T21:56:08+00:00",
-    "righe": 67,
-    "campi": [
-     "tipo_di_servizio:text",
-     "anno:date",
-     "borgo_panigale_reno:int",
-     "navile:int",
-     "porto_saragozza:int",
-     "san_donato_san_vitale:int",
-     "santo_stefano:int",
-     "savena:int"
-    ]
-   },
-   {
     "id": "patrimonio-abitativo",
     "titolo": "Intero patrimonio abitativo esistente",
     "modificato": "2025-12-31T07:18:06+00:00",
@@ -585,6 +569,22 @@
      "region:text",
      "duration:text",
      "visitors:int"
+    ]
+   },
+   {
+    "id": "sportelli-sociali-contatti-per-tipo-di-servizio",
+    "titolo": "Sportelli Sociali - Contatti per tipo di servizio",
+    "modificato": "2024-12-31T21:56:08+00:00",
+    "righe": 67,
+    "campi": [
+     "tipo_di_servizio:text",
+     "anno:date",
+     "borgo_panigale_reno:int",
+     "navile:int",
+     "porto_saragozza:int",
+     "san_donato_san_vitale:int",
+     "santo_stefano:int",
+     "savena:int"
     ]
    },
    {
@@ -1246,6 +1246,28 @@
     ]
    },
    {
+    "id": "c_a944ctc_edifici_pl",
+    "titolo": "CARTA TECNICA COMUNALE - Edifici volumetrici",
+    "modificato": "2026-11-22T05:02:21.074000+00:00",
+    "righe": 65721,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "codice_ogg:int",
+     "data_istit:date",
+     "data_varia:date",
+     "noteogg:text",
+     "perimetro:int",
+     "descrizion:text",
+     "quota_gron:double",
+     "quota_pied:double",
+     "altezza_gr:double",
+     "volume:double",
+     "origine:text",
+     "area_ogg:double"
+    ]
+   },
+   {
     "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
     "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
     "modificato": "2025-12-31T10:41:26+00:00",
@@ -1279,28 +1301,6 @@
      "civico:int",
      "esponenteciv:text",
      "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "c_a944ctc_edifici_pl",
-    "titolo": "CARTA TECNICA COMUNALE - Edifici volumetrici",
-    "modificato": "2026-11-22T05:02:21.074000+00:00",
-    "righe": 65721,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "codice_ogg:int",
-     "data_istit:date",
-     "data_varia:date",
-     "noteogg:text",
-     "perimetro:int",
-     "descrizion:text",
-     "quota_gron:double",
-     "quota_pied:double",
-     "altezza_gr:double",
-     "volume:double",
-     "origine:text",
-     "area_ogg:double"
     ]
    }
   ],
@@ -1526,68 +1526,29 @@
     ]
    },
    {
-    "id": "precipitazioni_bologna",
-    "titolo": "Precipitazioni Bologna",
-    "modificato": "2026-12-08T11:30:52.340000+00:00",
-    "righe": 9471,
+    "id": "combined_bologna-daily-duration-distribution",
+    "titolo": "Visitatori Bologna: tempi di permanenza",
+    "modificato": "2023-01-31T08:25:34+00:00",
+    "righe": 50640,
     "campi": [
      "date:date",
-     "184_avg_d:double",
-     "stagione:text"
+     "region:text",
+     "duration:text",
+     "visitors:int"
     ]
    },
    {
-    "id": "votazioni-referendum-2020",
-    "titolo": "Referendum 2020 - Riduzione numero parlamentari - risultati",
-    "modificato": "2020-09-21T17:54:14+00:00",
-    "righe": 445,
+    "id": "dati-centraline-bologna-storico",
+    "titolo": "Centraline qualità dell'aria (storico dal 2017)",
+    "modificato": "2025-12-31T09:18:00+00:00",
+    "righe": 696683,
     "campi": [
-     "quartiere:text",
-     "zona:text",
-     "sezione:int",
-     "si:int",
-     "no:int",
-     "voti_non_validi:int",
-     "schede_bianche:int",
-     "v_cont_noass:int"
-    ]
-   },
-   {
-    "id": "referendum-2011-affluenza-quesito-03",
-    "titolo": "Referendum 2011 - affluenza - Quesito 03",
-    "modificato": "2011-06-14T17:54:14+00:00",
-    "righe": 449,
-    "campi": [
-     "sezione:int",
-     "elettori:int",
-     "elettrici:int",
-     "totale_elettori:int",
-     "votanti:int",
-     "c:int",
-     "bianche:int",
-     "nulle:int",
-     "quartiere:int",
-     "column_10:text",
-     "zona:text",
-     "column_12:text"
-    ]
-   },
-   {
-    "id": "referendum-2000-affluenza-quesito-01",
-    "titolo": "Referendum 2000 - affluenza - Quesito 01",
-    "modificato": "2000-05-23T17:54:14+00:00",
-    "righe": 451,
-    "campi": [
-     "sezione:int",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text"
+     "cod_staz:text",
+     "agente:text",
+     "data_inizio:datetime",
+     "data_fine:datetime",
+     "valore:double",
+     "um:text"
     ]
    },
    {
@@ -1654,29 +1615,68 @@
     ]
    },
    {
-    "id": "combined_bologna-daily-duration-distribution",
-    "titolo": "Visitatori Bologna: tempi di permanenza",
-    "modificato": "2023-01-31T08:25:34+00:00",
-    "righe": 50640,
+    "id": "precipitazioni_bologna",
+    "titolo": "Precipitazioni Bologna",
+    "modificato": "2026-12-08T11:30:52.340000+00:00",
+    "righe": 9471,
     "campi": [
      "date:date",
-     "region:text",
-     "duration:text",
-     "visitors:int"
+     "184_avg_d:double",
+     "stagione:text"
     ]
    },
    {
-    "id": "dati-centraline-bologna-storico",
-    "titolo": "Centraline qualità dell'aria (storico dal 2017)",
-    "modificato": "2025-12-31T09:18:00+00:00",
-    "righe": 696683,
+    "id": "votazioni-referendum-2020",
+    "titolo": "Referendum 2020 - Riduzione numero parlamentari - risultati",
+    "modificato": "2020-09-21T17:54:14+00:00",
+    "righe": 445,
     "campi": [
-     "cod_staz:text",
-     "agente:text",
-     "data_inizio:datetime",
-     "data_fine:datetime",
-     "valore:double",
-     "um:text"
+     "quartiere:text",
+     "zona:text",
+     "sezione:int",
+     "si:int",
+     "no:int",
+     "voti_non_validi:int",
+     "schede_bianche:int",
+     "v_cont_noass:int"
+    ]
+   },
+   {
+    "id": "referendum-2011-affluenza-quesito-03",
+    "titolo": "Referendum 2011 - affluenza - Quesito 03",
+    "modificato": "2011-06-14T17:54:14+00:00",
+    "righe": 449,
+    "campi": [
+     "sezione:int",
+     "elettori:int",
+     "elettrici:int",
+     "totale_elettori:int",
+     "votanti:int",
+     "c:int",
+     "bianche:int",
+     "nulle:int",
+     "quartiere:int",
+     "column_10:text",
+     "zona:text",
+     "column_12:text"
+    ]
+   },
+   {
+    "id": "referendum-2000-affluenza-quesito-01",
+    "titolo": "Referendum 2000 - affluenza - Quesito 01",
+    "modificato": "2000-05-23T17:54:14+00:00",
+    "righe": 451,
+    "campi": [
+     "sezione:int",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text"
     ]
    },
    {
@@ -1849,6 +1849,105 @@
     ]
    },
    {
+    "id": "origini-di-bologna-strade",
+    "titolo": "Origini di Bologna - strade",
+    "modificato": "2020-07-16T10:47:14+00:00",
+    "righe": 1095,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "notiziestoriche:text",
+     "notiziestoriche2:text",
+     "odonomastica:text",
+     "odonomastica2:text",
+     "odonomastica3:text",
+     "estimi1296_97:text",
+     "estimicensimentosale:text",
+     "zanti:text",
+     "alidosi:text",
+     "banchieri:text",
+     "aretusi:text",
+     "mitelli:text",
+     "taruffi:text",
+     "lasarolla:text",
+     "monari:text",
+     "tontinamista:text",
+     "lapidette1801:text",
+     "guidicini:text",
+     "itinerario:text",
+     "origine:text"
+    ]
+   },
+   {
+    "id": "musei_gallerie_luoghi_e_teatri_storici",
+    "titolo": "Luoghi di interesse",
+    "modificato": "2024-05-28T11:11:03.834000+00:00",
+    "righe": 761,
+    "campi": [
+     "titolo:text",
+     "indirizzo:text",
+     "latitudine:text",
+     "longitudine:text",
+     "id_scheda:int",
+     "descbreve:text",
+     "desclunga:text",
+     "macrozona:text",
+     "zona:text",
+     "subcategoria:text",
+     "civico:text",
+     "cap:text",
+     "citta:text",
+     "provincia:text",
+     "note:text",
+     "accessibilita:text",
+     "telefono:text",
+     "email:text",
+     "sito:text",
+     "orarigenerici:text",
+     "orarilunedi:text",
+     "orarimartedi:text",
+     "orarimercoledi:text",
+     "orarigiovedi:text",
+     "orarivenerdi:text"
+    ]
+   },
+   {
+    "id": "cammini-e-percorsi",
+    "titolo": "Cammini e Percorsi",
+    "modificato": "2024-05-23T12:28:08.097000+00:00",
+    "righe": 2096,
+    "campi": [
+     "id:text",
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "ascent:double",
+     "bicycle:text",
+     "colour:text",
+     "contact_we:text",
+     "descriptio:text",
+     "descript_1:text",
+     "descript_2:text",
+     "descript_3:text",
+     "destinatio:text",
+     "disused:text",
+     "duration:text",
+     "duration_b:text",
+     "duration_f:text",
+     "ele_from:text",
+     "ele_max:text",
+     "ele_min:text",
+     "ele_to:text",
+     "fixme:text",
+     "foot:text",
+     "from:text",
+     "from_ar:text",
+     "highway:text"
+    ]
+   },
+   {
     "id": "bologna-rilevazione-airbnb",
     "titolo": "Bologna - rilevazione Airbnb",
     "modificato": "2026-12-08T00:00:17.025000+00:00",
@@ -1903,105 +2002,6 @@
      "attivita_commerciali_produttive_2:text",
      "attivita_commerciali_produttive_3:text",
      "attivita_commerciali_produttive_4:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-strade",
-    "titolo": "Origini di Bologna - strade",
-    "modificato": "2020-07-16T10:47:14+00:00",
-    "righe": 1095,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "notiziestoriche:text",
-     "notiziestoriche2:text",
-     "odonomastica:text",
-     "odonomastica2:text",
-     "odonomastica3:text",
-     "estimi1296_97:text",
-     "estimicensimentosale:text",
-     "zanti:text",
-     "alidosi:text",
-     "banchieri:text",
-     "aretusi:text",
-     "mitelli:text",
-     "taruffi:text",
-     "lasarolla:text",
-     "monari:text",
-     "tontinamista:text",
-     "lapidette1801:text",
-     "guidicini:text",
-     "itinerario:text",
-     "origine:text"
-    ]
-   },
-   {
-    "id": "cammini-e-percorsi",
-    "titolo": "Cammini e Percorsi",
-    "modificato": "2024-05-23T12:28:08.097000+00:00",
-    "righe": 2096,
-    "campi": [
-     "id:text",
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "ascent:double",
-     "bicycle:text",
-     "colour:text",
-     "contact_we:text",
-     "descriptio:text",
-     "descript_1:text",
-     "descript_2:text",
-     "descript_3:text",
-     "destinatio:text",
-     "disused:text",
-     "duration:text",
-     "duration_b:text",
-     "duration_f:text",
-     "ele_from:text",
-     "ele_max:text",
-     "ele_min:text",
-     "ele_to:text",
-     "fixme:text",
-     "foot:text",
-     "from:text",
-     "from_ar:text",
-     "highway:text"
-    ]
-   },
-   {
-    "id": "musei_gallerie_luoghi_e_teatri_storici",
-    "titolo": "Luoghi di interesse",
-    "modificato": "2024-05-28T11:11:03.834000+00:00",
-    "righe": 761,
-    "campi": [
-     "titolo:text",
-     "indirizzo:text",
-     "latitudine:text",
-     "longitudine:text",
-     "id_scheda:int",
-     "descbreve:text",
-     "desclunga:text",
-     "macrozona:text",
-     "zona:text",
-     "subcategoria:text",
-     "civico:text",
-     "cap:text",
-     "citta:text",
-     "provincia:text",
-     "note:text",
-     "accessibilita:text",
-     "telefono:text",
-     "email:text",
-     "sito:text",
-     "orarigenerici:text",
-     "orarilunedi:text",
-     "orarimartedi:text",
-     "orarimercoledi:text",
-     "orarigiovedi:text",
-     "orarivenerdi:text"
     ]
    },
    {
