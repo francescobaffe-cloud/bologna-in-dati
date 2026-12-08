@@ -474,7 +474,7 @@
     if (it.length < 3) return "";
     var anni = /-/.test(it[it.length - 1][0]) ? 5 : 10;
     var ultimo = scomponi(it[it.length - 1][0]).anno, da = ultimo - anni + 1;
-    var copia = { titolo: ind.titolo, decimali: ind.decimali, serie: {}, principale: pr };
+    var copia = { titolo: ind.titolo, decimali: ind.decimali, serie: {}, principale: pr, nomi: ind.nomi };
     [pr].concat(Object.keys(ind.serie).filter(function (p) { return p !== pr; })).forEach(function (p) {
       copia.serie[p] = ind.serie[p].filter(function (r) { return scomponi(r[0]) && scomponi(r[0]).anno >= da; });
     });
@@ -500,7 +500,7 @@
     var a0 = it[0][0], a1 = it[it.length - 1][0], n = a1 - a0 + 1, bw = (W - ml - mr) / n;
     var dd = hi - lo < 10 ? 1 : 0;
     var x = function (a) { return ml + (a - a0) * bw; }, y = function (v) { return mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo)); };
-    var barre = it.map(function (r) { var y0 = y(Math.max(r[1], 0)), h = Math.abs(y(r[1]) - y(0)); return '<rect x="' + (x(r[0]) + bw * 0.15).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + Math.max(h, 0.8).toFixed(1) + '" fill="' + colB + '" opacity=".85"><title>' + r[0] + ": " + numero(r[1], 1) + "</title></rect>"; }).join("");
+    var barre = it.map(function (r) { var y0 = y(Math.max(r[1], 0)), h = Math.abs(y(r[1]) - y(0)); return '<rect x="' + (x(r[0]) + bw * 0.15).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + Math.max(h, 0.8).toFixed(1) + '" fill="' + (r[1] < 0 ? "#C0392B" : colB) + '" opacity=".85"><title>' + r[0] + ": " + numero(r[1], 1) + "</title></rect>"; }).join("");
     var linea = ue.filter(function (r) { return r[0] >= a0 && r[0] <= a1; }).map(function (r) { return (x(r[0]) + bw / 2).toFixed(1) + "," + y(r[1]).toFixed(1); }).join(" ");
     var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ind.titolo) + ", un valore per anno dal " + a0 + " al " + a1 + '">' +
       '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#B9AE98"/>' + barre +
@@ -1460,71 +1460,128 @@
   //      valori {codice: [periodo, valore, ..., prima]}, rif [[etichetta, valore, classe]], come, nota, fonteHtml, serie(codice) -> Promise|oggetto serie}],
   //      nomi {codice: nome}, area ("regione"/"paese"), aree ("regioni"/"paesi"), evidenzia (codice da mettere in risalto in tabella, es. IT)
   function mappaInterattiva(box, cfg) {
-    var scelto = 0, selez = null, nomi = cfg.nomi;
+    var scelto = -1, selez = null, nomi = cfg.nomi;         // scelto = -1: «tutti gli argomenti»
     var nome = function (c) { return nomi[c] || c; };
     var tutteAree = cfg.forme.filter(function (f) { return f.attiva; }).map(function (f) { return f.c; })
       .filter(function (c, i, a) { return a.indexOf(c) === i; }).sort(function (a, b) { return nome(a).localeCompare(nome(b)); });
+    var gruppi = cfg.gruppi || [["Indicatori", cfg.ind.map(function (x, k) { return k; })]];
+    var unArea = cfg.area === "regione" ? "una regione" : "un paese", Area = cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1);
+    function ordina(x) {
+      return Object.keys(x.valori).filter(function (a) { return x.valori[a] && x.valori[a][1] != null && tutteAree.indexOf(a) >= 0; }).sort(function (a, b) { return x.valori[b][1] - x.valori[a][1]; });
+    }
     function disegna() {
-      var d = cfg.ind[scelto], dec = +d.dec, u = suffisso(d.unita);
-      var val = function (c) { var r = d.valori[c]; return r ? r[1] : null; };
-      var cod = Object.keys(d.valori).filter(function (c) { return val(c) != null && tutteAree.indexOf(c) >= 0; });
-      var vals = cod.map(val).sort(function (a, b) { return a - b; }), q = [];
-      for (var i = 1; i < 5; i++) q.push(vals[Math.min(vals.length - 1, Math.floor(vals.length * i / 5))]);
+      var d = scelto >= 0 ? cfg.ind[scelto] : null, dec = d ? +d.dec : 0, u = d ? suffisso(d.unita) : "";
+      var val = function (c) { var r = d && d.valori[c]; return r ? r[1] : null; };
+      var ord = d ? ordina(d) : [], vals = ord.map(val).sort(function (a, b) { return a - b; }), q = [];
+      if (d) for (var i = 1; i < 5; i++) q.push(vals[Math.min(vals.length - 1, Math.floor(vals.length * i / 5))]);
       var colore = function (v) { var j = 0; while (j < 4 && v >= q[j]) j++; return cfg.pal[j]; };
-      var ord = cod.slice().sort(function (a, b) { return val(b) - val(a); });
-      var svg = '<svg viewBox="' + (cfg.viewBox || ("0 0 " + cfg.W + " " + cfg.H)) + '" class="reg-svg" role="img" aria-label="Mappa: ' + esc(d.titolo) + '">' + cfg.forme.map(function (f) {
-        var v = f.attiva ? val(f.c) : null;
-        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + (!f.attiva ? "#EDE7DA" : v == null ? "#D6D0C4" : colore(v)) + '" class="' + (f.attiva ? "reg" : "fuori") + (f.c === selez ? " sel" : "") + '">' +
-          (f.attiva ? "<title>" + esc(nome(f.c)) + ": " + (v == null ? "dato non disponibile" : numero(v, dec) + u) + "</title>" : "") + "</path>";
+      var svg = '<svg viewBox="' + (cfg.viewBox || ("0 0 " + cfg.W + " " + cfg.H)) + '" class="reg-svg" role="img" aria-label="Mappa' + (d ? ": " + esc(d.titolo) : "") + '">' + cfg.forme.map(function (f) {
+        var v = f.attiva ? val(f.c) : null, fill = !f.attiva ? "#EDE7DA" : !d ? cfg.pal[1] : v == null ? "#D6D0C4" : colore(v);
+        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + fill + '" class="' + (f.attiva ? "reg" : "fuori") + (f.c === selez ? " sel" : "") + '">' +
+          (f.attiva ? "<title>" + esc(nome(f.c)) + (d ? ": " + (v == null ? "dato non disponibile" : numero(v, dec) + u) : "") + "</title>" : "") + "</path>";
       }).join("") + (cfg.extra || "") + "</svg>";
-      var lim = [vals[0]].concat(q).concat([vals[vals.length - 1]]);
-      var leg = cfg.pal.map(function (c, j) { return '<span><i style="background:' + c + '"></i>' + numero(lim[j], dec) + "–" + numero(lim[j + 1], dec) + u + "</span>"; }).join("") + '<span><i style="background:#D6D0C4"></i>dato non disponibile</span>';
-      var optInd = cfg.gruppi ? cfg.gruppi.map(function (g) { return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (k) { return '<option value="' + k + '">' + esc(cfg.ind[k].titolo) + "</option>"; }).join("") + "</optgroup>"; }).join("")
-        : cfg.ind.map(function (x, k) { return '<option value="' + k + '">' + esc(x.titolo) + "</option>"; }).join("");
-      var optArea = '<option value="">— tutte —</option>' + tutteAree.map(function (c) { return '<option value="' + c + '">' + esc(nome(c)) + "</option>"; }).join("");
-      box.innerHTML = '<div class="comandi-mappa"><label>Indicatore <select class="mi-ind">' + optInd + "</select></label>" +
-        "<label>" + esc(cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1)) + ' <select class="mi-area">' + optArea + "</select></label></div>" +
-        '<div class="reg-corpo"><div class="reg-mappa">' + svg + '</div><aside class="reg-lato"><h3>' + esc(d.titolo) + (d.periodo ? " · " + esc(periodo(d.periodo)) : "") + "</h3>" +
-        '<p class="reg-frase">' + esc(d.frase.charAt(0).toUpperCase() + d.frase.slice(1)) + ".</p>" +
-        (d.rif || []).map(function (r) { return '<p class="reg-riga ' + r[2] + '">' + esc(r[0]) + ": <b>" + numero(r[1], dec) + u + "</b>" + (r[3] ? " (" + esc(r[3]) + ")" : "") + "</p>"; }).join("") +
-        '<div class="reg-dettaglio mi-dett"><p>Scegli ' + (cfg.area === "regione" ? "una regione" : "un paese") + " dal menu, oppure passa sopra la mappa o toccala, per vederne il dato e l'andamento.</p></div>" +
-        '<div class="reg-legenda">' + leg + "</div>" +
-        (d.come ? '<p class="come"><b>Come leggerlo</b>' + esc(d.come) + "</p>" : "") +
-        '<p class="g-nota">I colori dividono ' + cfg.aree + " in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio.</p>" +
-        (d.nota ? '<div class="dettagli solo-esperto"><p>' + d.nota + "</p></div>" : "") +
-        '<div class="fonte">' + d.fonteHtml + "</div></aside></div>" +
-        '<details class="reg-tabella"><summary>Tutte ' + (cfg.area === "regione" ? "le regioni" : "i paesi") + ' in tabella</summary><table><tr><th>#</th><th>' + esc(cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1)) + "</th><th>Valore</th><th>Periodo</th></tr>" +
-        ord.map(function (c, k) { return "<tr" + (c === cfg.evidenzia ? ' class="it"' : "") + "><td>" + (k + 1) + "</td><td>" + esc(nome(c)) + "</td><td>" + numero(val(c), dec) + u + "</td><td>" + esc(periodo(d.valori[c][0])) + "</td></tr>"; }).join("") + "</table></details>";
-      var sI = box.querySelector(".mi-ind"), sA = box.querySelector(".mi-area"), dett = box.querySelector(".mi-dett");
+      var optInd = '<option value="-1">— Tutti gli argomenti —</option>' + gruppi.map(function (g) { return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (k) { return '<option value="' + k + '">' + esc(cfg.ind[k].titolo) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+      var optArea = '<option value="">— scegli —</option>' + tutteAree.map(function (c) { return '<option value="' + c + '">' + esc(nome(c)) + "</option>"; }).join("");
+      var lato;
+      if (d) {
+        var lim = [vals[0]].concat(q).concat([vals[vals.length - 1]]);
+        lato = "<h3>" + esc(d.titolo) + (d.periodo ? " · " + esc(periodo(d.periodo)) : "") + "</h3>" +
+          '<p class="reg-frase">' + esc(d.frase.charAt(0).toUpperCase() + d.frase.slice(1)) + ".</p>" +
+          (d.rif || []).map(function (r) { return '<p class="reg-riga ' + r[2] + '">' + esc(r[0]) + ": <b>" + numero(r[1], dec) + u + "</b>" + (r[3] ? " (" + esc(r[3]) + ")" : "") + "</p>"; }).join("") +
+          '<div class="reg-dettaglio mi-dett"></div>' +
+          '<div class="reg-legenda">' + cfg.pal.map(function (c, j) { return '<span><i style="background:' + c + '"></i>' + numero(lim[j], dec) + "–" + numero(lim[j + 1], dec) + u + "</span>"; }).join("") + '<span><i style="background:#D6D0C4"></i>dato non disponibile</span></div>' +
+          (d.come ? '<p class="come"><b>Come leggerlo</b>' + esc(d.come) + "</p>" : "") +
+          '<p class="g-nota">I colori dividono ' + cfg.aree + " in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio.</p>" +
+          (d.nota ? '<div class="dettagli solo-esperto"><p>' + d.nota + "</p></div>" : "") + '<div class="fonte">' + d.fonteHtml + "</div>";
+      } else {
+        lato = "<h3>" + (selez ? esc(nome(selez)) : "Scegli " + unArea + " o un argomento") + "</h3>" +
+          '<div class="reg-dettaglio mi-dett"></div>' +
+          '<p class="g-nota">' + (cfg.ind.length) + " indicatori Eurostat. Con <b>Tutti gli argomenti</b> e " + unArea + " scelt" + (cfg.area === "regione" ? "a" : "o") + " vedi tutti i suoi dati; scegliendo un argomento la mappa si colora e vedi solo quello.</p>";
+      }
+      box.innerHTML = '<div class="comandi-mappa"><label>Argomento <select class="mi-ind">' + optInd + "</select></label>" +
+        "<label>" + esc(Area) + ' <select class="mi-area">' + optArea + "</select></label></div>" +
+        '<div class="reg-corpo"><div class="reg-mappa">' + svg + '</div><aside class="reg-lato">' + lato + "</aside></div>" +
+        '<div class="mi-sotto"></div>' +
+        (d ? '<details class="reg-tabella"><summary>Tutte ' + (cfg.area === "regione" ? "le regioni" : "i paesi") + " in tabella</summary><table><tr><th>#</th><th>" + esc(Area) + "</th><th>Valore</th><th>Periodo</th></tr>" +
+          ord.map(function (c, k) { return "<tr" + (c === cfg.evidenzia ? ' class="it"' : "") + "><td>" + (k + 1) + "</td><td>" + esc(nome(c)) + "</td><td>" + numero(val(c), dec) + u + "</td><td>" + esc(periodo(d.valori[c][0])) + "</td></tr>"; }).join("") + "</table></details>" : "");
+      var sI = box.querySelector(".mi-ind"), sA = box.querySelector(".mi-area"), dett = box.querySelector(".mi-dett"), sotto = box.querySelector(".mi-sotto");
       sI.value = String(scelto); sA.value = selez || "";
       sI.addEventListener("change", function () { scelto = +sI.value; disegna(); });
       sA.addEventListener("change", function () { seleziona(sA.value || null); });
-      function mostra(c) {
-        if (!c) { dett.innerHTML = "<p>Scegli " + (cfg.area === "regione" ? "una regione" : "un paese") + " dal menu, oppure passa sopra la mappa o toccala, per vederne il dato e l'andamento.</p>"; return; }
+
+      // un argomento scelto: solo quel dato per l'area (schedina con LED, confronto a barre e andamento)
+      function soloQuesto(c) {
         var r = d.valori[c];
-        if (!r || r[1] == null) { dett.innerHTML = "<h4>" + esc(nome(c)) + "</h4><p>Dato non disponibile.</p>"; return; }
-        dett.innerHTML = "<h4>" + esc(nome(c)) + "</h4><p><b>" + numero(r[1], dec) + u + "</b> (" + esc(periodo(r[0])) + ") · " + (ord.indexOf(c) + 1) + "ª su " + ord.length +
-          (r[3] != null ? " · un anno prima " + numero(r[3], dec) + u : "") + '</p><div class="mi-graf"></div>';
+        if (!r || r[1] == null) { dett.innerHTML = '<div class="mi-scheda"><h4>' + esc(nome(c)) + "</h4><p>Dato non disponibile.</p></div>"; return; }
+        var righe = [{ chi: nome(c), quando: periodo(r[0]), v: r[1], cls: "it" }];
+        if (r[3] != null) righe.push({ chi: "Un anno prima", quando: periodo(annoPrima(r[0])), v: r[3], cls: "prima" });
+        (d.rif || []).forEach(function (f) { if (f[0] !== nome(c)) righe.push({ chi: f[0], quando: "", v: f[1], cls: f[2] === "ue" ? "ue" : "ita" }); });
+        dett.innerHTML = '<div class="mi-scheda"><h4>' + esc(nome(c)) + '</h4><div class="valore">' + led(numero(r[1], dec)) + (u === "%" ? '<span class="pc">%</span>' : u ? "<small>" + esc(u.trim()) + "</small>" : "") + "</div>" +
+          '<div class="periodo">' + esc(periodo(r[0])) + " · " + (ord.indexOf(c) + 1) + "ª su " + ord.length + "</div>" + barreConfronto(righe, dec, u === "%" ? "%" : "") + '<div class="mi-graf"></div></div>';
         var g = dett.querySelector(".mi-graf");
         Promise.resolve(cfg.serie(c, d)).then(function (serie) {
           if (!serie || !serie[c] || serie[c].length < 2 || !dett.contains(g)) return;
-          g.innerHTML = grafico({ titolo: nome(c) + " · " + d.titolo, decimali: dec, serie: serie, principale: c, nomi: nomi });
+          g.innerHTML = graficoRecente({ titolo: nome(c), decimali: dec, serie: serie, principale: c, nomi: nomi }).replace("Gli ultimi", "Andamento, ultimi");
         }).catch(function () { /* andamento non disponibile */ });
+      }
+      // «tutti gli argomenti»: tutti gli indicatori dell'area, raggruppati come le fermate, sotto la mappa
+      function tuttiDati(c) {
+        var A = window.ANIM_GIU || "M1";
+        var nm = esc(nome(c));
+        if (A === "M1") dett.innerHTML = '<button type="button" class="mi-scendi m1"><span class="m1-lin">' + (cfg.area === "regione" ? "M1" : "M3") + '</span><span class="m1-tab"><i>PROSSIMA FERMATA</i><span class="m1-scorre"><b>TUTTI I DATI DI ' + nm.toUpperCase() + "</b></span></span><span class=\"m1-fr\">▼</span></button>";
+        else if (A === "M2") dett.innerHTML = '<button type="button" class="mi-scendi m2"><span class="m2-porte"><i></i><i></i><b>↓</b></span><span>Scendi qui<small>tutti i dati di ' + nm + "</small></span></button>";
+        else if (A === "M3") dett.innerHTML = '<button type="button" class="mi-scendi m3"><span class="m3-pitto">⇣</span><span><em>USCITA · EXIT</em>Tutti i dati di ' + nm + '</span><span class="m3-chev"><i></i><i></i><i></i></span></button>';
+        else dett.innerHTML = A === "2" ? '<button type="button" class="mi-scendi v2"><span class="mi-binario"><i class="mi-trenino"></i></span><span>Tutti i dati di <b>' + esc(nome(c)) + "</b><small>scendi alla fermata qui sotto</small></span></button>"
+          : '<button type="button" class="mi-scendi v' + A + '"><span>Tutti i dati di <b>' + esc(nome(c)) + "</b><small>" + (A === "3" ? "ti porto qui sotto…" : "sono qui sotto") + '</small></span><span class="fr" aria-hidden="true">↓</span></button>';
+        dett.querySelector(".mi-scendi").addEventListener("click", function () { sotto.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        sotto.innerHTML = '<div class="mi-tit">Tutti i dati di ' + esc(nome(c)) + "</div>" + '<div class="mi-griglia">' + gruppi.map(function (g) {
+          var r = g[1].map(function (k) {
+            var x = cfg.ind[k], v = x.valori[c]; if (!v || v[1] == null) return "";
+            var xs = ordina(x), uu = suffisso(x.unita);
+            var rif = (x.rif || []).map(function (f) { return '<span class="' + f[2] + '">' + esc(f[0] === "Media UE" ? "UE" : f[0]) + " " + numero(f[1], +x.dec) + uu + "</span>"; }).join("");
+            return '<button type="button" class="mi-voce" data-k="' + k + '"><span class="mi-nome">' + esc(x.titolo) + '</span><span class="mi-led">' + led(numero(v[1], +x.dec)) + '<small>' + esc(uu.trim()) + "</small></span>" +
+              '<span class="mi-pos">' + (xs.indexOf(c) + 1) + "ª su " + xs.length + " · " + esc(periodo(v[0])) + '</span><span class="mi-rif">' + rif + "</span></button>";
+          }).join("");
+          return r ? '<article class="scheda mi-gruppo"><h3>' + esc(g[0]) + "</h3>" + r + "</article>" : "";
+        }).join("") + '</div><p class="g-nota">Posizione: 1ª = valore più alto, non per forza il migliore. Clicca un indicatore per vederlo sulla mappa.</p>';
+        sotto.classList.remove("entra"); sotto.getBoundingClientRect(); sotto.classList.add("entra");
+        if (A === "3") setTimeout(function () { var r = sotto.getBoundingClientRect(); if (r.top > window.innerHeight - 80) sotto.scrollIntoView({ behavior: "smooth", block: "start" }); }, 700);
+        [].forEach.call(sotto.querySelectorAll(".mi-voce"), function (b) { b.addEventListener("click", function () { scelto = +b.getAttribute("data-k"); disegna(); box.scrollIntoView({ behavior: "smooth", block: "start" }); }); });
+      }
+      function mostra(c, fisso) {
+        if (!c) { dett.innerHTML = "<p>Scegli " + unArea + " dal menu, oppure toccala sulla mappa.</p>"; sotto.innerHTML = ""; return; }
+        if (d) soloQuesto(c);
+        else if (fisso) tuttiDati(c);
+        else dett.innerHTML = "<p><b>" + esc(nome(c)) + "</b>: clicca per vedere tutti i suoi dati.</p>";
       }
       function seleziona(c) {
         selez = c; sA.value = c || "";
         [].forEach.call(box.querySelectorAll("path.reg"), function (x) { x.classList.toggle("sel", x.getAttribute("data-c") === c); });
-        mostra(c);
+        if (!d) box.querySelector(".reg-lato h3").textContent = c ? nome(c) : "Scegli " + unArea + " o un argomento";
+        mostra(c, true);
       }
       [].forEach.call(box.querySelectorAll("path.reg"), function (p) {
-        p.addEventListener("mouseenter", function () { if (!selez) mostra(p.getAttribute("data-c")); });
+        p.addEventListener("mouseenter", function () { if (!selez) mostra(p.getAttribute("data-c"), false); });
         p.addEventListener("click", function () { seleziona(p.getAttribute("data-c")); });
       });
-      if (selez) mostra(selez);
+      mostra(selez, true);
     }
     disegna();
   }
 
+  // gruppi del menu degli indicatori regionali (come le sezioni della pagina Europa); quelli non elencati vanno in «Altro»
+  var GRUPPI_REG = [["Lavoro", ["disoccupazione", "disoccupazione_giovani", "disoccupazione_lunga", "occupazione", "occupazione_donne"]],
+    ["Istruzione e giovani", ["neet", "abbandono_scolastico", "laureati", "formazione_adulti"]],
+    ["Economia e redditi", ["pil_abitante", "reddito_famiglie", "ricerca_sviluppo", "poverta"]],
+    ["Popolazione e salute", ["densita", "natalita", "speranza_vita", "medici"]],
+    ["Servizi e territorio", ["banda_larga", "auto", "morti_strada"]]];
+  function gruppiRegioni(inds) {
+    var pos = {}; inds.forEach(function (x, k) { pos[x.id] = k; });
+    var usati = {}, g = GRUPPI_REG.map(function (gr) { return [gr[0], gr[1].filter(function (id) { return id in pos; }).map(function (id) { usati[id] = 1; return pos[id]; })]; }).filter(function (gr) { return gr[1].length; });
+    var altri = inds.map(function (x, k) { return usati[x.id] ? -1 : k; }).filter(function (k) { return k >= 0; });
+    if (altri.length) g.push(["Altro", altri]);
+    return g;
+  }
   function disegnaRegioni(box, D, gj) {
     var inds = (D.indicatori || []).filter(function (i) { return i.valori && Object.keys(i.valori).length; });
     if (!inds.length || !gj.features || !gj.features.length) { box.innerHTML = '<p class="avviso">Dati delle regioni non disponibili in questo momento.</p>'; return; }
@@ -1545,7 +1602,7 @@
       viewBox: "-6 -6 " + (W + 60) + " " + (H + 12), W: W, H: H,
       extra: cittaSvg(CAPOLUOGHI, function (lo, la) { return P([lo, la]); }, "Bologna"),
       pal: ["#E6F1E6", "#B5D6B8", "#7DB487", "#3F8F55", "#00703C"],
-      nomi: D.nomi || {}, area: "regione", aree: "le regioni",
+      nomi: D.nomi || {}, area: "regione", aree: "le regioni", gruppi: gruppiRegioni(inds),
       ind: inds.map(function (i) {
         var it = (i.italia || []).filter(function (r) { return r[0] === i.anno; })[0], ue = (i.ue || []).filter(function (r) { return r[0] === i.anno; })[0];
         var valori = {};
@@ -2060,7 +2117,7 @@
     return '<div class="g-titolo">Classifica dei paesi <span>' + esc(periodo(d.valori[paesi[0]][0])) + "</span></div>" +
       '<div class="classifica">' + paesi.map(function (p, i) {
         var v = d.valori[p][1], a = X(Math.min(v, 0)), w = Math.abs(X(v) - X(0));
-        return '<div class="cl-riga' + (p === "IT" ? " it" : "") + '"><span class="cl-pos">' + (i + 1) + '</span><span class="cl-nome">' + esc(NOMI_UE[p] || p) + '</span><span class="cl-bar">' +
+        return '<div class="cl-riga' + (p === "IT" ? " it" : "") + (v < 0 ? " neg" : "") + '"><span class="cl-pos">' + (i + 1) + '</span><span class="cl-nome">' + esc(NOMI_UE[p] || p) + '</span><span class="cl-bar">' + '<i class="cl-zero" style="left:' + X(0).toFixed(1) + '%"></i>' +
           (med ? '<i class="cl-cento" style="left:' + X(med[1]).toFixed(1) + '%"></i>' : "") + '<b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.5).toFixed(1) + '%"></b></span><span class="cl-val">' + numero(v, dec) + u + "</span></div>";
       }).join("") + "</div>" + (med ? '<p class="g-nota">La linea verticale è la media UE (' + numero(med[1], dec) + u + ").</p>" : "");
   }
