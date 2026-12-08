@@ -548,6 +548,87 @@ def test_regioni():
                        {"properties": {"codice": "ITC2", "nome": "Valle d'Aosta/Vallée d'Aoste"}}]}
     assert regioni.nomi_puliti(gj) == {"ITH2": "Trento", "ITC2": "Valle d'Aosta"}
 
+# ---- Bologna: schede delle 4 fermate (risposte FINTE, numeri inventati, forme come le API vere)
+import bologna_schede  # noqa: E402
+
+
+def _jsonstat_citta(valori):
+    """valori: {città: {anno: valore}} -> risposta JSON-stat con dimensioni freq, indic_ur, cities, time."""
+    citta = list(bologna_schede.CITTA)
+    anni = sorted({a for v in valori.values() for a in v})
+    val = {}
+    for ci, c in enumerate(citta):
+        for ti, a in enumerate(anni):
+            if a in valori.get(c, {}):
+                val[str(ci * len(anni) + ti)] = valori[c][a]
+    return {"id": ["freq", "indic_ur", "cities", "time"], "size": [1, 1, len(citta), len(anni)],
+            "dimension": {"freq": {"category": {"index": {"A": 0}}}, "indic_ur": {"category": {"index": {"X": 0}}},
+                          "cities": {"category": {"index": {c: i for i, c in enumerate(citta)}}},
+                          "time": {"category": {"index": {a: i for i, a in enumerate(anni)}}}}, "value": val}
+
+
+def rete_bologna_finta(url, **k):
+    if "eurostat" in url:
+        if "DE1061I" in url:   # variazione dei residenti: Catania cambia confini nel 2024
+            return _jsonstat_citta({c: {"2023": 0.1, "2024": (47.5 if c == "IT010C" else -0.2), "2025": (0.3 if c == "IT009C" else -0.1)} for c in bologna_schede.CITTA})
+        return _jsonstat_citta({c: {"2023": 10.0 + i, "2024": 11.0 + i} for i, c in enumerate(bologna_schede.CITTA)})
+    if "/aree-statistiche/" in url:
+        return [{"codice_area_statistica": 39, "area_statistica": "AGUCCHI"}]
+    if "redditi-per-area-statistica/exports" in url and "group_by" in url:
+        return [{"year(anno_reddito)": 2023, "anno": None, "r": 900, "n": 30}, {"year(anno_reddito)": 2024, "anno": None, "r": 1000, "n": 40}]
+    if "redditi-per-area-statistica" in url:
+        return [{"anno_reddito": "2024", "area_statistica": "Agucchi", "reddito_medio_contribuente": 25000},
+                {"anno_reddito": "2023", "area_statistica": "Agucchi", "reddito_medio_contribuente": 24000}]
+    if "reddito-mediano" in url:
+        return [{"anno": "2024", "area_statistica": "Agucchi", "reddito_imponibile_mediano_dei_contribuenti_residenti": 23000}]
+    if "idise" in url:
+        return [{"anno": "2023", "area_statistica": "AGUCCHI", "idise": None}, {"anno": "2021", "area_statistica": "AGUCCHI", "idise": 99.5}]
+    if "/inflazione/" in url:
+        return [{"data": "2026-10", "inflazione_bologna": 1.6, "inflazione_nazionale": 1.5}, {"data": "2025-10", "inflazione_bologna": 1.2, "inflazione_nazionale": 1.3}]
+    if "tpl_validazioni_km" in url:
+        return [{"periodo": f"{a}-{m:02d}", "validazioni_urbano_bologna": 10, "km_urbano_bologna": 2} for a in (2024, 2025) for m in range(1, 13)] + \
+               [{"periodo": "2026-01", "validazioni_urbano_bologna": 10, "km_urbano_bologna": 2}]
+    if "bike_noleggi" in url:
+        return [{"periodo": f"{a}-{m:02d}", "numero_noleggi_muscolari_e_bike": 5} for a in (2024, 2025) for m in range(1, 13)]
+    if "incidenti_new" in url:
+        return [{"year(anno)": 2023, "anno": None, "i": 20, "f": 25, "m": 1}, {"year(anno)": 2024, "anno": None, "i": 19, "f": 24, "m": 2}]
+    if "raccolta-differenziata" in url:
+        return [{"anno": "2024", "raccolta_differenziata_incidenza_sulla_produzione_totale_rsu": 70.0, "raccolta_differenziata_navile": 75.0},
+                {"anno": "2025", "raccolta_differenziata_incidenza_sulla_produzione_totale_rsu": 72.4, "raccolta_differenziata_navile": 77.4}]
+    if "rifiuti-urbani" in url:
+        return [{"anno": "2025", "kilogrami_per_abitante": 514.34}, {"anno": "2024", "kilogrami_per_abitante": 520.0}]
+    if "temperature_bologna" in url:
+        return [{"year(date)": 2025, "anno": None, "t": 15.52, "n": 365}, {"year(date)": 2024, "anno": None, "t": 15.1, "n": 366}, {"year(date)": 2026, "anno": None, "t": 16.7, "n": 340}]
+    raise RuntimeError("url inatteso " + url)
+
+
+def test_bologna_schede():
+    r = bologna_schede.aggiorna(rete_bologna_finta, {})
+    s = {x["id"]: x for x in r["schede"]}
+    assert s["residenti"]["serie"] == [["2023", 18.0], ["2024", 19.0]]
+    assert s["reddito_medio"]["serie"] == [["2023", 30], ["2024", 25]]
+    assert s["validazioni_bus"]["serie"] == [["2024", 120], ["2025", 120]]          # il 2026 non è completo
+    assert s["temperatura"]["serie"] == [["2024", 15.1], ["2025", 15.5]]
+    assert s["inflazione"]["serie"][-1] == ["2026-10", 1.6] and s["inflazione"]["italia"][-1] == ["2026-10", 1.5]
+    assert s["differenziata"]["per_quartiere"]["valori"] == {"Navile": 77.4}
+    cl = s["stranieri"]["citta"]
+    assert cl["valori"]["Milano"]["allargata"] and cl["n_mediana"] == 9 and cl["mediana"] == 17.0
+    v = s["variazione_residenti"]["citta"]                                           # Catania: nessun salto nel 2025, resta
+    assert "Catania" in v["valori"] and v["valori"]["Bologna"]["v"] == 0.3
+    assert bologna_schede.salti_confine({"IT010C": [["2024", 47.5]]}) == {"IT010C": {"2024"}}
+    a = r["aree_statistiche"]
+    assert a["aree"]["39"]["reddito_medio"] == 25000 and a["aree"]["39"]["idise"] == 99.5 and a["info"]["idise"]["anno"] == "2021"
+    # se il Comune non risponde, le sue schede restano quelle di ieri
+    def rotta(url, **k):
+        if "eurostat" in url:
+            return rete_bologna_finta(url)
+        raise RuntimeError("giù")
+    r2 = bologna_schede.aggiorna(rotta, r)
+    s2 = {x["id"]: x for x in r2["schede"]}
+    assert s2["reddito_medio"]["stato"] == "non_aggiornato" and s2["residenti"]["stato"] == "ok"
+    assert r2["aree_statistiche"]["aree"]["39"]["reddito_medio"] == 25000
+
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("test_"):
