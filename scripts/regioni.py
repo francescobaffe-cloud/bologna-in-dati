@@ -184,6 +184,162 @@ INDICATORI = [
         "come_leggerlo": "A differenza del PIL per abitante conta il reddito di chi vive nella regione, ovunque lavori. È una media: non dice come il reddito è distribuito.",
         "nota": "Conti economici regionali, reddito disponibile netto delle famiglie in standard di potere d'acquisto (PPS) per abitante.",
     },
+    {
+        "id": "disoccupazione_lunga",
+        "titolo": "Disoccupazione di lunga durata",
+        "dataset": "lfst_r_lfu2ltu",
+        "varianti": [
+            {
+                "sex": "T",
+                "age": "Y15-74",
+                "isced11": "TOTAL",
+                "unit": "PC_ACT"
+            },
+            {
+                "sex": "T",
+                "age": "Y15-74",
+                "unit": "PC_ACT"
+            }
+        ],
+        "unita": "%",
+        "decimali": 1,
+        "frase": "persone che cercano lavoro da almeno 12 mesi, sul totale di chi lavora o lo cerca",
+        "come_leggerlo": "È la parte più difficile della disoccupazione: chi resta a lungo senza lavoro ha più difficoltà a rientrare.",
+        "nota": "Indagine europea sulle forze di lavoro, media annua, 15-74 anni."
+    },
+    {
+        "id": "formazione_adulti",
+        "titolo": "Adulti in formazione",
+        "dataset": "trng_lfse_04",
+        "varianti": [
+            {
+                "sex": "T",
+                "age": "Y25-64",
+                "unit": "PC"
+            }
+        ],
+        "unita": "%",
+        "decimali": 1,
+        "frase": "persone tra 25 e 64 anni che hanno seguito un corso o un'attività di formazione nelle ultime 4 settimane",
+        "come_leggerlo": "Misura l'apprendimento durante la vita adulta, non i titoli di studio.",
+        "nota": "Indagine europea sulle forze di lavoro, periodo di riferimento: le 4 settimane prima dell'intervista."
+    },
+    {
+        "id": "ricerca_sviluppo",
+        "titolo": "Spesa in ricerca e sviluppo",
+        "dataset": "rd_e_gerdreg",
+        "varianti": [
+            {
+                "sectperf": "TOTAL",
+                "unit": "PC_GDP"
+            }
+        ],
+        "unita": "% del PIL",
+        "decimali": 2,
+        "frase": "spesa in ricerca e sviluppo di imprese, enti pubblici, università e non profit, in rapporto al PIL della regione",
+        "come_leggerlo": "L'obiettivo europeo di lungo periodo è il 3% del PIL. Conta dove si fa la ricerca, non chi la paga.",
+        "nota": "Statistiche su ricerca e sviluppo, dati regionali; alcuni anni possono mancare."
+    },
+    {
+        "id": "densita",
+        "titolo": "Densità di popolazione",
+        "dataset": "demo_r_d3dens",
+        "varianti": [
+            {
+                "unit": "PER_KM2"
+            }
+        ],
+        "unita": "abitanti per km²",
+        "decimali": 0,
+        "frase": "abitanti per chilometro quadrato",
+        "come_leggerlo": "Dipende molto dalla geografia: le regioni con molte montagne hanno densità più basse.",
+        "nota": "Statistiche demografiche Eurostat, popolazione media e superficie della regione."
+    },
+    {
+        "id": "natalita",
+        "titolo": "Natalità",
+        "dataset": "demo_r_gind3",
+        "varianti": [
+            {
+                "indic_de": "GBIRTHRT"
+            }
+        ],
+        "unita": "nati ogni 1.000 abitanti",
+        "decimali": 1,
+        "frase": "bambini nati vivi in un anno ogni 1.000 abitanti",
+        "come_leggerlo": "È un tasso grezzo: dipende anche da quante persone sono nell'età per avere figli.",
+        "nota": "Statistiche demografiche Eurostat, indicatori regionali."
+    },
+    {
+        "id": "medici",
+        "titolo": "Medici",
+        "dataset": "hlth_rs_physreg",
+        "varianti": [
+            {
+                "unit": "P_HTHAB"
+            },
+            {
+                "unit": "P_HTHAB",
+                "isco08": "OC221"
+            }
+        ],
+        "unita": "ogni 100.000 abitanti",
+        "decimali": 0,
+        "frase": "medici ogni 100.000 abitanti",
+        "come_leggerlo": "Conta i medici dove lavorano; non dice come sono distribuiti tra ospedali e medicina di base.",
+        "nota": "Statistiche sulle risorse sanitarie, dati regionali trasmessi dall'Istat."
+    },
+    {
+        "id": "banda_larga",
+        "titolo": "Famiglie con banda larga",
+        "dataset": "isoc_r_broad_h",
+        "varianti": [
+            {
+                "unit": "PC_HH"
+            },
+            {
+                "unit": "PC_HH",
+                "indic_is": "H_BROAD"
+            }
+        ],
+        "unita": "%",
+        "decimali": 0,
+        "frase": "famiglie con un accesso a internet a banda larga",
+        "come_leggerlo": "Misura l'accesso da casa, non la velocità della connessione.",
+        "nota": "Indagine europea sull'uso delle tecnologie digitali nelle famiglie, dati regionali."
+    },
+    {
+        "id": "auto",
+        "titolo": "Auto per abitante",
+        "dataset": "tran_r_vehst",
+        "varianti": [
+            {
+                "vehicle": "CAR",
+                "unit": "P_THAB"
+            }
+        ],
+        "unita": "ogni 1.000 abitanti",
+        "decimali": 0,
+        "frase": "automobili immatricolate ogni 1.000 abitanti",
+        "come_leggerlo": "Attenzione: le auto si contano dove sono immatricolate, e le flotte di noleggio possono alzare molto il dato di alcune aree.",
+        "nota": "Statistiche Eurostat sui veicoli registrati, dati regionali."
+    },
+    {
+        "id": "morti_strada",
+        "titolo": "Morti in incidenti stradali",
+        "dataset": "tran_r_acci",
+        "varianti": [
+            {
+                "victim": "KIL",
+                "unit": "P_MHAB"
+            }
+        ],
+        "unita": "ogni milione di abitanti",
+        "decimali": 0,
+        "frase": "persone morte entro 30 giorni da un incidente stradale, ogni milione di abitanti",
+        "come_leggerlo": "Nelle regioni piccole il dato cambia molto da un anno all'altro.",
+        "nota": "Statistiche Eurostat sugli incidenti stradali, dati regionali."
+    },
 ]
 
 
