@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-08T15:32:25.731017+00:00",
+ "generato": "2026-12-08T18:08:27.199212+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 118,
+   "titoli": 110,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 64,
+   "titoli": 67,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -103,6 +103,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 8,
+   "precedenti_7": 0
+  },
+  {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
@@ -110,10 +117,10 @@
    "precedenti_7": 0
   },
   {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 7,
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 6,
    "precedenti_7": 0
   },
   {
@@ -121,13 +128,6 @@
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
    "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -167,6 +167,47 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Incidente tragico sulla Salaria: morta donna, 7 feriti compreso un minorenne",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/incidente-salaria-morta-hk68cdsg",
+   "data": "2026-12-08T17:53:49+00:00",
+   "visto": "2026-12-08T18:08:27.199212+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Incidente",
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread Btp-Bund chiude in calo a 98 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/lo-spread-btp-bund-chiude-in-calo-a-98-punti-base_67fffc8e-8a15-42af-bb8b-9c47ab124876.html",
+   "data": "2026-12-08T17:09:41+00:00",
+   "visto": "2026-12-08T18:08:27.199212+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 98.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "dato_precedente",
+    "periodo_trovato": "2025-06"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Fatto Quotidiano",
    "titolo": "“Ilary Blasi ha i Rolex in cassaforte. Che cosa le importa del tostapane? Come può essere vicina a chi deve fare i conti con il carovita”: la stoccata di Maria Teresa Ruta",
