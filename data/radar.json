@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-08T05:18:28.645195+00:00",
+ "generato": "2026-12-08T12:51:09.119555+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 137,
+   "titoli": 127,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 67,
+   "titoli": 63,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,21 +92,28 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 10,
+   "ultimi_7": 13,
    "precedenti_7": 0
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 7,
+   "ultimi_7": 9,
    "precedenti_7": 0
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 6,
+   "ultimi_7": 7,
+   "precedenti_7": 0
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 7,
    "precedenti_7": 0
   },
   {
@@ -117,17 +124,17 @@
    "precedenti_7": 0
   },
   {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 3,
+   "ultimi_7": 5,
+   "precedenti_7": 0
+  },
+  {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 4,
    "precedenti_7": 0
   },
   {
@@ -138,10 +145,10 @@
    "precedenti_7": 0
   },
   {
-   "id": "affitti",
-   "nome": "Affitti",
+   "id": "case",
+   "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
-   "ultimi_7": 3,
+   "ultimi_7": 1,
    "precedenti_7": 0
   },
   {
@@ -161,6 +168,180 @@
  ],
  "titoli": [
   {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Ilary Blasi ha i Rolex in cassaforte. Che cosa le importa del tostapane? Come può essere vicina a chi deve fare i conti con il carovita”: la stoccata di Maria Teresa Ruta",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/08/ilary-blasi-ha-i-rolex-in-cassaforte-che-cosa-le-importa-del-tostapane-come-puo-essere-vicina-a-chi-deve-fare-i-conti-con-il-carovita-la-stoccata-di-maria-teresa-ruta/8596122/",
+   "data": "2026-12-08T11:54:29+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Bollette, governo a caccia dei 2,5 miliardi di euro. Tempi lunghi per il decreto",
+   "link": "https://www.ilsole24ore.com/art/bollette-governo-caccia-25-miliardi-euro-tempi-lunghi-il-decreto-AJaisbeC",
+   "data": "2026-12-08T11:39:12+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas a 79 euro con tensioni ad Hormuz, sale anche il petrolio",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/il-prezzo-del-gas-a-79-euro-con-tensioni-ad-hormuz-sale-anche-il-petrolio_41193976-ad61-4aa8-861c-639d7af640d7.html",
+   "data": "2026-12-08T11:25:21+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "“Italia pentola a pressione pronta a esplodere”: il Paese chiede salari più alti. Lo studio Ipsos",
+   "link": "https://www.repubblica.it/economia/2026/12/08/news/studio_ipsos_italia_pentola_pressione-425780224/",
+   "data": "2026-12-08T10:08:29+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund si allarga e sfiora i 100 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/lo-spread-tra-btp-e-bund-si-allarga-e-sfiora-i-100-punti-base_d4235b42-d138-4dcd-8a65-db62eefe639a.html",
+   "data": "2026-12-08T09:01:46+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 100.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund in avvio è in calo a 98 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/lo-spread-tra-btp-e-bund-in-avvio-e-in-calo-a-98-punti-base_703df835-16f5-4e19-b729-9740deb6353a.html",
+   "data": "2026-12-08T07:33:41+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 98.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "dato_precedente",
+    "periodo_trovato": "2025-06"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas è in rialzo a ridosso dei 76 euro al megawattora",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/il-prezzo-del-gas-e-in-rialzo-a-ridosso-dei-76-euro-al-megawattora_c0535a4c-120d-41c2-b602-2529508355b1.html",
+   "data": "2026-12-08T07:21:08+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Provincia, la mano tesa dal ‘più votato’ Ugolini: \"Basta personalismi\"",
+   "link": "https://www.ilrestodelcarlino.it/pesaro/cronaca/provincia-la-mano-tesa-dal-e46c81e8",
+   "data": "2026-12-08T06:03:01+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Ugolini",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Bilancio, mutui per 14 milioni: \"Una manovra che ci proietta alla Capitale della cultura\"",
+   "link": "https://www.ilrestodelcarlino.it/ancona/cronaca/bilancio-mutui-per-14-milioni-3f6812e3",
+   "data": "2026-12-08T05:55:22+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Bilancio",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Salvini: \"È inaccettabile che il vandalo sia libero\". Lepore: \"Servono risorse\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/salvini-e-inaccettabile-che-becf181c",
+   "data": "2026-12-08T05:54:21+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Salvini",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Il caro-cibo corre più dell?inflazione tra speculazione e produttori sottopagati",
    "link": "https://www.ilmessaggero.it/economia/news/il_caro_cibo_corre_piu_inflazione_speculazione_produttori_sottopagati-9937601.html",
@@ -173,7 +354,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -189,6 +373,21 @@
    "altro_paese": false,
    "chi": null,
    "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Capodanno in montagna, il conto sale: affitti fino a 559 euro a notte",
+   "link": "https://www.repubblica.it/economia/2026/12/08/news/capodanno_vacanze_montagna_affitti_case-425779251/?rss",
+   "data": "2026-12-08T04:00:00+00:00",
+   "visto": "2026-12-08T12:51:09.119555+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Capodanno",
+   "dichiarazione": true
   },
   {
    "testata": "Il Messaggero",
