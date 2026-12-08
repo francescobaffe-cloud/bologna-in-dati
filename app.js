@@ -896,12 +896,9 @@
     navEl.querySelectorAll(".tendina a").forEach(function (a) { a.addEventListener("click", function () { chiudi(null); navEl.classList.remove("aperto"); }); });
   }
 
-  function collegati(voci) {
-    if (!voci || !voci.length) return "";
-    return '<aside class="collegati"><div class="collegati-titolo">Argomenti collegati</div><div class="collegati-voci">' +
-      voci.map(function (v) {
-        return '<a href="' + v[0] + '">' + icona(v[2]) + "<span><b>" + esc(v[1]) + "</b>" + (v[3] ? "<small>" + esc(v[3]) + "</small>" : "") + "</span></a>";
-      }).join("") + "</div></aside>";
+  // «Argomenti collegati» tolto da tutte le pagine (consegna 65): ci si muove con la linea della metro in testata
+  function collegati() {
+    return "";
   }
 
   function grigliaIndicatori(lista) {
@@ -968,9 +965,9 @@
       [[180, 40], [180, 70], [120, 110], [60, 110]], [[180, 40], [180, 70], [240, 110], [300, 110]], [[180, 40], [180, 150], [120, 190], [60, 190]],
       [[180, 40], [180, 150], [240, 190], [300, 190]], [[180, 40], [180, 230], [120, 270], [60, 270]], [[180, 40], [180, 230], [240, 270], [300, 270]]] }
   };
-  // Tabellone della home: per Italia ed Europa le macro fermate (Moneta, Economia, ...), per le altre linee le fermate
+  // Tabellone della home: per Italia, Bologna ed Europa le macro fermate (Moneta, Economia, ...), per le altre linee le fermate
   function fermateHome(nome) {
-    if (nome !== "Italia" && nome !== "Europa") return fermateLinea(nome);
+    if (nome !== "Italia" && nome !== "Europa" && nome !== "Bologna") return fermateLinea(nome);
     var v = MENU.filter(function (m) { return m.nome === nome; })[0] || {};
     return (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche" && g[1].length; }).map(function (g) { return [g[0], g[1][0][1]]; });
   }
@@ -1463,7 +1460,7 @@
     var tutteAree = cfg.forme.filter(function (f) { return f.attiva; }).map(function (f) { return f.c; })
       .filter(function (c, i, a) { return a.indexOf(c) === i; }).sort(function (a, b) { return nome(a).localeCompare(nome(b)); });
     var gruppi = cfg.gruppi || [["Indicatori", cfg.ind.map(function (x, k) { return k; })]];
-    var unArea = cfg.area === "regione" ? "una regione" : "un paese", Area = cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1);
+    var unArea = cfg.unArea || (cfg.area === "regione" ? "una regione" : "un paese"), Area = cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1);
     function ordina(x) {
       return Object.keys(x.valori).filter(function (a) { return x.valori[a] && x.valori[a][1] != null && tutteAree.indexOf(a) >= 0; }).sort(function (a, b) { return x.valori[b][1] - x.valori[a][1]; });
     }
@@ -1494,13 +1491,13 @@
       } else {
         lato = "<h3>" + (selez ? esc(nome(selez)) : "Scegli " + unArea + " o un argomento") + "</h3>" +
           '<div class="reg-dettaglio mi-dett"></div>' +
-          '<p class="g-nota">' + (cfg.ind.length) + " indicatori Eurostat. Con <b>Tutti gli argomenti</b> e " + unArea + " scelt" + (cfg.area === "regione" ? "a" : "o") + " vedi tutti i suoi dati; scegliendo un argomento la mappa si colora e vedi solo quello.</p>";
+          '<p class="g-nota">' + (cfg.notaTutti || (cfg.ind.length + " indicatori Eurostat")) + ". Con <b>Tutti gli argomenti</b> e " + unArea + " scelt" + (cfg.area === "paese" ? "o" : "a") + " vedi tutti i suoi dati; scegliendo un argomento la mappa si colora e vedi solo quello.</p>";
       }
       box.innerHTML = '<div class="comandi-mappa"><label>Argomento <select class="mi-ind">' + optInd + "</select></label>" +
         "<label>" + esc(Area) + ' <select class="mi-area">' + optArea + "</select></label></div>" +
         '<div class="reg-corpo"><div class="reg-mappa">' + svg + '</div><aside class="reg-lato">' + lato + "</aside></div>" +
         '<div class="mi-sotto"></div>' +
-        (d ? '<details class="reg-tabella"><summary>Tutte ' + (cfg.area === "regione" ? "le regioni" : "i paesi") + " in tabella</summary><table><tr><th>#</th><th>" + esc(Area) + "</th><th>Valore</th><th>Periodo</th></tr>" +
+        (d ? '<details class="reg-tabella"><summary>Tutte ' + (cfg.tabellaTit || (cfg.area === "regione" ? "le regioni" : "i paesi")) + " in tabella</summary><table><tr><th>#</th><th>" + esc(Area) + "</th><th>Valore</th><th>Periodo</th></tr>" +
           ord.map(function (c, k) { return "<tr" + (c === cfg.evidenzia ? ' class="it"' : "") + "><td>" + (k + 1) + "</td><td>" + esc(nome(c)) + "</td><td>" + numero(val(c), dec) + u + "</td><td>" + esc(periodo(d.valori[c][0])) + "</td></tr>"; }).join("") + "</table></details>" : "");
       var sI = box.querySelector(".mi-ind"), sA = box.querySelector(".mi-area"), dett = box.querySelector(".mi-dett"), sotto = box.querySelector(".mi-sotto");
       sI.value = String(scelto); sA.value = selez || "";
@@ -1517,7 +1514,7 @@
         dett.innerHTML = '<div class="mi-scheda"><h4>' + esc(nome(c)) + '</h4><div class="valore">' + led(numero(r[1], dec)) + (u === "%" ? '<span class="pc">%</span>' : u ? "<small>" + esc(u.trim()) + "</small>" : "") + "</div>" +
           '<div class="periodo">' + esc(periodo(r[0])) + " · " + (ord.indexOf(c) + 1) + "ª su " + ord.length + "</div>" + barreConfronto(righe, dec, u === "%" ? "%" : "") + '<div class="mi-graf"></div></div>';
         var g = dett.querySelector(".mi-graf");
-        Promise.resolve(cfg.serie(c, d)).then(function (serie) {
+        Promise.resolve(cfg.serie ? cfg.serie(c, d) : null).then(function (serie) {
           if (!serie || !serie[c] || serie[c].length < 2 || !dett.contains(g)) return;
           g.innerHTML = graficoRecente({ titolo: nome(c), decimali: dec, serie: serie, principale: c, nomi: nomi }).replace("Gli ultimi", "Andamento, ultimi");
         }).catch(function () { /* andamento non disponibile */ });
@@ -1526,7 +1523,7 @@
       function tuttiDati(c) {
         var A = window.ANIM_GIU || "M1";
         var nm = esc(nome(c));
-        if (A === "M1") dett.innerHTML = '<button type="button" class="mi-scendi m1"><span class="m1-lin">' + (cfg.area === "regione" ? "M1" : "M3") + '</span><span class="m1-tab"><i>PROSSIMA FERMATA</i><span class="m1-scorre"><b>TUTTI I DATI DI ' + nm.toUpperCase() + "</b></span></span><span class=\"m1-fr\">▼</span></button>";
+        if (A === "M1") dett.innerHTML = '<button type="button" class="mi-scendi m1"><span class="m1-lin">' + (cfg.linea || (cfg.area === "regione" ? "M1" : "M3")) + '</span><span class="m1-tab"><i>PROSSIMA FERMATA</i><span class="m1-scorre"><b>TUTTI I DATI DI ' + nm.toUpperCase() + "</b></span></span><span class=\"m1-fr\">▼</span></button>";
         else if (A === "M2") dett.innerHTML = '<button type="button" class="mi-scendi m2"><span class="m2-porte"><i></i><i></i><b>↓</b></span><span>Scendi qui<small>tutti i dati di ' + nm + "</small></span></button>";
         else if (A === "M3") dett.innerHTML = '<button type="button" class="mi-scendi m3"><span class="m3-pitto">⇣</span><span><em>USCITA · EXIT</em>Tutti i dati di ' + nm + '</span><span class="m3-chev"><i></i><i></i><i></i></span></button>';
         else dett.innerHTML = A === "2" ? '<button type="button" class="mi-scendi v2"><span class="mi-binario"><i class="mi-trenino"></i></span><span>Tutti i dati di <b>' + esc(nome(c)) + "</b><small>scendi alla fermata qui sotto</small></span></button>"
@@ -1800,7 +1797,6 @@
     reddito_mediano: ["Reddito mediano (area statistica)", " euro", 0],
     idise: ["Indice di disagio sociale IDISE (area statistica)", "", 1]
   };
-  var MIS_AREE = ["reddito_medio", "reddito_mediano", "idise"];
   function rigaBologna(righe, col) {
     var t = { quartiere: "Bologna (totale e media)", totale: true, residenti: 0 };
     righe.forEach(function (r) { t.residenti += r.residenti || 0; });
@@ -1938,8 +1934,6 @@
 
     var misure = ["residenti"].concat((zone && zone.misure) || []).concat(b.abitazioni && b.abitazioni.per_quartiere ? ["abitazioni", "res_abit"] : []);
     var hasZone = !!(zone && zone.livelli && zone.livelli.zone);
-    var areeBo = (b.aree_statistiche || {}).aree || {};
-    if ((b.quartieri || {}).tipo === "aree") misure = misure.concat(MIS_AREE.filter(function (m) { return Object.keys(areeBo).some(function (k) { return areeBo[k][m] != null; }); }));
     var rq = righeQuartieri();
     var SOTTO = SEZIONI_BO;
     var scelta = decodeURIComponent((location.hash || "").slice(1));
@@ -1995,10 +1989,7 @@
     }
     if (att[0] === "quartieri") {
     html += '<section class="sezione pannello">' + intestazione("Mappa dei quartieri", att[3], "mappa") +
-      '<div class="comandi-mappa"><label>Mostra<select id="m-misura">' + misure.map(function (m) { return '<option value="' + m + '">' + esc(MISURE[m][0]) + "</option>"; }).join("") + "</select></label>" +
-      (hasZone ? '<div class="interruttore piccolo" role="group" aria-label="Livello della mappa"><button type="button" id="m-quartieri" aria-pressed="true">Quartieri</button><button type="button" id="m-zone" aria-pressed="false">Zone</button></div>' : "") + "</div>" +
-      '<div class="mappa-riquadro"><div id="mappa" role="region" aria-label="Mappa interattiva di Bologna"></div><aside id="mappa-pannello" class="mappa-pannello"><p class="periodo">Caricamento…</p></aside></div>' +
-      '<p class="fonte" id="mappa-fonte"></p>';
+      '<div id="mappa-bologna" class="mappa-regioni mappa-bo"><p class="caricamento">Caricamento della mappa…</p></div>';
 
       if (rq.length) {
         html += '<h3 class="sottotitolo-tabella">Tutti i dati per quartiere</h3>' + tabella(rq, false, colonnePop.concat(colonneAbit)) +
@@ -2044,89 +2035,84 @@
     } };
   }
 
+  // Mappa di Bologna: stesso motore della mappa delle regioni (mappaInterattiva), confini disegnati dal sito
+  // a partire dalle 90 aree statistiche del Comune. Due livelli: quartieri (6) e aree statistiche (90).
   function avviaMappaBologna() {
-    if (!document.getElementById("mappa")) return;
-    var b = DATI.bologna || {};
-    var pop = b.popolazione || {};
-    var zone = pop.zone || null;
-    var pannello = document.getElementById("mappa-pannello");
-    if (typeof L === "undefined") { pannello.innerHTML = "<p>Non riesco a caricare la libreria della mappa.</p>"; return; }
-    var mappa = L.map("mappa", { scrollWheelZoom: false }).setView([44.494, 11.343], 12);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; contributori OpenStreetMap" }).addTo(mappa);
-    var stato = { livello: "quartieri", misura: "residenti" };
-    var RQ = righeQuartieri();
-    var SCALA = ["#FBE3E6", "#F4B3BC", "#E57A89", "#D2435A", "#A80F2A"];
-    function trovaRiga(f) {
-      if (MIS_AREE.indexOf(stato.misura) >= 0) return (((b.aree_statistiche || {}).aree || {})[String(f.properties.area || "")]) || null;
-      var n = slug(f.properties.nome || ""), zn = slug(f.properties.zona || "");
-      if (stato.livello === "zone" && zone && zone.livelli.zone) {
-        if ("zona_dati" in f.properties) return f.properties.zona_dati ? zone.livelli.zone.filter(function (r) { return r.zona === f.properties.zona_dati; })[0] || null : null;
-        return zone.livelli.zone.filter(function (r) { return zn && simile(slug(r.zona), zn); })[0] || null;
+    var box = document.getElementById("mappa-bologna"); if (!box) return;
+    fetch("data/quartieri.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (gj) { disegnaBologna(box, gj, "quartieri"); })
+      .catch(function () { box.innerHTML = '<p class="avviso">I confini delle aree statistiche non sono ancora disponibili: la mappa si completerà da sola al prossimo aggiornamento.</p>'; });
+  }
+  function disegnaBologna(box, gj, livello) {
+    var b = DATI.bologna || {}, pop = b.popolazione || {}, AS = b.aree_statistiche || {}, aree = AS.aree || {}, info = AS.info || {};
+    var feats = (gj.features || []).filter(function (f) { return f.geometry; });
+    var k = Math.cos(44.5 * Math.PI / 180), minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    var giro = function (c, f) { if (typeof c[0] === "number") f(c); else c.forEach(function (x) { giro(x, f); }); };
+    feats.forEach(function (ft) { giro(ft.geometry.coordinates, function (p) { var x = p[0] * k, y = -p[1]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }); });
+    var W = 520, sc = W / (maxX - minX), H = Math.round((maxY - minY) * sc);
+    var P = function (p) { return [((p[0] * k - minX) * sc).toFixed(1), ((-p[1] - minY) * sc).toFixed(1)]; };
+    var percorso = function (g) { var poli = g.type === "Polygon" ? [g.coordinates] : g.coordinates, d = ""; poli.forEach(function (pol) { pol.forEach(function (an) { d += "M" + an.map(function (p) { return P(p).join(","); }).join("L") + "Z"; }); }); return d; };
+    var fonteCom = function (url, cosa) { return 'Fonte: <a href="' + esc(url || "") + '">Comune di Bologna, open data</a>' + (cosa ? ", " + esc(cosa) : "") + ". Confini: aree statistiche del Comune, disegnate dal sito."; };
+    var ind = [], gruppi = [], nomi = {}, forme;
+    if (livello === "quartieri") {
+      var rq = righeQuartieri(), tot = rigaBologna(rq, ["stranieri", "over65", "under15", "under18", "abitazioni", "res_abit"]);
+      var cod = function (q) { var r = rq.filter(function (x) { return simile(slug(x.quartiere), slug(q || "")); })[0]; return r ? r.quartiere : null; };
+      forme = feats.map(function (f) { var c = cod(f.properties.quartiere_dati || f.properties.nome); return { c: c || "?", d: percorso(f.geometry), attiva: !!c }; });
+      rq.forEach(function (r) { nomi[r.quartiere] = r.quartiere; });
+      var perQ = function (m) { var v = {}; rq.forEach(function (r) { if (r[m] != null) v[r.quartiere] = [pop.anno || "", r[m]]; }); return v; };
+      var def = [["residenti", "Residenti", "persone che hanno la residenza nel quartiere", 0, ""], ["stranieri", "Residenti stranieri", "quota di residenti senza cittadinanza italiana", 1, "%"],
+        ["under18", "Minorenni (under 18)", "quota di residenti con meno di 18 anni", 1, "%"], ["over65", "Over 65", "quota di residenti con 65 anni o più", 1, "%"],
+        ["abitazioni", "Abitazioni", "unità immobiliari a uso abitativo registrate dal Comune", 0, ""], ["res_abit", "Residenti per abitazione", "residenti divisi per le abitazioni registrate (indicatore approssimato: conta anche case vuote e affittate a non residenti)", 2, ""]];
+      def.forEach(function (x) {
+        var v = perQ(x[0]); if (!Object.keys(v).length) return;
+        ind.push({ id: x[0], titolo: x[1], frase: x[2], dec: x[3], unita: x[4], periodo: pop.anno || "", valori: v,
+          rif: tot[x[0]] != null && x[0] !== "residenti" && x[0] !== "abitazioni" ? [["Bologna", tot[x[0]], "ita"]] : [],
+          fonteHtml: fonteCom(x[0] === "abitazioni" || x[0] === "res_abit" ? (b.abitazioni || {}).url : pop.url, x[0] === "abitazioni" ? "patrimonio abitativo" : "anagrafe") });
+      });
+      var dif = ((b.schede || []).filter(function (s) { return s.id === "differenziata"; })[0]) || null;
+      if (dif && dif.per_quartiere) {
+        var vd = {}; Object.keys(dif.per_quartiere.valori).forEach(function (q) { var c = cod(q); if (c) vd[c] = [dif.per_quartiere.anno, dif.per_quartiere.valori[q]]; });
+        var ud = dif.serie[dif.serie.length - 1];
+        if (Object.keys(vd).length) ind.push({ id: "differenziata", titolo: "Raccolta differenziata", frase: "quota dei rifiuti urbani raccolti in modo separato", dec: 1, unita: "%", periodo: dif.per_quartiere.anno, valori: vd,
+          rif: [["Bologna", ud[1], "ita"]], nota: "Il gestore pubblica anche il «centro storico» come zona a sé: non è un quartiere e qui non compare.", fonteHtml: fonteCom(dif.fonte.url, "indicatori raccolta differenziata (dati HERA)") });
       }
-      if (f.properties.quartiere_dati) {
-        var esatto = RQ.filter(function (r) { return r.quartiere === f.properties.quartiere_dati; })[0];
-        if (esatto) return esatto;
-      }
-      return RQ.filter(function (r) { return simile(slug(r.quartiere), n); })[0] || null;
+      var pos = {}; ind.forEach(function (x, i) { pos[x.id] = i; });
+      gruppi = [["Persone", ["residenti", "stranieri", "under18", "over65"]], ["Casa", ["abitazioni", "res_abit"]], ["Ambiente", ["differenziata"]]]
+        .map(function (g) { return [g[0], g[1].filter(function (id) { return id in pos; }).map(function (id) { return pos[id]; })]; }).filter(function (g) { return g[1].length; });
+    } else {
+      forme = feats.map(function (f) { var c = String(f.properties.area || ""); return { c: c, d: percorso(f.geometry), attiva: !!aree[c] }; });
+      Object.keys(aree).forEach(function (c) { var n = aree[c].nome || c; nomi[c] = n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s'(-])\S/g, function (x) { return x.toUpperCase(); }) : n; });
+      var rm = ((b.schede || []).filter(function (s) { return s.id === "reddito_medio"; })[0]) || null;
+      var def2 = [["reddito_medio", "Reddito medio per contribuente", "reddito imponibile Irpef diviso per il numero di contribuenti dell'area", 0, "euro", "Redditi", "redditi per area statistica"],
+        ["reddito_mediano", "Reddito mediano", "reddito imponibile che divide a metà i contribuenti residenti nell'area: metà dichiara meno, metà di più", 0, "euro", "Redditi", "reddito mediano per area statistica"],
+        ["idise", "Indice di disagio sociale (IDISE)", "indice calcolato dal Comune su più indicatori (lavoro, istruzione, famiglia, reddito): più è alto, più l'area è in difficoltà rispetto alla media della città", 1, "", "Disagio sociale", "IDISE per area statistica"]];
+      def2.forEach(function (x) {
+        var v = {}, i = info[x[0]] || {}; Object.keys(aree).forEach(function (c) { if (aree[c][x[0]] != null) v[c] = [i.anno || "", aree[c][x[0]]]; });
+        if (!Object.keys(v).length) return;
+        var rif = x[0] === "reddito_medio" && rm ? (function () { var r = trova(rm.serie, i.anno); return r ? [["Bologna", r[1], "ita"]] : []; })() : [];
+        ind.push({ id: x[0], titolo: x[1], frase: x[2], dec: x[3], unita: x[4], periodo: i.anno || "", valori: v, rif: rif, fonteHtml: fonteCom(i.url, x[6]), grp: x[5] });
+      });
+      var gg = {}; ind.forEach(function (x, i) { (gg[x.grp] = gg[x.grp] || []).push(i); });
+      gruppi = Object.keys(gg).map(function (g) { return [g, gg[g]]; });
     }
-    function fmt(v, m) { return numero(v, MISURE[m][2]) + MISURE[m][1]; }
-    function testoMisura(r, m) {
-      if (!r || r[m] == null) return "dato non disponibile";
-      if (m === "residenti") return fmt(r[m], m) + " residenti";
-      if (m === "abitazioni") return fmt(r[m], m) + " abitazioni";
-      if (m === "res_abit") return fmt(r[m], m) + " residenti per abitazione";
-      return fmt(r[m], m) + (r[m + "_n"] != null ? " · " + numero(r[m + "_n"], 0) + " persone" : "");
-    }
-    fetch("data/quartieri.geojson", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (gj) {
-      var aree = (b.quartieri || {}).tipo === "aree";
-      var livello = null;
-      function disegna() {
-        if (livello) mappa.removeLayer(livello);
-        var vals = gj.features.map(function (f) { var r = trovaRiga(f); return r ? r[stato.misura] : null; }).filter(function (v) { return v != null; });
-        var sc = scalaColori(vals, SCALA);
-        var esperto = document.body.classList.contains("esperto");
-        livello = L.geoJSON(gj, {
-          style: function (f) {
-            var c = sc.colore((trovaRiga(f) || {})[stato.misura]);
-            if (!aree) return { color: "#15191E", weight: 1.5, fillOpacity: 0.7, fillColor: c };
-            return { color: esperto ? "#15191E" : c, weight: esperto ? 0.6 : 0.8, fillOpacity: 0.75, fillColor: c };
-          },
-          onEachFeature: function (f, layer) {
-            var r = trovaRiga(f);
-            var perArea = MIS_AREE.indexOf(stato.misura) >= 0;
-            var rA = perArea ? r : null;
-            var titolo = rA && rA.nome ? rA.nome + " (" + f.properties.nome + ")" : stato.livello === "zone" && f.properties.zona ? f.properties.zona + " (" + f.properties.nome + ")" : f.properties.nome;
-            layer.bindPopup("<b>" + esc(titolo) + "</b><br>" + esc(MISURE[stato.misura][0]) + ": " + esc(testoMisura(r, stato.misura)));
-            layer.on("click", function () {
-              pannello.innerHTML = "<h2>" + esc(titolo) + "</h2>" + (r ? Object.keys(MISURE).filter(function (m) { return r[m] != null; }).map(function (m) {
-                return '<div class="riga-pannello"><span>' + esc(MISURE[m][0]) + "</span><b>" + esc(testoMisura(r, m)) + "</b></div>";
-              }).join("") : "<p>Dati non disponibili.</p>") + '<p class="periodo">Dati ' + esc(perArea ? MIS_AREE.map(function (m) { var i = ((b.aree_statistiche || {}).info || {})[m]; return i && i.anno ? MISURE[m][0].split(" (")[0] + " " + i.anno : ""; }).filter(Boolean).join(", ") : (pop.anno || "")) + (f.properties.area ? " · area statistica: " + esc(f.properties.area) : "") + "</p>";
-            });
-          }
-        }).addTo(mappa);
-        pannello.innerHTML = "<h2>" + esc(MISURE[stato.misura][0]) + "</h2>" + (vals.length ? '<div class="legenda-mappa">' + SCALA.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") +
-          '</div><p class="periodo">da ' + fmt(sc.min, stato.misura) + " a " + fmt(sc.max, stato.misura) + "</p><p>Clicca " + (stato.livello === "zone" ? "una zona" : "un quartiere") + " per i dettagli.</p>" : "<p>Dati non disponibili per questa scelta.</p>");
-        return livello;
-      }
-      var primo = disegna();
-      mappa.fitBounds(primo.getBounds());
-      document.getElementById("m-misura").addEventListener("change", function (e) { stato.misura = e.target.value; disegna(); });
-      var bq = document.getElementById("m-quartieri"), bz = document.getElementById("m-zone");
-      if (bq && bz) {
-        var zoneDisegnabili = gj.features.some(function (f) { return f.properties.zona; });
-        if (!zoneDisegnabili) { bz.disabled = true; bz.title = "Le aree della mappa non indicano la zona"; }
-        bq.addEventListener("click", function () { stato.livello = "quartieri"; bq.setAttribute("aria-pressed", "true"); bz.setAttribute("aria-pressed", "false"); disegna(); });
-        bz.addEventListener("click", function () { stato.livello = "zone"; bz.setAttribute("aria-pressed", "true"); bq.setAttribute("aria-pressed", "false"); disegna(); });
-      }
-      ["btn-base", "btn-esperto"].forEach(function (id) { document.getElementById(id).addEventListener("click", disegna); });
-      var q = b.quartieri || {};
-      document.getElementById("mappa-fonte").innerHTML = (aree ? "Quartieri e zone sono disegnati unendo le " + esc(q.aree) + " aree statistiche del Comune, ciascuna colorata come il suo quartiere o la sua zona (in modalità Esperto si vedono i bordi delle aree). " : "") +
-        "Confini: " + (q.url ? '<a href="' + esc(q.url) + '">Comune di Bologna, open data</a>' : "Comune di Bologna") +
-        (pop.url ? ' · Residenti: <a href="' + esc(pop.url) + '">Comune di Bologna, open data</a>' : "") +
-        MIS_AREE.map(function (m) { var i = ((b.aree_statistiche || {}).info || {})[m]; return i && i.url ? ' · ' + esc(MISURE[m][0].split(" (")[0]) + ' (' + esc(i.anno) + '): <a href="' + esc(i.url) + '">Comune di Bologna, open data</a>' : ""; }).join("") + " · Sfondo: © contributori OpenStreetMap.";
-    }).catch(function () {
-      pannello.innerHTML = "<h2>Confini non ancora disponibili</h2><p>Il programma sta verificando i confini sul portale del Comune. La mappa si completerà da sola quando il dato sarà verificato.</p>";
+    var bo = P(BOLOGNA_LL);
+    box.innerHTML = "";
+    var interr = document.createElement("div");
+    interr.className = "interruttore piccolo bo-livello"; interr.setAttribute("role", "group"); interr.setAttribute("aria-label", "Livello della mappa");
+    interr.innerHTML = '<button type="button" data-l="quartieri" aria-pressed="' + (livello === "quartieri") + '">Quartieri (6)</button><button type="button" data-l="aree" aria-pressed="' + (livello === "aree") + '">Aree statistiche (90)</button>';
+    var corpo = document.createElement("div");
+    box.appendChild(interr); box.appendChild(corpo);
+    [].forEach.call(interr.querySelectorAll("button"), function (x) { x.addEventListener("click", function () { if (x.getAttribute("data-l") !== livello) disegnaBologna(box, gj, x.getAttribute("data-l")); }); });
+    if (!ind.length) { corpo.innerHTML = '<p class="avviso">I dati per questo livello arriveranno da soli con il prossimo aggiornamento automatico.</p>'; return; }
+    mappaInterattiva(corpo, {
+      forme: forme, viewBox: "-6 -6 " + (W + 12) + " " + (H + 12), W: W, H: H,
+      extra: '<g class="citta" aria-hidden="true"><g class="cit forte"><circle cx="' + bo[0] + '" cy="' + bo[1] + '" r="4"/></g></g>',
+      pal: ["#FBE3E6", "#F4B3BC", "#E57A89", "#D2435A", "#A80F2A"],
+      nomi: nomi, area: livello === "quartieri" ? "quartiere" : "area statistica", aree: livello === "quartieri" ? "i quartieri" : "le aree statistiche",
+      unArea: livello === "quartieri" ? "un quartiere" : "un'area statistica", tabellaTit: livello === "quartieri" ? "i quartieri" : "le aree statistiche",
+      notaTutti: ind.length + " indicatori del Comune di Bologna" + (livello === "aree" ? " per area statistica" : " per quartiere"), linea: "M2", gruppi: gruppi, ind: ind
     });
+    corpo.classList.toggle("liv-quartieri", livello === "quartieri");
   }
 
   // ---------------------------------------------------------- EUROPA

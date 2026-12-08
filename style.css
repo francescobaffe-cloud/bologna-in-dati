@@ -1525,3 +1525,10 @@ body[data-pagina="bologna"] .cl-bo .cl-riga.all .cl-nome { color: #9A9A9A; font-
 body[data-pagina="bologna"] .cl-bo .cl-riga.all .cl-bar b { opacity: .55; }
 body[data-pagina="bologna"] .esperto-blocco .grafico polyline { stroke: #F4F1EA; }
 body[data-pagina="bologna"] .esperto-blocco .grafico .legenda i { background: #F4F1EA !important; }
+
+/* ---- Bologna (M2): mappa dei quartieri e delle aree statistiche disegnata dal sito (consegna 65) */
+body[data-pagina="bologna"] .mappa-bo { --mi-c: #C8102E; --mi-chiaro: #FBE6E9; }
+.bo-livello { margin: 0 0 12px; }
+.mappa-bo .liv-quartieri .reg-svg path.reg { stroke: rgba(255,255,255,.35); stroke-width: .3; }
+.mappa-bo .liv-quartieri .reg-svg path.reg.sel { stroke: #1d1d1b; stroke-width: .8; }
+.mappa-bo .reg-svg { max-height: 640px; }
