@@ -110,7 +110,7 @@
       '<text x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#5B6470">' + esc(periodo(tempi[tempi.length - 1])) + '</text>';
     var etichetta = ind.titolo + ": andamento da " + periodo(tempi[0]) + " a " + periodo(tempi[tempi.length - 1]);
     var legenda = paesi.map(function (p) {
-      return '<span><i style="background:' + (COLORI[p] || (p === it ? "#B5651D" : "var(--grigio)")) + '"></i>' + esc(NOMI_PAESI[p] || NOMI_UE[p] || p) + "</span>";
+      return '<span><i style="background:' + (COLORI[p] || (p === it ? "#B5651D" : "var(--grigio)")) + '"></i>' + esc((ind.nomi && ind.nomi[p]) || NOMI_PAESI[p] || NOMI_UE[p] || p) + "</span>";
     }).join("");
     return '<div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(etichetta) + '">' + zero + linee + assi + '</svg><div class="legenda">' + legenda + "</div></div>";
   }
@@ -1405,11 +1405,79 @@
       box.innerHTML = '<p class="avviso">La mappa delle regioni non è ancora disponibile: i dati vengono scaricati da Eurostat al prossimo aggiornamento automatico del sito. Il sito preferisce non mostrare nulla piuttosto che dati incompleti.</p>';
     });
   }
+  // ---------------------------------------------------------- MAPPA INTERATTIVA (stessa per regioni italiane e paesi UE)
+  // cfg: forme [{c, d, attiva}], W, H, extra (svg in più), pal (5 colori), ind [{id, titolo, frase, dec, unita, periodo,
+  //      valori {codice: [periodo, valore, ..., prima]}, rif [[etichetta, valore, classe]], come, nota, fonteHtml, serie(codice) -> Promise|oggetto serie}],
+  //      nomi {codice: nome}, area ("regione"/"paese"), aree ("regioni"/"paesi"), evidenzia (codice da mettere in risalto in tabella, es. IT)
+  function mappaInterattiva(box, cfg) {
+    var scelto = 0, selez = null, nomi = cfg.nomi;
+    var nome = function (c) { return nomi[c] || c; };
+    var tutteAree = cfg.forme.filter(function (f) { return f.attiva; }).map(function (f) { return f.c; })
+      .filter(function (c, i, a) { return a.indexOf(c) === i; }).sort(function (a, b) { return nome(a).localeCompare(nome(b)); });
+    function disegna() {
+      var d = cfg.ind[scelto], dec = +d.dec, u = suffisso(d.unita);
+      var val = function (c) { var r = d.valori[c]; return r ? r[1] : null; };
+      var cod = Object.keys(d.valori).filter(function (c) { return val(c) != null && tutteAree.indexOf(c) >= 0; });
+      var vals = cod.map(val).sort(function (a, b) { return a - b; }), q = [];
+      for (var i = 1; i < 5; i++) q.push(vals[Math.min(vals.length - 1, Math.floor(vals.length * i / 5))]);
+      var colore = function (v) { var j = 0; while (j < 4 && v >= q[j]) j++; return cfg.pal[j]; };
+      var ord = cod.slice().sort(function (a, b) { return val(b) - val(a); });
+      var svg = '<svg viewBox="' + (cfg.viewBox || ("0 0 " + cfg.W + " " + cfg.H)) + '" class="reg-svg" role="img" aria-label="Mappa: ' + esc(d.titolo) + '">' + cfg.forme.map(function (f) {
+        var v = f.attiva ? val(f.c) : null;
+        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + (!f.attiva ? "#EDE7DA" : v == null ? "#D6D0C4" : colore(v)) + '" class="' + (f.attiva ? "reg" : "fuori") + (f.c === selez ? " sel" : "") + '">' +
+          (f.attiva ? "<title>" + esc(nome(f.c)) + ": " + (v == null ? "dato non disponibile" : numero(v, dec) + u) + "</title>" : "") + "</path>";
+      }).join("") + (cfg.extra || "") + "</svg>";
+      var lim = [vals[0]].concat(q).concat([vals[vals.length - 1]]);
+      var leg = cfg.pal.map(function (c, j) { return '<span><i style="background:' + c + '"></i>' + numero(lim[j], dec) + "–" + numero(lim[j + 1], dec) + u + "</span>"; }).join("") + '<span><i style="background:#D6D0C4"></i>dato non disponibile</span>';
+      var optInd = cfg.gruppi ? cfg.gruppi.map(function (g) { return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (k) { return '<option value="' + k + '">' + esc(cfg.ind[k].titolo) + "</option>"; }).join("") + "</optgroup>"; }).join("")
+        : cfg.ind.map(function (x, k) { return '<option value="' + k + '">' + esc(x.titolo) + "</option>"; }).join("");
+      var optArea = '<option value="">— tutte —</option>' + tutteAree.map(function (c) { return '<option value="' + c + '">' + esc(nome(c)) + "</option>"; }).join("");
+      box.innerHTML = '<div class="comandi-mappa"><label>Indicatore <select class="mi-ind">' + optInd + "</select></label>" +
+        "<label>" + esc(cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1)) + ' <select class="mi-area">' + optArea + "</select></label></div>" +
+        '<div class="reg-corpo"><div class="reg-mappa">' + svg + '</div><aside class="reg-lato"><h3>' + esc(d.titolo) + (d.periodo ? " · " + esc(periodo(d.periodo)) : "") + "</h3>" +
+        '<p class="reg-frase">' + esc(d.frase.charAt(0).toUpperCase() + d.frase.slice(1)) + ".</p>" +
+        (d.rif || []).map(function (r) { return '<p class="reg-riga ' + r[2] + '">' + esc(r[0]) + ": <b>" + numero(r[1], dec) + u + "</b>" + (r[3] ? " (" + esc(r[3]) + ")" : "") + "</p>"; }).join("") +
+        '<div class="reg-dettaglio mi-dett"><p>Scegli ' + (cfg.area === "regione" ? "una regione" : "un paese") + " dal menu, oppure passa sopra la mappa o toccala, per vederne il dato e l'andamento.</p></div>" +
+        '<div class="reg-legenda">' + leg + "</div>" +
+        (d.come ? '<p class="come"><b>Come leggerlo</b>' + esc(d.come) + "</p>" : "") +
+        '<p class="g-nota">I colori dividono ' + cfg.aree + " in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio.</p>" +
+        (d.nota ? '<div class="dettagli solo-esperto"><p>' + d.nota + "</p></div>" : "") +
+        '<div class="fonte">' + d.fonteHtml + "</div></aside></div>" +
+        '<details class="reg-tabella"><summary>Tutte ' + (cfg.area === "regione" ? "le regioni" : "i paesi") + ' in tabella</summary><table><tr><th>#</th><th>' + esc(cfg.area.charAt(0).toUpperCase() + cfg.area.slice(1)) + "</th><th>Valore</th><th>Periodo</th></tr>" +
+        ord.map(function (c, k) { return "<tr" + (c === cfg.evidenzia ? ' class="it"' : "") + "><td>" + (k + 1) + "</td><td>" + esc(nome(c)) + "</td><td>" + numero(val(c), dec) + u + "</td><td>" + esc(periodo(d.valori[c][0])) + "</td></tr>"; }).join("") + "</table></details>";
+      var sI = box.querySelector(".mi-ind"), sA = box.querySelector(".mi-area"), dett = box.querySelector(".mi-dett");
+      sI.value = String(scelto); sA.value = selez || "";
+      sI.addEventListener("change", function () { scelto = +sI.value; disegna(); });
+      sA.addEventListener("change", function () { seleziona(sA.value || null); });
+      function mostra(c) {
+        if (!c) { dett.innerHTML = "<p>Scegli " + (cfg.area === "regione" ? "una regione" : "un paese") + " dal menu, oppure passa sopra la mappa o toccala, per vederne il dato e l'andamento.</p>"; return; }
+        var r = d.valori[c];
+        if (!r || r[1] == null) { dett.innerHTML = "<h4>" + esc(nome(c)) + "</h4><p>Dato non disponibile.</p>"; return; }
+        dett.innerHTML = "<h4>" + esc(nome(c)) + "</h4><p><b>" + numero(r[1], dec) + u + "</b> (" + esc(periodo(r[0])) + ") · " + (ord.indexOf(c) + 1) + "ª su " + ord.length +
+          (r[3] != null ? " · un anno prima " + numero(r[3], dec) + u : "") + '</p><div class="mi-graf"></div>';
+        var g = dett.querySelector(".mi-graf");
+        Promise.resolve(cfg.serie(c, d)).then(function (serie) {
+          if (!serie || !serie[c] || serie[c].length < 2 || !dett.contains(g)) return;
+          g.innerHTML = grafico({ titolo: nome(c) + " · " + d.titolo, decimali: dec, serie: serie, principale: c, nomi: nomi });
+        }).catch(function () { /* andamento non disponibile */ });
+      }
+      function seleziona(c) {
+        selez = c; sA.value = c || "";
+        [].forEach.call(box.querySelectorAll("path.reg"), function (x) { x.classList.toggle("sel", x.getAttribute("data-c") === c); });
+        mostra(c);
+      }
+      [].forEach.call(box.querySelectorAll("path.reg"), function (p) {
+        p.addEventListener("mouseenter", function () { if (!selez) mostra(p.getAttribute("data-c")); });
+        p.addEventListener("click", function () { seleziona(p.getAttribute("data-c")); });
+      });
+      if (selez) mostra(selez);
+    }
+    disegna();
+  }
+
   function disegnaRegioni(box, D, gj) {
     var inds = (D.indicatori || []).filter(function (i) { return i.valori && Object.keys(i.valori).length; });
     if (!inds.length || !gj.features || !gj.features.length) { box.innerHTML = '<p class="avviso">Dati delle regioni non disponibili in questo momento.</p>'; return; }
-    var nomi = D.nomi || {};
-    // proiezione semplice: longitudine schiacciata del coseno della latitudine media dell'Italia
     var k = Math.cos(42 * Math.PI / 180), minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
     var giro = function (c, f) { if (typeof c[0] === "number") f(c); else c.forEach(function (x) { giro(x, f); }); };
     gj.features.forEach(function (ft) { giro(ft.geometry.coordinates, function (p) { var x = p[0] * k, y = -p[1]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }); });
@@ -1417,64 +1485,34 @@
     var P = function (p) { return [((p[0] * k - minX) * sc).toFixed(1), ((-p[1] - minY) * sc).toFixed(1)]; };
     var percorso = function (g) {
       var poli = g.type === "Polygon" ? [g.coordinates] : g.coordinates, d = "";
-      poli.forEach(function (pol) { pol.forEach(function (anello) { d += "M" + anello.map(function (p) { return P(p).join(","); }).join("L") + "Z"; }); });
+      poli.forEach(function (pol) { pol.forEach(function (an) { d += "M" + an.map(function (p) { return P(p).join(","); }).join("L") + "Z"; }); });
       return d;
     };
-    var forme = gj.features.map(function (ft) { return { c: ft.properties.codice, d: percorso(ft.geometry) }; });
     var bo = P(BOLOGNA_LL);
-    var scelto = 0, selez = null;
-    var PAL = ["#E6F1E6", "#B5D6B8", "#7DB487", "#3F8F55", "#00703C"];
-    function classi(vals) {
-      var v = vals.slice().sort(function (a, b) { return a - b; }), q = [];
-      for (var i = 1; i < 5; i++) q.push(v[Math.min(v.length - 1, Math.floor(v.length * i / 5))]);
-      return q;
-    }
-    function disegna() {
-      var ind = inds[scelto], vals = [], suf = ind.unita === "%" ? "%" : "";
-      Object.keys(ind.valori).forEach(function (c) { if (ind.valori[c][0] === ind.anno) vals.push(ind.valori[c][1]); });
-      var q = classi(vals), colore = function (v) { var i = 0; while (i < 4 && v >= q[i]) i++; return PAL[i]; };
-      var val = function (c) { var r = ind.valori[c]; return r && r[0] === ind.anno ? r[1] : null; };
-      var svg = forme.map(function (f) {
-        var v = val(f.c);
-        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + (v == null ? "#E4E0D8" : colore(v)) + '" class="reg' + (f.c === selez ? " sel" : "") + '"><title>' + esc(nomi[f.c] || f.c) + ": " + (v == null ? "dato non disponibile" : numero(v, ind.decimali) + suf) + "</title></path>";
-      }).join("") + '<g class="bo-pin" aria-hidden="true"><circle cx="' + bo[0] + '" cy="' + bo[1] + '" r="4.5"/><text x="' + (+bo[0] + 8) + '" y="' + (+bo[1] + 4) + '">Bologna</text></g>';
-      var it = (ind.italia || []).filter(function (r) { return r[0] === ind.anno; })[0], ue = (ind.ue || []).filter(function (r) { return r[0] === ind.anno; })[0];
-      var soglie = [Math.min.apply(null, vals)].concat(q).concat([Math.max.apply(null, vals)]);
-      var legenda = PAL.map(function (c, i) { return '<span><i style="background:' + c + '"></i>' + numero(soglie[i], ind.decimali) + "–" + numero(soglie[i + 1], ind.decimali) + suf + "</span>"; }).join("") + '<span><i style="background:#E4E0D8"></i>dato non disponibile</span>';
-      var ordinate = Object.keys(ind.valori).filter(function (c) { return val(c) != null; }).sort(function (a, b) { return val(b) - val(a); });
-      var tabella = '<details class="reg-tabella"><summary>Tutte le regioni in tabella (' + esc(ind.anno) + ")</summary><table><tr><th>Regione</th><th>" + esc(ind.titolo) + "</th></tr>" +
-        ordinate.map(function (c) { return "<tr><td>" + esc(nomi[c] || c) + "</td><td>" + numero(val(c), ind.decimali) + suf + "</td></tr>"; }).join("") + "</table></details>";
-      box.innerHTML = '<div class="reg-scelte" role="group" aria-label="Dato da mostrare">' + inds.map(function (x, i) {
-          return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === scelto) + '">' + esc(x.titolo) + "</button>"; }).join("") + "</div>" +
-        '<div class="reg-corpo"><svg viewBox="-6 -6 ' + (W + 60) + " " + (H + 12) + '" class="reg-svg" role="img" aria-label="Mappa delle regioni italiane: ' + esc(ind.titolo) + " " + esc(ind.anno) + '">' + svg + "</svg>" +
-        '<div class="reg-lato"><h3>' + esc(ind.titolo) + " · " + esc(ind.anno) + '</h3><p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>" +
-        '<div class="confronti">' + (it ? "<span>Italia: <strong>" + numero(it[1], ind.decimali) + suf + "</strong></span>" : "") + (ue ? '<span class="ue">Media UE: <strong>' + numero(ue[1], ind.decimali) + suf + "</strong></span>" : "") + "</div>" +
-        '<div id="reg-dettaglio" class="reg-dettaglio">' + (selez ? "" : '<p class="periodo">Passa sopra una regione o toccala per vederne i dati e l\'andamento.</p>') + "</div>" +
-        '<div class="reg-legenda">' + legenda + "</div>" +
-        '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>" +
-        '<p class="periodo">I colori dividono le regioni in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio. ' +
-        (ind.regioni_ultimo_anno < forme.length ? "Per alcune aree il dato " + esc(ind.anno) + " non c\'è ancora: restano in grigio. " : "") + "</p>" +
-        '<div class="dettagli solo-esperto"><p>' + esc(ind.nota) + "</p><p>Tabella Eurostat <code>" + esc(ind.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(ind.fonte.filtri)) +
-        '. Serie disponibile dal ' + esc(ind.da) + '. <a href="' + esc(ind.fonte.api_url) + '">Interrogazione esatta (JSON)</a></p></div>' +
-        '<div class="fonte">Fonte: <a href="' + esc(ind.fonte.url) + '">' + esc(ind.fonte.nome) + ", tabella " + esc(ind.fonte.dataset) + '</a>; confini: Eurostat GISCO.</div></div></div>' + tabella;
-      box.querySelectorAll(".reg-scelte button").forEach(function (b) { b.addEventListener("click", function () { scelto = +b.getAttribute("data-i"); disegna(); }); });
-      var det = box.querySelector("#reg-dettaglio");
-      var mostra = function (c) {
-        var s = ind.serie[c] || [], v = val(c);
-        var sp = minigrafico(s, (ind.italia || []), ind.decimali);
-        det.innerHTML = "<h4>" + esc(nomi[c] || c) + "</h4>" + (v == null ? '<p class="periodo">Dato ' + esc(ind.anno) + " non disponibile.</p>" :
-          '<div class="valore piccolo">' + numero(v, ind.decimali) + suf + "</div>") +
-          (s.length > 1 ? '<p class="periodo">Dal ' + esc(s[0][0]) + " al " + esc(s[s.length - 1][0]) + ": da " + numero(s[0][1], ind.decimali) + suf + " a " + numero(s[s.length - 1][1], ind.decimali) + suf + "</p>" + sp : "");
-      };
-      box.querySelectorAll("path.reg").forEach(function (p) {
-        var c = p.getAttribute("data-c");
-        p.addEventListener("mouseenter", function () { mostra(c); });
-        p.addEventListener("click", function () { selez = c; box.querySelectorAll("path.reg").forEach(function (x) { x.classList.toggle("sel", x === p); }); mostra(c); });
-      });
-      if (selez) mostra(selez);
-    }
-    disegna();
+    var unAnnoPrima = function (s, t) { var r = (s || []).filter(function (x) { return x[0] === String(+t - 1); })[0]; return r ? r[1] : null; };
+    mappaInterattiva(box, {
+      forme: gj.features.map(function (ft) { return { c: ft.properties.codice, d: percorso(ft.geometry), attiva: true }; }),
+      viewBox: "-6 -6 " + (W + 60) + " " + (H + 12), W: W, H: H,
+      extra: '<g class="bo-pin" aria-hidden="true"><circle cx="' + bo[0] + '" cy="' + bo[1] + '" r="4.5"/><text x="' + (+bo[0] + 8) + '" y="' + (+bo[1] + 4) + '">Bologna</text></g>',
+      pal: ["#E6F1E6", "#B5D6B8", "#7DB487", "#3F8F55", "#00703C"],
+      nomi: D.nomi || {}, area: "regione", aree: "le regioni",
+      ind: inds.map(function (i) {
+        var it = (i.italia || []).filter(function (r) { return r[0] === i.anno; })[0], ue = (i.ue || []).filter(function (r) { return r[0] === i.anno; })[0];
+        var valori = {};
+        Object.keys(i.valori).forEach(function (c) { if (i.valori[c][0] === i.anno) valori[c] = [i.valori[c][0], i.valori[c][1], null, unAnnoPrima(i.serie[c], i.anno)]; });
+        return { id: i.id, titolo: i.titolo, frase: i.frase, dec: i.decimali, unita: i.unita, periodo: i.anno, valori: valori,
+          rif: [ue ? ["Media UE", ue[1], "ue"] : null, it ? ["Italia", it[1], "it"] : null].filter(Boolean),
+          come: i.come_leggerlo,
+          nota: esc(i.nota) + " Tabella Eurostat <code>" + esc(i.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(i.fonte.filtri)) + ". Serie disponibile dal " + esc(i.da) + '. <a href="' + esc(i.fonte.api_url) + '">Interrogazione esatta (JSON)</a>' +
+            (i.regioni_ultimo_anno < Object.keys(D.nomi || {}).length ? " Per alcune aree il dato " + esc(i.anno) + " non c'è ancora: restano in grigio." : ""),
+          fonteHtml: 'Fonte: <a href="' + esc(i.fonte.url) + '">' + esc(i.fonte.nome) + ", tabella " + esc(i.fonte.dataset) + "</a>; confini: Eurostat GISCO.",
+          serie: function (c) { var s = {}; s[c] = i.serie[c] || []; if (i.italia && i.italia.length) s.IT = i.italia; if (i.ue && i.ue.length) s.EU27_2020 = i.ue; return s; } };
+      }).map(function (x, k2, arr) { var f = x.serie; x.serie = undefined; x._s = f; return x; }),
+      serie: function (c, d) { return d._s(c); },
+      evidenzia: null
+    });
   }
+
   // piccolo grafico: la regione (linea piena) e l'Italia (tratteggio)
   function minigrafico(s, it, dec) {
     if (s.length < 2) return "";
@@ -2088,10 +2126,9 @@
       .catch(function () { box.innerHTML = '<p class="avviso">La mappa non è disponibile in questo momento.</p>'; });
   }
 
-  // Mappa dei 27 paesi disegnata dal sito (confini Eurostat GISCO), colori a 5 classi di uguale numerosità
+  // Mappa dei 27 paesi disegnata dal sito (confini Eurostat GISCO): stessa mappa interattiva delle regioni
   function disegnaEuropa(box, gj) {
     var ue = DATI.europa, st = sezioniUE();
-    var ids = []; st.ordine.forEach(function (s) { st.gruppi[s].forEach(function (id) { ids.push(id); }); });
     var k = Math.cos(52 * Math.PI / 180), minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
     var giro = function (c, f) { if (typeof c[0] === "number") f(c); else c.forEach(function (x) { giro(x, f); }); };
     var LON = [-12, 35], LAT = [34, 71.5];
@@ -2104,56 +2141,27 @@
       poli.forEach(function (pol) { if (!pol[0].some(dentro)) return; pol.forEach(function (an) { d += "M" + an.map(P).join("L") + "Z"; }); });
       return d;
     };
-    var forme = gj.features.map(function (ft) { return { c: ft.properties.id, ue: ft.properties.ue, d: percorso(ft.geometry) }; }).filter(function (f) { return f.d; });
-    var PAL = ["#E6ECFA", "#B5C6F0", "#7A97E0", "#3F63C7", "#1B3A8C"];
-    var scelto = ids[0], selez = null;
-    var opz = st.ordine.map(function (s) { return '<optgroup label="' + esc(s) + '">' + st.gruppi[s].map(function (id) { return '<option value="' + id + '">' + esc(ue[id].titolo) + "</option>"; }).join("") + "</optgroup>"; }).join("");
-    function disegna() {
-      var d = ue[scelto], dec = +d.decimali, u = suffisso(d.unita), paesi = paesiUE(d);
-      var vals = paesi.map(function (p) { return d.valori[p][1]; }).sort(function (a, b) { return a - b; }), q = [];
-      for (var i = 1; i < 5; i++) q.push(vals[Math.min(vals.length - 1, Math.floor(vals.length * i / 5))]);
-      var colore = function (v) { var j = 0; while (j < 4 && v >= q[j]) j++; return PAL[j]; };
-      var ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
-      var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="reg-svg" role="img" aria-label="Mappa dei paesi UE: ' + esc(d.titolo) + '">' + forme.map(function (f) {
-        var v = f.ue && d.valori[f.c] ? d.valori[f.c][1] : null;
-        return '<path d="' + f.d + '" data-c="' + f.c + '" fill="' + (!f.ue ? "#EDE7DA" : v == null ? "#D6D0C4" : colore(v)) + '" class="' + (f.ue ? "reg" : "fuori") + (f.c === selez ? " sel" : "") + '">' + (f.ue ? "<title>" + esc(NOMI_UE[f.c] || f.c) + ": " + (v == null ? "dato non disponibile" : numero(v, dec) + u) + "</title>" : "") + "</path>";
-      }).join("") + "</svg>";
-      var lim = [vals[0]].concat(q).concat([vals[vals.length - 1]]);
-      var leg = PAL.map(function (c, j) { return '<span><i style="background:' + c + '"></i>' + numero(lim[j], dec) + "–" + numero(lim[j + 1], dec) + "</span>"; }).join("") + '<span><i style="background:#D6D0C4"></i>dato non disponibile</span>';
-      var med = d.valori.EU27_2020;
-      box.innerHTML = '<div class="comandi-mappa"><label>Indicatore <select id="ue27-ind">' + opz + "</select></label></div>" +
-        '<div class="reg-corpo"><div class="reg-mappa">' + svg + '</div><aside class="reg-lato"><h3>' + esc(d.titolo) + "</h3>" +
-        '<p class="reg-frase">' + esc((d.frase || "").charAt(0).toUpperCase() + (d.frase || "").slice(1)) + ".</p>" +
-        (med ? '<p class="reg-riga ue">Media UE: <b>' + numero(med[1], dec) + u + "</b> (" + esc(periodo(med[0])) + ")</p>" : "") +
-        (d.valori.IT ? '<p class="reg-riga it">Italia: <b>' + numero(d.valori.IT[1], dec) + u + "</b>, " + (ord.indexOf("IT") + 1) + "ª su " + paesi.length + "</p>" : "") +
-        '<div class="reg-dettaglio" id="ue27-dett"><p>Passa sopra un paese o toccalo per vederne il dato e l\'andamento.</p></div>' +
-        '<div class="reg-legenda">' + leg + "</div>" +
-        '<p class="g-nota">I colori dividono i paesi in 5 gruppi di uguale numerosità: servono a confrontare, non a dare un giudizio.</p>' +
-        '<div class="fonte">Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a>; confini: Eurostat GISCO.</div></aside></div>" +
-        '<details class="reg-tabella"><summary>Tutti i paesi in tabella</summary><table><tr><th>#</th><th>Paese</th><th>Valore</th><th>Periodo</th></tr>' +
-        ord.map(function (p, i) { return "<tr" + (p === "IT" ? ' class="it"' : "") + "><td>" + (i + 1) + "</td><td>" + esc(NOMI_UE[p] || p) + "</td><td>" + numero(d.valori[p][1], dec) + u + "</td><td>" + esc(periodo(d.valori[p][0])) + "</td></tr>"; }).join("") + "</table></details>";
-      var s = document.getElementById("ue27-ind"); s.value = scelto;
-      s.addEventListener("change", function () { scelto = s.value; disegna(); });
-      var dett = document.getElementById("ue27-dett");
-      var mostra = function (c) {
-        if (!d.valori[c]) { dett.innerHTML = "<p><b>" + esc(NOMI_UE[c] || c) + "</b>: dato non disponibile.</p>"; return; }
-        var r = d.valori[c];
-        dett.innerHTML = "<p><b>" + esc(NOMI_UE[c] || c) + "</b>: " + numero(r[1], dec) + u + " (" + esc(periodo(r[0])) + "), " + (ord.indexOf(c) + 1) + "ª su " + paesi.length +
-          (r[3] != null ? " · un anno prima " + numero(r[3], dec) + u : "") + '</p><div class="reg-mini"></div>';
-        serieUE().then(function (S) {
-          var x = (S.indicatori || {})[scelto], m = dett.querySelector(".reg-mini"); if (!m) return;
-          if (!x || !x.geo[c]) return;
-          var serie = {}; [c, "EU27_2020"].forEach(function (g) { if (x.geo[g]) serie[g] = x.t.map(function (t, i) { return [t, x.geo[g][i]]; }).filter(function (rr) { return rr[1] != null; }); });
-          m.innerHTML = grafico({ titolo: NOMI_UE[c] || c, decimali: dec, serie: serie, principale: c });
-        }).catch(function () { /* serie dei paesi non ancora disponibili */ });
-      };
-      [].forEach.call(box.querySelectorAll("path.reg"), function (p) {
-        p.addEventListener("mouseenter", function () { mostra(p.getAttribute("data-c")); });
-        p.addEventListener("click", function () { selez = p.getAttribute("data-c"); [].forEach.call(box.querySelectorAll("path.reg"), function (x) { x.classList.toggle("sel", x === p); }); mostra(selez); });
-      });
-      if (selez) mostra(selez);
-    }
-    disegna();
+    var ids = [], gruppi = [];
+    st.ordine.forEach(function (s) { gruppi.push([s, st.gruppi[s].map(function (id) { ids.push(id); return ids.length - 1; })]); });
+    mappaInterattiva(box, {
+      forme: gj.features.map(function (ft) { return { c: ft.properties.id, d: percorso(ft.geometry), attiva: !!ft.properties.ue }; }).filter(function (f) { return f.d; }),
+      W: W, H: H, pal: ["#E6ECFA", "#B5C6F0", "#7A97E0", "#3F63C7", "#1B3A8C"],
+      nomi: NOMI_UE, area: "paese", aree: "i paesi", evidenzia: "IT", gruppi: gruppi,
+      ind: ids.map(function (id) {
+        var d = ue[id], med = d.valori.EU27_2020, paesi = paesiUE(d).sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
+        return { id: id, titolo: d.titolo, frase: d.frase || "", dec: d.decimali, unita: d.unita, periodo: med ? med[0] : null, valori: d.valori,
+          rif: [med ? ["Media UE", med[1], "ue", periodo(med[0])] : null, d.valori.IT ? ["Italia", d.valori.IT[1], "it", (paesi.indexOf("IT") + 1) + "ª su " + paesi.length] : null].filter(Boolean),
+          come: "", nota: "",
+          fonteHtml: 'Fonte: <a href="' + esc(d.url) + '">Eurostat, tabella ' + esc(d.dataset) + "</a>; confini: Eurostat GISCO." };
+      }),
+      serie: function (c, d) {
+        return serieUE().then(function (S) {
+          var x = (S.indicatori || {})[d.id]; if (!x || !x.geo[c]) return null;
+          var s = {}; [c, "IT", "EU27_2020"].forEach(function (g) { if (x.geo[g] && !s[g]) s[g] = x.t.map(function (t, i) { return [t, x.geo[g][i]]; }).filter(function (r) { return r[1] != null; }); });
+          return s;
+        });
+      }
+    });
   }
 
   // ---------------------------------------------------------- CASA
