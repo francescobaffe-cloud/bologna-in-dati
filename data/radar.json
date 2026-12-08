@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-07T23:00:34.993430+00:00",
+ "generato": "2026-12-08T05:18:28.645195+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 136,
+   "titoli": 137,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 57,
+   "titoli": 67,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -96,6 +96,20 @@
    "precedenti_7": 0
   },
   {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 7,
+   "precedenti_7": 0
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 6,
+   "precedenti_7": 0
+  },
+  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
@@ -107,20 +121,6 @@
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -160,6 +160,36 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Il caro-cibo corre più dell?inflazione tra speculazione e produttori sottopagati",
+   "link": "https://www.ilmessaggero.it/economia/news/il_caro_cibo_corre_piu_inflazione_speculazione_produttori_sottopagati-9937601.html",
+   "data": "2026-12-08T05:18:28.645195+00:00",
+   "visto": "2026-12-08T05:18:28.645195+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Memorial Carlo Cava, il premio quest’anno al basso Carlo Lepore",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/memorial-carlo-cava-il-premio-783cfc50",
+   "data": "2026-12-08T04:46:17+00:00",
+   "visto": "2026-12-08T05:18:28.645195+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Giorgetti: «Costo energia e inflazione nuvoloni che sono diventati acquazzoni. Stop Superbonus coraggioso, amputata fonte di consenso»",
