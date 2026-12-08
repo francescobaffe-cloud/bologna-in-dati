@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-08T12:51:09.119555+00:00",
+ "generato": "2026-12-08T13:53:45.542849+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 63,
+   "titoli": 65,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -180,7 +180,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -195,7 +198,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "ANSA",
@@ -210,7 +216,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -250,7 +259,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -276,7 +288,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -291,7 +306,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -306,7 +324,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Ugolini",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -321,7 +342,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Bilancio",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -387,7 +411,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Capodanno",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "Il Messaggero",
