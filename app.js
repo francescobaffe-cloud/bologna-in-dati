@@ -115,6 +115,9 @@
     return '<div class="grafico"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(etichetta) + '">' + zero + linee + assi + '</svg><div class="legenda">' + legenda + "</div></div>";
   }
 
+  // nei numeri a LED il punto delle migliaia è disegnato in un carattere normale, per non confonderlo con la virgola
+  function led(s) { return String(s).replace(/\./g, '<span class="mig">.</span>'); }
+
   // ---------------------------------------------------------- definizioni «da libro» e lettura del dato
   // Definizioni: testo fisso, scritto a mano. Lettura: frasi costruite SOLO con i numeri della scheda
   // (valore, anno prima, media UE): descrivono il dato, non ne spiegano le cause.
@@ -451,7 +454,7 @@
       var a = (Math.min(r.v, 0) - lo) / (hi - lo) * 100, w = Math.abs(r.v) / (hi - lo) * 100;
       return '<div class="cfr-riga ' + r.cls + (r.v < 0 ? " neg" : "") + '"><span class="cfr-chi">' + esc(r.chi) + '<small>' + esc(r.quando) + '</small></span>' +
         '<span class="cfr-binario"><i class="cfr-zero" style="left:' + z.toFixed(1) + '%"></i><b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.6).toFixed(1) + '%"></b></span>' +
-        '<span class="cfr-val">' + numero(r.v, dec) + ub + "</span></div>";
+        '<span class="cfr-val">' + led(numero(r.v, dec)) + ub + "</span></div>";
     }).join("") + "</div>";
   }
 
@@ -460,7 +463,7 @@
     if (it.length < 3) return "";
     var primo = it[0], mn = it[0], mx = it[0];
     it.forEach(function (r) { if (r[1] < mn[1]) mn = r; if (r[1] > mx[1]) mx = r; });
-    var c = function (nome, r) { return '<div><span>' + nome + "</span><b>" + numero(r[1], dec) + ub + "</b><small>" + esc(periodo(r[0])) + "</small></div>"; };
+    var c = function (nome, r) { return '<div><span>' + nome + "</span><b>" + led(numero(r[1], dec)) + ub + "</b><small>" + esc(periodo(r[0])) + "</small></div>"; };
     return '<div class="ps"><div class="ps-testa">Nel periodo <span>' + esc(periodo(primo[0])) + " → " + esc(periodo(t)) + " · " + it.length + " dati</span></div>" +
       '<div class="ps-caselle">' + c("Inizio", primo) + c("Minimo", mn) + c("Massimo", mx) + "</div></div>";
   }
@@ -626,7 +629,7 @@
 
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
-      '<div class="valore">' + numero(v, ind.decimali) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
+      '<div class="valore">' + led(numero(v, ind.decimali)) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       definizione + cfr + spreadRiga +
       (ind.mix ? barreMix(ind) : "") + periodoSchema(it, ind.decimali, ub, t) +
@@ -962,6 +965,12 @@
       [[180, 40], [180, 70], [120, 110], [60, 110]], [[180, 40], [180, 70], [240, 110], [300, 110]], [[180, 40], [180, 150], [120, 190], [60, 190]],
       [[180, 40], [180, 150], [240, 190], [300, 190]], [[180, 40], [180, 230], [120, 270], [60, 270]], [[180, 40], [180, 230], [240, 270], [300, 270]]] }
   };
+  // Tabellone della home: per Italia ed Europa le macro fermate (Moneta, Economia, ...), per le altre linee le fermate
+  function fermateHome(nome) {
+    if (nome !== "Italia" && nome !== "Europa") return fermateLinea(nome);
+    var v = MENU.filter(function (m) { return m.nome === nome; })[0] || {};
+    return (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche" && g[1].length; }).map(function (g) { return [g[0], g[1][0][1]]; });
+  }
   function fermateLinea(nome) {
     var v = MENU.filter(function (m) { return m.nome === nome; })[0];
     if (!v) return [];
@@ -1183,8 +1192,18 @@
       '<div class="vg-a"><i>da ' + esc(da) + ' a</i><strong>' + esc(d.nome) + "</strong></div>" +
       '<div class="vg-ora">' + adessoBreve() + (d.sigla ? " · " + d.sigla : "") + " · CONVALIDATO</div></div></div>";
     v.className = mini ? "mini" : "grande";
-    v.innerHTML = '<div class="vg-palco"><div class="vg-macc"><div class="vg-schermo">' + (mini ? "" : "STAMPA IN CORSO…") + '</div><span class="vg-spia"></span><span class="vg-fessura"></span></div><div class="vg-uscita">' + bigl + "</div></div>";
+    v.innerHTML = '<div class="vg-palco"><div class="vg-scala"><div class="vg-macc"><div class="vg-schermo">' + (mini ? "" : "STAMPA IN CORSO…") + '</div><span class="vg-spia"></span><span class="vg-fessura"></span></div><div class="vg-uscita">' + bigl + "</div></div></div>";
     v.getBoundingClientRect(); v.classList.add("on");
+    if (mini) {
+      // l'obliteratrice piccola si mette nello spazio libero sotto la testata, allineata al bordo destro del contenuto
+      var hd = document.querySelector(".testata"), ref = document.querySelector(".titolo-pagina") || document.querySelector("main"), palco = v.querySelector(".vg-palco");
+      var sotto = hd ? hd.getBoundingClientRect().bottom : 0, rr = ref ? ref.getBoundingClientRect() : null, dx = rr ? window.innerWidth - rr.right : 16;
+      var h = palco.offsetHeight || 100, spazio = rr && rr.bottom > sotto + 40 ? rr.bottom - sotto : h + 24;
+      var s = Math.min(1, Math.max(0.5, (spazio - 16) / h));
+      v.querySelector(".vg-scala").style.transform = "scale(" + s.toFixed(3) + ")";
+      palco.style.top = Math.max(12, sotto + (spazio - h * s) / 2) + "px";
+      palco.style.right = Math.max(16, dx) + "px";
+    }
     var sch = v.querySelector(".vg-schermo"), spia = v.querySelector(".vg-spia");
     setTimeout(function () { if (sch) sch.textContent = mini ? "✓" : "✓ BUON VIAGGIO"; spia.classList.add("ok"); }, mini ? 650 : 640);
     saltabile(href, mini ? 950 : 960);
@@ -1233,7 +1252,7 @@
       return '<div class="partenza" data-i="' + i + '">' +
         '<span class="cella"><span class="sigla-tab" style="background:' + l[2] + '">' + l[0] + "</span></span>" +
         '<span class="cella"><a class="destinazione" href="' + v.url + '">' + esc((NOMI_LINEA[l[1]] || l[1]).toUpperCase()) + "</a></span>" +
-        '<span class="cella scorrevole"><span class="scorre lento" style="animation-delay:-' + (i * 4) + 's">' + fermateLinea(l[1]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join('<span class="sep"> · </span>') + "</span></span>" +
+        '<span class="cella scorrevole"><span class="scorre lento" style="animation-delay:-' + (i * 4) + 's">' + fermateHome(l[1]).map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join('<span class="sep"> · </span>') + "</span></span>" +
         '<span class="cella scorrevole stato ' + st[0] + '"><span class="scorre led" style="' + rit + '">' + st[1].replace(/^● /, "") + "</span></span></div>";
     }).join("");
     return introSito() +
@@ -2014,7 +2033,7 @@
     var opz = paesi.slice().sort(function (a, b) { return (NOMI_UE[a] || a).localeCompare(NOMI_UE[b] || b); }).map(function (p) { return '<option value="' + p + '"' + (p === "DE" ? " selected" : "") + ">" + esc(NOMI_UE[p] || p) + "</option>"; }).join("");
     return '<article class="scheda scheda-ue2" id="' + esc(id) + '">' +
       "<h3>" + esc(d.titolo) + "</h3>" +
-      '<div class="valore">' + (centro ? numero(centro.v, dec) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
+      '<div class="valore">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
       '<div class="periodo">' + (stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + "</div>" +
       def + cfr + mixBase + (sUE ? periodoSchema(sUE, dec, ub, sUE[sUE.length - 1][0]).replace("Nel periodo <span>", "Nel periodo · media UE <span>") : "") +
       '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>" +

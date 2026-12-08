@@ -1304,3 +1304,16 @@ body[data-pagina="europa"] .reg-tabella tr.it td { color: #00703C; font-weight: 
 body[data-pagina="europa"] .esperto-blocco .grafico polyline[style*="ue-blu"] { stroke: #8FA6FF !important; }
 body[data-pagina="europa"] .esperto-blocco .grafico polygon[style*="ue-blu"] { fill: #8FA6FF !important; }
 body[data-pagina="europa"] .esperto-blocco .grafico .legenda i[style*="ue-blu"] { background: #8FA6FF !important; }
+
+/* ===== «Che cos'è»: targhetta in rilievo, testo in grassetto (verde Italia, blu Europa) ===== */
+body[data-pagina="italia"] .scheda .definizione, body[data-pagina="europa"] .scheda .definizione { position: relative; border: 2px solid var(--cc); background: var(--cc-chiaro); border-radius: 14px; padding: 22px 14px 12px; margin: 16px 0 2px; box-shadow: 0 3px 0 var(--cc-scuro); font-weight: 600; }
+body[data-pagina="italia"] .scheda .definizione { --cc: #00703C; --cc-chiaro: #E4EFE3; --cc-scuro: #00552D; }
+body[data-pagina="europa"] .scheda .definizione { --cc: #2346A8; --cc-chiaro: #E3E9F8; --cc-scuro: #17307A; }
+body[data-pagina="italia"] .scheda .definizione b, body[data-pagina="europa"] .scheda .definizione b { position: absolute; top: -13px; left: 12px; margin: 0; background: var(--cc); color: #fff !important; padding: 4px 12px 4px 30px; border-radius: 999px; font-size: 11.5px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+body[data-pagina="italia"] .scheda .definizione b::before, body[data-pagina="europa"] .scheda .definizione b::before { content: "i"; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; border-radius: 50%; background: #fff; color: var(--cc); display: grid; place-items: center; font: italic 800 12px Georgia, serif; }
+
+/* numeri a LED: punto delle migliaia in carattere normale */
+.mig { font-family: "Work Sans", Arial, sans-serif; font-weight: 800; font-size: .55em; margin: 0 -.08em; text-shadow: none; }
+/* obliteratrice: contenitore che si rimpicciolisce per stare nello spazio sotto la testata */
+#viaggio.grande .vg-scala { display: contents; }
+#viaggio.mini .vg-scala { display: flex; flex-direction: row-reverse; align-items: center; transform-origin: right top; }
