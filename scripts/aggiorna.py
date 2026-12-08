@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from indicatori import INDICATORI, PAESI  # noqa: E402
 import bologna  # noqa: E402
+import bologna_schede  # noqa: E402
 import europa  # noqa: E402
 import analisi  # noqa: E402
 import elezioni  # noqa: E402
@@ -510,12 +511,25 @@ def main():
     except Exception as e:
         print(f"Elezioni: errore ({e}); restano i dati del giorno prima")
 
+    # ---- Bologna: schede delle 4 fermate (Eurostat città + Comune)
+    try:
+        schede_bo = bologna_schede.aggiorna(scarica_json, precedente.get("bologna", {}))
+        for s in schede_bo["schede"]:
+            print(("OK      " if s.get("stato") == "ok" else "VECCHIO ") + f"Bologna {s['id']}: {len(s.get('serie', []))} dati")
+        for k, e in schede_bo["errori_comune"].items():
+            print(f"ERRORE  Bologna {k}: {e}")
+    except Exception as e:
+        print(f"ERRORE  Bologna schede: {e}; restano quelle del giorno prima")
+        vb = precedente.get("bologna", {})
+        schede_bo = {"schede": vb.get("schede", []), "aree_statistiche": vb.get("aree_statistiche", {})}
+
     dati = {
         "generato": adesso,
         "europa": ue,
         "europa_confini": info_ue,
         "indicatori": usciti,
-        "bologna": {"popolazione": pop, "quartieri": info_q, "abitazioni": abit},
+        "bologna": {"popolazione": pop, "quartieri": info_q, "abitazioni": abit,
+                    "schede": schede_bo["schede"], "aree_statistiche": schede_bo.get("aree_statistiche", {})},
         "manuale": carica(FILE_MANUALE, {}),
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }
