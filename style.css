@@ -1327,3 +1327,23 @@ body[data-pagina="italia"] .scheda .definizione b::before, body[data-pagina="eur
 body[data-pagina="italia"] .comandi-mappa select, body[data-pagina="europa"] .comandi-mappa select { font: 600 14px "Work Sans", sans-serif; border: 2px solid var(--mi-c); border-radius: 10px; padding: 6px 10px; background: #fff; min-width: 220px; }
 body[data-pagina="italia"] .comandi-mappa { --mi-c: #00703C; } body[data-pagina="europa"] .comandi-mappa { --mi-c: #2346A8; }
 .reg-svg path.fuori { stroke: #fff; stroke-width: .6; }
+
+/* Capoluoghi e capitali sulle mappe */
+.citta { pointer-events: none; }
+.citta circle { fill: #1d1d1b; stroke: #fff; stroke-width: 1.2; }
+.citta text { font: 600 8.5px "Work Sans", sans-serif; fill: #1d1d1b; paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 2.6px; stroke-linejoin: round; }
+.citta .forte circle { fill: #C8102E; } .citta .forte text { font-weight: 800; font-size: 10px; }
+
+/* ===== Home: «Come si usa» su un tabellone a palette ===== */
+.guida-pal { background: #0B0B0B; border-radius: 14px; padding: 10px 14px; margin: 0 0 18px; box-shadow: inset 0 0 0 3px #1E1E1E; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 10px; align-items: stretch; }
+.guida-pal .gp-tit { color: #fff; font: 800 15px "Work Sans", sans-serif; display: flex; flex-direction: column; justify-content: center; padding-right: 8px; border-right: 1px solid #333; }
+.guida-pal .gp-tit small { color: #9A9A9A; font-weight: 500; font-size: 11px; font-style: italic; }
+.guida-pal .gp-r { background: #1A1A1A; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.guida-pal .let { display: flex; gap: 2px; flex-wrap: wrap; }
+.guida-pal .let span { display: inline-grid; place-items: center; min-width: 13px; height: 20px; background: linear-gradient(#262626 49%, #000 49% 51%, #262626 51%); color: #FFC21A; font: 800 13px "IBM Plex Mono", monospace; border-radius: 2px; }
+.guida-pal .let span.sp { background: none; min-width: 6px; }
+.guida-pal p { margin: 0; color: #D8D8D8; font: 13px "Work Sans", sans-serif; line-height: 1.35; }
+.guida-pal b.n { color: #000; background: #FFC21A; font: 900 12px "IBM Plex Mono", monospace; border-radius: 4px; padding: 0 6px; align-self: flex-start; }
+.guida-pal .su-tel { display: none; }
+@media (max-width: 900px) { .guida-pal { grid-template-columns: 1fr; } .guida-pal .gp-tit { border: 0; flex-direction: row; gap: 8px; align-items: baseline; } }
+@media (max-width: 760px), (hover: none) { .guida-pal .su-pc { display: none; } .guida-pal .su-tel { display: inline; } }

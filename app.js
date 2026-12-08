@@ -1244,6 +1244,34 @@
     if (nome === "Radar") return ["ok", '● <span id="stato-radar">RADAR ATTIVO</span>'];
     return dati;
   }
+  // «Come si usa»: tre passi su un piccolo tabellone a palette (le lettere si compongono all'apertura)
+  function guidaHome() {
+    var P = [["Scegli una linea", '<span class="su-pc">Clicca un nome sulla mappa o una destinazione sul tabellone.</span><span class="su-tel">Tocca una linea sulla mappa o una destinazione sul tabellone.</span>'],
+      ["Scendi a una fermata", "Ogni fermata è un argomento: prezzi, lavoro, quartieri…"],
+      ["Leggi i dati", "In Base trovi le spiegazioni, in Esperto grafici e fonti."]];
+    return '<div class="guida-pal" aria-label="Come si usa il sito"><div class="gp-tit">Come si usa<small>How it works</small></div>' + P.map(function (p, i) {
+      return '<div class="gp-r"><b class="n">' + (i + 1) + '</b><div class="let" data-t="' + esc(p[0].toUpperCase()) + '" aria-label="' + esc(p[0]) + '">' +
+        p[0].toUpperCase().split("").map(function (c) { return c === " " ? '<span class="sp"></span>' : "<span>" + esc(c) + "</span>"; }).join("") + "</div><p>" + p[1] + "</p></div>";
+    }).join("") + "</div>";
+  }
+  function avviaGuida() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var A = "ABCDEFGHILMNOPRSTUVZ";
+    [].forEach.call(document.querySelectorAll(".guida-pal .let"), function (el, k) {
+      var t = el.getAttribute("data-t"), sp = el.querySelectorAll("span"), giri = 0;
+      setTimeout(function () {
+        var id = setInterval(function () {
+          giri++; var fine = true, j = 0;
+          t.split("").forEach(function (c, i) {
+            if (c === " ") { j++; return; }
+            var s = sp[i]; if (!s) return;
+            if (giri > 6 + i * 0.7) s.textContent = c; else { fine = false; s.textContent = A.charAt(Math.floor(Math.random() * A.length)); }
+          });
+          if (fine) clearInterval(id);
+        }, 50);
+      }, 300 + k * 350);
+    });
+  }
   function paginaHome() {
     var righe = LINEE.map(function (l, i) {
       var v = MENU.filter(function (m) { return m.nome === l[1]; })[0] || {};
@@ -1256,7 +1284,7 @@
         '<span class="cella scorrevole stato ' + st[0] + '"><span class="scorre led" style="' + rit + '">' + st[1].replace(/^● /, "") + "</span></span></div>";
     }).join("");
     return introSito() +
-      '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa metro-testa"><h2 id="metro-titolo">DataSubway M1 - M6</h2></div>' +
+      '<section class="sezione metro" aria-labelledby="metro-titolo"><div class="sommario-testa metro-testa"><h2 id="metro-titolo">DataSubway M1 - M6</h2></div>' + guidaHome() +
       '<div class="metro-scatola"><div class="metro-mappa" id="metro-mappa"><div class="zoom-comandi" aria-label="Ingrandisci la mappa"><button type="button" data-z="1" aria-label="Ingrandisci">+</button><button type="button" data-z="-1" aria-label="Rimpicciolisci">−</button><button type="button" data-z="0" aria-label="Dimensione originale">↺</button></div><div class="zoom-area" id="zoom-area"><div class="zoom-tela" id="zoom-tela">' + svgHub() + "</div></div></div>" +
       '<div class="tabellone" id="tabellone"><div class="tab-titolo"><b>Partenze da Home</b><small>Departures from home</small></div>' +
       '<div class="partenza intestazione" aria-hidden="true"><span>linea<i>line</i></span><span>destinazione<i>destination</i></span><span>fermate<i>stops</i></span><span>stato<i>status</i></span></div>' + righe +
@@ -1307,6 +1335,7 @@
     controlla();
   }
   function avviaHome() {
+    avviaGuida();
     var mappa = document.getElementById("metro-mappa"), tab = document.getElementById("tabellone");
     if (!mappa) return;
     disegnaHub(mappa.querySelector(".metro-hub"));
@@ -1405,6 +1434,27 @@
       box.innerHTML = '<p class="avviso">La mappa delle regioni non è ancora disponibile: i dati vengono scaricati da Eurostat al prossimo aggiornamento automatico del sito. Il sito preferisce non mostrare nulla piuttosto che dati incompleti.</p>';
     });
   }
+  // Capoluoghi di regione (21 aree NUTS 2, con le province autonome) e capitali dei paesi UE: [nome, longitudine, latitudine]
+  var CAPOLUOGHI = { ITC1: ["Torino", 7.686, 45.070], ITC2: ["Aosta", 7.320, 45.737], ITC3: ["Genova", 8.934, 44.407], ITC4: ["Milano", 9.190, 45.464],
+    ITH1: ["Bolzano", 11.354, 46.498], ITH2: ["Trento", 11.121, 46.070], ITH3: ["Venezia", 12.316, 45.441], ITH4: ["Trieste", 13.777, 45.650], ITH5: ["Bologna", 11.343, 44.494],
+    ITI1: ["Firenze", 11.256, 43.770], ITI2: ["Perugia", 12.389, 43.111], ITI3: ["Ancona", 13.519, 43.616], ITI4: ["Roma", 12.496, 41.903],
+    ITF1: ["L'Aquila", 13.399, 42.350], ITF2: ["Campobasso", 14.659, 41.561], ITF3: ["Napoli", 14.268, 40.852], ITF4: ["Bari", 16.872, 41.117], ITF5: ["Potenza", 15.805, 40.640],
+    ITF6: ["Catanzaro", 16.588, 38.905], ITG1: ["Palermo", 13.361, 38.116], ITG2: ["Cagliari", 9.110, 39.224] };
+  var CAPITALI = { AT: ["Vienna", 16.373, 48.208, "s"], BE: ["Bruxelles", 4.352, 50.846], BG: ["Sofia", 23.322, 42.698], CY: ["Nicosia", 33.382, 35.186, "s"], CZ: ["Praga", 14.437, 50.075],
+    DE: ["Berlino", 13.405, 52.520], DK: ["Copenaghen", 12.568, 55.676], EE: ["Tallinn", 24.754, 59.437], EL: ["Atene", 23.728, 37.984], ES: ["Madrid", -3.704, 40.417],
+    FI: ["Helsinki", 24.938, 60.170], FR: ["Parigi", 2.352, 48.857], HR: ["Zagabria", 15.982, 45.815], HU: ["Budapest", 19.040, 47.498], IE: ["Dublino", -6.260, 53.350],
+    IT: ["Roma", 12.496, 41.903], LT: ["Vilnius", 25.280, 54.687], LU: ["Lussemburgo", 6.130, 49.611], LV: ["Riga", 24.105, 56.950], MT: ["La Valletta", 14.514, 35.899],
+    NL: ["Amsterdam", 4.904, 52.368], PL: ["Varsavia", 21.012, 52.230], PT: ["Lisbona", -9.139, 38.722], RO: ["Bucarest", 26.103, 44.427], SE: ["Stoccolma", 18.069, 59.329],
+    SI: ["Lubiana", 14.506, 46.056, "s"], SK: ["Bratislava", 17.107, 48.149] };
+  // puntini e nomi delle città sulla mappa; xy(lon, lat) -> [x, y]; evid = città da mettere in risalto (Bologna)
+  function cittaSvg(elenco, xy, evid) {
+    return '<g class="citta" aria-hidden="true">' + Object.keys(elenco).map(function (c) {
+      var e = elenco[c], p = xy(e[1], e[2]), forte = e[0] === evid;
+      var sx = e[3] === "s";                                     // «s»: nome a sinistra del punto, dove a destra non c'è spazio
+      return '<g class="' + (forte ? "cit forte" : "cit") + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (forte ? 4.5 : 2.6) + '"/><text x="' + (+p[0] + (sx ? -5 : forte ? 7 : 5)) + '" y="' + (+p[1] + 3) + '"' + (sx ? ' text-anchor="end"' : "") + ">" + esc(e[0]) + "</text></g>";
+    }).join("") + "</g>";
+  }
+
   // ---------------------------------------------------------- MAPPA INTERATTIVA (stessa per regioni italiane e paesi UE)
   // cfg: forme [{c, d, attiva}], W, H, extra (svg in più), pal (5 colori), ind [{id, titolo, frase, dec, unita, periodo,
   //      valori {codice: [periodo, valore, ..., prima]}, rif [[etichetta, valore, classe]], come, nota, fonteHtml, serie(codice) -> Promise|oggetto serie}],
@@ -1493,7 +1543,7 @@
     mappaInterattiva(box, {
       forme: gj.features.map(function (ft) { return { c: ft.properties.codice, d: percorso(ft.geometry), attiva: true }; }),
       viewBox: "-6 -6 " + (W + 60) + " " + (H + 12), W: W, H: H,
-      extra: '<g class="bo-pin" aria-hidden="true"><circle cx="' + bo[0] + '" cy="' + bo[1] + '" r="4.5"/><text x="' + (+bo[0] + 8) + '" y="' + (+bo[1] + 4) + '">Bologna</text></g>',
+      extra: cittaSvg(CAPOLUOGHI, function (lo, la) { return P([lo, la]); }, "Bologna"),
       pal: ["#E6F1E6", "#B5D6B8", "#7DB487", "#3F8F55", "#00703C"],
       nomi: D.nomi || {}, area: "regione", aree: "le regioni",
       ind: inds.map(function (i) {
@@ -2146,6 +2196,7 @@
     mappaInterattiva(box, {
       forme: gj.features.map(function (ft) { return { c: ft.properties.id, d: percorso(ft.geometry), attiva: !!ft.properties.ue }; }).filter(function (f) { return f.d; }),
       W: W, H: H, pal: ["#E6ECFA", "#B5C6F0", "#7A97E0", "#3F63C7", "#1B3A8C"],
+      extra: cittaSvg(CAPITALI, function (lo, la) { return P([lo, la]).split(","); }, ""),
       nomi: NOMI_UE, area: "paese", aree: "i paesi", evidenzia: "IT", gruppi: gruppi,
       ind: ids.map(function (id) {
         var d = ue[id], med = d.valori.EU27_2020, paesi = paesiUE(d).sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
