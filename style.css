@@ -1424,3 +1424,104 @@ body[data-pagina] .esperto-blocco .cl-zero { background: #9A9A9A; }
 .m3-chev i:nth-child(2) { animation-delay: .2s; } .m3-chev i:nth-child(3) { animation-delay: .4s; }
 @keyframes m3-giu { 0%, 100% { opacity: .15; } 30% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .m1-tab i, .m1-scorre b, .m1-fr, .m2-porte i, .m2-porte b, .m3-chev i { animation: none !important; } .m1-scorre b { padding-left: 0; } }
+
+/* ---- Bologna (M2): stesso stile di Italia, in rosso (consegna 64) */
+body[data-pagina="bologna"] {
+  --fondo: #FBF7EE; --fondo-testata: #F6EFE0; --carta: #FFFDF8; --fondo-tenue: #F3EBDA; --bordo: #E6DAC4;
+  --inchiostro: #2B2218; --grigio: #7A6A55; --testo-intro: #3E3226; --fondo-interruttore: #EADFC9;
+  --font-titolo: "Playfair Display", Georgia, serif; --font-testo: "Lora", Georgia, serif; --font-ui: "Work Sans", system-ui, sans-serif; --font-sottotitolo: "Work Sans", system-ui, sans-serif;
+  --accento: #C8102E; --accento-tenue: #F6E2E2;
+}
+body[data-pagina="bologna"] { --striscia: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); }
+body[data-pagina="bologna"] .titolo-pagina { color: #000; font-family: "Playfair Display", Georgia, serif; }
+body[data-pagina="bologna"] .intro-pagina { font-family: "Lora", Georgia, serif; }
+body[data-pagina="bologna"] .sezione-testa h2 { font-family: "Playfair Display", Georgia, serif; color: #000; }
+body[data-pagina="bologna"] .sezione-testa .icona { color: #C8102E; background: #FBE6E9; }
+body[data-pagina="bologna"] .scheda h3 { font-family: "Playfair Display", Georgia, serif; color: #000; font-size: 18px; }
+body[data-pagina="bologna"] .scheda p, body[data-pagina="bologna"] .scheda { font-family: "Lora", Georgia, serif; }
+body[data-pagina="bologna"] .valore { font-family: "Work Sans", system-ui, sans-serif; font-weight: 600; }
+body[data-pagina="bologna"] .periodo, body[data-pagina="bologna"] .confronti, body[data-pagina="bologna"] .andamento b, body[data-pagina="bologna"] .fonte { font-family: "Work Sans", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { body[data-pagina="bologna"] { --fondo: #FBF7EE; --carta: #FFFDF8; --inchiostro: #2B2218; --grigio: #7A6A55; --bordo: #E6DAC4; --fondo-testata: #F6EFE0; --fondo-tenue: #F3EBDA; color-scheme: light; } body[data-pagina="bologna"] .linea-metro .ln-nome span, body[data-pagina="bologna"] .mc-st.qui span { filter: none; } body[data-pagina="bologna"] .mc-st i { background: #fff; } body[data-pagina="bologna"] .mc-st.qui i { background: var(--c); } body[data-pagina="bologna"] .mc-st span { color: #3a3731; } body[data-pagina="bologna"] .mc-st:not(.qui) i { color: var(--c); } }
+body[data-pagina="bologna"] .sezione-testa { background: #C8102E; color: #fff; border-radius: 14px; padding: 12px 18px; align-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+body[data-pagina="bologna"] .sezione-testa h2 { color: #fff; font-family: "Work Sans", sans-serif; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 22px; }
+body[data-pagina="bologna"] .sezione-testa h2::before { content: "M2"; display: inline-block; background: #fff; color: #C8102E; border-radius: 6px; padding: 1px 8px; margin-right: 12px; font-size: 16px; vertical-align: 3px; }
+body[data-pagina="bologna"] .sezione-testa p { color: #FBE6E9; font-family: "Lora", serif; }
+body[data-pagina="bologna"] .sezione-testa .icona { background: rgba(255,255,255,.15); color: #fff; }
+body[data-pagina="bologna"] .valore { background: #0B0B0B; color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 46px; letter-spacing: .04em; padding: 12px 16px; border-radius: 12px; text-shadow: 0 0 8px rgba(255,180,0,.45); box-shadow: inset 0 0 0 3px #1E1E1E; display: inline-flex; align-items: baseline; gap: 8px; align-self: flex-start; }
+body[data-pagina="bologna"] .valore small { color: #E8E8E8; font-family: "IBM Plex Mono", monospace; font-size: 13px; text-shadow: none; letter-spacing: 0; }
+body[data-pagina="bologna"] .confronti strong { font-family: "IBM Plex Mono", monospace; }
+body[data-pagina="bologna"] .confronti .ue strong { color: #2346A8; }
+body[data-pagina="bologna"] .scheda { border: 2px solid #2B2218; border-radius: 14px; }
+body[data-pagina="bologna"] .scheda h3 { align-self: flex-start; padding: 7px 14px 7px 10px; background: #C8102E; color: #fff; border: 2px solid #8E0B20; border-radius: 10px; font: 700 14px "Work Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 #8E0B20; }
+body[data-pagina="bologna"] .scheda h3::before { content: "M2"; background: #fff; color: #C8102E; border-radius: 5px; padding: 0 6px; font-size: 12px; font-weight: 800; }
+body[data-pagina="bologna"] .valore .pc { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 800; font-size: .92em; line-height: 1; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.35); letter-spacing: 0; margin-left: 3px; -webkit-font-smoothing: antialiased; }
+body[data-pagina="bologna"] .valore small { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 600; font-size: 13px; color: #F1E9D8; text-shadow: none; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+body[data-pagina="bologna"] .mappa-regioni .avviso { border: 2px solid #C8102E; border-left-width: 6px; background: #FFFDF8; color: #2B2218; border-radius: 12px; }
+body[data-pagina="bologna"] .scheda .definizione { font-size: 15px; }
+body[data-pagina="bologna"] .cfr { background: #0B0B0B; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 12px 14px; }
+body[data-pagina="bologna"] .cfr-chi { color: #EDE6D6; }
+body[data-pagina="bologna"] .cfr-chi small { color: #8E8E8E; }
+body[data-pagina="bologna"] .cfr-binario { height: 12px; background: repeating-linear-gradient(90deg, #262626 0 6px, transparent 6px 8px); border-radius: 2px; }
+body[data-pagina="bologna"] .cfr-binario b { border-radius: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); box-shadow: 0 0 6px rgba(255,194,26,.35); }
+body[data-pagina="bologna"] .cfr-riga.it b { background: #FFC21A; }
+body[data-pagina="bologna"] .cfr-riga.prima b { background: #9A7A1F; }
+body[data-pagina="bologna"] .cfr-riga.ue b { background: #6E8CFF; }
+body[data-pagina="bologna"] .cfr-zero { background: #555; }
+body[data-pagina="bologna"] .cfr-val { font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 18px; color: #FFC21A !important; text-shadow: 0 0 6px rgba(255,180,0,.4); }
+body[data-pagina="bologna"] .cfr-riga.ue .cfr-val { color: #8FA6FF !important; text-shadow: 0 0 6px rgba(110,140,255,.4); }
+body[data-pagina="bologna"] .ps { border: 0; background: #0B0B0B; border-radius: 12px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 0 0 10px; }
+body[data-pagina="bologna"] .ps-testa { background: #C8102E; }
+body[data-pagina="bologna"] .ps-testa, body[data-pagina="bologna"] .ps-testa span { color: #fff !important; }
+body[data-pagina="bologna"] .ps-caselle { gap: 8px; padding: 10px 10px 0; }
+body[data-pagina="bologna"] .ps-caselle div { border: 0 !important; background: linear-gradient(#1C1C1C 49%, #000 49% 51%, #1C1C1C 51%); border-radius: 6px; align-items: center; padding: 8px 4px; }
+body[data-pagina="bologna"] .ps-caselle span { color: #9A9A9A; }
+body[data-pagina="bologna"] .ps-caselle small { color: #BDBDBD; }
+body[data-pagina="bologna"] .ps-caselle b { color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 22px; text-shadow: 0 0 6px rgba(255,180,0,.4); }
+body[data-pagina="bologna"] .scheda .lettura { background: #FFFBEA; border: 2px solid #2B2218; border-left: 2px solid #2B2218; border-radius: 12px; position: relative; padding-top: 30px; }
+body[data-pagina="bologna"] .scheda .lettura > b { position: absolute; top: 0; left: 0; right: 0; background: #2B2218; color: #FFC21A; padding: 5px 12px; border-radius: 9px 9px 0 0; }
+body[data-pagina="bologna"] .scheda .lettura > b::before { content: "▶ "; }
+body[data-pagina="bologna"] .esperto-etichetta { background: #FFC21A; color: #000; }
+body[data-pagina="bologna"] .esperto-blocco .grafico { background: #0B0B0B; border-radius: 10px; padding: 8px; }
+body[data-pagina="bologna"] .esperto-blocco .grafico text { fill: #BDBDBD; }
+body[data-pagina="bologna"] .esperto-blocco .grafico .legenda { color: #ddd; }
+body[data-pagina="bologna"] .esperto-blocco .grafico:has(rect[fill="#00703C"]) .legenda span:first-child i { background: #FFC21A !important; }
+body[data-pagina="bologna"] .esperto-blocco .grafico rect[fill="#00703C"] { fill: #FFC21A; }
+body[data-pagina="bologna"] .esperto-blocco .grafico polyline[stroke="#2346A8"] { stroke: #8FA6FF; }
+body[data-pagina="bologna"] .esperto-blocco .classifica { background: #0B0B0B; color: #ddd; border-radius: 10px; padding: 10px; }
+body[data-pagina="bologna"] .esperto-blocco .cl-bar { background: #262626; }
+body[data-pagina="bologna"] .esperto-blocco .cl-bar b { background: #6b6b6b; }
+body[data-pagina="bologna"] .esperto-blocco .cl-riga.it b { background: #FFC21A; }
+body[data-pagina="bologna"] .esperto-blocco .cl-riga.it .cl-nome, body[data-pagina="bologna"] .esperto-blocco .cl-riga.it .cl-val { color: #FFC21A; }
+body[data-pagina="bologna"] .esperto-blocco .cl-cento { background: #8FA6FF; }
+body[data-pagina="bologna"] .esperto-blocco .grafico rect[fill="#C0392B"] { fill: #FF6B5B; }
+body[data-pagina="bologna"] .esperto-blocco .grafico polyline[stroke="#C0392B"] { stroke: #FF6B5B; }
+body[data-pagina="bologna"] .titolo-pagina { display: flex; align-items: center; gap: 16px; }
+body[data-pagina="bologna"] .titolo-pagina .bandierina { margin: 0; vertical-align: 0; display: inline-flex; align-items: center; }
+body[data-pagina="bologna"] .titolo-pagina .bandierina svg { height: 30px; display: block; }
+body[data-pagina="bologna"] .scheda .definizione { position: relative; border: 2px solid var(--cc); background: var(--cc-chiaro); border-radius: 14px; padding: 22px 14px 12px; margin: 16px 0 2px; box-shadow: 0 3px 0 var(--cc-scuro); font-weight: 600; }
+body[data-pagina="bologna"] .scheda .definizione { --cc: #C8102E; --cc-chiaro: #FBE6E9; --cc-scuro: #8E0B20; }
+body[data-pagina="bologna"] .scheda .definizione b { position: absolute; top: -13px; left: 12px; margin: 0; background: var(--cc); color: #fff !important; padding: 4px 12px 4px 30px; border-radius: 999px; font-size: 11.5px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+body[data-pagina="bologna"] .scheda .definizione b::before { content: "i"; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; border-radius: 50%; background: #fff; color: var(--cc); display: grid; place-items: center; font: italic 800 12px Georgia, serif; }
+body[data-pagina="bologna"] .comandi-mappa select { font: 600 14px "Work Sans", sans-serif; border: 2px solid var(--mi-c); border-radius: 10px; padding: 6px 10px; background: #fff; min-width: 220px; }
+body[data-pagina="bologna"] .comandi-mappa { --mi-c: #C8102E; }
+body[data-pagina="bologna"] .mappa-regioni { --mi-c: #C8102E; --mi-chiaro: #FBE6E9; }
+
+/* ---- Bologna (M2): barre di confronti e classifiche bianche se positive, rosse se negative (solo Bologna) */
+body[data-pagina="bologna"] .cfr-riga b, body[data-pagina="bologna"] .cfr-riga.it b, body[data-pagina="bologna"] .cfr-riga.prima b, body[data-pagina="bologna"] .cfr-riga.ue b { background: #F4F1EA; box-shadow: 0 0 6px rgba(255,255,255,.35); }
+body[data-pagina="bologna"] .cfr-riga.prima b { background: #BDB8AE; }
+body[data-pagina="bologna"] .cfr-riga.ue .cfr-val, body[data-pagina="bologna"] .cfr-riga.prima .cfr-val { color: #E8E8E8 !important; text-shadow: 0 0 6px rgba(255,255,255,.3); }
+body[data-pagina="bologna"] .classifica.cl-bo { background: #0B0B0B; color: #ddd; border-radius: 10px; padding: 10px; box-shadow: inset 0 0 0 3px #1E1E1E; margin-bottom: 4px; }
+body[data-pagina="bologna"] .cl-bo .cl-riga { grid-template-columns: 20px 96px 1fr 48px; }
+body[data-pagina="bologna"] .cl-bo .cl-bar { background: #262626; border-radius: 0; }
+body[data-pagina="bologna"] .cl-bo .cl-bar b { background: #F4F1EA; border-radius: 0; }
+body[data-pagina="bologna"] .cl-bo .cl-riga.neg .cl-bar b { background: #E0362C; }
+body[data-pagina="bologna"] .cl-bo .cl-zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: #777; }
+body[data-pagina="bologna"] .cl-bo .cl-cento { background: #FFC21A; }
+body[data-pagina="bologna"] .cl-bo .cl-pos { color: #8E8E8E; }
+body[data-pagina="bologna"] .cl-bo .cl-riga.bo { font-weight: 700; }
+body[data-pagina="bologna"] .cl-bo .cl-riga.bo .cl-nome, body[data-pagina="bologna"] .cl-bo .cl-riga.bo .cl-val { color: #FFC21A; }
+body[data-pagina="bologna"] .cl-bo .cl-riga.bo .cl-nome::before { content: "▶ "; }
+body[data-pagina="bologna"] .cl-bo .cl-riga.all .cl-nome { color: #9A9A9A; font-style: italic; }
+body[data-pagina="bologna"] .cl-bo .cl-riga.all .cl-bar b { opacity: .55; }
+body[data-pagina="bologna"] .esperto-blocco .grafico polyline { stroke: #F4F1EA; }
+body[data-pagina="bologna"] .esperto-blocco .grafico .legenda i { background: #F4F1EA !important; }
