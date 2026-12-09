@@ -1541,3 +1541,63 @@ body[data-pagina="italia"] .valore.lungo, body[data-pagina="europa"] .valore.lun
 .mln { font: 700 11px "Work Sans", Arial, sans-serif; letter-spacing: 0; text-shadow: none; margin-left: 2px; }
 .ps .ps-caselle b .mln, .cfr .cfr-val .mln { display: inline; text-transform: none; font: 700 11px "Work Sans", Arial, sans-serif; letter-spacing: 0; color: inherit; margin: 0 0 0 2px; padding: 0; background: none; border: 0; }
 .ps .ps-caselle b:has(.mln) { white-space: nowrap; font-size: 16px !important; }
+
+/* ===== Linea M4 Elezioni: due binari dall'interscambio (Sindaco sopra, Gov. sotto) ===== */
+.linea-metro.m4 { background: #FBF7EE; color-scheme: light; }
+.linea-metro.m4 .ln { align-items: center; padding-bottom: 0; }
+.linea-metro.m4 a.ln-stazione, .linea-metro.m4 a.ln-stazione:visited { margin-bottom: 0; }
+.linea-metro.m4 .ln-cambia { margin-bottom: 0; }
+.m4-bin { flex: 1; position: relative; height: 112px; margin-right: 16px; }
+.m4-rot { position: absolute; height: 6px; background: var(--c); border-radius: 3px; }
+.m4-fila { position: absolute; height: 26px; margin-top: -13px; z-index: 1; }
+.m4-scambio { position: absolute; width: 18px; margin-left: -9px; border-radius: 9px; background: #1d1d1b; z-index: 1; }
+.linea-metro a.m4-nome { position: absolute; display: flex; align-items: center; gap: 7px; white-space: nowrap; transition: opacity .2s; }
+.m4-nome b { background: var(--c); color: #fff; font: 700 12px "Work Sans", var(--font-ui), sans-serif; padding: 3px 7px; border-radius: 5px; }
+.m4-nome span { font: 700 19px "Playfair Display", Georgia, serif; color: var(--c); }
+.m4-nome:hover span { text-decoration: underline; }
+.m4-aiuto { position: absolute; font: 500 11px "Work Sans", var(--font-ui), sans-serif; color: #8a8578; white-space: nowrap; transition: opacity .2s; }
+.linea-metro a.m4-big { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff; border: 4px solid var(--c); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #3a3731; z-index: 2; transition: transform .15s; }
+.m4-big svg.icona-menu { width: 14px; height: 14px; margin: 0; flex: none; color: inherit; }
+.m4-big:hover { transform: scale(1.1); }
+.m4-lb { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 13.5px "Work Sans", var(--font-ui), sans-serif; color: #3a3731; pointer-events: none; transition: opacity .2s; }
+.m4-big.su .m4-lb { bottom: 28px; } .m4-big.giu .m4-lb { top: 28px; }
+.m4-big:hover .m4-lb { text-decoration: underline; }
+.m4-big.qui .m4-lb { color: var(--c); }
+.linea-metro a.m4-big.ramo { background: var(--c); color: #fff; }
+.m4-sm { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 3.5px solid var(--c); box-sizing: border-box; z-index: 2; cursor: pointer; transition: transform .12s; }
+.m4-sm.presto { border-style: dashed; background: repeating-linear-gradient(45deg, #F2C230 0 2.5px, #fff 2.5px 5px); cursor: default; }
+.m4-sm.qui { background: var(--c); } .m4-sm.punta { transform: scale(1.35); }
+.m4-treno { position: absolute; width: 26px; height: 11px; margin: -5.5px 0 0 -13px; border-radius: 5px 8px 3px 3px; background: var(--c); box-shadow: 0 2px 0 rgba(0,0,0,.25); z-index: 4; pointer-events: none; }
+.m4-treno::before { content: ""; position: absolute; left: 4px; right: 8px; top: 3px; height: 3.5px; border-radius: 2px; background: repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 7px); }
+.m4-treno.scossa { animation: mc-scossa .3s ease; }
+.m4-velo { position: fixed; left: 0; right: 0; bottom: 0; top: 0; background: rgba(10,10,10,.86); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 400; }
+.m4-velo.aperto { opacity: 1; pointer-events: auto; }
+.m4-tendina { position: fixed; z-index: 450; opacity: 0; pointer-events: none; transition: opacity .15s; font-family: "Work Sans", var(--font-ui), sans-serif; }
+.m4-tendina.aperta { opacity: 1; pointer-events: auto; }
+.m4-gamba { position: absolute; left: 5px; top: 0; width: 4px; height: 0; background: var(--c); border-radius: 2px; transition: height .18s ease; }
+.m4-oriz { position: absolute; left: 5px; top: 32px; height: 4px; width: 0; background: var(--c); border-radius: 2px; transition: width .35s ease .15s; }
+.m4-ff { position: relative; display: flex; padding: 26px 170px 0 0; opacity: 0; transition: opacity .2s .3s; }
+.m4-tendina.aperta .m4-ff { opacity: 1; }
+.m4-tit { position: absolute; left: 18px; top: 6px; font: 700 10.5px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .12em; color: #B9B2F2; white-space: nowrap; }
+.m4-ff > a, .m4-ff > span { position: relative; width: var(--p, 46px); height: 160px; flex: none; display: flex; flex-direction: column; align-items: center; color: #F3EEE3; font: 500 14px "Work Sans", var(--font-ui), sans-serif; text-decoration: none; }
+.m4-ff > a:nth-child(2), .m4-ff > span:nth-child(2) { margin-left: calc(7px - var(--p, 46px) / 2); }
+.m4-ff i { width: 16px; height: 16px; border-radius: 50%; background: #111; border: 3.5px solid var(--c); box-sizing: border-box; flex: none; transition: transform .12s; }
+.m4-ff span span { position: absolute; left: calc(var(--p, 46px) / 2 + 2px); top: 18px; transform-origin: 0 0; transform: rotate(40deg); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.m4-ff > a > span { position: absolute; left: calc(var(--p, 46px) / 2 + 2px); top: 18px; transform-origin: 0 0; transform: rotate(40deg); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.m4-ff > a:hover > span { text-decoration: underline; }
+.m4-ff > .presto { color: #a8a296; cursor: default; }
+.m4-ff > .presto i { border-style: dashed; background: repeating-linear-gradient(45deg, #E6C77A 0 3px, #111 3px 6px); }
+.m4-ff em { font: 700 9px "Work Sans", var(--font-ui), sans-serif; font-style: normal; letter-spacing: .08em; color: #1d1d1b; padding: 2px 7px; border-radius: 3px; background: repeating-linear-gradient(-45deg, #F2C230 0 7px, #E6B21C 7px 14px); border: 1.5px solid #1d1d1b; }
+.m4-ff .punta { color: #FFC21A; font-weight: 700; } .m4-ff .punta i { transform: scale(1.3); }
+@media (max-width: 599px) { .m4-velo, .m4-tendina { display: none; } }
+@media (prefers-reduced-motion: reduce) { .m4-gamba, .m4-oriz, .m4-ff, .m4-velo { transition: none; } }
+/* testata che si assottiglia scorrendo: restano i binari, i nomi tornano passando sopra */
+@media (min-width: 900px) {
+  body.testata-compatta .m4-bin { height: 66px; }
+  body.testata-compatta .m4-lb, body.testata-compatta .m4-nome, body.testata-compatta .m4-aiuto { opacity: 0; }
+  body.testata-compatta .m4-big:hover .m4-lb { opacity: 1; background: #FBF7EE; padding: 1px 4px; border-radius: 4px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .m4-bin { height: 96px; margin-right: 10px; }
+  .m4-nome { transform: scale(.8); transform-origin: left center; }
+}

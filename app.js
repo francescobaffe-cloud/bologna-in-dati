@@ -1082,6 +1082,9 @@
     var fe = function (f) { return f[1] ? '<a class="mc-fe" href="' + f[1] + '"><span>' + nomeRamo(f[0]) + "</span></a>" : '<span class="mc-fe presto"><span>' + nomeRamo(f[0]) + "</span><em>in arrivo</em></span>"; };
     var cambia = '<div class="ln-cambia"><button type="button" aria-expanded="false">⇄ Cambia linea</button><div class="ln-elenco"><div class="ln-tit">Scegli un\'altra linea</div>' +
       reteHome().map(function (m) { return '<a href="' + m.u + '"><b style="background:' + m.c + '">' + m.s + "</b>" + esc(m.n) + (m.s === l.s ? "<i>sei qui</i>" : "") + "</a>"; }).join("") + "</div></div>";
+    // M4 Elezioni: linea a due binari (Sindaco sopra, Gov. sotto) disegnata da avviaLineaM4
+    if (l.s === "M4") return '<div class="linea-metro m4" id="linea-metro" style="--c:' + l.c + '"><div class="contenitore ln">' +
+      '<a class="ln-stazione" href="index.html">ARCHIVIO DATI</a><div class="m4-bin"></div>' + cambia + '</div></div><div class="m4-velo"></div><div class="m4-tendina"><span class="m4-gamba"></span><span class="m4-oriz"></span><div class="m4-ff"></div></div>';
     return '<div class="linea-metro" id="linea-metro" style="--c:' + l.c + '"><div class="contenitore ln">' +
       '<a class="ln-stazione" href="index.html">ARCHIVIO DATI</a>' +
       '<div class="ln-binario"><a class="ln-nome" href="' + l.u + '"><b>' + l.s + "</b><span>" + esc(l.n) + "</span></a>" +
@@ -1092,6 +1095,7 @@
   }
   function avviaLineaMetro() {
     var box = document.getElementById("linea-metro"); if (!box) return;
+    if (box.classList.contains("m4")) { avviaLineaM4(box); cambiaLinea(box); return; }
     var bin = box.querySelector(".ln-binario"), nome = box.querySelector(".ln-nome"), st = box.querySelectorAll(".mc-st"), r = box.querySelector(".mc-rami"),
       rami = r.querySelectorAll(".mc-ramo"), tr = box.querySelector(".mc-treno"), v = document.querySelector(".mc-velo"), ch = document.querySelector(".mc-chiudi");
     document.body.appendChild(v); document.body.appendChild(ch);   // fuori dalla testata, così coprono davvero la pagina
@@ -1168,11 +1172,133 @@
       setTimeout(function () { tr.classList.remove("corre"); st[gi].classList.add("con-treno"); }, dur);
       saltabile(href, dur + attesa);
     }
+    cambiaLinea(box);
+  }
+  function cambiaLinea(box) {
     var c = box.querySelector(".ln-cambia"), cb = c.querySelector("button");
     cb.addEventListener("click", function (e) { e.stopPropagation(); chiudi(); var ap = c.classList.toggle("aperto"); cb.setAttribute("aria-expanded", String(ap)); });
     document.addEventListener("click", function (e) { if (!c.contains(e.target)) { c.classList.remove("aperto"); cb.setAttribute("aria-expanded", "false"); } });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") c.classList.remove("aperto"); });
     c.querySelectorAll(".ln-elenco a").forEach(function (a) { a.addEventListener("click", function () { c.classList.remove("aperto"); }); });
+  }
+
+  // ---------------------------------------------------------- LINEA M4 (Elezioni): due binari dall'interscambio
+  // La linea parte da ARCHIVIO DATI, arriva all'interscambio nero e si divide: Sindaco Bo. 2027 sopra, Elezioni Gov. 2027 sotto.
+  // Le fermate piccole non hanno il nome: passandoci sopra scende la tendina orizzontale con i nomi, ogni fermata sotto la sua.
+  // Le sezioni non ancora pronte sono «in costruzione» (cerchio tratteggiato a righe gialle, nastro da cantiere).
+  function avviaLineaM4(box) {
+    var E = (DATI && DATI.manuale && DATI.manuale.elezioni_2027) || {};
+    var R = [
+      { k: "S", nome: "Sindaco Bo. 2027", url: "elezioni.html", icona: "voto", f: [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Voto 2021", "elezioni.html#dati-2021"],
+        ["Programmi", (E.programmi || []).length ? "elezioni.html#programmi" : ""], ["Confronto dei programmi", (E.proposte || []).length ? "elezioni.html#confronto" : ""]] },
+      { k: "G", nome: "Elezioni Gov. 2027", url: "governo.html", icona: "palazzo", f: [["Candidati premier", ""], ["Coalizioni e partiti", ""], ["Voto 2022", ""], ["Programmi", ""], ["Confronto dei programmi", ""]] }];
+    var bin = box.querySelector(".m4-bin"), velo = document.querySelector(".m4-velo"), tend = document.querySelector(".m4-tendina"), ff = tend.querySelector(".m4-ff");
+    document.body.appendChild(velo); document.body.appendChild(tend);
+    tend.style.setProperty("--c", box.style.getPropertyValue("--c"));   // fuori dalla testata il colore della linea va ripassato
+    var riduci = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var file = location.pathname.split("/").pop() || "index.html", G = {}, pos = null, aperta = null, timer = null, tr;
+    // dove sono: fermata piccola dall'indirizzo, altrimenti la fermata grande della pagina
+    R.forEach(function (r, ri) { if (r.url === file) pos = [ri, -1]; r.f.forEach(function (f, i) { if (f[1] && f[1] === file + location.hash) pos = [ri, i]; }); });
+    if (!pos) pos = [-1, -1];
+    function geo() {
+      var W = bin.clientWidth, stretta = W < 560;
+      G = { W: W, xi: stretta ? 165 : 215, P: stretta ? 34 : 46, d: stretta ? 40 : 50, H: bin.clientHeight };
+      G.x0 = G.xi + 38; G.ym = G.H / 2; G.y = [G.ym - 17, G.ym + 17];
+    }
+    function xy(ri, i) { if (ri < 0) return [110, G.ym]; return [i < 0 ? G.x0 : G.x0 + G.d + i * G.P, G.y[ri]]; }
+    function at(e, p) { e.style.left = p[0] + "px"; e.style.top = p[1] + "px"; return e; }
+    function el(cls, html, tag) { var e = document.createElement(tag || "div"); e.className = cls; if (html) e.innerHTML = html; bin.appendChild(e); return e; }
+    function disegna() {
+      geo(); if (!G.W) return; bin.innerHTML = "";
+      at(el("m4-rot"), [-14, G.ym - 3]).style.width = (G.xi + 14) + "px";
+      R.forEach(function (r, ri) {
+        at(el("m4-rot"), [G.xi, G.y[ri] - 3]).style.width = (G.W - G.xi + 16) + "px";
+        var fila = at(el("m4-fila"), [G.x0 + 22, G.y[ri]]); fila.style.width = (G.d + 4 * G.P) + "px";
+        fila.addEventListener("mouseenter", function () { apri(ri, -1); });
+        var b = at(el("m4-big " + (ri ? "giu" : "su"), iconaMenu(r.icona) + '<span class="m4-lb">' + esc(r.nome) + "</span>", "a"), xy(ri, -1));
+        b.href = r.url; b.setAttribute("data-r", ri);
+        b.addEventListener("mouseenter", function () { apri(ri, -1); });
+        b.addEventListener("click", function (e) { corsa(e, ri, -1, r.url); });
+        r.f.forEach(function (f, i) {
+          var s = at(el("m4-sm" + (f[1] ? "" : " presto"), "", f[1] ? "a" : "span"), xy(ri, i));
+          s.setAttribute("data-r", ri); s.setAttribute("data-i", i); s.setAttribute("aria-label", f[0] + (f[1] ? "" : " (in costruzione)"));
+          if (f[1]) s.href = f[1];
+          s.addEventListener("mouseenter", function () { apri(ri, i); });
+          s.addEventListener("click", function (e) { if (f[1]) corsa(e, ri, i, f[1]); else { e.preventDefault(); apri(ri, i); } });
+        });
+      });
+      at(el("m4-scambio"), [G.xi, G.y[0] - 10]).style.height = (G.y[1] - G.y[0] + 20) + "px";
+      var nm = at(el("m4-nome", "<b>M4</b><span>Elezioni 2027</span>", "a"), [14, G.ym - 40]); nm.href = "elezioni.html";
+      at(el("m4-aiuto"), [14, G.ym + 10]).textContent = "passa o tocca ▾";
+      tr = el("m4-treno"); at(tr, xy(pos[0], pos[1])); evidenzia();
+    }
+    function evidenzia() {
+      bin.querySelectorAll(".m4-big").forEach(function (b) { var r = +b.getAttribute("data-r"); b.classList.toggle("qui", r === pos[0]); b.classList.toggle("ramo", r === pos[0] && pos[1] >= 0); });
+      bin.querySelectorAll(".m4-sm").forEach(function (b) { b.classList.toggle("qui", +b.getAttribute("data-r") === pos[0] && +b.getAttribute("data-i") === pos[1]); });
+    }
+    function apri(ri, i) {
+      clearTimeout(timer);
+      if (aperta !== ri) {
+        aperta = ri; var r = R[ri];
+        ff.innerHTML = '<div class="m4-tit">' + esc(r.nome.toUpperCase()) + "</div>" + r.f.map(function (f, j) {
+          var t = "<i></i><span>" + esc(f[0]) + (f[1] ? "" : "<em>IN COSTRUZIONE</em>") + "</span>";
+          return f[1] ? '<a href="' + f[1] + '" data-i="' + j + '">' + t + "</a>" : '<span class="presto" data-i="' + j + '">' + t + "</span>";
+        }).join("");
+        ff.style.setProperty("--p", G.P + "px");
+        [].forEach.call(ff.children, function (a) {
+          if (!a.hasAttribute("data-i")) return; var j = +a.getAttribute("data-i");
+          a.addEventListener("mouseenter", function () { punta(ri, j); });
+          if (a.tagName === "A") a.addEventListener("click", function (e) { corsa(e, ri, j, a.getAttribute("href")); });
+        });
+        var bb = bin.getBoundingClientRect(), fondo = box.getBoundingClientRect().bottom;
+        velo.style.top = fondo + "px"; tend.style.top = fondo + "px"; tend.style.left = (bb.left + xy(ri, 0)[0] - 7) + "px";
+        var g = tend.querySelector(".m4-gamba"), o = tend.querySelector(".m4-oriz");
+        g.style.height = "0"; o.style.width = "0"; velo.classList.add("aperto"); tend.classList.add("aperta");
+        requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.height = "34px"; o.style.width = (4 * G.P + 2) + "px"; }); });
+      }
+      punta(ri, i);
+    }
+    function punta(ri, i) {
+      bin.querySelectorAll(".m4-sm").forEach(function (b) { b.classList.toggle("punta", +b.getAttribute("data-r") === ri && +b.getAttribute("data-i") === i); });
+      [].forEach.call(ff.querySelectorAll("[data-i]"), function (a) { a.classList.toggle("punta", +a.getAttribute("data-i") === i); });
+    }
+    function chiudi() { clearTimeout(timer); aperta = null; velo.classList.remove("aperto"); tend.classList.remove("aperta"); tend.querySelector(".m4-oriz").style.width = "0"; punta(-1, -1); }
+    var piuTardi = function () { clearTimeout(timer); timer = setTimeout(chiudi, 300); };
+    box.addEventListener("mouseleave", piuTardi); box.addEventListener("mouseenter", function () { clearTimeout(timer); });
+    tend.addEventListener("mouseenter", function () { clearTimeout(timer); }); tend.addEventListener("mouseleave", piuTardi);
+    velo.addEventListener("click", chiudi);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
+    window.addEventListener("scroll", function () { if (aperta !== null) chiudi(); }, { passive: true });
+    // il trenino passa dall'interscambio se cambia binario, poi si apre la pagina o la sezione
+    function strada(a, b) {
+      var A = xy(a[0], a[1]), B = xy(b[0], b[1]); if (a[0] === b[0]) return [A, B];
+      var p = [A]; if (a[0] >= 0) p.push([G.xi, A[1]]); p.push([G.xi, G.ym]); p.push([G.xi, B[1]]); p.push(B); return p;
+    }
+    function corsa(e, ri, i, href) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); e.stopPropagation(); chiudi();
+      var pts = strada(pos, [ri, i]); pos = [ri, i]; evidenzia();
+      if (riduci) { at(tr, pts[pts.length - 1]); return vai(href); }
+      var L = [0], k; for (k = 1; k < pts.length; k++) L.push(L[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+      var tot = L[L.length - 1], dur = Math.min(1300, 250 + tot * 1.2) * (giaViaggiato() ? 0.6 : 1), t0 = null;
+      if (!tot) { tr.classList.add("scossa"); setTimeout(function () { tr.classList.remove("scossa"); }, 320); return saltabile(href, 300); }
+      var passo = function (t) {
+        if (t0 === null) t0 = t;
+        var u = Math.min(1, (t - t0) / dur), q = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, d = q * tot, j = 1;
+        while (j < L.length - 1 && L[j] < d) j++;
+        var a = pts[j - 1], b = pts[j], f = (d - L[j - 1]) / ((L[j] - L[j - 1]) || 1);
+        at(tr, [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+        tr.style.transform = Math.abs(b[0] - a[0]) < 1 && u < 1 ? "rotate(90deg)" : (b[0] < a[0] ? "scaleX(-1)" : "");
+        if (u < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+      saltabile(href, dur + 120);
+    }
+    disegna();
+    // ridisegna quando cambia la misura (finestra o testata che si assottiglia scorrendo)
+    var ultima = "";
+    var ro = new ResizeObserver(function () { var m = bin.clientWidth + "x" + bin.clientHeight; if (m !== ultima) { ultima = m; chiudi(); disegna(); } });
+    ro.observe(bin);
   }
 
   // ---------------------------------------------------------- BIGLIETTO (obliteratrice)
