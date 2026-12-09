@@ -1011,7 +1011,10 @@
   }
   function aCapo(t, n) { var w = t.split(" "), r = [], c = ""; w.forEach(function (x) { if (c && (c + " " + x).length > n) { r.push(c); c = x; } else c = c ? c + " " + x : x; }); if (c) r.push(c); return r; }
   function svgHub() {
-    var R = reteHome(), W = 1440, CW = 130, LG = 34, PY = 372, PH = 34, s = "";
+    var R = reteHome(), CW = 130, LG = 34, PY = 372, PH = 34, s = "";
+    // larghezza della tela: almeno 1440, di più se le linee di una riga non ci stanno (niente braccia tagliate ai lati)
+    var largo = function (ids) { var col = 0; ids.forEach(function (i) { col += R[i].g.length; }); return col * CW + (ids.length - 1) * LG + 120; };
+    var W = Math.max(1440, largo([0, 1, 3]), largo([2, 4, 5]));
     function meta(ids, su) {
       var col = 0; ids.forEach(function (i) { col += R[i].g.length; });
       var x = (W - (col * CW + (ids.length - 1) * LG)) / 2 + CW / 2 - 50;
