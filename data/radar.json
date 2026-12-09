@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T10:48:04.375012+00:00",
+ "generato": "2026-12-09T10:54:00.500000+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 114,
+   "titoli": 115,
    "errori": []
   },
   "Corriere della Sera": {
@@ -179,7 +179,7 @@
    "titolo": "Il governo francese taglia le stime di crescita, nel 2026 Pil a +0,2%",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/il-governo-francese-taglia-le-stime-di-crescita-nel-2026-pil-a-02_fc9cc7c4-c6dd-4516-b8bc-abb4a2ce939a.html",
    "data": "2026-12-09T10:41:48+00:00",
-   "visto": "2026-12-09T10:48:04.375012+00:00",
+   "visto": "2026-12-09T10:54:00.500000+00:00",
    "temi": [
     "pil"
    ],
