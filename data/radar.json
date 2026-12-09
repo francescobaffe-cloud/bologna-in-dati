@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T13:11:33.481368+00:00",
+ "generato": "2026-12-09T14:59:57.541486+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 124,
+   "titoli": 137,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 68,
+   "titoli": 64,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -99,7 +99,7 @@
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 13,
+   "ultimi_7": 14,
    "precedenti_7": 0
   },
   {
@@ -113,13 +113,20 @@
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 8,
+   "ultimi_7": 9,
    "precedenti_7": 0
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 8,
+   "precedenti_7": 0
+  },
+  {
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
    "ultimi_7": 7,
    "precedenti_7": 0
   },
@@ -127,13 +134,6 @@
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "poverta",
-   "nome": "Povertà",
-   "pagina": "italia.html#societa",
    "ultimi_7": 6,
    "precedenti_7": 0
   },
@@ -174,6 +174,90 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "Fondazione Crt aderisce alla Coalizione europea contro la povertà",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/fondazione-crt-aderisce-alla-coalizione-europea-contro-la-poverta_92a9c8d2-1a26-40a9-9032-47f153d19ee5.html",
+   "data": "2026-12-09T14:46:14+00:00",
+   "visto": "2026-12-09T14:59:57.541486+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "La Retina d’Oro al sindaco Matteo Lepore: “Essere bolognese significa amare il basket”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/premio-retina-oro-sindaco-lepore-basket-5436cad7",
+   "data": "2026-12-09T14:37:31+00:00",
+   "visto": "2026-12-09T14:59:57.541486+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "La Retina",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lagarde, la Bce è 'ben posizionata' per riavere un'inflazione del 2%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/lagarde-la-bce-e-ben-posizionata-per-riavere-uninflazione-del-2_613741de-7247-44b4-bb90-4207d9209ff9.html",
+   "data": "2026-12-09T14:00:55+00:00",
+   "visto": "2026-12-09T14:59:57.541486+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 2.0,
+    "dove": "titolo",
+    "indicatore": "inflazione",
+    "nome": "Inflazione",
+    "unita": "%",
+    "ultimo": 5.6,
+    "periodo": "2026-11",
+    "nota": "il sito usa l'indice armonizzato europeo (IPCA, Eurostat); molti titoli citano l'indice nazionale Istat (NIC), che può differire di qualche decimale",
+    "esito": "dato_precedente",
+    "periodo_trovato": "2025-04"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund torna ad oltrepassare la soglia dei 100 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/lo-spread-tra-btp-e-bund-torna-ad-oltrepassare-la-soglia-dei-100-punti_fe683db4-748c-4d05-ac2c-029bc98fd7b5.html",
+   "data": "2026-12-09T13:26:36+00:00",
+   "visto": "2026-12-09T14:59:57.541486+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 100.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "ANSA",
    "titolo": "Il governo francese taglia le stime di crescita, nel 2026 Pil a +0,2%",
