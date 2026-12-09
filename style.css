@@ -1601,3 +1601,6 @@ body[data-pagina="italia"] .valore.lungo, body[data-pagina="europa"] .valore.lun
   .m4-bin { height: 96px; margin-right: 10px; }
   .m4-nome { transform: scale(.8); transform-origin: left center; }
 }
+/* fermate distanti: nella tendina i nomi stanno dritti, centrati sotto la fermata */
+.m4-ff.dritte > a > span, .m4-ff.dritte span span { left: 50%; top: 24px; transform: translateX(-50%); flex-direction: column; gap: 5px; white-space: normal; text-align: center; width: calc(var(--p, 46px) - 12px); }
+.m4-ff.dritte > a, .m4-ff.dritte > span { height: 110px; }

@@ -1203,8 +1203,10 @@
     if (!pos) pos = [-1, -1];
     function geo() {
       var W = bin.clientWidth, stretta = W < 560;
-      G = { W: W, xi: stretta ? 165 : 215, P: stretta ? 34 : 46, d: stretta ? 40 : 50, H: bin.clientHeight };
+      G = { W: W, xi: stretta ? 165 : 215, d: stretta ? 40 : 60, H: bin.clientHeight };
       G.x0 = G.xi + 38; G.ym = G.H / 2; G.y = [G.ym - 17, G.ym + 17];
+      // le fermate piccole si distribuiscono su tutta la linea, fino a 40 px dalla fine
+      G.P = Math.max(stretta ? 34 : 46, (W - 40 - G.x0 - G.d) / 4);
     }
     function xy(ri, i) { if (ri < 0) return [110, G.ym]; return [i < 0 ? G.x0 : G.x0 + G.d + i * G.P, G.y[ri]]; }
     function at(e, p) { e.style.left = p[0] + "px"; e.style.top = p[1] + "px"; return e; }
@@ -1245,7 +1247,7 @@
           var t = "<i></i><span>" + esc(f[0]) + (f[1] ? "" : "<em>IN COSTRUZIONE</em>") + "</span>";
           return f[1] ? '<a href="' + f[1] + '" data-i="' + j + '">' + t + "</a>" : '<span class="presto" data-i="' + j + '">' + t + "</span>";
         }).join("");
-        ff.style.setProperty("--p", G.P + "px");
+        ff.style.setProperty("--p", G.P + "px"); ff.classList.toggle("dritte", G.P >= 100);   // con spazio i nomi stanno dritti
         [].forEach.call(ff.children, function (a) {
           if (!a.hasAttribute("data-i")) return; var j = +a.getAttribute("data-i");
           a.addEventListener("mouseenter", function () { punta(ri, j); });
