@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T15:18:25.257806+00:00",
+ "generato": "2026-12-09T15:29:48.009265+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 138,
+   "titoli": 137,
    "errori": []
   },
   "Corriere della Sera": {
@@ -187,7 +187,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Salvini",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "ANSA",
