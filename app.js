@@ -1994,10 +1994,6 @@
     html += '<section class="sezione pannello">' + intestazione("Mappa dei quartieri", att[3], "mappa") +
       '<div id="mappa-bologna" class="mappa-regioni mappa-bo"><p class="caricamento">Caricamento della mappa…</p></div>';
 
-      if (rq.length) {
-        html += '<h3 class="sottotitolo-tabella">Tutti i dati per quartiere</h3>' + tabella(rq, false, colonnePop.concat(colonneAbit)) +
-          (hasZone ? '<div class="solo-esperto"><h3 class="sottotitolo-tabella">Zone</h3>' + tabella(zone.livelli.zone, true, colonnePop) + "</div>" : "");
-      }
       html += "</section>";
     }
     if (att[0] === "abitazioni") {
