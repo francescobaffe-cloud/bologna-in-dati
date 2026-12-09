@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T09:27:00Z",
+ "generato": "2026-12-09T10:22:20Z",
  "risultati": {
   "quartieri": [
    {
@@ -157,28 +157,6 @@
     ]
    },
    {
-    "id": "scuole-di-quartiere-interventi-puntuali",
-    "titolo": "Scuole di quartiere - interventi puntuali",
-    "modificato": "2021-01-06T10:05:59.243000+00:00",
-    "righe": 36,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "fid:text",
-     "codice_intervento:text",
-     "codice_progetto_pon:text",
-     "cup:text",
-     "titolo_breve_progetto_pon:text",
-     "titolo_intervento:text",
-     "quartieri_o_distretti:text",
-     "aree_bersaglio:text",
-     "ente_capofila:text",
-     "partenariato:text",
-     "risorse_assegnate:text",
-     "link_scuole_di_quartiere:text"
-    ]
-   },
-   {
     "id": "elezioni-amministrative-2016-consigli-circoscrizionali-quartiere-navile",
     "titolo": "Elezioni amministrative 2016. Consigli Circoscrizionali - Quartiere Navile",
     "modificato": "2016-06-20T11:31:30+00:00",
@@ -236,48 +214,6 @@
     ]
    },
    {
-    "id": "colonnine-elettriche",
-    "titolo": "Parcheggi dotati di colonnine elettriche ricarica autoveicoli",
-    "modificato": "2025-07-28T10:06:19.879000+00:00",
-    "righe": 129,
-    "campi": [
-     "operatore:text",
-     "ubicazione:text",
-     "quartiere:text",
-     "anno:text",
-     "numstalli:int",
-     "stato:text",
-     "geo_shape:geo_shape",
-     "cobo_id:int",
-     "potenza:text",
-     "suolo:text",
-     "ordinanza:text",
-     "disposizio:text",
-     "area_statistica:text",
-     "nomezona:text",
-     "geo_point_2d:geo_point_2d"
-    ]
-   },
-   {
-    "id": "indicatori-raccolta-differenziata",
-    "titolo": "Indicatori Raccolta Differenziata",
-    "modificato": "2026-11-30T23:03:33.568000+00:00",
-    "righe": 21,
-    "campi": [
-     "anno:date",
-     "raccolta_differenziata_incidenza_sulla_produzione_totale_rsu:double",
-     "raccolta_differenziata_centro_storico:double",
-     "raccolta_differenziata_savena:double",
-     "raccolta_differenziata_navile:double",
-     "raccolta_differenziata_borgo_panigale_reno:double",
-     "raccolta_differenziata_porto_saragozza:double",
-     "raccolta_differenziata_santo_stefano:double",
-     "raccolta_differenziata_san_donato_san_vitale:double",
-     "fonte0:text",
-     "fonte:text"
-    ]
-   },
-   {
     "id": "elezioni-politiche-2008-voti-liste-camera-dei-deputati",
     "titolo": "Elezioni politiche 2008 - Voti liste Camera dei Deputati",
     "modificato": "2021-12-07T16:46:50.161000+00:00",
@@ -308,39 +244,6 @@
      "percentuale8:double",
      "unione_democratica_consumatori:int",
      "percentuale9:double"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-savena",
-    "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Savena",
-    "modificato": "2021-10-05T11:31:30+00:00",
-    "righe": 71,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "forza_italia_balboni_giovanni_detto_gianni:int",
-     "forza_italia_bartolomei_sara:int",
-     "forza_italia_basile_antonio:int",
-     "forza_italia_bossio_andres:int",
-     "forza_italia_carmina_giuseppe_detto_pippo:int",
-     "forza_italia_d_amato_davide:int",
-     "forza_italia_d_ambrosio_elisa:int",
-     "forza_italia_de_luca_luigi:int",
-     "forza_italia_del_barone_giuseppe:int",
-     "forza_italia_falco_erika:int",
-     "forza_italia_maccheroni_gioia:int",
-     "forza_italia_pistorozzi_carla:int",
-     "forza_italia_prestopino_bruno:int",
-     "forza_italia_testa_giandomenico:int",
-     "forza_italia_vincenzi_alessio:int",
-     "sinistra_unita_per_bologna_cucchiara_cosimo:int",
-     "sinistra_unita_per_bologna_farneti_lorenzo:int",
-     "sinistra_unita_per_bologna_fincardi_marco:int",
-     "sinistra_unita_per_bologna_fiormarino_francesco:int",
-     "sinistra_unita_per_bologna_garruto_clemente:int",
-     "sinistra_unita_per_bologna_grassi_gianni:int"
     ]
    },
    {
@@ -508,6 +411,104 @@
      "shape_leng:double",
      "shape_area:double"
     ]
+   },
+   {
+    "id": "scuole-di-quartiere-attivita",
+    "titolo": "Scuole di quartiere - Attività",
+    "modificato": "2024-09-23T13:04:31+00:00",
+    "righe": 35,
+    "campi": [
+     "codice_progetto_pon:text",
+     "codice_intervento:text",
+     "titolo_intervento:text",
+     "codice_attivita:text",
+     "titolo_attivita:text",
+     "ente_referente:text",
+     "tipologia_di_attivita:text",
+     "link:text",
+     "inizio_effettivo:date",
+     "fine_effettiva:date",
+     "numero_di_eventi:int",
+     "numero_di_classi_o_gruppi_coinvolti:int",
+     "numero_di_scuole_musei_teatri_o_organizzazioni_coinvolte:int",
+     "numero_complessivo_partecipanti_agli_eventi:int",
+     "numero_di_eventi_in_presenza:int",
+     "numero_di_eventi_online:int",
+     "numero_di_operatori_coinvolti:int",
+     "ore_di_attivita_complessive:int",
+     "note:text"
+    ]
+   },
+   {
+    "id": "urp-incassi",
+    "titolo": "UCP - incassi",
+    "modificato": "2025-12-31T11:55:12+00:00",
+    "righe": 240,
+    "campi": [
+     "id_urp:int",
+     "riepilogo:text",
+     "rilasciati:int",
+     "importo_contanti:double",
+     "importo_pos:double",
+     "importo_pagopa:double",
+     "totale:double",
+     "anno:date",
+     "nome_urp:text",
+     "area_stati:text",
+     "quartiere:text",
+     "zona_pross:text"
+    ]
+   },
+   {
+    "id": "elenco-elette-ed-eletti",
+    "titolo": "Elenco elette ed eletti",
+    "modificato": "2026-09-30T16:26:43+00:00",
+    "righe": 2496,
+    "campi": [
+     "cognome:text",
+     "nome:text",
+     "data_nascita:date",
+     "comune_stato_estero_di_nascita:text",
+     "ruolo:text",
+     "anno:date",
+     "quartiere:text",
+     "note:text",
+     "genere:text",
+     "mandato:text"
+    ]
+   },
+   {
+    "id": "occupazione_istruzione",
+    "titolo": "Occupazione e istruzione a Bologna",
+    "modificato": "2023-12-31T09:46:12+00:00",
+    "righe": 182,
+    "campi": [
+     "anno_di_riferimento:date",
+     "quartiere:text",
+     "zona_statistica:text",
+     "area_statistica:text",
+     "popolazione_totale_eta_15_64_rif_occupazione:int",
+     "popolazione_maschile_eta_15_64_rif_occupazione:int",
+     "popolazione_femminile_eta_15_64_rif_occupazione:int",
+     "popolazione_totale_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_maschile_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_femminile_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_totale_senza_titolo_di_studio:int",
+     "popolazione_totale_con_licenza_elementare:int",
+     "popolazione_totale_con_licenza_scuola_media:int",
+     "popolazione_totale_con_diploma_o_qualifica_professionale:int",
+     "popolazione_totale_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
+     "popolazione_maschile_senza_titolo:int",
+     "popolazione_maschile_con_licenza_elementare:int",
+     "popolazione_maschile_con_licenza_scuola_media:int",
+     "popolazione_maschile_con_diploma_o_qualifica_professionale:int",
+     "popolazione_maschile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
+     "popolazione_femminile_senza_titolo:int",
+     "popolazione_femminile_con_licenza_elementare:int",
+     "popolazione_femminile_con_licenza_scuola_media:int",
+     "popolazione_femminile_con_diploma_o_qualifica_professionale:int",
+     "popolazione_femminile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int"
+    ]
    }
   ],
   "popolazione": [
@@ -547,45 +548,6 @@
     ]
    },
    {
-    "id": "c_a9447d4f8a46-d276-11ea-87d0-0242ac130003",
-    "titolo": "Welfare - Interventi",
-    "modificato": "2026-05-21T12:46:26.638000+00:00",
-    "righe": 421022,
-    "campi": [
-     "sesso:text",
-     "data_nascita:date",
-     "data_morte:date",
-     "cittadinanza:text",
-     "id_cartella:int",
-     "target_utenza:text",
-     "categoria:text",
-     "intervento:text",
-     "data_inizio_autorizzazione:date",
-     "data_fine_autorizzazione:date",
-     "struttura_presa_in_carico:text",
-     "tipo_tariffa_prestazione:text",
-     "perc_agevolazione:text",
-     "euro_contributi_economici:double",
-     "tipo_isee_prestazione:text",
-     "isee_prestazione:double",
-     "data_scadenza_isee_prestazione:date",
-     "yyyymm:text",
-     "ts_created:date",
-     "denominazione_continente_it:text"
-    ]
-   },
-   {
-    "id": "bologna-weekly-nationality",
-    "titolo": "Visitatori Bologna: Nazionalità",
-    "modificato": "2022-12-15T23:00:37.069000+00:00",
-    "righe": 4469,
-    "campi": [
-     "date:date",
-     "nationality:text",
-     "visitors:int"
-    ]
-   },
-   {
     "id": "non-residenti",
     "titolo": "Numero contratti locazione (abitazioni) e numero dimoranti abituali non residenti",
     "modificato": "2025-12-31T09:26:12+00:00",
@@ -600,22 +562,6 @@
      "contratti:int",
      "inq_nores:int",
      "anno:text"
-    ]
-   },
-   {
-    "id": "patrimonio-abitativo",
-    "titolo": "Intero patrimonio abitativo esistente",
-    "modificato": "2025-12-31T07:18:06+00:00",
-    "righe": 100,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "zona_fiu:text",
-     "numquart:double",
-     "nomequart:text",
-     "shape_area:double",
-     "uiu_abitaz:int",
-     "data_ril:date"
     ]
    },
    {
@@ -784,6 +730,61 @@
     ]
    },
    {
+    "id": "c_a9447d4f8a46-d276-11ea-87d0-0242ac130003",
+    "titolo": "Welfare - Interventi",
+    "modificato": "2026-05-21T12:46:26.638000+00:00",
+    "righe": 421022,
+    "campi": [
+     "sesso:text",
+     "data_nascita:date",
+     "data_morte:date",
+     "cittadinanza:text",
+     "id_cartella:int",
+     "target_utenza:text",
+     "categoria:text",
+     "intervento:text",
+     "data_inizio_autorizzazione:date",
+     "data_fine_autorizzazione:date",
+     "struttura_presa_in_carico:text",
+     "tipo_tariffa_prestazione:text",
+     "perc_agevolazione:text",
+     "euro_contributi_economici:double",
+     "tipo_isee_prestazione:text",
+     "isee_prestazione:double",
+     "data_scadenza_isee_prestazione:date",
+     "yyyymm:text",
+     "ts_created:date",
+     "denominazione_continente_it:text"
+    ]
+   },
+   {
+    "id": "bologna-weekly-nationality",
+    "titolo": "Visitatori Bologna: Nazionalità",
+    "modificato": "2022-12-15T23:00:37.069000+00:00",
+    "righe": 4469,
+    "campi": [
+     "date:date",
+     "nationality:text",
+     "visitors:int"
+    ]
+   },
+   {
+    "id": "patrimonio-abitativo",
+    "titolo": "Intero patrimonio abitativo esistente",
+    "modificato": "2025-12-31T07:18:06+00:00",
+    "righe": 100,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "zona_fiu:text",
+     "numquart:double",
+     "nomequart:text",
+     "shape_area:double",
+     "uiu_abitaz:int",
+     "data_ril:date"
+    ]
+   },
+   {
     "id": "unioni-civili-a-bologna",
     "titolo": "Unioni civili a Bologna",
     "modificato": "2025-12-31T09:54:05+00:00",
@@ -792,18 +793,6 @@
      "anno:date",
      "sesso_della_coppia_maschi:int",
      "sesso_della_coppia_femmine:int"
-    ]
-   },
-   {
-    "id": "c_a9443c1bca7b-1739-41a0-b068-fa2d4a8cbee3",
-    "titolo": "Porto-Saragozza Solidale",
-    "modificato": "2020-07-31T08:07:27+00:00",
-    "righe": 9,
-    "campi": [
-     "negozio:text",
-     "via:text",
-     "cosa_fa:text",
-     "contatti:text"
     ]
    },
    {
@@ -846,6 +835,39 @@
      "indice_di_autocontenimento_rispetto_ad_area:double",
      "indice_di_coesistenza_pop_insistente_pop_residente:double",
      "nota_metodologica:text"
+    ]
+   },
+   {
+    "id": "idise-2021-per-area-statistica",
+    "titolo": "IDISE per area statistica",
+    "modificato": "2023-12-31T11:11:17+00:00",
+    "righe": 182,
+    "campi": [
+     "anno:date",
+     "codice_area_statistica:int",
+     "area_statistica:text",
+     "dis1:double",
+     "dis2:double",
+     "dis3:double",
+     "dis4:double",
+     "dis5:double",
+     "dis6:double",
+     "dis7:double",
+     "dis8:double",
+     "dis9:double",
+     "idise:double",
+     "pop_tot:int",
+     "pop_fam:int",
+     "fam:int",
+     "sup:double",
+     "pop_fam_dis:int",
+     "fam_dis:int",
+     "con1:double",
+     "con2:double",
+     "con3:double",
+     "con4:double",
+     "con5:double",
+     "con6:double"
     ]
    }
   ],
@@ -929,18 +951,6 @@
     ]
    },
    {
-    "id": "reddito-mediano-per-area-statistica",
-    "titolo": "Reddito mediano per area statistica",
-    "modificato": "2024-12-31T16:15:04+00:00",
-    "righe": 817,
-    "campi": [
-     "anno:date",
-     "area_statistica:text",
-     "reddito_imponibile_mediano_dei_contribuenti_residenti:int",
-     "numero_contribuenti_residenti:int"
-    ]
-   },
-   {
     "id": "redditi-per-area-statistica",
     "titolo": "Redditi per area statistica",
     "modificato": "2024-12-31T15:22:44+00:00",
@@ -952,6 +962,18 @@
      "reddito_imponibile_ai_fini_irpef:int",
      "reddito_imponibile_ai_fini_dell_addizionale_irpef:int",
      "reddito_medio_contribuente:double"
+    ]
+   },
+   {
+    "id": "reddito-mediano-per-area-statistica",
+    "titolo": "Reddito mediano per area statistica",
+    "modificato": "2024-12-31T16:15:04+00:00",
+    "righe": 817,
+    "campi": [
+     "anno:date",
+     "area_statistica:text",
+     "reddito_imponibile_mediano_dei_contribuenti_residenti:int",
+     "numero_contribuenti_residenti:int"
     ]
    }
   ],
@@ -1111,6 +1133,22 @@
     ]
    },
    {
+    "id": "carta-tecnica-comunale-arredi-urbani",
+    "titolo": "CARTA TECNICA COMUNALE - Arredi urbani",
+    "modificato": "2026-11-22T05:00:54.149000+00:00",
+    "righe": 8828,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "codice_ogg:int",
+     "data_istit:date",
+     "data_varia:date",
+     "lunghez:double",
+     "descrizion:text",
+     "origine:text"
+    ]
+   },
+   {
     "id": "popolazione-arborea",
     "titolo": "Popolazione Arborea",
     "modificato": "2026-11-10T23:03:07.647000+00:00",
@@ -1129,22 +1167,6 @@
      "classe_circonferenza_diametro:text",
      "classe_altezza:text"
     ]
-   },
-   {
-    "id": "carta-tecnica-comunale-arredi-urbani",
-    "titolo": "CARTA TECNICA COMUNALE - Arredi urbani",
-    "modificato": "2026-11-22T05:00:54.149000+00:00",
-    "righe": 8828,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "codice_ogg:int",
-     "data_istit:date",
-     "data_varia:date",
-     "lunghez:double",
-     "descrizion:text",
-     "origine:text"
-    ]
    }
   ],
   "edilizia": [
@@ -1153,6 +1175,96 @@
     "titolo": "Autorizzazioni sismiche rilasciate",
     "modificato": "2025-12-31T13:57:08+00:00",
     "righe": 461,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "autorizzazioni-paesaggistiche-rilasciate",
+    "titolo": "Autorizzazioni paesaggistiche",
+    "modificato": "2025-12-31T14:40:57+00:00",
+    "righe": 4197,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "agibilita-e-schede-tecniche-descrittive-depositate",
+    "titolo": "Agibilità",
+    "modificato": "2025-12-31T11:41:30+00:00",
+    "righe": 46099,
+    "campi": [
+     "richiesta_ndeg_prot:text",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:text",
+     "civico:text",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "permessi-di-costruire-rilasciati",
+    "titolo": "Permessi di costruire",
+    "modificato": "2025-12-31T12:14:52+00:00",
+    "righe": 1759,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "patrimonio-immobiliare",
+    "titolo": "Patrimonio fabbricati",
+    "modificato": "2025-12-31T15:53:26+00:00",
+    "righe": 10665,
+    "campi": [
+     "anno_di_riferimento_al_31_12:date",
+     "comune:text",
+     "quartiere:text",
+     "indirizzo:text",
+     "civico:text",
+     "destinazione:text",
+     "consistenza_fabbricato:text",
+     "comune0:text",
+     "foglio:text",
+     "mappale:text"
+    ]
+   },
+   {
+    "id": "scia-segnalazioni-certificate-di-inizio-attivita-depositate",
+    "titolo": "SCIA (segnalazioni certificate di inizio attività) depositate",
+    "modificato": "2025-12-31T12:51:11+00:00",
+    "righe": 51441,
     "campi": [
      "richiesta_ndeg_prot:int",
      "richiesta_anno_prot:date",
@@ -1250,96 +1362,6 @@
      "origine:text",
      "area_ogg:double"
     ]
-   },
-   {
-    "id": "autorizzazioni-paesaggistiche-rilasciate",
-    "titolo": "Autorizzazioni paesaggistiche",
-    "modificato": "2025-12-31T14:40:57+00:00",
-    "righe": 4197,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "agibilita-e-schede-tecniche-descrittive-depositate",
-    "titolo": "Agibilità",
-    "modificato": "2025-12-31T11:41:30+00:00",
-    "righe": 46099,
-    "campi": [
-     "richiesta_ndeg_prot:text",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:text",
-     "civico:text",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "permessi-di-costruire-rilasciati",
-    "titolo": "Permessi di costruire",
-    "modificato": "2025-12-31T12:14:52+00:00",
-    "righe": 1759,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "patrimonio-immobiliare",
-    "titolo": "Patrimonio fabbricati",
-    "modificato": "2025-12-31T15:53:26+00:00",
-    "righe": 10665,
-    "campi": [
-     "anno_di_riferimento_al_31_12:date",
-     "comune:text",
-     "quartiere:text",
-     "indirizzo:text",
-     "civico:text",
-     "destinazione:text",
-     "consistenza_fabbricato:text",
-     "comune0:text",
-     "foglio:text",
-     "mappale:text"
-    ]
-   },
-   {
-    "id": "scia-segnalazioni-certificate-di-inizio-attivita-depositate",
-    "titolo": "SCIA (segnalazioni certificate di inizio attività) depositate",
-    "modificato": "2025-12-31T12:51:11+00:00",
-    "righe": 51441,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
    }
   ],
   "rifiuti": [
@@ -1372,18 +1394,6 @@
      "rifiuti_urbani_raccolti_kg:double",
      "abitanti:int",
      "kilogrami_per_abitante:double"
-    ]
-   },
-   {
-    "id": "dati-centri-di-raccolta",
-    "titolo": "Dati centri di raccolta",
-    "modificato": "2026-11-30T23:02:35.798000+00:00",
-    "righe": 44,
-    "campi": [
-     "periodo:date",
-     "centro_di_raccolta:text",
-     "totale_uscito:int",
-     "geolocalizzazione:geo_point_2d"
     ]
    },
    {
@@ -1450,6 +1460,18 @@
      "impatto_degli_spostamenti_di_pubblico_visitatori_artisti_atleti_performers:text",
      "trasporto_e_logistica_con_riguardo_a_mezzi_propri_mezzi_a_noleggio_consegne:text",
      "impatti_sul_luogo_dell_evento_rumore_traffico_spazzatura_luce_effetti_su_flora_e_fauna:text"
+    ]
+   },
+   {
+    "id": "dati-centri-di-raccolta",
+    "titolo": "Dati centri di raccolta",
+    "modificato": "2026-11-30T23:02:35.798000+00:00",
+    "righe": 44,
+    "campi": [
+     "periodo:date",
+     "centro_di_raccolta:text",
+     "totale_uscito:int",
+     "geolocalizzazione:geo_point_2d"
     ]
    }
   ],
@@ -1768,35 +1790,53 @@
     ]
    },
    {
-    "id": "stazioniferroviarie_20210401",
-    "titolo": "TPER - Stazioni Ferroviarie",
-    "modificato": "2026-12-07T04:00:27.928000+00:00",
-    "righe": 8,
+    "id": "veicoli-circolanti-suddivisi-per-anno-di-immatricolazione",
+    "titolo": "Veicoli circolanti suddivisi per anno di immatricolazione",
+    "modificato": "2024-12-31T10:27:57+00:00",
+    "righe": 679,
     "campi": [
-     "codice:text",
-     "denominazione:text",
-     "ubicazione:text",
+     "provincia:text",
      "comune:text",
-     "geopoint:geo_point_2d",
-     "nomezona:text"
+     "1998_2000:int",
+     "1999_2001:int",
+     "2000_2002:int",
+     "2001_2003:int",
+     "2002_2004:int",
+     "2003_2005:int",
+     "2004_2005:int",
+     "2004_2006:int",
+     "2005_2006:int",
+     "2005_2007:int",
+     "2006_2007:int",
+     "2006_2008:int",
+     "2007_2008:int",
+     "2007_2009:int",
+     "2008_2009:int",
+     "2008_2010:int",
+     "2009_2010:int",
+     "2010_2011:int",
+     "2010_2012:int",
+     "2011_2012:int",
+     "2011_2013:text",
+     "2012_2013:int",
+     "2013_2014:int"
     ]
    },
    {
-    "id": "referendum-1999-affluenza-quesito-01",
-    "titolo": "Referendum 1999 - affluenza - Quesito 01",
-    "modificato": "1999-04-20T17:54:14+00:00",
-    "righe": 452,
+    "id": "affluenze-referendum-2020",
+    "titolo": "Referendum 2020 - Riduzione numero parlamentari - affluenze",
+    "modificato": "2020-09-21T17:49:10+00:00",
+    "righe": 445,
     "campi": [
-     "sezione:int",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
+     "quartiere:text",
      "zona:text",
-     "descrizione_zona:text"
+     "sezione:int",
+     "elettori_maschi:int",
+     "votanti_maschi:int",
+     "elettori_femmine:int",
+     "votanti_femmine:int",
+     "elettori:int",
+     "votanti:int"
     ]
    }
   ],
@@ -1919,65 +1959,6 @@
     ]
    },
    {
-    "id": "origini-di-bologna-case-fuori-dal-centro-storico",
-    "titolo": "Origini di Bologna - case fuori dal centro storico",
-    "modificato": "2020-07-16T10:32:59.341000+00:00",
-    "righe": 1311,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "numeroantico:text",
-     "numeromoderno:text",
-     "link1:text",
-     "link2:text",
-     "link3:text",
-     "piani:text",
-     "arcate:text",
-     "architravate:text",
-     "architravate_con_colonne_di_legno:text",
-     "archivolti:text",
-     "modiglioni:text",
-     "mensoloni_architravati:text",
-     "stalla_e:text",
-     "fienile_i:text",
-     "rimessa_e:text",
-     "scuderia_e:text",
-     "attivita_commerciali_produttive_1:text",
-     "attivita_commerciali_produttive_2:text",
-     "attivita_commerciali_produttive_3:text",
-     "attivita_commerciali_produttive_4:text"
-    ]
-   },
-   {
-    "id": "eventi-bologna-agenda-cultura",
-    "titolo": "Eventi - Bologna Agenda Cultura",
-    "modificato": "2026-12-09T02:16:10.003000+00:00",
-    "righe": 32838,
-    "campi": [
-     "id:text",
-     "title:text",
-     "description:text",
-     "url:text",
-     "coordinate:geo_point_2d",
-     "address:text",
-     "categories_1:text",
-     "categories_2:text",
-     "categories_3:text",
-     "online:text",
-     "start:date",
-     "end:date",
-     "date_multiple:text",
-     "bolognaestate:text",
-     "quartiere:text",
-     "area_metropolitana:text",
-     "zona_di_prossimita:text",
-     "area_statistica:text"
-    ]
-   },
-   {
     "id": "origini-di-bologna-chiese-e-conventi",
     "titolo": "Origini di Bologna - chiese e conventi",
     "modificato": "2020-07-16T10:33:18+00:00",
@@ -2041,6 +2022,131 @@
      "guidicini:text",
      "itinerario:text",
      "origine:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-edifici-maggiori",
+    "titolo": "Origini di Bologna - edifici maggiori",
+    "modificato": "2020-07-16T10:42:54+00:00",
+    "righe": 478,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "link1:text",
+     "link2:text",
+     "link3:text",
+     "numeroantico:text",
+     "numeromoderno:text",
+     "piani:text",
+     "arcate:text",
+     "architravate:text",
+     "architravate_con_colonne_in_legno:text",
+     "archivolti:text",
+     "modiglioni:text",
+     "mensoloni_architravati:text",
+     "stalle_e:text",
+     "fienile_i:text",
+     "rimessa_e:text",
+     "attivita_commerciali_produttive_1:text",
+     "attivita_commerciali_produttive_2:text",
+     "attivita_commerciali_produttive_3:text",
+     "attivita_commerciali_produttive_4:text",
+     "attivita_commerciali_produttive_5:text"
+    ]
+   },
+   {
+    "id": "musei_gallerie_luoghi_e_teatri_storici",
+    "titolo": "Luoghi di interesse",
+    "modificato": "2024-05-28T11:11:03.834000+00:00",
+    "righe": 761,
+    "campi": [
+     "titolo:text",
+     "indirizzo:text",
+     "latitudine:text",
+     "longitudine:text",
+     "id_scheda:int",
+     "descbreve:text",
+     "desclunga:text",
+     "macrozona:text",
+     "zona:text",
+     "subcategoria:text",
+     "civico:text",
+     "cap:text",
+     "citta:text",
+     "provincia:text",
+     "note:text",
+     "accessibilita:text",
+     "telefono:text",
+     "email:text",
+     "sito:text",
+     "orarigenerici:text",
+     "orarilunedi:text",
+     "orarimartedi:text",
+     "orarimercoledi:text",
+     "orarigiovedi:text",
+     "orarivenerdi:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-case-fuori-dal-centro-storico",
+    "titolo": "Origini di Bologna - case fuori dal centro storico",
+    "modificato": "2020-07-16T10:32:59.341000+00:00",
+    "righe": 1311,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "numeroantico:text",
+     "numeromoderno:text",
+     "link1:text",
+     "link2:text",
+     "link3:text",
+     "piani:text",
+     "arcate:text",
+     "architravate:text",
+     "architravate_con_colonne_di_legno:text",
+     "archivolti:text",
+     "modiglioni:text",
+     "mensoloni_architravati:text",
+     "stalla_e:text",
+     "fienile_i:text",
+     "rimessa_e:text",
+     "scuderia_e:text",
+     "attivita_commerciali_produttive_1:text",
+     "attivita_commerciali_produttive_2:text",
+     "attivita_commerciali_produttive_3:text",
+     "attivita_commerciali_produttive_4:text"
+    ]
+   },
+   {
+    "id": "eventi-bologna-agenda-cultura",
+    "titolo": "Eventi - Bologna Agenda Cultura",
+    "modificato": "2026-12-09T02:16:10.003000+00:00",
+    "righe": 32838,
+    "campi": [
+     "id:text",
+     "title:text",
+     "description:text",
+     "url:text",
+     "coordinate:geo_point_2d",
+     "address:text",
+     "categories_1:text",
+     "categories_2:text",
+     "categories_3:text",
+     "online:text",
+     "start:date",
+     "end:date",
+     "date_multiple:text",
+     "bolognaestate:text",
+     "quartiere:text",
+     "area_metropolitana:text",
+     "zona_di_prossimita:text",
+     "area_statistica:text"
     ]
    },
    {
@@ -2151,102 +2257,6 @@
     ]
    },
    {
-    "id": "origini-di-bologna-edifici-maggiori",
-    "titolo": "Origini di Bologna - edifici maggiori",
-    "modificato": "2020-07-16T10:42:54+00:00",
-    "righe": 478,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "link1:text",
-     "link2:text",
-     "link3:text",
-     "numeroantico:text",
-     "numeromoderno:text",
-     "piani:text",
-     "arcate:text",
-     "architravate:text",
-     "architravate_con_colonne_in_legno:text",
-     "archivolti:text",
-     "modiglioni:text",
-     "mensoloni_architravati:text",
-     "stalle_e:text",
-     "fienile_i:text",
-     "rimessa_e:text",
-     "attivita_commerciali_produttive_1:text",
-     "attivita_commerciali_produttive_2:text",
-     "attivita_commerciali_produttive_3:text",
-     "attivita_commerciali_produttive_4:text",
-     "attivita_commerciali_produttive_5:text"
-    ]
-   },
-   {
-    "id": "musei_gallerie_luoghi_e_teatri_storici",
-    "titolo": "Luoghi di interesse",
-    "modificato": "2024-05-28T11:11:03.834000+00:00",
-    "righe": 761,
-    "campi": [
-     "titolo:text",
-     "indirizzo:text",
-     "latitudine:text",
-     "longitudine:text",
-     "id_scheda:int",
-     "descbreve:text",
-     "desclunga:text",
-     "macrozona:text",
-     "zona:text",
-     "subcategoria:text",
-     "civico:text",
-     "cap:text",
-     "citta:text",
-     "provincia:text",
-     "note:text",
-     "accessibilita:text",
-     "telefono:text",
-     "email:text",
-     "sito:text",
-     "orarigenerici:text",
-     "orarilunedi:text",
-     "orarimartedi:text",
-     "orarimercoledi:text",
-     "orarigiovedi:text",
-     "orarivenerdi:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-portici",
-    "titolo": "Origini di Bologna - portici",
-    "modificato": "2020-07-16T10:46:35+00:00",
-    "righe": 974,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "link1:text",
-     "stato:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-condotti-scoperti",
-    "titolo": "Origini di Bologna - condotti scoperti",
-    "modificato": "2021-02-24T11:35:07+00:00",
-    "righe": 527,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "link1:text",
-     "link2:text",
-     "stato:text"
-    ]
-   },
-   {
     "id": "rock-la-sostenibilita-degli-eventi",
     "titolo": "ROCK - La sostenibilità degli eventi",
     "modificato": "2022-06-07T11:48:22+00:00",
@@ -2280,6 +2290,21 @@
     ]
    },
    {
+    "id": "origini-di-bologna-condotti-scoperti",
+    "titolo": "Origini di Bologna - condotti scoperti",
+    "modificato": "2021-02-24T11:35:07+00:00",
+    "righe": 527,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "link1:text",
+     "link2:text",
+     "stato:text"
+    ]
+   },
+   {
     "id": "origini-di-bologna-edifici-minori",
     "titolo": "Origini di Bologna - edifici minori",
     "modificato": "2020-07-16T10:43:49+00:00",
@@ -2310,6 +2335,21 @@
      "arcate:text",
      "architravate:text",
      "architravate_con_colonne_di_legno:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-portici",
+    "titolo": "Origini di Bologna - portici",
+    "modificato": "2020-07-16T10:46:35+00:00",
+    "righe": 974,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "link1:text",
+     "stato:text"
     ]
    }
   ],
@@ -3013,18 +3053,6 @@
     ]
    },
    {
-    "id": "rendiconto-di-gestione-quadro-generale-riassuntivo-rendiconto-uscite",
-    "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Uscite",
-    "modificato": "2025-12-31T22:59:59+00:00",
-    "righe": 143,
-    "campi": [
-     "anno:date",
-     "spese:text",
-     "impegni:double",
-     "pagamenti:double"
-    ]
-   },
-   {
     "id": "bilancio-partecipativo",
     "titolo": "Bilancio partecipativo",
     "modificato": "2024-12-05T15:13:40.852000+00:00",
@@ -3044,6 +3072,18 @@
      "link:text",
      "area_stati:text",
      "zona_pross:text"
+    ]
+   },
+   {
+    "id": "rendiconto-di-gestione-quadro-generale-riassuntivo-rendiconto-uscite",
+    "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Uscite",
+    "modificato": "2025-12-31T22:59:59+00:00",
+    "righe": 143,
+    "campi": [
+     "anno:date",
+     "spese:text",
+     "impegni:double",
+     "pagamenti:double"
     ]
    },
    {

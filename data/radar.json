@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T09:32:00.740798+00:00",
+ "generato": "2026-12-09T10:26:12.488290+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 113,
+   "titoli": 111,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 68,
+   "titoli": 66,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -106,7 +106,14 @@
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 10,
+   "ultimi_7": 11,
+   "precedenti_7": 0
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 8,
    "precedenti_7": 0
   },
   {
@@ -117,10 +124,10 @@
    "precedenti_7": 0
   },
   {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 7,
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 6,
    "precedenti_7": 0
   },
   {
@@ -135,13 +142,6 @@
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
    "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -175,6 +175,37 @@
  ],
  "titoli": [
   {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "L’affitto di una casa in città rischia di assorbire oltre la metà dello stipendio",
+   "link": "https://www.ilsole24ore.com/art/l-affitto-una-casa-citta-rischia-assorbire-oltre-meta-stipendio-AJc9bXgC",
+   "data": "2026-12-09T09:51:27+00:00",
+   "visto": "2026-12-09T10:26:12.488290+00:00",
+   "temi": [
+    "stipendi",
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "In Cina l'inflazione a +0,6% a novembre, prezzi alimentari in calo del 3,7%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/in-rallentamento-rispetto-alle-dinamiche-dei-prezzi-dei-mesi-precedenti_3159930d-c9b3-4d11-b9d0-36f7793a4942.html",
+   "data": "2026-12-09T09:44:20+00:00",
+   "visto": "2026-12-09T10:26:12.488290+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Stipendi carabinieri, poliziotti e militari: aumenti e arretrati in arrivo. Importi (grado per grado) e date pagamenti",
    "link": "https://www.ilmessaggero.it/economia/schede/stipendi_carabinieri_poliziotti_militari_aumenti_arretrati_quando_arrivano-9940486.html",
@@ -205,7 +236,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "La",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "ANSA",
@@ -230,7 +264,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -245,7 +282,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -260,7 +300,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -275,7 +318,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Dal",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -290,7 +336,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Tredicesime",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -305,7 +354,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -320,7 +372,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Schianto",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -368,7 +423,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -416,7 +474,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "La Stampa",
