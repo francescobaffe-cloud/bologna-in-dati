@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T15:08:16Z",
+ "generato": "2026-12-09T15:13:50Z",
  "risultati": {
   "quartieri": [
    {
@@ -1583,6 +1583,22 @@
     ]
    },
    {
+    "id": "votazioni-referendum-2020",
+    "titolo": "Referendum 2020 - Riduzione numero parlamentari - risultati",
+    "modificato": "2020-09-21T17:54:14+00:00",
+    "righe": 445,
+    "campi": [
+     "quartiere:text",
+     "zona:text",
+     "sezione:int",
+     "si:int",
+     "no:int",
+     "voti_non_validi:int",
+     "schede_bianche:int",
+     "v_cont_noass:int"
+    ]
+   },
+   {
     "id": "rendiconto-di-gestione-rendiconto-entrate",
     "titolo": "Rendiconto di Gestione - Rendiconto Entrate",
     "modificato": "2025-12-31T22:59:59+00:00",
@@ -1603,22 +1619,6 @@
      "accertamenti:double",
      "riaccertamenti_residui:double",
      "column_15:text"
-    ]
-   },
-   {
-    "id": "votazioni-referendum-2020",
-    "titolo": "Referendum 2020 - Riduzione numero parlamentari - risultati",
-    "modificato": "2020-09-21T17:54:14+00:00",
-    "righe": 445,
-    "campi": [
-     "quartiere:text",
-     "zona:text",
-     "sezione:int",
-     "si:int",
-     "no:int",
-     "voti_non_validi:int",
-     "schede_bianche:int",
-     "v_cont_noass:int"
     ]
    },
    {
