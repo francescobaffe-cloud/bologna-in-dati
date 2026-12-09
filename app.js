@@ -116,6 +116,10 @@
   }
 
   // nei numeri a LED il punto delle migliaia è disegnato in un carattere normale, per non confonderlo con la virgola
+  // numeri lunghi (milioni): display più piccolo, così numero e unità restano dentro il riquadro
+  function clsValore(x) { return String(x).replace(/\D/g, "").length >= 7 ? "valore lungo" : "valore"; }
+  // nei riquadri piccoli (barre, «Nel periodo») i numeri da milioni si scrivono in milioni, così ci stanno
+  function ledCorto(v, dec, ub) { return Math.abs(v) >= 1e6 ? led(numero(v / 1e6, 2)) + '<span class="mln"> mln</span>' : led(numero(v, dec)) + ub; }
   function led(s) { return String(s).replace(/\./g, '<span class="mig">.</span>'); }
 
   // ---------------------------------------------------------- definizioni «da libro» e lettura del dato
@@ -238,19 +242,21 @@
   // Differenze espresse nell'unità giusta (per le % sono «punti»)
   var DIFF = {
     speranza_vita: function (x) { return numero(x, 1) + " anni"; },
+    popolazione: function (x) { return numero(x, 0) + " persone"; },
     natalita: function (x) { return numero(x, 1) + " nati ogni 1.000 abitanti"; },
     mortalita: function (x) { return numero(x, 1) + " morti ogni 1.000 abitanti"; },
     reddito_mediano: function (x) { return migliaia(x) + " €"; }, stipendio_netto: function (x) { return migliaia(x) + " €"; },
     prezzo_luce: function (x) { return cent(x) + " per kWh"; }, prezzo_gas: function (x) { return cent(x) + " per kWh"; },
     rifiuti_abitante: function (x) { return numero(x, 0) + " kg"; }
   };
-  var UNITA_N = { fiducia_consumatori: "", gini: "", pil_pro_capite: "", natalita: " ogni 1.000 abitanti", mortalita: " ogni 1.000 abitanti", rifiuti_abitante: " kg", omicidi: " ogni 100.000 abitanti" };
+  var UNITA_N = { popolazione: " abitanti", fiducia_consumatori: "", gini: "", pil_pro_capite: "", natalita: " ogni 1.000 abitanti", mortalita: " ogni 1.000 abitanti", rifiuti_abitante: " kg", omicidi: " ogni 100.000 abitanti" };
 
   Object.assign(DEFINIZIONI, {
     pil_trimestre: "Il prodotto interno lordo (PIL) è il valore di tutti i beni e servizi finali prodotti nel paese in un periodo. Questa variazione «congiunturale» confronta il PIL di un trimestre con quello del trimestre precedente, a prezzi costanti (cioè togliendo l'effetto dell'aumento dei prezzi) e al netto delle differenze stagionali.",
     pil_anno: "È la variazione del PIL rispetto allo stesso trimestre dell'anno prima, a prezzi costanti. Confrontando trimestri uguali di anni diversi mostra la tendenza dell'economia, meno influenzata dalle oscillazioni di un singolo trimestre.",
     pil_pro_capite: "Il PIL pro capite è il PIL diviso per il numero di abitanti. Qui è espresso in standard di potere d'acquisto (PPS), una moneta comune che corregge le differenze di prezzo tra paesi, e messo in rapporto alla media UE, fatta uguale a 100.",
     fiducia_consumatori: "L'indice di fiducia dei consumatori riassume un sondaggio mensile della Commissione europea: si chiede alle famiglie come vanno e come andranno i loro soldi, come andrà l'economia del paese e se pensano di fare grandi acquisti. Per ogni domanda si sottrae la percentuale di risposte negative da quella di risposte positive e poi si fa la media: il risultato è un «saldo».",
+    popolazione: "È il numero di persone che hanno la residenza nel paese al 1° gennaio, cioè sono iscritte all'anagrafe di un comune. Non comprende chi vive nel paese senza esserlo.",
     natalita: "Il tasso di natalità è il numero di bambini nati vivi in un anno ogni 1.000 abitanti. È un tasso «grezzo»: dipende sia da quanti figli fanno in media le donne sia da quante persone sono nell'età per averne.",
     mortalita: "Il tasso di mortalità è il numero di morti in un anno ogni 1.000 abitanti. È un tasso «grezzo»: non tiene conto dell'età della popolazione, quindi un paese con più anziani ha più morti per abitante anche se la salute è buona.",
     speranza_vita: "La speranza di vita alla nascita è il numero medio di anni che vivrebbe un neonato se, per tutta la vita, la probabilità di morire a ogni età restasse quella osservata in quell'anno. È una misura sintetica della mortalità dell'anno.",
@@ -286,6 +292,11 @@
         confrontoUE(c, ": nel trimestre l'economia italiana è andata meglio della media europea.", ": nel trimestre l'economia italiana è andata peggio della media europea."),
         pr ? "Il trimestre prima (" + periodo(pr[0]) + ") la variazione era " + c.N(pr[1]) + "." : "",
         pr && pr[1] < 0 && c.v < 0 ? "Sono due trimestri di fila in calo: è la definizione giornalistica di recessione." : ""];
+    },
+    popolazione: function (c) {
+      return ["Al 1° gennaio " + periodo(c.t) + " in Italia avevano la residenza " + numero(c.v, 0) + " persone.",
+        frasePrima(c, "la popolazione è cresciuta di " + numero(c.v - c.p, 0) + " persone.", "la popolazione è calata di " + numero(c.p - c.v, 0) + " persone."),
+        "È un totale, quindi non c'è una media UE con cui confrontarlo: il confronto con gli altri paesi è nella pagina Europa."];
     },
     pil_anno: semplice(function (c) { return "Una variazione del " + c.N(c.v) + " vuol dire che " + quando(c.t) + " l'economia italiana ha prodotto il " + c.N(Math.abs(c.v)) + (c.v >= 0 ? " in più" : " in meno") + " che nello stesso trimestre dell'anno prima, a prezzi costanti."; },
       ": l'economia italiana cresce più in fretta della media europea.", ": l'economia italiana cresce più piano della media europea.", "il ritmo di crescita è più alto di un anno fa.", "il ritmo di crescita è più basso di un anno fa."),
@@ -454,7 +465,7 @@
       var a = (Math.min(r.v, 0) - lo) / (hi - lo) * 100, w = Math.abs(r.v) / (hi - lo) * 100;
       return '<div class="cfr-riga ' + r.cls + (r.v < 0 ? " neg" : "") + '"><span class="cfr-chi">' + esc(r.chi) + '<small>' + esc(r.quando) + '</small></span>' +
         '<span class="cfr-binario"><i class="cfr-zero" style="left:' + z.toFixed(1) + '%"></i><b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.6).toFixed(1) + '%"></b></span>' +
-        '<span class="cfr-val">' + led(numero(r.v, dec)) + ub + "</span></div>";
+        '<span class="cfr-val">' + ledCorto(r.v, dec, ub) + "</span></div>";
     }).join("") + "</div>";
   }
 
@@ -463,7 +474,7 @@
     if (it.length < 3) return "";
     var primo = it[0], mn = it[0], mx = it[0];
     it.forEach(function (r) { if (r[1] < mn[1]) mn = r; if (r[1] > mx[1]) mx = r; });
-    var c = function (nome, r) { return '<div><span>' + nome + "</span><b>" + led(numero(r[1], dec)) + ub + "</b><small>" + esc(periodo(r[0])) + "</small></div>"; };
+    var c = function (nome, r) { return '<div><span>' + nome + "</span><b>" + ledCorto(r[1], dec, ub) + "</b><small>" + esc(periodo(r[0])) + "</small></div>"; };
     return '<div class="ps"><div class="ps-testa">Nel periodo <span>' + esc(periodo(primo[0])) + " → " + esc(periodo(t)) + " · " + it.length + " dati</span></div>" +
       '<div class="ps-caselle">' + c("Inizio", primo) + c("Minimo", mn) + c("Massimo", mx) + "</div></div>";
   }
@@ -629,7 +640,7 @@
 
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
-      '<div class="valore">' + led(numero(v, ind.decimali)) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
+      '<div class="' + clsValore(numero(v, ind.decimali)) + '">' + led(numero(v, ind.decimali)) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
       '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       definizione + cfr + spreadRiga +
       (ind.mix ? barreMix(ind) : "") + periodoSchema(it, ind.decimali, ub, t) +
@@ -1514,7 +1525,7 @@
         var righe = [{ chi: nome(c), quando: periodo(r[0]), v: r[1], cls: "it" }];
         if (r[3] != null) righe.push({ chi: "Un anno prima", quando: periodo(annoPrima(r[0])), v: r[3], cls: "prima" });
         (d.rif || []).forEach(function (f) { if (f[0] !== nome(c)) righe.push({ chi: f[0], quando: "", v: f[1], cls: f[2] === "ue" ? "ue" : "ita" }); });
-        dett.innerHTML = '<div class="mi-scheda"><h4>' + esc(nome(c)) + '</h4><div class="valore">' + led(numero(r[1], dec)) + (u === "%" ? '<span class="pc">%</span>' : u ? "<small>" + esc(u.trim()) + "</small>" : "") + "</div>" +
+        dett.innerHTML = '<div class="mi-scheda"><h4>' + esc(nome(c)) + '</h4><div class="' + clsValore(numero(r[1], dec)) + '">' + led(numero(r[1], dec)) + (u === "%" ? '<span class="pc">%</span>' : u ? "<small>" + esc(u.trim()) + "</small>" : "") + "</div>" +
           '<div class="periodo">' + esc(periodo(r[0])) + " · " + (ord.indexOf(c) + 1) + "ª su " + ord.length + "</div>" + barreConfronto(righe, dec, u === "%" ? "%" : "") + '<div class="mi-graf"></div></div>';
         var g = dett.querySelector(".mi-graf");
         Promise.resolve(cfg.serie ? cfg.serie(c, d) : null).then(function (serie) {
@@ -1571,7 +1582,7 @@
   var GRUPPI_REG = [["Lavoro", ["disoccupazione", "disoccupazione_giovani", "disoccupazione_lunga", "occupazione", "occupazione_donne"]],
     ["Istruzione e giovani", ["neet", "abbandono_scolastico", "laureati", "formazione_adulti"]],
     ["Economia e redditi", ["pil_abitante", "reddito_famiglie", "ricerca_sviluppo", "poverta"]],
-    ["Popolazione e salute", ["densita", "natalita", "speranza_vita", "medici"]],
+    ["Popolazione e salute", ["popolazione", "densita", "natalita", "speranza_vita", "medici"]],
     ["Servizi e territorio", ["banda_larga", "auto", "morti_strada"]]];
   function gruppiRegioni(inds) {
     var pos = {}; inds.forEach(function (x, k) { pos[x.id] = k; });
@@ -1912,7 +1923,7 @@
       }).join("") + "</div>" : "";
     return '<article class="scheda" id="' + esc(s.id) + '"><h3>' + esc(s.titolo) + "</h3>" +
       (s.stato === "non_aggiornato" ? '<div><span class="etichetta">Non aggiornato</span> <span class="periodo">la fonte oggi non ha risposto: è il dato dell\'ultimo scarico riuscito</span></div>' : "") +
-      '<div class="valore">' + led(numero(v, dec)) + (u ? '<span class="pc">' + u + "</span>" : "") + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
+      '<div class="' + clsValore(numero(v, dec)) + '">' + led(numero(v, dec)) + (u ? '<span class="pc">' + u + "</span>" : "") + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
       '<div class="periodo">' + esc(periodo(t)) + "</div>" +
       (DEF_BO[s.id] ? '<p class="definizione"><b>Che cos\'è</b> ' + esc(DEF_BO[s.id]) + "</p>" : "") +
       cfr + periodoSchema(serie, dec, u, t) + pq + (s.citta ? classificaBo(s) : "") +
@@ -2275,7 +2286,7 @@
     var opz = paesi.slice().sort(function (a, b) { return (NOMI_UE[a] || a).localeCompare(NOMI_UE[b] || b); }).map(function (p) { return '<option value="' + p + '"' + (p === "DE" ? " selected" : "") + ">" + esc(NOMI_UE[p] || p) + "</option>"; }).join("");
     return '<article class="scheda scheda-ue2" id="' + esc(id) + '">' +
       "<h3>" + esc(d.titolo) + "</h3>" +
-      '<div class="valore">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
+      '<div class="' + (centro ? clsValore(numero(centro.v, dec)) : "valore") + '">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
       '<div class="periodo">' + (stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + "</div>" +
       def + cfr + mixBase + (sUE ? periodoSchema(sUE, dec, ub, sUE[sUE.length - 1][0]).replace("Nel periodo <span>", "Nel periodo · media UE <span>") : "") +
       '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>" +

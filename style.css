@@ -1533,3 +1533,11 @@ body[data-pagina="bologna"] .mappa-bo { --mi-c: #C8102E; --mi-chiaro: #FBE6E9; }
 .mappa-bo .liv-quartieri .reg-svg path.reg { stroke: rgba(255,255,255,.35); stroke-width: .3; }
 .mappa-bo .liv-quartieri .reg-svg path.reg.sel { stroke: #1d1d1b; stroke-width: .8; }
 .mappa-bo .reg-svg { max-height: 640px; }
+
+/* display dei numeri: tutto dentro il riquadro nero, e il riquadro dentro la scheda */
+body[data-pagina="italia"] .valore, body[data-pagina="europa"] .valore, body[data-pagina="bologna"] .valore { max-width: 100%; box-sizing: border-box; flex-wrap: wrap; row-gap: 2px; }
+body[data-pagina="italia"] .valore small, body[data-pagina="europa"] .valore small, body[data-pagina="bologna"] .valore small { white-space: nowrap; }
+body[data-pagina="italia"] .valore.lungo, body[data-pagina="europa"] .valore.lungo, body[data-pagina="bologna"] .valore.lungo { font-size: 34px; }
+.mln { font: 700 11px "Work Sans", Arial, sans-serif; letter-spacing: 0; text-shadow: none; margin-left: 2px; }
+.ps .ps-caselle b .mln, .cfr .cfr-val .mln { display: inline; text-transform: none; font: 700 11px "Work Sans", Arial, sans-serif; letter-spacing: 0; color: inherit; margin: 0 0 0 2px; padding: 0; background: none; border: 0; }
+.ps .ps-caselle b:has(.mln) { white-space: nowrap; font-size: 16px !important; }
