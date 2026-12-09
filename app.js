@@ -2188,6 +2188,12 @@
   function letturaUE(id, d, c, centro, centroNome) {
     var paesi = paesiUE(d), ord = paesi.slice().sort(function (a, b) { return d.valori[b][1] - d.valori[a][1]; });
     var f = [], diMedia = centroNome === "La media UE";
+    if (centroNome === "Il totale UE") {
+      f.push("Al 1° gennaio " + periodo(centro.t) + " nell'UE a 27 avevano la residenza " + c.N(centro.v) + "." + (c.p != null ? " Un anno prima erano " + c.N(c.p) + "." : ""));
+      if (ord.length > 1) f.push("Tra i " + paesi.length + " paesi si va da " + c.N(d.valori[ord[ord.length - 1]][1]) + " (" + (NOMI_UE[ord[ord.length - 1]] || ord[ord.length - 1]) + ") a " + c.N(d.valori[ord[0]][1]) + " (" + (NOMI_UE[ord[0]] || ord[0]) + ").");
+      if (d.valori.IT) f.push("L'Italia, con " + c.N(d.valori.IT[1]) + " (" + periodo(d.valori.IT[0]) + "), è " + (ord.indexOf("IT") + 1) + "ª su " + paesi.length + ": vive in Italia il " + numero(d.valori.IT[1] / centro.v * 100, 1) + "% dei residenti dell'UE.");
+      return f;
+    }
     if (id === "pil_pro_capite") f.push("La media UE è per definizione 100: ogni paese è misurato rispetto a quella.");
     else if (centro) f.push(centroNome + " è " + c.N(centro.v) + " (" + periodo(centro.t) + ")." + (c.p != null ? " Un anno prima era " + c.N(c.p) + ": " + (centro.v > c.p + c.eps ? "è salita." : centro.v < c.p - c.eps ? "è scesa." : "quasi uguale.") : ""));
     if (ord.length > 1) {
@@ -2267,14 +2273,16 @@
     var unita = d.unita || "", ub = /^%/.test(unita) ? "%" : "", ul = unita && unita !== "%" ? unita.replace(/^%\s*/, "") : "";
     var paesi = paesiUE(d), med = d.valori.EU27_2020;
     var centro = med ? { v: med[1], t: med[0] } : null, centroNome = "La media UE", stima = false;
+    var tot = d.totale_ue;   // indicatori che sono totali (popolazione): al centro il totale UE, non una media
+    if (tot) { centro = { v: tot[1], t: tot[0] }; centroNome = "Il totale UE"; }
     if (!centro && paesi.length) { centro = { v: mediana(paesi.map(function (p) { return d.valori[p][1]; })), t: d.valori[paesi[0]][0] }; centroNome = "La mediana dei paesi"; stima = true; }
-    var prima = med ? med[3] : null;
+    var prima = med ? med[3] : tot ? tot[3] : null;
     var ctx = { p: prima, eps: Math.pow(10, -(dec || 0)) / 2,
       N: function (x) { return numero(x, dec) + (id in UNITA_N ? UNITA_N[id] : (ub || (ul ? " " + ul : ""))); },
       P: function (x) { if (DIFF[id]) return DIFF[id](x); var s = numero(x, dec > 1 ? 2 : 1); return s + (s === "1" || s === "1,0" ? " punto" : " punti"); } };
     var cfr = barreConfronto([
-      centro ? { chi: stima ? "Mediana dei paesi" : "Media UE", quando: periodo(centro.t), v: centro.v, cls: "it" } : null,
-      prima != null ? { chi: "Media UE, un anno prima", quando: periodo(annoPrima(med[0])), v: prima, cls: "prima" } : null,
+      centro ? { chi: tot ? "Totale UE" : stima ? "Mediana dei paesi" : "Media UE", quando: periodo(centro.t), v: centro.v, cls: "it" } : null,
+      prima != null ? { chi: (tot ? "Totale UE" : "Media UE") + ", un anno prima", quando: periodo(annoPrima(centro.t)), v: prima, cls: "prima" } : null,
       d.valori.IT ? { chi: "Italia", quando: periodo(d.valori.IT[0]) + (centro && d.valori.IT[0] !== centro.t ? " · periodo diverso" : ""), v: d.valori.IT[1], cls: "ita" } : null
     ], dec, ub);
     var sUE = (ii.serie || {}).EU27_2020;
@@ -2287,7 +2295,7 @@
     return '<article class="scheda scheda-ue2" id="' + esc(id) + '">' +
       "<h3>" + esc(d.titolo) + "</h3>" +
       '<div class="' + (centro ? clsValore(numero(centro.v, dec)) : "valore") + '">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
-      '<div class="periodo">' + (stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + "</div>" +
+      '<div class="periodo">' + (tot ? "totale UE a 27" : stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + "</div>" +
       def + cfr + mixBase + (sUE ? periodoSchema(sUE, dec, ub, sUE[sUE.length - 1][0]).replace("Nel periodo <span>", "Nel periodo · media UE <span>") : "") +
       '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>" +
       '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div>' +
