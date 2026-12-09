@@ -1095,7 +1095,7 @@
   }
   function avviaLineaMetro() {
     var box = document.getElementById("linea-metro"); if (!box) return;
-    if (box.classList.contains("m4")) { avviaLineaM4(box); cambiaLinea(box); return; }
+    if (box.classList.contains("m4")) { cambiaLinea(box, avviaLineaM4(box)); return; }
     var bin = box.querySelector(".ln-binario"), nome = box.querySelector(".ln-nome"), st = box.querySelectorAll(".mc-st"), r = box.querySelector(".mc-rami"),
       rami = r.querySelectorAll(".mc-ramo"), tr = box.querySelector(".mc-treno"), v = document.querySelector(".mc-velo"), ch = document.querySelector(".mc-chiudi");
     document.body.appendChild(v); document.body.appendChild(ch);   // fuori dalla testata, così coprono davvero la pagina
@@ -1172,11 +1172,12 @@
       setTimeout(function () { tr.classList.remove("corre"); st[gi].classList.add("con-treno"); }, dur);
       saltabile(href, dur + attesa);
     }
-    cambiaLinea(box);
+    cambiaLinea(box, chiudi);
   }
-  function cambiaLinea(box) {
+  // pulsante «Cambia linea»: chiudi = funzione che chiude i rami aperti della linea
+  function cambiaLinea(box, chiudi) {
     var c = box.querySelector(".ln-cambia"), cb = c.querySelector("button");
-    cb.addEventListener("click", function (e) { e.stopPropagation(); chiudi(); var ap = c.classList.toggle("aperto"); cb.setAttribute("aria-expanded", String(ap)); });
+    cb.addEventListener("click", function (e) { e.stopPropagation(); if (chiudi) chiudi(); var ap = c.classList.toggle("aperto"); cb.setAttribute("aria-expanded", String(ap)); });
     document.addEventListener("click", function (e) { if (!c.contains(e.target)) { c.classList.remove("aperto"); cb.setAttribute("aria-expanded", "false"); } });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") c.classList.remove("aperto"); });
     c.querySelectorAll(".ln-elenco a").forEach(function (a) { a.addEventListener("click", function () { c.classList.remove("aperto"); }); });
@@ -1299,6 +1300,7 @@
     var ultima = "";
     var ro = new ResizeObserver(function () { var m = bin.clientWidth + "x" + bin.clientHeight; if (m !== ultima) { ultima = m; chiudi(); disegna(); } });
     ro.observe(bin);
+    return chiudi;
   }
 
   // ---------------------------------------------------------- BIGLIETTO (obliteratrice)
