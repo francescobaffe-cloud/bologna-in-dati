@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T05:47:43.329247+00:00",
+ "generato": "2026-12-09T09:32:00.740798+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 115,
+   "titoli": 113,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 32,
+   "titoli": 33,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 69,
+   "titoli": 68,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,21 +92,28 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 13,
+   "ultimi_7": 15,
    "precedenti_7": 0
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 11,
+   "ultimi_7": 13,
    "precedenti_7": 0
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 8,
+   "ultimi_7": 10,
+   "precedenti_7": 0
+  },
+  {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 7,
    "precedenti_7": 0
   },
   {
@@ -117,9 +124,9 @@
    "precedenti_7": 0
   },
   {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
    "ultimi_7": 6,
    "precedenti_7": 0
   },
@@ -131,17 +138,24 @@
    "precedenti_7": 0
   },
   {
-   "id": "poverta",
-   "nome": "Povertà",
-   "pagina": "italia.html#societa",
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
    "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
-   "id": "affitti",
-   "nome": "Affitti",
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 2,
+   "precedenti_7": 0
+  },
+  {
+   "id": "case",
+   "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
-   "ultimi_7": 4,
+   "ultimi_7": 2,
    "precedenti_7": 0
   },
   {
@@ -152,28 +166,162 @@
    "precedenti_7": 0
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 1,
-   "precedenti_7": 0
-  },
-  {
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
    "ultimi_7": 1,
    "precedenti_7": 0
-  },
-  {
-   "id": "occupazione",
-   "nome": "Occupazione",
-   "pagina": "italia.html#lavoro",
-   "ultimi_7": 1,
-   "precedenti_7": 0
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Stipendi carabinieri, poliziotti e militari: aumenti e arretrati in arrivo. Importi (grado per grado) e date pagamenti",
+   "link": "https://www.ilmessaggero.it/economia/schede/stipendi_carabinieri_poliziotti_militari_aumenti_arretrati_quando_arrivano-9940486.html",
+   "data": "2026-12-09T09:32:00.740798+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Stipendi",
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "La vita da padre separato: «Sono sull'orlo della povertà, mai avrei pensato di dover chiedere aiuto per far quadrare i conti»",
+   "link": "https://www.ilmessaggero.it/economia/risparmio/padre_separato_costi_vita_conti_contributi_storia_rovigo-9940542.html",
+   "data": "2026-12-09T09:32:00.740798+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "La",
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread Btp-Bund apre in lieve rialzo a 99 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/lo-spread-btp-bund-apre-in-lieve-rialzo-a-99-punti-base_6fcce9d6-c5a3-40db-8d92-77e2f4136ceb.html",
+   "data": "2026-12-09T07:52:05+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 99.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Viola che dorme davanti ai palazzi del potere perché nessuno le affitta una casa / Video",
+   "link": "https://www.lastampa.it/cronaca/2026/12/09/news/viola_mercurio_transgender_dorme_camera_casa_affitto-15822265/",
+   "data": "2026-12-09T06:06:00+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Se il silenzio di Modena diventa un assist per gli appetiti di Lepore",
+   "link": "https://www.ilrestodelcarlino.it/modena/cronaca/se-il-silenzio-di-modena-a7526e77",
+   "data": "2026-12-09T06:00:45+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Dal mercato ai dehors: canone di occupazione, ora decide la giunta",
+   "link": "https://www.ilrestodelcarlino.it/pesaro/cronaca/dal-mercato-ai-dehors-canone-ffacf774",
+   "data": "2026-12-09T05:56:05+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Dal",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Tredicesime in arrivo: tesoro da 364 milioni, ma pesano le bollette",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/tredicesime-in-arrivo-tesoro-da-474b5b66",
+   "data": "2026-12-09T05:55:45+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Tredicesime",
+   "dichiarazione": true
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "“Bollette, le famiglie sono in difficoltà. I 2,5 miliardi di Meloni? Utili solo se concentrati”",
+   "link": "https://www.lastampa.it/nord-ovest/2026/12/09/news/beppe_russo_bollette_famiglie_difficolta_meloni-15822251/",
+   "data": "2026-12-09T05:53:00+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Schianto sulla Salaria: una vittima e sette feriti",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/schianto-sulla-salaria-una-vittima-3ee9835d",
+   "data": "2026-12-09T05:50:25+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Schianto",
+   "dichiarazione": true
+  },
   {
    "testata": "il Resto del Carlino",
    "titolo": "E Alberto Zanni rilancia: \"È tempo di un tavolo unico insieme a tutto il centrodestra\"",
@@ -200,6 +348,21 @@
    "visto": "2026-12-09T05:47:43.329247+00:00",
    "temi": [
     "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Se i milanesi vanno alla conquista di Torino e i prezzi delle case aumentano",
+   "link": "https://www.lastampa.it/torino/2026/12/09/news/se_i_milanesi_vanno_alla_conquista_di_torino_e_i_prezzi_delle_case_aumentano-15822233/",
+   "data": "2026-12-09T05:08:00+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "case"
    ],
    "bologna": false,
    "confronto": null,
@@ -241,6 +404,21 @@
    ]
   },
   {
+   "testata": "la Repubblica",
+   "titolo": "Repubblica Insieme, oggi porte aperte al dibattito con de Pascale, Lepore e Prodi",
+   "link": "https://bologna.repubblica.it/cronaca/2026/12/09/news/repubblica_insieme_oggi_laboratorio_bologna-425780990/",
+   "data": "2026-12-09T04:00:00+00:00",
+   "visto": "2026-12-09T09:32:00.740798+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
    "testata": "La Stampa",
    "titolo": "Il Papa blues che ama la musica. Da Dylan a Jennifer Hudson, Leone XIV canta con i poveri e le star",
    "link": "https://www.lastampa.it/cronaca/2026/12/09/news/papa_blues_ama_musica_dylan_jennifer_hudson_leone_xiv_canta_poveri_e_star-15822158/",
@@ -253,7 +431,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
