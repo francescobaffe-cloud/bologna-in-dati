@@ -38,6 +38,8 @@ def confronto(prova_variante, indicatori_scaricati, assoluti=None, storiche=None
         except Exception as e:
             note.append(f"{voce['id']}: {str(e)[:200]}")
             continue
+        if voce.get("senza_media_ue"):
+            r["serie"].pop("EU27_2020", None)   # un totale (es. popolazione): l'aggregato UE non è una media
         valori = _ultimi(r["serie"])
         if storiche is not None:
             storiche[voce["id"]] = compatta(r["serie"])

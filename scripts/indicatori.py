@@ -220,6 +220,21 @@ INDICATORI = [
     },
     # ------------------------------------------------------------ SOCIETÀ
     {
+        "id": "popolazione",
+        "sezione": "Società",
+        "titolo": "Popolazione residente",
+        "dataset": "demo_gind",
+        "filtri": {"indic_de": "JAN"},
+        "paesi": ["IT"],
+        "senza_media_ue": True,
+        "unita": "abitanti",
+        "decimali": 0,
+        "da": "1960",
+        "frase": "persone residenti nel paese al 1° gennaio",
+        "come_leggerlo": "È un totale, non una media: per questo non c'è il confronto con la media UE. Cambia con nascite e morti e con chi arriva o se ne va.",
+        "nota_esperto": "Popolazione al 1° gennaio (demo_gind, indicatore JAN), dati Istat trasmessi a Eurostat. Può differire di poco dal bilancio demografico Istat, che esce in date diverse.",
+    },
+    {
         "id": "natalita",
         "assoluto": {"dataset": 'demo_gind', "filtri": {'indic_de': 'LBIRTH'}, "fattore": 1, "etichetta": "nati vivi nell'anno"},
         "chi_decide": {"chi": 'Stato e Comune', "testo": "Lo Stato decide assegni, congedi e fisco per le famiglie; il Comune offre nidi e servizi per l'infanzia; contano anche lavoro e casa."},

@@ -241,6 +241,22 @@ INDICATORI = [
         "nota": "Statistiche su ricerca e sviluppo, dati regionali; alcuni anni possono mancare."
     },
     {
+        "id": "popolazione",
+        "titolo": "Popolazione residente",
+        "dataset": "demo_r_gind3",
+        "varianti": [
+            {
+                "indic_de": "JAN"
+            }
+        ],
+        "totale": True,
+        "unita": "abitanti",
+        "decimali": 0,
+        "frase": "persone residenti al 1° gennaio",
+        "come_leggerlo": "È un totale: dice quante persone vivono nella regione, non come si vive. Per confrontare regioni grandi e piccole servono i dati per abitante.",
+        "nota": "Statistiche demografiche Eurostat, popolazione al 1° gennaio (indicatore JAN). Senza confronto con Italia e media UE, perché è un totale."
+    },
+    {
         "id": "densita",
         "titolo": "Densità di popolazione",
         "dataset": "demo_r_d3dens",
@@ -373,8 +389,9 @@ def scarica_indicatore(ind, scarica_json, leggi_jsonstat):
                 reg = _serie(scarica_json(url), leggi_jsonstat, lambda g: g.startswith("IT") and len(g) == 4)
                 if len(reg) < 15:
                     raise RuntimeError(f"solo {len(reg)} regioni italiane nella risposta")
-                naz = _serie(scarica_json(_url(ds, f, [("geo", "IT"), ("geo", "EU27_2020")])), leggi_jsonstat,
-                             lambda g: g in ("IT", "EU27_2020"))
+                # un totale (es. popolazione) non si confronta con il totale nazionale o europeo
+                naz = {} if ind.get("totale") else _serie(scarica_json(_url(ds, f, [("geo", "IT"), ("geo", "EU27_2020")])), leggi_jsonstat,
+                                                          lambda g: g in ("IT", "EU27_2020"))
                 anni = sorted({x[0] for s in reg.values() for x in s})
                 ultimo = anni[-1]
                 coperte = [g for g, s in reg.items() if s[-1][0] == ultimo]
