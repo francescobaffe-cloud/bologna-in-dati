@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T10:26:12.488290+00:00",
+ "generato": "2026-12-09T10:48:04.375012+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 111,
+   "titoli": 114,
    "errori": []
   },
   "Corriere della Sera": {
@@ -145,6 +145,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "pil",
+   "nome": "Crescita (PIL)",
+   "pagina": "italia.html#crescita",
+   "ultimi_7": 2,
+   "precedenti_7": 0
+  },
+  {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
@@ -164,16 +171,35 @@
    "pagina": "italia.html#societa",
    "ultimi_7": 1,
    "precedenti_7": 0
-  },
-  {
-   "id": "pil",
-   "nome": "Crescita (PIL)",
-   "pagina": "italia.html#crescita",
-   "ultimi_7": 1,
-   "precedenti_7": 0
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "Il governo francese taglia le stime di crescita, nel 2026 Pil a +0,2%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/il-governo-francese-taglia-le-stime-di-crescita-nel-2026-pil-a-02_fc9cc7c4-c6dd-4516-b8bc-abb4a2ce939a.html",
+   "data": "2026-12-09T10:41:48+00:00",
+   "visto": "2026-12-09T10:48:04.375012+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 0.2,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "non_confrontabile",
+    "motivo": "sembra una previsione o un obiettivo, non un dato già misurato"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Sole 24 Ore",
    "titolo": "L’affitto di una casa in città rischia di assorbire oltre la metà dello stipendio",
@@ -188,7 +214,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "ANSA",
@@ -203,7 +232,10 @@
    "confronto": null,
    "altro_paese": true,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Messaggero",
