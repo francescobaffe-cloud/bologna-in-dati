@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-08T19:59:32Z",
+ "generato": "2026-12-09T05:42:57Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -7669,166 +7669,166 @@
    "come_leggerlo": "Considera tutta l'energia usata, non solo l'elettricità: anche quella per riscaldare le case, far andare auto e camion e far lavorare le fabbriche. Le barre mostrano di che cosa è fatta, oggi e all'inizio della serie.",
    "valori": {
     "IT": [
-     "2024",
-     75.15,
+     "2025",
+     74.86,
      null,
-     76.46
+     75.17
     ],
     "AT": [
-     "2024",
-     60.69,
+     "2025",
+     60.14,
      null,
-     61.47
+     60.58
     ],
     "BE": [
-     "2024",
-     74.54,
+     "2025",
+     76.63,
      null,
-     74.5
+     74.55
     ],
     "BG": [
-     "2024",
-     60.77,
+     "2025",
+     61.21,
      null,
-     61.71
+     60.77
     ],
     "CY": [
-     "2024",
-     86.68,
+     "2025",
+     86.14,
      null,
-     87.26
+     86.68
     ],
     "CZ": [
-     "2024",
-     66.71,
+     "2025",
+     65.33,
      null,
-     67.88
+     66.73
     ],
     "DE": [
-     "2024",
-     77.73,
+     "2025",
+     77.2,
      null,
-     78.27
+     77.64
     ],
     "DK": [
-     "2024",
-     52.15,
+     "2025",
+     49.1,
      null,
-     53.15
+     52.39
     ],
     "EE": [
-     "2024",
-     9.07,
+     "2025",
+     13.48,
      null,
-     9.11
+     9.07
     ],
     "EL": [
-     "2024",
-     81.54,
+     "2025",
+     81.97,
      null,
-     80.77
+     81.67
     ],
     "ES": [
-     "2024",
-     70.48,
+     "2025",
+     70.37,
      null,
-     70.55
+     70.3
     ],
     "FI": [
-     "2024",
-     31.6,
+     "2025",
+     30.43,
      null,
-     32.64
+     31.64
     ],
     "FR": [
-     "2024",
-     46.14,
+     "2025",
+     42.34,
      null,
-     47.04
+     43.99
     ],
     "HR": [
-     "2024",
-     68.56,
+     "2025",
+     69.79,
      null,
-     70.61
+     68.56
     ],
     "HU": [
-     "2024",
-     64.05,
+     "2025",
+     63.63,
      null,
-     65.03
+     64.05
     ],
     "IE": [
-     "2024",
-     80.94,
+     "2025",
+     78.71,
      null,
-     81.48
+     80.84
     ],
     "LT": [
-     "2024",
-     60.87,
+     "2025",
+     59.54,
      null,
-     62.74
+     61.02
     ],
     "LU": [
-     "2024",
-     74.26,
+     "2025",
+     72.9,
      null,
-     75.75
+     74.32
     ],
     "LV": [
-     "2024",
-     51.11,
+     "2025",
+     49.01,
      null,
-     52.54
+     51.12
     ],
     "MT": [
-     "2024",
-     94.9,
+     "2025",
+     94.36,
      null,
-     96.16
+     94.9
     ],
     "NL": [
-     "2024",
-     84.95,
+     "2025",
+     84.61,
      null,
-     85.69
+     84.93
     ],
     "PL": [
-     "2024",
-     83.75,
+     "2025",
+     83.72,
      null,
-     84.33
+     83.75
     ],
     "PT": [
-     "2024",
-     60.92,
+     "2025",
+     61.77,
      null,
-     64.03
+     60.85
     ],
     "RO": [
-     "2024",
-     69.51,
+     "2025",
+     68.82,
      null,
-     70.02
+     68.77
     ],
     "SE": [
-     "2024",
-     30.33,
+     "2025",
+     29.74,
      null,
-     28.41
+     29.69
     ],
     "SI": [
-     "2024",
-     60.33,
+     "2025",
+     57.59,
      null,
-     58.98
+     60.48
     ],
     "SK": [
-     "2024",
-     57.71,
+     "2025",
+     57.87,
      null,
-     59.24
+     57.71
     ],
     "EU27_2020": [
      "2024",
@@ -7848,300 +7848,300 @@
    "derivato": true,
    "mix": {
     "IT": [
-     "2024",
+     "2025",
      {
-      "gas": 35.61,
-      "petrolio": 37.92,
-      "carbone": 1.62,
-      "rinnovabili": 20.93,
+      "gas": 36.31,
+      "petrolio": 37.13,
+      "carbone": 1.42,
+      "rinnovabili": 21.46,
       "nucleare": 0.0,
-      "elettricita": 3.08
+      "elettricita": 2.84
      }
     ],
     "AT": [
-     "2024",
+     "2025",
      {
-      "gas": 18.36,
-      "petrolio": 34.96,
-      "carbone": 7.37,
-      "rinnovabili": 39.08,
+      "gas": 19.59,
+      "petrolio": 33.07,
+      "carbone": 7.48,
+      "rinnovabili": 36.63,
       "nucleare": 0.0,
-      "elettricita": -1.83
+      "elettricita": 1.09
      }
     ],
     "BE": [
-     "2024",
+     "2025",
      {
-      "gas": 21.11,
-      "petrolio": 48.8,
-      "carbone": 4.63,
-      "rinnovabili": 9.48,
-      "nucleare": 13.23,
-      "elettricita": 1.57
+      "gas": 21.85,
+      "petrolio": 49.64,
+      "carbone": 5.14,
+      "rinnovabili": 9.86,
+      "nucleare": 10.26,
+      "elettricita": 2.06
      }
     ],
     "BG": [
-     "2024",
+     "2025",
      {
-      "gas": 13.46,
-      "petrolio": 29.55,
-      "carbone": 17.76,
-      "rinnovabili": 15.06,
-      "nucleare": 23.74,
-      "elettricita": -0.49
+      "gas": 13.23,
+      "petrolio": 29.13,
+      "carbone": 18.85,
+      "rinnovabili": 15.48,
+      "nucleare": 23.0,
+      "elettricita": -0.65
      }
     ],
     "CY": [
-     "2024",
+     "2025",
      {
       "gas": 0.0,
-      "petrolio": 86.25,
-      "carbone": 0.43,
-      "rinnovabili": 11.38,
+      "petrolio": 85.83,
+      "carbone": 0.31,
+      "rinnovabili": 12.18,
       "nucleare": 0.0,
       "elettricita": 0.0
      }
     ],
     "CZ": [
-     "2024",
+     "2025",
      {
-      "gas": 15.15,
-      "petrolio": 26.28,
-      "carbone": 25.28,
-      "rinnovabili": 14.32,
-      "nucleare": 19.54,
-      "elettricita": -1.51
+      "gas": 16.29,
+      "petrolio": 25.95,
+      "carbone": 23.09,
+      "rinnovabili": 14.21,
+      "nucleare": 21.14,
+      "elettricita": -1.7
      }
     ],
     "DE": [
-     "2024",
+     "2025",
      {
-      "gas": 25.67,
-      "petrolio": 37.11,
-      "carbone": 14.95,
-      "rinnovabili": 19.8,
+      "gas": 25.96,
+      "petrolio": 37.36,
+      "carbone": 13.88,
+      "rinnovabili": 20.58,
       "nucleare": 0.0,
-      "elettricita": 0.89
+      "elettricita": 0.66
      }
     ],
     "DK": [
-     "2024",
+     "2025",
      {
-      "gas": 8.28,
-      "petrolio": 41.31,
-      "carbone": 2.56,
-      "rinnovabili": 42.58,
+      "gas": 8.21,
+      "petrolio": 39.88,
+      "carbone": 1.01,
+      "rinnovabili": 43.66,
       "nucleare": 0.0,
-      "elettricita": 1.84
+      "elettricita": 3.82
      }
     ],
     "EE": [
-     "2024",
+     "2025",
      {
-      "gas": 6.52,
-      "petrolio": 2.54,
-      "carbone": 0.01,
-      "rinnovabili": 35.92,
+      "gas": 6.21,
+      "petrolio": 7.25,
+      "carbone": 0.02,
+      "rinnovabili": 36.92,
       "nucleare": 0.0,
-      "elettricita": 5.56
+      "elettricita": 5.74
      }
     ],
     "EL": [
-     "2024",
+     "2025",
      {
-      "gas": 21.31,
-      "petrolio": 56.93,
-      "carbone": 3.3,
-      "rinnovabili": 18.53,
+      "gas": 22.34,
+      "petrolio": 56.78,
+      "carbone": 2.85,
+      "rinnovabili": 19.08,
       "nucleare": 0.0,
-      "elettricita": -0.11
+      "elettricita": -1.05
      }
     ],
     "ES": [
-     "2024",
+     "2025",
      {
-      "gas": 18.99,
-      "petrolio": 49.56,
-      "carbone": 1.93,
-      "rinnovabili": 18.66,
-      "nucleare": 11.08,
-      "elettricita": -0.69
+      "gas": 20.09,
+      "petrolio": 48.79,
+      "carbone": 1.49,
+      "rinnovabili": 19.19,
+      "nucleare": 10.85,
+      "elettricita": -0.85
      }
     ],
     "FI": [
-     "2024",
+     "2025",
      {
-      "gas": 4.37,
-      "petrolio": 23.01,
-      "carbone": 4.22,
-      "rinnovabili": 41.28,
-      "nucleare": 23.41,
-      "elettricita": 0.84
+      "gas": 3.83,
+      "petrolio": 22.8,
+      "carbone": 3.8,
+      "rinnovabili": 41.87,
+      "nucleare": 23.74,
+      "elettricita": 1.47
      }
     ],
     "FR": [
-     "2024",
+     "2025",
      {
-      "gas": 12.49,
-      "petrolio": 31.2,
-      "carbone": 2.45,
-      "rinnovabili": 16.29,
-      "nucleare": 40.25,
-      "elettricita": -3.53
+      "gas": 11.56,
+      "petrolio": 28.66,
+      "carbone": 2.12,
+      "rinnovabili": 15.76,
+      "nucleare": 44.63,
+      "elettricita": -3.51
      }
     ],
     "HR": [
-     "2024",
+     "2025",
      {
-      "gas": 23.16,
-      "petrolio": 42.8,
-      "carbone": 2.6,
-      "rinnovabili": 26.36,
+      "gas": 25.98,
+      "petrolio": 41.31,
+      "carbone": 2.5,
+      "rinnovabili": 25.54,
       "nucleare": 0.0,
-      "elettricita": 4.15
+      "elettricita": 4.24
      }
     ],
     "HU": [
-     "2024",
+     "2025",
      {
-      "gas": 29.09,
+      "gas": 30.0,
       "petrolio": 31.91,
-      "carbone": 3.05,
-      "rinnovabili": 14.77,
-      "nucleare": 16.62,
-      "elettricita": 3.78
+      "carbone": 1.72,
+      "rinnovabili": 16.16,
+      "nucleare": 16.36,
+      "elettricita": 3.1
      }
     ],
     "IE": [
-     "2024",
+     "2025",
      {
-      "gas": 28.9,
-      "petrolio": 50.08,
-      "carbone": 1.96,
-      "rinnovabili": 14.18,
+      "gas": 29.12,
+      "petrolio": 48.46,
+      "carbone": 1.13,
+      "rinnovabili": 15.62,
       "nucleare": 0.0,
-      "elettricita": 2.95
+      "elettricita": 3.68
      }
     ],
     "LT": [
-     "2024",
+     "2025",
      {
-      "gas": 17.86,
-      "petrolio": 41.87,
-      "carbone": 1.14,
-      "rinnovabili": 29.8,
+      "gas": 16.06,
+      "petrolio": 42.51,
+      "carbone": 0.97,
+      "rinnovabili": 32.04,
       "nucleare": 0.0,
-      "elettricita": 6.06
+      "elettricita": 4.06
      }
     ],
     "LU": [
-     "2024",
+     "2025",
      {
-      "gas": 14.18,
-      "petrolio": 59.54,
-      "carbone": 0.54,
-      "rinnovabili": 12.6,
+      "gas": 14.35,
+      "petrolio": 57.95,
+      "carbone": 0.6,
+      "rinnovabili": 14.42,
       "nucleare": 0.0,
-      "elettricita": 12.34
+      "elettricita": 11.64
      }
     ],
     "LV": [
-     "2024",
+     "2025",
      {
-      "gas": 16.23,
-      "petrolio": 34.69,
-      "carbone": 0.19,
-      "rinnovabili": 45.71,
+      "gas": 14.8,
+      "petrolio": 33.98,
+      "carbone": 0.23,
+      "rinnovabili": 47.25,
       "nucleare": 0.0,
-      "elettricita": 2.12
+      "elettricita": 2.63
      }
     ],
     "MT": [
-     "2024",
+     "2025",
      {
-      "gas": 10.22,
-      "petrolio": 84.68,
+      "gas": 9.87,
+      "petrolio": 84.49,
       "carbone": 0.0,
-      "rinnovabili": 2.38,
+      "rinnovabili": 2.76,
       "nucleare": 0.0,
-      "elettricita": 2.71
+      "elettricita": 2.88
      }
     ],
     "NL": [
-     "2024",
+     "2025",
      {
-      "gas": 29.56,
-      "petrolio": 50.07,
-      "carbone": 5.32,
-      "rinnovabili": 13.12,
-      "nucleare": 1.07,
-      "elettricita": -0.47
+      "gas": 29.94,
+      "petrolio": 48.72,
+      "carbone": 5.95,
+      "rinnovabili": 14.24,
+      "nucleare": 1.21,
+      "elettricita": -1.58
      }
     ],
     "PL": [
-     "2024",
+     "2025",
      {
-      "gas": 17.27,
-      "petrolio": 33.91,
-      "carbone": 32.57,
-      "rinnovabili": 15.04,
+      "gas": 18.23,
+      "petrolio": 33.93,
+      "carbone": 31.56,
+      "rinnovabili": 15.05,
       "nucleare": 0.0,
-      "elettricita": 0.17
+      "elettricita": 0.08
      }
     ],
     "PT": [
-     "2024",
+     "2025",
      {
-      "gas": 14.12,
-      "petrolio": 46.77,
-      "carbone": 0.03,
-      "rinnovabili": 34.21,
+      "gas": 15.69,
+      "petrolio": 46.06,
+      "carbone": 0.02,
+      "rinnovabili": 33.87,
       "nucleare": 0.0,
-      "elettricita": 4.02
+      "elettricita": 3.54
      }
     ],
     "RO": [
-     "2024",
+     "2025",
      {
-      "gas": 26.5,
-      "petrolio": 35.74,
-      "carbone": 7.27,
-      "rinnovabili": 19.41,
-      "nucleare": 9.14,
-      "elettricita": 0.83
+      "gas": 26.92,
+      "petrolio": 35.28,
+      "carbone": 6.62,
+      "rinnovabili": 20.33,
+      "nucleare": 9.19,
+      "elettricita": 1.06
      }
     ],
     "SE": [
-     "2024",
+     "2025",
      {
-      "gas": 1.65,
-      "petrolio": 25.36,
-      "carbone": 3.32,
-      "rinnovabili": 48.41,
-      "nucleare": 25.62,
-      "elettricita": -6.09
+      "gas": 1.41,
+      "petrolio": 24.99,
+      "carbone": 3.34,
+      "rinnovabili": 51.05,
+      "nucleare": 23.68,
+      "elettricita": -6.19
      }
     ],
     "SI": [
-     "2024",
+     "2025",
      {
-      "gas": 11.31,
-      "petrolio": 36.67,
-      "carbone": 12.35,
-      "rinnovabili": 20.36,
-      "nucleare": 21.69,
-      "elettricita": -3.28
+      "gas": 13.41,
+      "petrolio": 36.54,
+      "carbone": 7.64,
+      "rinnovabili": 19.64,
+      "nucleare": 22.53,
+      "elettricita": -0.7
      }
     ],
     "SK": [
-     "2024",
+     "2025",
      {
-      "gas": 23.76,
-      "petrolio": 21.43,
-      "carbone": 12.52,
-      "rinnovabili": 13.03,
-      "nucleare": 29.7,
-      "elettricita": -1.61
+      "gas": 24.02,
+      "petrolio": 23.71,
+      "carbone": 10.14,
+      "rinnovabili": 11.87,
+      "nucleare": 30.59,
+      "elettricita": -1.25
      }
     ],
     "EU27_2020": [
@@ -8192,166 +8192,166 @@
    "come_leggerlo": "Dice quanta dell'energia usata nasce «in casa»: gas e petrolio estratti, rinnovabili, nucleare. Il resto arriva dall'estero. Tra questo dato e la dipendenza energetica c'è un legame, ma non si sommano a 100 per via di scorte ed esportazioni.",
    "valori": {
     "IT": [
-     "2024",
-     25.24,
+     "2025",
+     25.51,
      null,
-     24.47
+     25.23
     ],
     "AT": [
-     "2024",
-     44.03,
+     "2025",
+     41.4,
      null,
-     41.58
+     44.21
     ],
     "BE": [
-     "2024",
-     23.43,
+     "2025",
+     20.86,
      null,
-     24.45
+     23.42
     ],
     "BG": [
-     "2024",
-     55.58,
+     "2025",
+     57.06,
      null,
-     60.82
+     55.59
     ],
     "CY": [
-     "2024",
-     9.84,
+     "2025",
+     10.42,
      null,
-     9.43
+     9.84
     ],
     "CZ": [
-     "2024",
-     56.76,
+     "2025",
+     57.51,
      null,
-     60.27
+     56.8
     ],
     "DE": [
-     "2024",
-     31.77,
+     "2025",
+     31.48,
      null,
-     32.34
+     31.77
     ],
     "DK": [
-     "2024",
-     59.36,
+     "2025",
+     73.11,
      null,
-     58.62
+     58.87
     ],
     "EE": [
-     "2024",
-     93.68,
+     "2025",
+     114.44,
      null,
-     102.47
+     93.68
     ],
     "EL": [
-     "2024",
-     20.9,
+     "2025",
+     21.19,
      null,
-     23.03
+     20.84
     ],
     "ES": [
-     "2024",
-     30.12,
+     "2025",
+     30.26,
      null,
-     30.17
+     30.3
     ],
     "FI": [
-     "2024",
-     66.0,
+     "2025",
+     66.48,
      null,
-     65.67
+     65.71
     ],
     "FR": [
-     "2024",
-     56.68,
+     "2025",
+     60.56,
      null,
-     54.33
+     58.78
     ],
     "HR": [
-     "2024",
-     41.16,
+     "2025",
+     40.37,
      null,
-     43.05
+     41.16
     ],
     "HU": [
-     "2024",
-     46.16,
+     "2025",
+     46.38,
      null,
-     43.7
+     46.17
     ],
     "IE": [
-     "2024",
-     20.09,
+     "2025",
+     20.46,
      null,
-     20.51
+     20.13
     ],
     "LT": [
-     "2024",
-     33.33,
+     "2025",
+     36.14,
      null,
-     29.64
+     33.18
     ],
     "LU": [
-     "2024",
-     9.59,
+     "2025",
+     10.98,
      null,
-     8.23
+     9.6
     ],
     "LV": [
-     "2024",
-     70.39,
+     "2025",
+     74.79,
      null,
-     73.9
+     70.41
     ],
     "MT": [
-     "2024",
-     1.86,
+     "2025",
+     1.98,
      null,
-     1.69
+     1.87
     ],
     "NL": [
-     "2024",
-     25.6,
+     "2025",
+     26.6,
      null,
-     27.32
+     25.57
     ],
     "PL": [
-     "2024",
-     53.7,
+     "2025",
+     52.49,
      null,
-     55.07
+     53.7
     ],
     "PT": [
-     "2024",
-     35.28,
+     "2025",
+     34.78,
      null,
-     32.37
+     35.34
     ],
     "RO": [
-     "2024",
-     69.02,
+     "2025",
+     68.79,
      null,
-     71.43
+     69.35
     ],
     "SE": [
-     "2024",
-     73.81,
+     "2025",
+     74.82,
      null,
-     73.04
+     74.37
     ],
     "SI": [
-     "2024",
-     50.82,
+     "2025",
+     49.16,
      null,
-     53.15
+     50.65
     ],
     "SK": [
-     "2024",
-     44.24,
+     "2025",
+     43.7,
      null,
-     43.99
+     44.24
     ],
     "EU27_2020": [
      "2024",
@@ -11588,7 +11588,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -14743,7 +14743,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -17957,7 +17957,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -19069,7 +19069,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20194,7 +20194,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20507,7 +20507,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -23783,7 +23783,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -27061,7 +27061,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -27821,7 +27821,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2026-Q2",
     "valore": 23337000,
@@ -28138,7 +28138,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -28453,7 +28453,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -33018,7 +33018,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -33366,7 +33366,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -33725,7 +33725,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -34043,7 +34043,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -34177,7 +34177,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?lang=en&age=TOTAL&sex=T&unit=PC&geo=IT&geo=EU27_2020&sinceTimePeriod=2015",
-   "aggiornato_fonte": "2026-10-20T23:00:00+0200",
+   "aggiornato_fonte": "2026-12-08T23:00:00+0100",
    "dataset_usato": "ilc_peps01n",
    "filtri_usati": {
     "age": "TOTAL",
@@ -34195,7 +34195,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -34331,7 +34331,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -34582,7 +34582,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=en&age=TOTAL&sex=T&statinfo=MED_EI&unit=EUR&geo=IT&geo=EU27_2020&sinceTimePeriod=2004",
-   "aggiornato_fonte": "2026-10-20T11:00:00+0200",
+   "aggiornato_fonte": "2026-12-08T23:00:00+0100",
    "dataset_usato": "ilc_di03",
    "filtri_usati": {
     "age": "TOTAL",
@@ -34602,7 +34602,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -34842,7 +34842,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -35262,7 +35262,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -35680,7 +35680,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -36444,7 +36444,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -39653,7 +39653,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -42862,7 +42862,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -43969,7 +43969,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -47236,7 +47236,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -47502,7 +47502,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -47732,7 +47732,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -47904,27 +47904,32 @@
      ],
      [
       "2020",
-      76.88,
+      76.9,
       null
      ],
      [
       "2021",
-      77.65,
+      77.68,
       null
      ],
      [
       "2022",
-      78.38,
+      78.4,
       null
      ],
      [
       "2023",
-      76.46,
+      76.49,
       null
      ],
      [
       "2024",
-      75.15,
+      75.17,
+      null
+     ],
+     [
+      "2025",
+      74.86,
       null
      ]
     ],
@@ -48107,7 +48112,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=en&nrg_bal=GAE&unit=KTOE&siec=TOTAL&geo=IT&geo=EU27_2020&sinceTimePeriod=1990",
-   "aggiornato_fonte": "2026-08-27T11:00:00+0200",
+   "aggiornato_fonte": "2026-12-08T23:00:00+0100",
    "dataset_usato": "nrg_bal_c",
    "filtri_usati": {
     "nrg_bal": "GAE",
@@ -48450,10 +48455,10 @@
      [
       "2020",
       {
-       "gas": 40.47,
-       "petrolio": 32.87,
-       "carbone": 3.54,
-       "rinnovabili": 20.37,
+       "gas": 40.43,
+       "petrolio": 32.84,
+       "carbone": 3.63,
+       "rinnovabili": 20.35,
        "nucleare": 0.0,
        "elettricita": 1.92
       }
@@ -48461,10 +48466,10 @@
      [
       "2021",
       {
-       "gas": 39.91,
-       "petrolio": 34.2,
-       "carbone": 3.54,
-       "rinnovabili": 19.25,
+       "gas": 39.87,
+       "petrolio": 34.17,
+       "carbone": 3.64,
+       "rinnovabili": 19.23,
        "nucleare": 0.0,
        "elettricita": 2.35
       }
@@ -48472,21 +48477,21 @@
      [
       "2022",
       {
-       "gas": 37.42,
-       "petrolio": 36.02,
-       "carbone": 4.94,
-       "rinnovabili": 18.37,
+       "gas": 37.39,
+       "petrolio": 35.98,
+       "carbone": 5.03,
+       "rinnovabili": 18.35,
        "nucleare": 0.0,
-       "elettricita": 2.47
+       "elettricita": 2.46
       }
      ],
      [
       "2023",
       {
-       "gas": 35.1,
-       "petrolio": 38.0,
-       "carbone": 3.36,
-       "rinnovabili": 19.65,
+       "gas": 35.07,
+       "petrolio": 37.97,
+       "carbone": 3.45,
+       "rinnovabili": 19.63,
        "nucleare": 0.0,
        "elettricita": 3.07
       }
@@ -48494,12 +48499,23 @@
      [
       "2024",
       {
-       "gas": 35.61,
-       "petrolio": 37.92,
-       "carbone": 1.62,
-       "rinnovabili": 20.93,
+       "gas": 35.6,
+       "petrolio": 37.9,
+       "carbone": 1.67,
+       "rinnovabili": 20.92,
        "nucleare": 0.0,
        "elettricita": 3.08
+      }
+     ],
+     [
+      "2025",
+      {
+       "gas": 36.31,
+       "petrolio": 37.13,
+       "carbone": 1.42,
+       "rinnovabili": 21.46,
+       "nucleare": 0.0,
+       "elettricita": 2.84
       }
      ]
     ],
@@ -48926,7 +48942,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -49186,7 +49202,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -49446,7 +49462,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -49736,7 +49752,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -49908,27 +49924,32 @@
      ],
      [
       "2020",
-      26.02,
+      26.0,
       null
      ],
      [
       "2021",
-      23.61,
+      23.59,
       null
      ],
      [
       "2022",
-      22.74,
+      22.72,
       null
      ],
      [
       "2023",
-      24.47,
+      24.45,
       null
      ],
      [
       "2024",
-      25.24,
+      25.23,
+      null
+     ],
+     [
+      "2025",
+      25.51,
       null
      ]
     ],
@@ -50111,7 +50132,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=en&siec=TOTAL&unit=KTOE&nrg_bal=PPRD&geo=IT&geo=EU27_2020&sinceTimePeriod=1990",
-   "aggiornato_fonte": "2026-08-27T11:00:00+0200",
+   "aggiornato_fonte": "2026-12-08T23:00:00+0100",
    "dataset_usato": "nrg_bal_c",
    "filtri_usati": {
     "siec": "TOTAL",
@@ -50128,7 +50149,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -50416,7 +50437,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -50756,7 +50777,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -50969,7 +50990,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   },
   {
@@ -52862,7 +52883,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-08T19:59:32Z",
+   "scaricato": "2026-12-09T05:42:57Z",
    "stato": "ok"
   }
  ],
@@ -53123,17 +53144,17 @@
    "note": [
     "annuale_popolazione_residente_eta_quart_zonadal1986: HTTPError: HTTP Error 404: Not Found",
     "popolazione-residente-per-stato-civile-eta-sessocittadinanza-quartiere-e-zona-se: HTTPError: HTTP Error 404: Not Found",
-    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'indici-di-fragilita-dal-2021', 'patrimonio-abitativo', 'sportelli-sociali-utenti-annuali', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'spesa-a-domicilio', 'sportelli-sociali', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'segnalazioni-open-citizen-relationship-management-czrm']",
+    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'patrimonio-abitativo', 'indici-di-fragilita-dal-2021', 'sportelli-sociali-utenti-annuali', 'sportelli-sociali', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
     "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: valido, ultimo anno 2025",
     "quartieri-statistiche-socio-demografiche: valido, ultimo anno 2019",
-    "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
     "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
+    "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
     "sportelli-sociali-utenti-annuali: totali non plausibili per Bologna (es. [['2019', 16368], ['2020', 28327], ['2021', 17274]])",
-    "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
-    "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']",
     "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
+    "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
     "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
     "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
+    "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']",
     "età: classi ['00_17', '18 e oltre'], quote calcolabili: ['under18']"
    ]
   },

@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-08T20:04:21.691327+00:00",
+ "generato": "2026-12-09T05:47:43.329247+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 119,
+   "titoli": 115,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 33,
+   "titoli": 32,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 65,
+   "titoli": 69,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -99,7 +99,7 @@
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 9,
+   "ultimi_7": 11,
    "precedenti_7": 0
   },
   {
@@ -131,6 +131,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 5,
+   "precedenti_7": 0
+  },
+  {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
@@ -138,10 +145,10 @@
    "precedenti_7": 0
   },
   {
-   "id": "poverta",
-   "nome": "Povertà",
+   "id": "natalita",
+   "nome": "Nascite",
    "pagina": "italia.html#societa",
-   "ultimi_7": 3,
+   "ultimi_7": 1,
    "precedenti_7": 0
   },
   {
@@ -167,6 +174,87 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "E Alberto Zanni rilancia: \"È tempo di un tavolo unico insieme a tutto il centrodestra\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/e-alberto-zanni-rilancia-e-66ca432f",
+   "data": "2026-12-09T05:12:39+00:00",
+   "visto": "2026-12-09T05:47:43.329247+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Via De Curtis, vandali scatenati nella notte . I residenti hanno visto due ragazzi fuggire",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/via-de-curtis-vandali-scatenati-e44764a8",
+   "data": "2026-12-09T05:11:59+00:00",
+   "visto": "2026-12-09T05:47:43.329247+00:00",
+   "temi": [
+    "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Vite da poveri cristi. Ascanio Celestini in scena al Tondelli",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/vite-da-poveri-cristi-ascanio-7a72db99",
+   "data": "2026-12-09T05:06:30+00:00",
+   "visto": "2026-12-09T05:47:43.329247+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Sondaggio tra i civici. Favia apre all’ipotesi. Ma Lombardo frena",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/sondaggio-tra-i-civici-favia-dcc5c8d7",
+   "data": "2026-12-09T05:05:19+00:00",
+   "visto": "2026-12-09T05:47:43.329247+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Il Papa blues che ama la musica. Da Dylan a Jennifer Hudson, Leone XIV canta con i poveri e le star",
+   "link": "https://www.lastampa.it/cronaca/2026/12/09/news/papa_blues_ama_musica_dylan_jennifer_hudson_leone_xiv_canta_poveri_e_star-15822158/",
+   "data": "2026-12-09T03:00:00+00:00",
+   "visto": "2026-12-09T05:47:43.329247+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "il Resto del Carlino",
    "titolo": "Incidente tragico sulla Salaria: morta donna, 7 feriti compreso un minorenne",
