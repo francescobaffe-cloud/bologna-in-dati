@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T13:19:26.648999+00:00",
+ "generato": "2026-12-10T14:22:56.489752+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 164,
+   "titoli": 162,
    "errori": []
   },
   "Corriere della Sera": {
@@ -35,22 +35,21 @@
    "errori": []
   },
   "Il Sole 24 Ore": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
-   "errori": [
-    "https://www.ilsole24ore.com/rss/italia.xml: HTTPError HTTP Error 503: Service Unavailable",
-    "https://www.ilsole24ore.com/rss/economia.xml: HTTPError HTTP Error 503: Service Unavailable",
-    "https://www.ilsole24ore.com/rss/finanza.xml: TimeoutError The read operation timed out",
-    "ricerca nella home: TimeoutError The read operation timed out"
-   ]
+   "stato": "ok",
+   "feed": [
+    "https://www.ilsole24ore.com/rss/italia.xml",
+    "https://www.ilsole24ore.com/rss/economia.xml",
+    "https://www.ilsole24ore.com/rss/finanza.xml"
+   ],
+   "titoli": 33,
+   "errori": []
   },
   "La Stampa": {
    "stato": "ok",
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 61,
+   "titoli": 62,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -104,17 +103,17 @@
    "precedenti_7": 0
   },
   {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 15,
+   "precedenti_7": 0
+  },
+  {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 13,
-   "precedenti_7": 0
-  },
-  {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 12,
    "precedenti_7": 0
   },
   {
@@ -128,6 +127,13 @@
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
+   "ultimi_7": 8,
+   "precedenti_7": 0
+  },
+  {
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
    "ultimi_7": 7,
    "precedenti_7": 0
   },
@@ -136,13 +142,6 @@
    "nome": "Povertà",
    "pagina": "italia.html#societa",
    "ultimi_7": 7,
-   "precedenti_7": 0
-  },
-  {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
-   "ultimi_7": 6,
    "precedenti_7": 0
   },
   {
@@ -156,7 +155,7 @@
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
-   "ultimi_7": 2,
+   "ultimi_7": 3,
    "precedenti_7": 0
   },
   {
@@ -177,6 +176,62 @@
  "titoli": [
   {
    "testata": "ANSA",
+   "titolo": "L'inflazione Usa al 3,7% a novembre, prezzi calano dello 0,1% su base mensile",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/linflazione-usa-al-37-a-novembre-prezzi-calano-dello-01-su-base-mensile_96f886ae-447e-49ce-b915-5e279752c8f5.html",
+   "data": "2026-12-10T13:44:18+00:00",
+   "visto": "2026-12-10T14:22:56.489752+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: l'Europa resta debole dopo l'inflazione Usa, Milano -0,6%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-resta-debole-dopo-linflazione-usa-milano-06_fcab9b07-3967-43b2-8c9f-264ff9fdcd06.html",
+   "data": "2026-12-10T13:40:57+00:00",
+   "visto": "2026-12-10T14:22:56.489752+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": -0.6,
+    "dove": "titolo",
+    "indicatore": "inflazione",
+    "nome": "Inflazione",
+    "unita": "%",
+    "ultimo": 5.6,
+    "periodo": "2026-11",
+    "nota": "il sito usa l'indice armonizzato europeo (IPCA, Eurostat); molti titoli citano l'indice nazionale Istat (NIC), che può differire di qualche decimale",
+    "esito": "non_confrontabile",
+    "motivo": "sembra riferito a un territorio diverso dall'Italia intera"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Affitta casa per tenere sotto controllo la ex, poi la minaccia di morte: “Hai le ore contate”",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/persecuzioni-ex-fidanzata-mnafel02",
+   "data": "2026-12-10T13:39:20+00:00",
+   "visto": "2026-12-10T14:22:56.489752+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
    "titolo": "Bankitalia, accelera crescita prestiti, lieve rialzo per i tassi sui mutui",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/bankitalia-accelera-crescita-prestiti-lieve-rialzo-per-i-tassi-sui-mutui_cebf96d4-6807-4332-9977-d0164fd74fea.html",
    "data": "2026-12-10T12:30:05+00:00",
@@ -188,7 +243,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -203,7 +261,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -228,6 +289,34 @@
    },
    "altro_paese": false,
    "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Ocse: Italia quarta per pressione fiscale con il 43,1% del Pil nel 2025",
+   "link": "https://www.ilsole24ore.com/art/ocse-italia-quarta-pressione-fiscale-il-431percento-pil-2025-AJ9yrehC",
+   "data": "2026-12-10T10:12:21+00:00",
+   "visto": "2026-12-10T14:22:56.489752+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 43.1,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
    "dichiarazione": false
   },
   {
@@ -238,6 +327,24 @@
    "visto": "2026-12-10T13:19:26.648999+00:00",
    "temi": [
     "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Nuovi reati e risarcimenti, il Csm boccia il decreto Cortei",
+   "link": "https://www.ilsole24ore.com/art/nuovi-reati-e-risarcimenti-csm-boccia-decreto-cortei-AJa3qVhC",
+   "data": "2026-12-10T08:34:16+00:00",
+   "visto": "2026-12-10T14:22:56.489752+00:00",
+   "temi": [
+    "sicurezza"
    ],
    "bologna": false,
    "confronto": null,
@@ -268,7 +375,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -281,6 +391,35 @@
    ],
    "bologna": false,
    "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Borse Ue negative, a Milano pesa il lusso. Inflazione Usa al 3,7%",
+   "link": "https://www.ilsole24ore.com/art/borse-asia-rialzo-l-aumento-tassi-fed-settore-tech-volatile-AJpWoThC",
+   "data": "2026-12-10T06:34:00+00:00",
+   "visto": "2026-12-10T14:22:56.489752+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 3.7,
+    "dove": "titolo",
+    "indicatore": "inflazione",
+    "nome": "Inflazione",
+    "unita": "%",
+    "ultimo": 5.6,
+    "periodo": "2026-11",
+    "nota": "il sito usa l'indice armonizzato europeo (IPCA, Eurostat); molti titoli citano l'indice nazionale Istat (NIC), che può differire di qualche decimale",
+    "esito": "non_confrontabile",
+    "motivo": "sembra riferito a un territorio diverso dall'Italia intera"
+   },
    "altro_paese": false,
    "chi": null,
    "dichiarazione": false
