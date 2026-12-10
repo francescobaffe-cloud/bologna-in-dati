@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T15:29:48.009265+00:00",
+ "generato": "2026-12-10T05:57:15.625412+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 137,
+   "titoli": 142,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 64,
+   "titoli": 52,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,35 +92,42 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 16,
+   "ultimi_7": 17,
    "precedenti_7": 0
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 14,
+   "ultimi_7": 15,
    "precedenti_7": 0
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 11,
+   "ultimi_7": 13,
    "precedenti_7": 0
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 9,
+   "ultimi_7": 10,
    "precedenti_7": 0
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 8,
+   "ultimi_7": 9,
+   "precedenti_7": 0
+  },
+  {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 7,
    "precedenti_7": 0
   },
   {
@@ -128,13 +135,6 @@
    "nome": "Povertà",
    "pagina": "italia.html#societa",
    "ultimi_7": 7,
-   "precedenti_7": 0
-  },
-  {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 6,
    "precedenti_7": 0
   },
   {
@@ -174,6 +174,121 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Più Uno al debutto: \"Lepore? Ha guardato alle future generazioni\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/piu-uno-al-debutto-lepore-24221ae1",
+   "data": "2026-12-10T05:52:28+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Più Uno",
+   "dichiarazione": true
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Studenti fuori sede, dal governo 16 milioni per sostenere le spese di affitto",
+   "link": "https://www.repubblica.it/economia/2026/12/10/news/studenti_fuori_sede_dal_governo_16_milioni_per_sostenere_le_spese_di_affitto-425783406/?rss",
+   "data": "2026-12-10T04:00:00+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Nvidia, Huang avrà uno stipendio da un dollaro. E rinuncia a 189 milioni in azioni",
+   "link": "https://www.repubblica.it/esteri/2026/12/10/news/nvidia_huang_avra_uno_stipendio_da_un_dollaro_e_rinuncia_a_189_milioni_in_azioni-425784255/?rss",
+   "data": "2026-12-10T00:14:27+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Nvidia, Jensen Huang accetta uno stipendio annuo di 1 dollaro",
+   "link": "https://www.ansa.it/sito/notizie/mondo/2026/12/09/nvidia-jensen-huang-accetta-uno-stipendio-annuo-di-1-dollaro_e4e36b9f-06f6-4c2c-baf1-a7ee3c95c64b.html",
+   "data": "2026-12-09T22:50:09+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Warsh, 'l'inflazione rimane elevata, garantiremo la stabilità dei prezzi'",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/warsh-linflazione-rimane-elevata-garantiremo-la-stabilita-dei-prezzi_5d83fb2e-1de9-492b-8f5a-6520c8cd4ded.html",
+   "data": "2026-12-09T19:49:16+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas viaggia in calo a 76,5 euro al megawattora",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/il-prezzo-del-gas-viaggia-in-calo-a-765-euro-al-megawattora_31d794c3-1c55-4031-8858-6cc5241592d9.html",
+   "data": "2026-12-09T17:35:42+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund chiude stabile a 99 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/lo-spread-tra-btp-e-bund-chiude-stabile-a-99-punti-base_533ea50c-004d-4e08-9d18-53359e53ee96.html",
+   "data": "2026-12-09T17:10:18+00:00",
+   "visto": "2026-12-10T05:57:15.625412+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 99.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Fatto Quotidiano",
    "titolo": "Salvini e Vannacci contro Zelensky: “Soldi all’Ucraina per la guerra nel Mediterraneo e le bollette alle stelle”",
