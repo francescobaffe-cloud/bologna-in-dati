@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T14:22:56.489752+00:00",
+ "generato": "2026-12-10T14:51:58.523791+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 162,
+   "titoli": 167,
    "errori": []
   },
   "Corriere della Sera": {
@@ -99,7 +99,7 @@
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 16,
+   "ultimi_7": 17,
    "precedenti_7": 0
   },
   {
@@ -127,7 +127,7 @@
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 8,
+   "ultimi_7": 9,
    "precedenti_7": 0
   },
   {
@@ -175,6 +175,39 @@
  ],
  "titoli": [
   {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Manovra, affittare agli under 36 conviene. Ma si rischia una forte disparità fiscale",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/10/cedolare-secca-affitti-under36-manovra-2027-commento/8590812/",
+   "data": "2026-12-10T14:47:40+00:00",
+   "visto": "2026-12-10T14:51:58.523791+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il campo larghissimo di Lepore e le 4 parole per Bologna: coraggiosa, unita, solidale ed europea",
+   "link": "https://www.ilrestodelcarlino.it/bologna/politica/campo-larghissimo-lepore-rqbzn2m2",
+   "data": "2026-12-10T14:42:38+00:00",
+   "visto": "2026-12-10T14:51:58.523791+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "ANSA",
    "titolo": "L'inflazione Usa al 3,7% a novembre, prezzi calano dello 0,1% su base mensile",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/linflazione-usa-al-37-a-novembre-prezzi-calano-dello-01-su-base-mensile_96f886ae-447e-49ce-b915-5e279752c8f5.html",
@@ -187,7 +220,10 @@
    "confronto": null,
    "altro_paese": true,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -213,7 +249,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -228,7 +267,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "ANSA",
@@ -317,7 +359,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "ANSA",
@@ -350,7 +395,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "ANSA",
@@ -422,7 +470,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
