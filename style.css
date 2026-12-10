@@ -1604,3 +1604,129 @@ body[data-pagina="italia"] .valore.lungo, body[data-pagina="europa"] .valore.lun
 /* fermate distanti: nella tendina i nomi stanno dritti, centrati sotto la fermata */
 .m4-ff.dritte > a > span, .m4-ff.dritte span span { left: 50%; top: 24px; transform: translateX(-50%); flex-direction: column; gap: 5px; white-space: normal; text-align: center; width: calc(var(--p, 46px) - 12px); }
 .m4-ff.dritte > a, .m4-ff.dritte > span { height: 110px; }
+
+/* ---- Elezioni (M4): stesso stile di Italia e Bologna, in viola (ricavato dalle regole di Bologna) */
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) {
+  --fondo: #FBF7EE; --fondo-testata: #F6EFE0; --carta: #FFFDF8; --fondo-tenue: #F3EBDA; --bordo: #E6DAC4;
+  --inchiostro: #2B2218; --grigio: #7A6A55; --testo-intro: #3E3226; --fondo-interruttore: #EADFC9;
+  --font-titolo: "Playfair Display", Georgia, serif; --font-testo: "Lora", Georgia, serif; --font-ui: "Work Sans", system-ui, sans-serif; --font-sottotitolo: "Work Sans", system-ui, sans-serif;
+  --accento: #534AB7; --accento-tenue: #ECEAFB;
+}
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .titolo-pagina { color: #000; font-family: "Playfair Display", Georgia, serif; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .intro-pagina { font-family: "Lora", Georgia, serif; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa h2 { font-family: "Playfair Display", Georgia, serif; color: #000; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa .icona { color: #534AB7; background: #ECEAFB; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda h3 { font-family: "Playfair Display", Georgia, serif; color: #000; font-size: 18px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda p, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda { font-family: "Lora", Georgia, serif; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore { font-family: "Work Sans", system-ui, sans-serif; font-weight: 600; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .periodo, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .confronti, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .andamento b, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .fonte { font-family: "Work Sans", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) { --fondo: #FBF7EE; --carta: #FFFDF8; --inchiostro: #2B2218; --grigio: #7A6A55; --bordo: #E6DAC4; --fondo-testata: #F6EFE0; --fondo-tenue: #F3EBDA; color-scheme: light; } :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .linea-metro .ln-nome span, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .mc-st.qui span { filter: none; } :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .mc-st i { background: #fff; } :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .mc-st.qui i { background: var(--c); } :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .mc-st span { color: #3a3731; } :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .mc-st:not(.qui) i { color: var(--c); } }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa { background: #534AB7; color: #fff; border-radius: 14px; padding: 12px 18px; align-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa h2 { color: #fff; font-family: "Work Sans", sans-serif; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 22px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa h2::before { content: "M4"; display: inline-block; background: #fff; color: #534AB7; border-radius: 6px; padding: 1px 8px; margin-right: 12px; font-size: 16px; vertical-align: 3px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa p { color: #ECEAFB; font-family: "Lora", serif; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .sezione-testa .icona { background: rgba(255,255,255,.15); color: #fff; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore { background: #0B0B0B; color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 46px; letter-spacing: .04em; padding: 12px 16px; border-radius: 12px; text-shadow: 0 0 8px rgba(255,180,0,.45); box-shadow: inset 0 0 0 3px #1E1E1E; display: inline-flex; align-items: baseline; gap: 8px; align-self: flex-start; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore small { color: #E8E8E8; font-family: "IBM Plex Mono", monospace; font-size: 13px; text-shadow: none; letter-spacing: 0; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .confronti strong { font-family: "IBM Plex Mono", monospace; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .confronti .ue strong { color: #2346A8; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda { border: 2px solid #2B2218; border-radius: 14px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda h3 { align-self: flex-start; padding: 7px 14px 7px 10px; background: #534AB7; color: #fff; border: 2px solid #3A3288; border-radius: 10px; font: 700 14px "Work Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 #3A3288; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda h3::before { content: "M4"; background: #fff; color: #534AB7; border-radius: 5px; padding: 0 6px; font-size: 12px; font-weight: 800; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore .pc { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 800; font-size: .92em; line-height: 1; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.35); letter-spacing: 0; margin-left: 3px; -webkit-font-smoothing: antialiased; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore small { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 600; font-size: 13px; color: #F1E9D8; text-shadow: none; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .definizione { font-size: 15px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr { background: #0B0B0B; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 12px 14px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-chi { color: #EDE6D6; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-chi small { color: #8E8E8E; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-binario { height: 12px; background: repeating-linear-gradient(90deg, #262626 0 6px, transparent 6px 8px); border-radius: 2px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-binario b { border-radius: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); box-shadow: 0 0 6px rgba(255,194,26,.35); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.it b { background: #FFC21A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.prima b { background: #9A7A1F; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.ue b { background: #6E8CFF; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-zero { background: #555; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-val { font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 18px; color: #FFC21A !important; text-shadow: 0 0 6px rgba(255,180,0,.4); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.ue .cfr-val { color: #8FA6FF !important; text-shadow: 0 0 6px rgba(110,140,255,.4); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps { border: 0; background: #0B0B0B; border-radius: 12px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 0 0 10px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-testa { background: #534AB7; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-testa, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-testa span { color: #fff !important; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-caselle { gap: 8px; padding: 10px 10px 0; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-caselle div { border: 0 !important; background: linear-gradient(#1C1C1C 49%, #000 49% 51%, #1C1C1C 51%); border-radius: 6px; align-items: center; padding: 8px 4px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-caselle span { color: #9A9A9A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-caselle small { color: #BDBDBD; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .ps-caselle b { color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 22px; text-shadow: 0 0 6px rgba(255,180,0,.4); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .lettura { background: #FFFBEA; border: 2px solid #2B2218; border-left: 2px solid #2B2218; border-radius: 12px; position: relative; padding-top: 30px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .lettura > b { position: absolute; top: 0; left: 0; right: 0; background: #2B2218; color: #FFC21A; padding: 5px 12px; border-radius: 9px 9px 0 0; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .lettura > b::before { content: "▶ "; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-etichetta { background: #FFC21A; color: #000; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico { background: #0B0B0B; border-radius: 10px; padding: 8px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico text { fill: #BDBDBD; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico .legenda { color: #ddd; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico:has(rect[fill="#00703C"]) .legenda span:first-child i { background: #FFC21A !important; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico rect[fill="#00703C"] { fill: #FFC21A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico polyline[stroke="#2346A8"] { stroke: #8FA6FF; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .classifica { background: #0B0B0B; color: #ddd; border-radius: 10px; padding: 10px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .cl-bar { background: #262626; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .cl-bar b { background: #6b6b6b; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .cl-riga.it b { background: #FFC21A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .cl-riga.it .cl-nome, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .cl-riga.it .cl-val { color: #FFC21A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .cl-cento { background: #8FA6FF; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico rect[fill="#C0392B"] { fill: #FF6B5B; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico polyline[stroke="#C0392B"] { stroke: #FF6B5B; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .titolo-pagina { display: flex; align-items: center; gap: 16px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .titolo-pagina .bandierina { margin: 0; vertical-align: 0; display: inline-flex; align-items: center; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .titolo-pagina .bandierina svg { height: 30px; display: block; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .definizione { position: relative; border: 2px solid var(--cc); background: var(--cc-chiaro); border-radius: 14px; padding: 22px 14px 12px; margin: 16px 0 2px; box-shadow: 0 3px 0 var(--cc-scuro); font-weight: 600; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .definizione { --cc: #534AB7; --cc-chiaro: #ECEAFB; --cc-scuro: #3A3288; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .definizione b { position: absolute; top: -13px; left: 12px; margin: 0; background: var(--cc); color: #fff !important; padding: 4px 12px 4px 30px; border-radius: 999px; font-size: 11.5px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .scheda .definizione b::before { content: "i"; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; border-radius: 50%; background: #fff; color: var(--cc); display: grid; place-items: center; font: italic 800 12px Georgia, serif; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga b, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.it b, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.prima b, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.ue b { background: #F4F1EA; box-shadow: 0 0 6px rgba(255,255,255,.35); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.prima b { background: #BDB8AE; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.ue .cfr-val, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cfr-riga.prima .cfr-val { color: #E8E8E8 !important; text-shadow: 0 0 6px rgba(255,255,255,.3); }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .classifica.cl-bo { background: #0B0B0B; color: #ddd; border-radius: 10px; padding: 10px; box-shadow: inset 0 0 0 3px #1E1E1E; margin-bottom: 4px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga { grid-template-columns: 20px 96px 1fr 48px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-bar { background: #262626; border-radius: 0; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-bar b { background: #F4F1EA; border-radius: 0; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.neg .cl-bar b { background: #E0362C; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: #777; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-cento { background: #FFC21A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-pos { color: #8E8E8E; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.bo { font-weight: 700; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.bo .cl-nome, :is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.bo .cl-val { color: #FFC21A; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.bo .cl-nome::before { content: "▶ "; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.all .cl-nome { color: #9A9A9A; font-style: italic; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .cl-bo .cl-riga.all .cl-bar b { opacity: .55; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico polyline { stroke: #F4F1EA; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .esperto-blocco .grafico .legenda i { background: #F4F1EA !important; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore { max-width: 100%; box-sizing: border-box; flex-wrap: wrap; row-gap: 2px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore small { white-space: nowrap; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .valore.lungo { font-size: 34px; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) { --striscia: linear-gradient(90deg, var(--verde-vivo) 0 33.3%, #fff 33.3% 66.6%, var(--rosso-tricolore) 66.6%); --rosso: #534AB7; --accento-2: #534AB7; --blu-bologna: #534AB7; }
+@media (min-width: 600px) { body[data-pagina="elezioni"] .sottomenu { display: none; } }
+/* quando si vota: riquadro «Che cos'è» viola */
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .data-voto { position: relative; border: 2px solid #534AB7; border-left-width: 2px; background: #ECEAFB; border-radius: 14px; padding: 22px 16px 14px; margin: 18px 0 8px; box-shadow: 0 3px 0 #3A3288; font-family: "Lora", Georgia, serif; }
+:is(body[data-pagina="elezioni"], body[data-pagina="governo"]) .data-voto b:first-child { position: absolute; top: -13px; left: 12px; background: #534AB7; color: #fff; padding: 4px 12px; border-radius: 999px; font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+/* candidati: schede da fermata, nome grande, targhetta di stato */
+body[data-pagina="elezioni"] .candidato, body[data-pagina="elezioni"] .in-discussione { border: 2px solid #2B2218; border-top: 8px solid #534AB7; border-radius: 14px; background: #FFFDF8; font-family: "Lora", Georgia, serif; }
+body[data-pagina="elezioni"] .in-discussione { border-style: dashed; border-top: 8px dashed #534AB7; }
+body[data-pagina="elezioni"] .candidato h3, body[data-pagina="elezioni"] .in-discussione h3 { font: 700 24px "Playfair Display", Georgia, serif; color: #000; }
+body[data-pagina="elezioni"] .etichetta-stato { font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .06em; text-transform: uppercase; border-radius: 6px; background: #2B2218; color: #FFC21A; padding: 4px 10px; }
+body[data-pagina="elezioni"] .etichetta-stato.ok { background: #534AB7; color: #fff; }
+body[data-pagina="elezioni"] .etichetta-stato.ok::before { content: "M4 · "; }
+body[data-pagina="elezioni"] .candidato h4 { font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .1em; color: #534AB7; }
+body[data-pagina="elezioni"] .sostegni, body[data-pagina="elezioni"] .candidato .chi, body[data-pagina="elezioni"] .partiti-riga { font-family: "Work Sans", sans-serif; }
+body[data-pagina="elezioni"] .nota-cand { background: #FFFBEA; border: 2px solid #2B2218; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+body[data-pagina="elezioni"] details summary { font: 600 13px "Work Sans", sans-serif; color: #534AB7; cursor: pointer; }
+/* partiti e liste: tabellone nero */
+body[data-pagina="elezioni"] #partiti .tabella-scorre { background: #0B0B0B; border-radius: 12px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 6px 10px; }
+body[data-pagina="elezioni"] #partiti .tabella { background: transparent; color: #E8E4DA; font-family: "Work Sans", sans-serif; }
+body[data-pagina="elezioni"] #partiti .tabella th { background: transparent; color: #FFC21A; font: 700 11px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid #333; }
+body[data-pagina="elezioni"] #partiti .tabella td { border-bottom: 1px solid #222; background: transparent; }
+body[data-pagina="elezioni"] #partiti .tabella td b { color: #fff; }
+body[data-pagina="elezioni"] #partiti .tabella .tipo { color: #9A9A9A; }
+body[data-pagina="elezioni"] #partiti .tabella tr:hover td { background: #161616; }
+/* voto 2021: classifiche con nomi lunghi (candidati e liste) */
+body[data-pagina="elezioni"] .el-griglia .cl-bo .cl-riga { grid-template-columns: 20px minmax(0, 150px) 1fr 54px; }
+body[data-pagina="elezioni"] .el-griglia .cl-bo .cl-nome { white-space: normal; line-height: 1.2; font-size: 13px; }
+body[data-pagina="elezioni"] .el-griglia .dettagli table + table { margin-top: 12px; }
+body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
