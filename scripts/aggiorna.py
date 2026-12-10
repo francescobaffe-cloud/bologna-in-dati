@@ -26,6 +26,7 @@ import bologna_schede  # noqa: E402
 import europa  # noqa: E402
 import analisi  # noqa: E402
 import elezioni  # noqa: E402
+import politiche  # noqa: E402
 import radar  # noqa: E402
 import regioni  # noqa: E402
 
@@ -497,6 +498,17 @@ def main():
             el["note"].append("comunali 2021: tenuti i dati del giorno prima")
         if not el["affluenza_storica"] and vecchio.get("affluenza_storica"):
             el["affluenza_storica"] = vecchio["affluenza_storica"]
+        # politiche 2022 (Camera): se oggi non va, si tengono i dati del giorno prima
+        pol, npol = politiche.tutto()
+        if pol["camera"].get("stato") != "ok" and vecchio.get("politiche_2022", {}).get("camera", {}).get("stato") == "ok":
+            pol = vecchio["politiche_2022"]
+            npol.append("politiche 2022: tenuti i dati del giorno prima")
+        el["politiche_2022"] = pol
+        el["note"] += npol
+        pc = pol.get("camera", {})
+        print(f"Politiche 2022 Camera: {pc.get('stato')} · liste {len(pc.get('liste', []))} · voti validi {pc.get('voti_validi_liste')}")
+        for x in pc.get("liste", [])[:5]:
+            print(f"        {x['nome']}: {x['voti']} ({x['perc']}%)")
         el["generato"] = adesso
         c = el["comunali_2021"]
         print(f"Elezioni 2021: {c.get('stato')} · sindaci {len(c.get('sindaci', []))} · liste {len(c.get('liste', []))} · "
