@@ -11,6 +11,13 @@
   var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Casa", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza", "Energia", "Ambiente"];
 
   function statoTesto(f) { return String(f).split("").map(function (c) { return STATI[c] || c; }).join(", "); }
+  // Frase che dice per quali territori il dato è stimato, provvisorio o poco affidabile (segni della fonte)
+  function notaStati(valori, nome, chi) {
+    var g = {};
+    Object.keys(valori || {}).forEach(function (c) { var f = valori[c] && valori[c][2]; if (f) String(f).split("").forEach(function (x) { if (STATI[x]) (g[x] = g[x] || []).push(nome(c)); }); });
+    var parti = ["e", "p", "u", "b", "d"].filter(function (x) { return g[x]; }).map(function (x) { var l = g[x]; return "dato " + STATI[x] + " per " + (l.length <= 6 ? l.join(", ") : l.length + " " + (chi || "territori")); });
+    return parti.length ? "Segnalato dalla fonte: " + parti.join("; ") + "." : "";
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -576,7 +583,7 @@
     altri.forEach(function (p) {
       var stesso = trova(ind.serie[p], t);
       var cls = p === "EU27_2020" ? ' class="ue"' : "";
-      if (stesso) confronti += "<span" + cls + ">" + esc(NOMI_PAESI[p] || p) + ", stesso periodo: <strong>" + numero(stesso[1], ind.decimali) + unitaBreve + "</strong></span>";
+      if (stesso) confronti += "<span" + cls + ">" + esc(NOMI_PAESI[p] || p) + ", stesso periodo: <strong>" + numero(stesso[1], ind.decimali) + unitaBreve + "</strong>" + (stesso[2] ? " (dato " + esc(statoTesto(stesso[2])) + ")" : "") + "</span>";
       else {
         var ult = ind.serie[p][ind.serie[p].length - 1];
         if (ult) confronti += "<span" + cls + ">" + esc(NOMI_PAESI[p] || p) + " (" + esc(periodo(ult[0])) + "): <strong>" + numero(ult[1], ind.decimali) + unitaBreve + "</strong></span>";
@@ -641,7 +648,7 @@
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
       '<div class="' + clsValore(numero(v, ind.decimali)) + '">' + led(numero(v, ind.decimali)) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
-      '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="solo-esperto-inline"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
+      '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="dato-stato"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
       definizione + cfr + spreadRiga +
       (ind.mix ? barreMix(ind) : "") + periodoSchema(it, ind.decimali, ub, t) +
       (ind.esempio_euro && v != null && ind.unita === "%" ? '<p class="in-numeri"><b>In euro</b> Con una variazione del ' + numero(v, ind.decimali) + "% in un anno, " + esc(ind.esempio_euro.testo) + " oggi " + (v >= 0 ? "costerebbe" : "costerebbe invece") + " in media <strong>" + esc(euro(ind.esempio_euro.base * (1 + v / 100))) + "</strong>" + ' <span class="periodo">(' + (v >= 0 ? "+" : "−") + esc(euro(Math.abs(ind.esempio_euro.base * v / 100))) + "). Esempio di calcolo: non è un prezzo medio rilevato.</span></p>" : "") +
@@ -1714,7 +1721,7 @@
     ["Istruzione e giovani", ["neet", "abbandono_scolastico", "laureati", "formazione_adulti"]],
     ["Economia e redditi", ["pil_abitante", "reddito_famiglie", "ricerca_sviluppo", "poverta"]],
     ["Popolazione e salute", ["popolazione", "densita", "natalita", "speranza_vita", "medici"]],
-    ["Servizi e territorio", ["banda_larga", "auto", "morti_strada"]]];
+    ["Servizi e territorio", ["internet_casa", "banda_larga", "auto", "morti_strada"]]];
   function gruppiRegioni(inds) {
     var pos = {}; inds.forEach(function (x, k) { pos[x.id] = k; });
     var usati = {}, g = GRUPPI_REG.map(function (gr) { return [gr[0], gr[1].filter(function (id) { return id in pos; }).map(function (id) { usati[id] = 1; return pos[id]; })]; }).filter(function (gr) { return gr[1].length; });
@@ -1749,7 +1756,7 @@
         Object.keys(i.valori).forEach(function (c) { if (i.valori[c][0] === i.anno) valori[c] = [i.valori[c][0], i.valori[c][1], null, unAnnoPrima(i.serie[c], i.anno)]; });
         return { id: i.id, titolo: i.titolo, frase: i.frase, dec: i.decimali, unita: i.unita, periodo: i.anno, valori: valori,
           rif: [ue ? ["Media UE", ue[1], "ue"] : null, it ? ["Italia", it[1], "it"] : null].filter(Boolean),
-          come: i.come_leggerlo,
+          come: [i.come_leggerlo || "", notaStati(Object.keys(i.valori).reduce(function (o, c) { if (i.valori[c][0] === i.anno) o[c] = i.valori[c]; return o; }, {}), function (c) { return (D.nomi || {})[c] || c; }, "regioni")].filter(Boolean).join(" "),
           nota: esc(i.nota) + " Tabella Eurostat <code>" + esc(i.fonte.dataset) + "</code>, filtri " + esc(JSON.stringify(i.fonte.filtri)) + ". Serie disponibile dal " + esc(i.da) + '. <a href="' + esc(i.fonte.api_url) + '">Interrogazione esatta (JSON)</a>' +
             (i.regioni_ultimo_anno < Object.keys(D.nomi || {}).length ? " Per alcune aree il dato " + esc(i.anno) + " non c'è ancora: restano in grigio." : ""),
           fonteHtml: 'Fonte: <a href="' + esc(i.fonte.url) + '">' + esc(i.fonte.nome) + ", tabella " + esc(i.fonte.dataset) + "</a>; confini: Eurostat GISCO.",
@@ -2349,6 +2356,8 @@
       var g = altri[t], chi = g.length <= 6 ? g.map(function (p) { return NOMI_UE[p] || p; }).join(", ") : g.length + " paesi";
       f.push("Per " + chi + " l'ultimo dato è di " + periodo(t) + ", " + (t > rif ? "più recente" : "meno recente") + " di quello di riferimento (" + periodo(rif) + "): in classifica e sulla mappa si usa l'ultimo dato di ogni paese, quindi il confronto è indicativo.");
     });
+    var ns = notaStati(paesi.reduce(function (o, p) { o[p] = d.valori[p]; return o; }, {}), function (p) { return NOMI_UE[p] || p; }, "paesi");
+    if (ns) f.push(ns);
     if (d.mancanti && d.mancanti.length) f.push("Senza dato: " + d.mancanti.map(function (p) { return NOMI_UE[p] || p; }).join(", ") + ".");
     return f;
   }
@@ -2426,7 +2435,7 @@
     return '<article class="scheda scheda-ue2" id="' + esc(id) + '">' +
       "<h3>" + esc(d.titolo) + "</h3>" +
       '<div class="' + (centro ? clsValore(numero(centro.v, dec)) : "valore") + '">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
-      '<div class="periodo">' + (tot ? "totale UE a 27" : stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + "</div>" +
+      '<div class="periodo">' + (tot ? "totale UE a 27" : stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + (!stima && (tot || med) && (tot || med)[2] ? '<span class="dato-stato"> · dato ' + esc(statoTesto((tot || med)[2])) + "</span>" : "") + "</div>" +
       def + cfr + mixBase + (sUE ? periodoSchema(sUE, dec, ub, sUE[sUE.length - 1][0]).replace("Nel periodo <span>", "Nel periodo · media UE <span>") : "") +
       '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>" +
       '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div>' +
@@ -2867,11 +2876,27 @@
   var DATE_VOTO = { S: ["2027-04-15", "Comunali Bologna", "all'apertura della finestra del voto (15 aprile 2027)"],
     G: ["2027-10-13", "Politiche", "alla fine naturale della legislatura (13 ottobre 2027)"] };
   function giorniA(iso) { var p = iso.split("-"), oggi = new Date(), t = new Date(+p[0], +p[1] - 1, +p[2]); oggi.setHours(0, 0, 0, 0); return Math.round((t - oggi) / 864e5); }
+  // conto alla rovescia fino alla mezzanotte (ora del browser) del giorno indicato
+  function tempoA(iso) {
+    var p = iso.split("-"), ms = new Date(+p[0], +p[1] - 1, +p[2]) - new Date();
+    if (ms <= 0) return "0";
+    var min = Math.floor(ms / 6e4), g = Math.floor(min / 1440), h = Math.floor(min / 60) % 24, m = min % 60;
+    var due = function (n) { return (n < 10 ? "0" : "") + n; };
+    return led(numero(g, 0)) + '<small>g</small> ' + due(h) + '<small>h</small> ' + due(m) + '<small>m</small>';
+  }
+  var timerVotoAvviato = false;
+  function avviaTimerVoto() {
+    if (timerVotoAvviato) return; timerVotoAvviato = true;
+    setInterval(function () {
+      [].forEach.call(document.querySelectorAll(".tv-led[data-a]"), function (el) { var t = tempoA(el.dataset.a); if (el.innerHTML !== t) el.innerHTML = t; });
+    }, 1000);
+  }
   function bannerVoto(chi, testo) {
     var timer = ["S", "G"].map(function (k) {
       var d = DATE_VOTO[k], g = giorniA(d[0]);
-      return '<div class="timer-voto' + (k === chi ? " qui" : "") + '"><span class="tv-chi">' + esc(d[1]) + '</span><span class="tv-led">' + (g > 0 ? led(numero(g, 0)) : "0") + '</span><span class="tv-cosa">giorni ' + esc(d[2]) + "</span></div>";
+      return '<div class="timer-voto' + (k === chi ? " qui" : "") + '"><span class="tv-chi">' + esc(d[1]) + '</span><span class="tv-led" data-a="' + d[0] + '">' + tempoA(d[0]) + '</span><span class="tv-cosa">giorni, ore e minuti ' + esc(d[2]) + "</span></div>";
     }).join("");
+    setTimeout(avviaTimerVoto, 0);
     return '<div class="data-voto"><b>Quando si vota</b><div class="dv-testo">' + esc(testo) + '</div><div class="dv-timer">' + timer + "</div>" +
       '<p class="dv-nota">Le date esatte non sono ancora fissate: i timer contano fino alla prima data prevista dalle regole. Fonti: <a href="https://www.normattiva.it/eli/id/1991/06/18/091G0220/CONSOLIDATED/20210309" target="_blank" rel="noopener">legge 182/1991, art. 1</a> · <a href="https://www.senato.it/istituzione/la-costituzione/parte-ii/titolo-i/sezione-i" target="_blank" rel="noopener">Costituzione, art. 60 e 61</a>.</p></div>';
   }

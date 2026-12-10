@@ -1,7 +1,11 @@
-CONSEGNA 74 - Elezioni 2027: pagine separate, timer, cantieri, Voto 2022
+CONSEGNA 75
 
-Cartella principale del sito: app.js, style.css e tutti i file .html (?v=74)
-Cartella scripts/: politiche.py (NUOVO), aggiorna.py
+Cartella principale del sito: app.js, style.css e tutti i file .html (?v=75)
+Cartella scripts/: politiche.py, regioni.py
 Cartella tests/: test_aggiorna.py
 
-Dopo il caricamento: nel log di GitHub Actions cercare la riga «Politiche 2022 Camera».
+Novità: timer con giorni/ore/minuti; «Candidatura annunciata» su una riga;
+dati stimati/provvisori segnalati sempre (non solo in modalità esperto);
+regioni: nuovo indicatore «Famiglie con internet a casa» (Eurostat isoc_r_iacc_h);
+Voto 2022 Camera: il programma ora legge il formato del file della Camera.
+Dopo il caricamento: nel log di Actions cercare «Politiche 2022» e «internet_casa».

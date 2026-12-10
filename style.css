@@ -1713,6 +1713,7 @@ body[data-pagina="elezioni"] .candidato h3, body[data-pagina="elezioni"] .in-dis
 body[data-pagina="elezioni"] .etichetta-stato { font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .06em; text-transform: uppercase; border-radius: 6px; background: #2B2218; color: #FFC21A; padding: 4px 10px; }
 body[data-pagina="elezioni"] .etichetta-stato.ok { background: #534AB7; color: #fff; }
 body[data-pagina="elezioni"] .etichetta-stato.ok::before { content: "M4 · "; }
+body[data-pagina="elezioni"] .candidato .etichetta-stato { white-space: nowrap; font-size: 10.5px; letter-spacing: .03em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 body[data-pagina="elezioni"] .candidato h4 { font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .1em; color: #534AB7; }
 body[data-pagina="elezioni"] .sostegni, body[data-pagina="elezioni"] .candidato .chi, body[data-pagina="elezioni"] .partiti-riga { font-family: "Work Sans", sans-serif; }
 body[data-pagina="elezioni"] .nota-cand { background: #FFFBEA; border: 2px solid #2B2218; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
@@ -1740,8 +1741,9 @@ body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
 .timer-voto .tv-led .mig { font-family: "Work Sans", sans-serif; }
 .timer-voto .tv-cosa { grid-area: cosa; font: 500 11.5px "Work Sans", sans-serif; color: #BDBDBD; margin-top: 3px; }
 .dv-nota { margin: 10px 0 0; font: 500 12px "Work Sans", sans-serif; color: #6b665b; }
-@media (prefers-reduced-motion: no-preference) { .timer-voto .tv-led { animation: tv-lampeggia 2.4s steps(1) infinite; } }
-@keyframes tv-lampeggia { 0%, 92% { opacity: 1; } 93%, 100% { opacity: .55; } }
+.timer-voto .tv-led small { font: 700 12px "Work Sans", sans-serif; color: #B9B2F2; margin-left: 1px; text-shadow: none; }
+@media (prefers-reduced-motion: no-preference) { .timer-voto .tv-led small:last-child { animation: tv-lampeggia 1s steps(1) infinite; } }
+@keyframes tv-lampeggia { 50% { opacity: .25; } }
 /* una fermata alla volta: sul telefono il sottomenu fa da scelta */
 .sottomenu a.attivo { color: #534AB7; font-weight: 700; text-decoration: underline; }
 /* ---- fermata in costruzione: cantiere */
@@ -1767,3 +1769,4 @@ body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
 @keyframes futura-luccica { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .nastro span, .gru-braccio, .gru-gancio, .gru-luce, .tabella.futura td i, .timer-voto .tv-led { animation: none; } }
 @media (max-width: 599px) { .gru { width: 150px; } }
+.dato-stato { font-weight: 600; }
