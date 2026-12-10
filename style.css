@@ -1768,7 +1768,7 @@ body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
 .tp-testa b { font: 800 15px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .tp-m4 { background: #fff; color: #534AB7; font: 800 14px "Work Sans", sans-serif; border-radius: 6px; padding: 2px 8px; }
 .tp-ora { margin-left: auto; font: 900 24px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; line-height: 1; }
-.tp-riga { display: grid; grid-template-columns: 54px minmax(0, 1.3fr) minmax(0, 1.2fr) 150px; gap: 12px; align-items: center; padding: 8px 16px; border-bottom: 1px solid #1f2f5c; font-size: 14px; }
+.tp-riga { display: grid; grid-template-columns: 112px minmax(0, 1.3fr) minmax(0, 1.2fr) 150px; gap: 12px; align-items: center; padding: 8px 16px; border-bottom: 1px solid #1f2f5c; font-size: 14px; }
 .tp-riga:nth-child(odd) { background: #12224a; }
 .tp-riga > span { min-width: 0; }
 .tp-riga.tp-h { background: #0B1633; font: 700 10.5px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #FFC21A; padding-top: 7px; padding-bottom: 7px; }
@@ -1784,8 +1784,14 @@ body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
 .tp-st.annunciato { color: #fff; } .tp-st.probabile { color: #9FB2E8; } .tp-st.nd { color: #FFC21A; }
 @media (prefers-reduced-motion: reduce) { .tp-scorre > span { animation: none; } }
 @media (max-width: 640px) {
-  .tp-riga { grid-template-columns: 48px minmax(0, 1fr); row-gap: 4px; padding: 8px 12px; }
+  .tp-riga { grid-template-columns: 60px minmax(0, 1fr); row-gap: 4px; padding: 8px 12px; }
   .tp-riga > span:nth-child(3), .tp-riga > span:nth-child(4) { grid-column: 2; }
   .tp-riga.tp-h > span:nth-child(n+3) { display: none; }
   .tp-testa b { font-size: 12px; letter-spacing: .08em; }
 }
+.tp-sotto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tp-simbolo { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 3px solid var(--cc, #FFC21A); display: grid; place-items: center; overflow: hidden; }
+.tp-simbolo.nd { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(45deg, #FFC21A 0 5px, #1d1d1b 5px 10px) border-box; }
+.tp-simbolo img { width: 100%; height: 100%; object-fit: contain; }
+.tp-simbolo b { font: 800 11px "Work Sans", sans-serif; color: #0E1B3D; }
+.tp-sotto .tp-sig { min-width: 38px; font-size: 10.5px; padding: 2px 3px; }

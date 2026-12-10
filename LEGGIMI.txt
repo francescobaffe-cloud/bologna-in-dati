@@ -1,5 +1,6 @@
-CONSEGNA 76
+CONSEGNA 77
 
-Tutto nella cartella principale del sito: app.js, style.css e tutti i file .html (?v=76).
-Novità: tabellone «Partiti e liste» stile metro (Sindaco Bo. 2027).
-Se non hai ancora caricato la 75, carica prima quella (ha anche file in scripts/ e tests/).
+Cartella principale del sito: app.js, style.css e tutti i file .html (?v=77)
+Cartella img/partiti/ (NUOVA): i 16 simboli dei partiti (crea la cartella img e dentro partiti)
+
+Novita: colonna «Sottolinea» con i simboli nel tabellone Partiti e liste.

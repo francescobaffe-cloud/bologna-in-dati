@@ -2736,14 +2736,20 @@
     // tabellone partenze: ogni candidato ha una sigla colorata (colori solo per distinguerli, non sono i colori dei partiti)
     var COL_CAND = ["#E07B00", "#0E7C86", "#C8102E", "#2F6DB5", "#7A9A01", "#B5179E", "#6B4F2A", "#008F5A"], colCand = {};
     (E.candidati || []).forEach(function (c, i) { colCand[c.nome] = COL_CAND[i % COL_CAND.length]; });
-    var sigla = function (n) { var p = n.trim().split(/\s+/); return p[p.length - 1].slice(0, 3).toUpperCase(); };
     var nonAncora = '<span class="tp-scorre" aria-label="Candidato non ancora indicato"><span aria-hidden="true">' + new Array(5).join("CANDIDATO NON ANCORA INDICATO · ") + "</span></span>";
     html += '<section class="sezione" id="partiti">' + intestazione("Partiti e liste: con chi stanno", "Ordine alfabetico. Ricavato dalle schede dei candidati, con le stesse fonti.", "bilancia") +
       '<div class="tab-partiti"><div class="tp-testa"><span class="tp-m4">M4</span><b>Partenze · Sindaco 2027</b><span class="tp-ora" id="tp-ora"></span></div>' +
-      '<div class="tp-riga tp-h"><span>Linea</span><span>Partito o lista</span><span>Candidato sindaco</span><span>Stato</span></div>' +
+      '<div class="tp-riga tp-h"><span>Sottolinea</span><span>Partito o lista</span><span>Candidato sindaco</span><span>Stato</span></div>' +
       righe.map(function (r) {
         var c = r[2], k = r[4] || (/annunciato/.test(r[3]) ? "annunciato" : /probabile/.test(r[3]) ? "probabile" : "");
-        return '<div class="tp-riga"><span>' + (c ? '<i class="tp-sig" style="background:' + colCand[c] + '">' + esc(sigla(c)) + "</i>" : '<i class="tp-sig nd" aria-hidden="true">?</i>') + "</span>" +
+        // simbolo del partito (file in img/partiti/, caricato a mano) dentro una fermata col colore del candidato;
+        // se il file manca restano le iniziali del partito
+        var ini = r[0].replace(/\(.*?\)/g, "").split(/[\s\/–-]+/).filter(function (w) { return /^[A-ZÀ-Ü0-9!]/.test(w); }).map(function (w) { return w.charAt(0); }).join("").slice(0, 3) || r[0].charAt(0);
+        var file = SIMBOLI_PARTITI[r[0]];
+        var tondo = function (f) { return '<span class="tp-simbolo' + (c ? "" : " nd") + '"' + (c ? ' style="--cc:' + colCand[c] + '"' : "") + ">" +
+          (f ? '<img src="' + esc(f) + '" alt="Simbolo: ' + esc(r[0]) + '" loading="lazy">' : '<b aria-hidden="true">' + esc(ini) + "</b>") + "</span>"; };
+        var simbolo = [].concat(file || [null]).map(tondo).join("");
+        return '<div class="tp-riga"><span class="tp-sotto">' + simbolo + "</span>" +
           '<span class="tp-pa">' + esc(r[0]) + (r[1] ? "<small>" + esc(r[1]) + "</small>" : "") + "</span>" +
           "<span>" + (c ? '<span class="tp-flap" data-t="' + esc(c.toUpperCase()) + '">' + esc(c.toUpperCase()) + "</span>" : nonAncora) + "</span>" +
           '<span class="tp-st ' + k + '">' + esc(r[3]) + "</span></div>";
@@ -2830,6 +2836,25 @@
       (o.esperto ? '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div><div class="dettagli">' + o.esperto + "</div></div>" : "") +
       '<div class="fonte">Fonte: ' + o.fonti.map(function (u) { return '<a href="' + esc(u[1]) + '" target="_blank" rel="noopener">' + esc(u[0]) + "</a>"; }).join(" · ") + "</div></article>";
   }
+  // simboli dei partiti: file caricati a mano dai siti ufficiali, ritagliati tondi 96x96 in img/partiti/
+  var SIMBOLI_PARTITI = {
+    "Azione": "img/partiti/azione.png",
+    "Coalizione civica / AVS": "img/partiti/coalizione-civica.png",
+    "Europa Verde": "img/partiti/europa-verde.png",
+    "Forza Italia": "img/partiti/forza-italia.png",
+    "Fratelli d'Italia": "img/partiti/fratelli-ditalia.png",
+    "Lega": "img/partiti/lega.png",
+    "Italia Viva": "img/partiti/italia-viva.png",
+    "Movimento 5 Stelle": "img/partiti/movimento-5-stelle.png",
+    "Noi Moderati": "img/partiti/noi-moderati.png",
+    "Ora! (Alberto Forchielli)": "img/partiti/ora.png",
+    "Partito Democratico": "img/partiti/partito-democratico.png",
+    "Prospettiva Comune per Bologna 2027": "img/partiti/prospettiva-comune.png",
+    "Sindaci d'Italia – Sud chiama Nord (Cateno De Luca)": ["img/partiti/sindaci-ditalia.png", "img/partiti/sud-chiama-nord.png"],
+    "Socialisti in Movimento (sezione di Bologna)": "img/partiti/socialisti-in-movimento.png",
+    "Una Nuova Bologna": "img/partiti/una-nuova-bologna.png",
+    "Uniti per Bologna": "img/partiti/uniti-per-bologna.png"
+  };
   // tabellone Partiti: orologio e nomi che girano a palette
   function avviaTabPartiti() {
     var ora = document.getElementById("tp-ora");
