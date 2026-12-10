@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T14:56:17.271713+00:00",
+ "generato": "2026-12-10T15:17:31.357232+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 167,
+   "titoli": 169,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 62,
+   "titoli": 47,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -117,17 +117,17 @@
    "precedenti_7": 0
   },
   {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
    "ultimi_7": 10,
    "precedenti_7": 0
   },
   {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 9,
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 10,
    "precedenti_7": 0
   },
   {
@@ -176,6 +176,21 @@
  "titoli": [
   {
    "testata": "Il Fatto Quotidiano",
+   "titolo": "“È la cosa più folle che abbia mai fatto. Per 1.500 anni nessuno ha più giocato qui. Fino ad ora”: Mr Beast affitta il Colosseo per il gran finale da 5 milioni di dollari dei “Beast Games”, scoppia la polemica",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/10/e-la-cosa-piu-folle-che-abbia-mai-fatto-per-1-500-anni-nessuno-ha-piu-giocato-qui-fino-ad-ora-mr-beast-affitta-il-colosseo-per-il-gran-finale-da-5-milioni-di-dollar-scoppia-polemica/8598579/",
+   "data": "2026-12-10T15:06:39+00:00",
+   "visto": "2026-12-10T15:17:31.357232+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
    "titolo": "Manovra, affittare agli under 36 conviene. Ma si rischia una forte disparità fiscale",
    "link": "https://www.ilfattoquotidiano.it/2026/12/10/cedolare-secca-affitti-under36-manovra-2027-commento/8590812/",
    "data": "2026-12-10T14:47:40+00:00",
@@ -187,7 +202,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
