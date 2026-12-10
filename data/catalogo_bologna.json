@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T15:12:41Z",
+ "generato": "2026-12-10T15:18:29Z",
  "risultati": {
   "quartieri": [
    {
@@ -335,6 +335,39 @@
     ]
    },
    {
+    "id": "occupazione_istruzione",
+    "titolo": "Occupazione e istruzione a Bologna",
+    "modificato": "2023-12-31T09:46:12+00:00",
+    "righe": 182,
+    "campi": [
+     "anno_di_riferimento:date",
+     "quartiere:text",
+     "zona_statistica:text",
+     "area_statistica:text",
+     "popolazione_totale_eta_15_64_rif_occupazione:int",
+     "popolazione_maschile_eta_15_64_rif_occupazione:int",
+     "popolazione_femminile_eta_15_64_rif_occupazione:int",
+     "popolazione_totale_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_maschile_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_femminile_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_totale_senza_titolo_di_studio:int",
+     "popolazione_totale_con_licenza_elementare:int",
+     "popolazione_totale_con_licenza_scuola_media:int",
+     "popolazione_totale_con_diploma_o_qualifica_professionale:int",
+     "popolazione_totale_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
+     "popolazione_maschile_senza_titolo:int",
+     "popolazione_maschile_con_licenza_elementare:int",
+     "popolazione_maschile_con_licenza_scuola_media:int",
+     "popolazione_maschile_con_diploma_o_qualifica_professionale:int",
+     "popolazione_maschile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
+     "popolazione_femminile_senza_titolo:int",
+     "popolazione_femminile_con_licenza_elementare:int",
+     "popolazione_femminile_con_licenza_scuola_media:int",
+     "popolazione_femminile_con_diploma_o_qualifica_professionale:int",
+     "popolazione_femminile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int"
+    ]
+   },
+   {
     "id": "elezioni-politiche-2006-voti-liste-camera-dei-deputati",
     "titolo": "Elezioni politiche 2006 - Voti liste Camera dei Deputati",
     "modificato": "2021-12-15T11:58:18.833000+00:00",
@@ -368,39 +401,6 @@
      "latitude:text",
      "longitude:text",
      "geopoint:geo_point_2d"
-    ]
-   },
-   {
-    "id": "occupazione_istruzione",
-    "titolo": "Occupazione e istruzione a Bologna",
-    "modificato": "2023-12-31T09:46:12+00:00",
-    "righe": 182,
-    "campi": [
-     "anno_di_riferimento:date",
-     "quartiere:text",
-     "zona_statistica:text",
-     "area_statistica:text",
-     "popolazione_totale_eta_15_64_rif_occupazione:int",
-     "popolazione_maschile_eta_15_64_rif_occupazione:int",
-     "popolazione_femminile_eta_15_64_rif_occupazione:int",
-     "popolazione_totale_eta_maggiore_9_anni_rif_istruzione:int",
-     "popolazione_maschile_eta_maggiore_9_anni_rif_istruzione:int",
-     "popolazione_femminile_eta_maggiore_9_anni_rif_istruzione:int",
-     "popolazione_totale_senza_titolo_di_studio:int",
-     "popolazione_totale_con_licenza_elementare:int",
-     "popolazione_totale_con_licenza_scuola_media:int",
-     "popolazione_totale_con_diploma_o_qualifica_professionale:int",
-     "popolazione_totale_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
-     "popolazione_maschile_senza_titolo:int",
-     "popolazione_maschile_con_licenza_elementare:int",
-     "popolazione_maschile_con_licenza_scuola_media:int",
-     "popolazione_maschile_con_diploma_o_qualifica_professionale:int",
-     "popolazione_maschile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
-     "popolazione_femminile_senza_titolo:int",
-     "popolazione_femminile_con_licenza_elementare:int",
-     "popolazione_femminile_con_licenza_scuola_media:int",
-     "popolazione_femminile_con_diploma_o_qualifica_professionale:int",
-     "popolazione_femminile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int"
     ]
    },
    {
@@ -540,18 +540,6 @@
     ]
    },
    {
-    "id": "bologna-daily-mobility",
-    "titolo": "Mobilità giornaliera Bologna",
-    "modificato": "2022-12-15T23:00:58.031000+00:00",
-    "righe": 43740,
-    "campi": [
-     "date:date",
-     "start_region:text",
-     "end_region:text",
-     "amount_of_visitors:int"
-    ]
-   },
-   {
     "id": "combined_bologna-daily-duration-distribution",
     "titolo": "Visitatori Bologna: tempi di permanenza",
     "modificato": "2023-01-31T08:25:34+00:00",
@@ -561,6 +549,18 @@
      "region:text",
      "duration:text",
      "visitors:int"
+    ]
+   },
+   {
+    "id": "bologna-daily-mobility",
+    "titolo": "Mobilità giornaliera Bologna",
+    "modificato": "2022-12-15T23:00:58.031000+00:00",
+    "righe": 43740,
+    "campi": [
+     "date:date",
+     "start_region:text",
+     "end_region:text",
+     "amount_of_visitors:int"
     ]
    },
    {
@@ -636,6 +636,17 @@
     ]
    },
    {
+    "id": "bologna-weekly-nationality",
+    "titolo": "Visitatori Bologna: Nazionalità",
+    "modificato": "2022-12-15T23:00:37.069000+00:00",
+    "righe": 4469,
+    "campi": [
+     "date:date",
+     "nationality:text",
+     "visitors:int"
+    ]
+   },
+   {
     "id": "popolazione-universitaria",
     "titolo": "Popolazione residente, popolazione universitaria (valori assoluti) e quartili delle distanze tra luogo di residenza e comune sede di Ateneo",
     "modificato": "2023-12-31T11:05:31+00:00",
@@ -654,17 +665,6 @@
      "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q3:double",
      "studenti_universitari_con_mobilita_in_uscita_dal_proprio_comune:int",
      "nota_metodologica:text"
-    ]
-   },
-   {
-    "id": "bologna-weekly-nationality",
-    "titolo": "Visitatori Bologna: Nazionalità",
-    "modificato": "2022-12-15T23:00:37.069000+00:00",
-    "righe": 4469,
-    "campi": [
-     "date:date",
-     "nationality:text",
-     "visitors:int"
     ]
    },
    {
@@ -1780,34 +1780,38 @@
     ]
    },
    {
-    "id": "referendum-2006-risultati-quesito-01",
-    "titolo": "Referendum 2006 - risultati - Quesito 01",
-    "modificato": "2006-06-27T17:54:14+00:00",
-    "righe": 896,
+    "id": "referendum-2009-affluenza-quesito-01",
+    "titolo": "Referendum 2009 - affluenza - Quesito 01",
+    "modificato": "2009-06-23T17:54:14+00:00",
+    "righe": 449,
     "campi": [
-     "sezione:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text",
-     "risposta:text",
+     "sezioni:int",
      "voti_validi:int",
      "voti_nulli:int",
-     "voti_contestati:int"
+     "voti_cont:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "quartiere:int",
+     "column_8:text",
+     "zona:text",
+     "column_10:text"
     ]
    },
    {
-    "id": "dati-centraline-bologna-storico",
-    "titolo": "Centraline qualità dell'aria (storico dal 2017)",
-    "modificato": "2025-12-31T09:18:00+00:00",
-    "righe": 696683,
+    "id": "affluenze-referendum-2020",
+    "titolo": "Referendum 2020 - Riduzione numero parlamentari - affluenze",
+    "modificato": "2020-09-21T17:49:10+00:00",
+    "righe": 445,
     "campi": [
-     "cod_staz:text",
-     "agente:text",
-     "data_inizio:datetime",
-     "data_fine:datetime",
-     "valore:double",
-     "um:text"
+     "quartiere:text",
+     "zona:text",
+     "sezione:int",
+     "elettori_maschi:int",
+     "votanti_maschi:int",
+     "elettori_femmine:int",
+     "votanti_femmine:int",
+     "elettori:int",
+     "votanti:int"
     ]
    }
   ],
@@ -1952,56 +1956,6 @@
     ]
    },
    {
-    "id": "presenze-musei",
-    "titolo": "Performance dei Musei Civici di Bologna",
-    "modificato": "2025-12-31T09:49:19+00:00",
-    "righe": 132,
-    "campi": [
-     "anno:date",
-     "museo:text",
-     "area:text",
-     "quartiere:text",
-     "visitatori:int",
-     "partecipanti_alle_attivita:int",
-     "latitude:text",
-     "longitude:text",
-     "geopoint:geo_point_2d"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-edifici-scomparsi",
-    "titolo": "Origini di Bologna - edifici scomparsi",
-    "modificato": "2021-02-24T11:44:56+00:00",
-    "righe": 3876,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "numeroantico:text",
-     "numeromoderno:text",
-     "link1:text",
-     "link2:text",
-     "link3:text",
-     "piani:text",
-     "arcate:text",
-     "architravate:text",
-     "architravate_con_colonne_di_legno:text",
-     "archivolti:text",
-     "modiglioni:text",
-     "mensoloni_architravati:text",
-     "stalla_e:text",
-     "fienile_i:text",
-     "rimessa_e:text",
-     "scuderia_e:text",
-     "attivita_commerciali_produttive_1:text",
-     "attivita_commerciali_produttive_2:text",
-     "attivita_commerciali_produttive_3:text",
-     "attivita_commerciali_produttive_4:text"
-    ]
-   },
-   {
     "id": "origini-di-bologna-strade",
     "titolo": "Origini di Bologna - strade",
     "modificato": "2020-07-16T10:47:14+00:00",
@@ -2089,6 +2043,56 @@
      "from:text",
      "from_ar:text",
      "highway:text"
+    ]
+   },
+   {
+    "id": "presenze-musei",
+    "titolo": "Performance dei Musei Civici di Bologna",
+    "modificato": "2025-12-31T09:49:19+00:00",
+    "righe": 132,
+    "campi": [
+     "anno:date",
+     "museo:text",
+     "area:text",
+     "quartiere:text",
+     "visitatori:int",
+     "partecipanti_alle_attivita:int",
+     "latitude:text",
+     "longitude:text",
+     "geopoint:geo_point_2d"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-edifici-scomparsi",
+    "titolo": "Origini di Bologna - edifici scomparsi",
+    "modificato": "2021-02-24T11:44:56+00:00",
+    "righe": 3876,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "numeroantico:text",
+     "numeromoderno:text",
+     "link1:text",
+     "link2:text",
+     "link3:text",
+     "piani:text",
+     "arcate:text",
+     "architravate:text",
+     "architravate_con_colonne_di_legno:text",
+     "archivolti:text",
+     "modiglioni:text",
+     "mensoloni_architravati:text",
+     "stalla_e:text",
+     "fienile_i:text",
+     "rimessa_e:text",
+     "scuderia_e:text",
+     "attivita_commerciali_produttive_1:text",
+     "attivita_commerciali_produttive_2:text",
+     "attivita_commerciali_produttive_3:text",
+     "attivita_commerciali_produttive_4:text"
     ]
    },
    {
@@ -2624,27 +2628,6 @@
     ]
    },
    {
-    "id": "elezioni-politiche-2013-affluenza-votanti-camera-dei-deputati",
-    "titolo": "Elezioni politiche 2013 - Affluenza votanti Camera dei Deputati",
-    "modificato": "2021-03-19T11:09:13.211000+00:00",
-    "righe": 446,
-    "campi": [
-     "sezione:int",
-     "quartiere:text",
-     "zona:text",
-     "votanti_maschi:int",
-     "votanti_femmine:int",
-     "voti_validi:int",
-     "contestate:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "maschi_25:int",
-     "femmine_25:int",
-     "elettori_maschi_25:int",
-     "elettori_femmine_25:int"
-    ]
-   },
-   {
     "id": "elezioni-politiche-2001-voti-liste-camera-dei-deputati-uninominale",
     "titolo": "Elezioni politiche 2001 - Voti liste Camera dei Deputati - uninominale",
     "modificato": "2021-12-14T14:34:20.699000+00:00",
@@ -2664,6 +2647,27 @@
      "percentuale2:double",
      "democrazia_europea:int",
      "percentuale3:double"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-2013-affluenza-votanti-camera-dei-deputati",
+    "titolo": "Elezioni politiche 2013 - Affluenza votanti Camera dei Deputati",
+    "modificato": "2021-03-19T11:09:13.211000+00:00",
+    "righe": 446,
+    "campi": [
+     "sezione:int",
+     "quartiere:text",
+     "zona:text",
+     "votanti_maschi:int",
+     "votanti_femmine:int",
+     "voti_validi:int",
+     "contestate:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "maschi_25:int",
+     "femmine_25:int",
+     "elettori_maschi_25:int",
+     "elettori_femmine_25:int"
     ]
    },
    {

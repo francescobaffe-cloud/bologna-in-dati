@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T15:17:31.357232+00:00",
+ "generato": "2026-12-10T15:23:09.942690+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 47,
+   "titoli": 42,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -179,7 +179,7 @@
    "titolo": "“È la cosa più folle che abbia mai fatto. Per 1.500 anni nessuno ha più giocato qui. Fino ad ora”: Mr Beast affitta il Colosseo per il gran finale da 5 milioni di dollari dei “Beast Games”, scoppia la polemica",
    "link": "https://www.ilfattoquotidiano.it/2026/12/10/e-la-cosa-piu-folle-che-abbia-mai-fatto-per-1-500-anni-nessuno-ha-piu-giocato-qui-fino-ad-ora-mr-beast-affitta-il-colosseo-per-il-gran-finale-da-5-milioni-di-dollar-scoppia-polemica/8598579/",
    "data": "2026-12-10T15:06:39+00:00",
-   "visto": "2026-12-10T15:17:31.357232+00:00",
+   "visto": "2026-12-10T15:23:09.942690+00:00",
    "temi": [
     "affitti"
    ],

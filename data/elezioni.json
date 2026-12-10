@@ -285,13 +285,13 @@
   "elezioni-amministrative-1995-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1999-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "storico affluenza: anni [2011, 2021]",
-  "politiche 2022: intestazione non riconosciuta: NUMERO   CIRCOSCRIZIONE | SIGLA   CIRCOSCRIZIONE | CIRCOSCRIZIONE | NUMERO   SEZIONI | ELETTORI   ISCRITTI | ELETTORI   AGGIUNTI | ELETTORI   TOTALI | VOTANTI | VOTANTI % | VOTI   VALIDI | VOTI   VALIDI % | SCHEDE   BIANCHE"
+  "politiche 2022: formato largo: in PIEMONTE 1 le liste sommano 54402 su 1092052 voti validi"
  ],
  "politiche_2022": {
   "camera": {
    "stato": "non_disponibile",
-   "errore": "intestazione non riconosciuta: NUMERO   CIRCOSCRIZIONE | SIGLA   CIRCOSCRIZIONE | CIRCOSCRIZIONE | NUMERO   SEZIONI | ELETTORI   ISCRITTI | ELETTORI   AGGIUNTI | ELETTORI   TOTALI | VOTANTI | VOTANTI % | VOTI   VALIDI | VOTI   VALIDI % | SCHEDE   BIANCHE"
+   "errore": "formato largo: in PIEMONTE 1 le liste sommano 54402 su 1092052 voti validi"
   }
  },
- "generato": "2026-12-10T15:12:41Z"
+ "generato": "2026-12-10T15:18:29Z"
 }
