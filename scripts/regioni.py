@@ -321,7 +321,22 @@ INDICATORI = [
         "unita": "%",
         "decimali": 0,
         "frase": "famiglie con un accesso a internet a banda larga",
-        "come_leggerlo": "Misura l'accesso da casa, non la velocità della connessione.",
+        "come_leggerlo": "Misura l'accesso da casa, non la velocità della connessione. Eurostat ha smesso di aggiornare questa tabella regionale: l'ultimo anno è il 2021. Per un dato più recente vedi «Famiglie con internet a casa».",
+        "nota": "Indagine europea sull'uso delle tecnologie digitali nelle famiglie, dati regionali. Tabella non più aggiornata dalla fonte (ultimo anno 2021)."
+    },
+    {
+        "id": "internet_casa",
+        "titolo": "Famiglie con internet a casa",
+        "dataset": "isoc_r_iacc_h",
+        "varianti": [
+            {
+                "unit": "PC_HH"
+            }
+        ],
+        "unita": "%",
+        "decimali": 0,
+        "frase": "famiglie con accesso a internet da casa",
+        "come_leggerlo": "Conta le famiglie che possono collegarsi a internet da casa, con qualsiasi tipo di connessione: è una misura diversa dalla banda larga e non va confrontata con quella.",
         "nota": "Indagine europea sull'uso delle tecnologie digitali nelle famiglie, dati regionali."
     },
     {
