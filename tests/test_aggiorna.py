@@ -661,3 +661,24 @@ def test_europa_serie_e_derivati():
     # un indicatore che per l'Italia non è riuscito non si calcola per gli altri paesi
     out2, _ = europa.derivati(finto_derivato, [{"id": "x", "tipo": "mix"}], [{"id": "x", "stato": "non_disponibile"}])
     assert out2 == {}
+
+
+def test_politiche_csv_camera():
+    """Il lettore del CSV della Camera somma le circoscrizioni e calcola le percentuali."""
+    import politiche
+    righe = ["CIRCOSCRIZIONE;LISTA;VOTI"]
+    for circ in ("PIEMONTE 1", "LAZIO 1"):
+        for i in range(12):
+            righe.append(f"{circ};LISTA {i};{(12 - i) * 200_000}")
+        righe.append(f"{circ};TOTALE;1")
+    pol, note = politiche.tutto(lambda url: "\n".join(righe))
+    c = pol["camera"]
+    assert c["stato"] == "ok", note
+    assert c["liste"][0]["nome"] == "LISTA 0" and c["liste"][0]["voti"] == 4_800_000
+    assert abs(sum(x["perc"] for x in c["liste"]) - 100) < 0.1
+
+
+def test_politiche_csv_non_plausibile():
+    import politiche
+    pol, note = politiche.tutto(lambda url: "LISTA;VOTI\nA;10\nB;5")
+    assert pol["camera"]["stato"] == "non_disponibile"
