@@ -682,3 +682,23 @@ def test_politiche_csv_non_plausibile():
     import politiche
     pol, note = politiche.tutto(lambda url: "LISTA;VOTI\nA;10\nB;5")
     assert pol["camera"]["stato"] == "non_disponibile"
+
+
+def test_politiche_csv_camera_largo():
+    """Formato largo (una colonna per lista), come l'intestazione vista nel file della Camera."""
+    import politiche
+    fisse = ["NUMERO   CIRCOSCRIZIONE", "SIGLA   CIRCOSCRIZIONE", "CIRCOSCRIZIONE", "NUMERO   SEZIONI", "ELETTORI   ISCRITTI",
+             "VOTANTI", "VOTANTI %", "VOTI   VALIDI", "VOTI   VALIDI %", "SCHEDE   BIANCHE"]
+    liste = [f"LISTA {i}" for i in range(12)]
+    righe = [";".join(fisse + liste)]
+    for n, circ in enumerate(("PIEMONTE 1", "LAZIO 1")):
+        voti = [(12 - i) * 200_000 for i in range(12)]
+        righe.append(";".join([str(n + 1), "X", circ, "100", "1", "1", "60,0", str(sum(voti)), "98,0", "10"] + [str(v) for v in voti]))
+    pol, note = politiche.tutto(lambda url: "\n".join(righe))
+    c = pol["camera"]
+    assert c["stato"] == "ok", note
+    assert c["circoscrizioni"] == 2 and c["liste"][0]["nome"] == "LISTA 0" and c["liste"][0]["voti"] == 4_800_000
+    # se le liste superano i voti validi, non si pubblica nulla
+    righe[1] = righe[1].replace(";" + str(sum((12 - i) * 200_000 for i in range(12))) + ";", ";1000;", 1)
+    pol2, _ = politiche.tutto(lambda url: "\n".join(righe))
+    assert pol2["camera"]["stato"] == "non_disponibile"
