@@ -2730,12 +2730,24 @@
     html += '<p class="periodo">' + esc(E.regole || "") + "</p></section>";
     // partiti
     var righe = [];
-    (E.candidati || []).forEach(function (c) { c.sostegni.forEach(function (s) { righe.push([s.nome, s.tipo, c.nome, STATO[s.stato] || s.stato]); }); });
-    (E.in_discussione || []).forEach(function (d) { d.partiti.forEach(function (p) { righe.push([p, "", "candidato non ancora indicato", d.titolo]); }); });
+    (E.candidati || []).forEach(function (c) { c.sostegni.forEach(function (s) { righe.push([s.nome, s.tipo, c.nome, STATO[s.stato] || s.stato, s.stato]); }); });
+    (E.in_discussione || []).forEach(function (d) { d.partiti.forEach(function (p) { righe.push([p, "", null, d.titolo.split(":")[0], "nd"]); }); });
     righe.sort(function (a, b) { return a[0].localeCompare(b[0], "it"); });
-    html += '<section class="sezione" id="partiti">' + intestazione("Partiti e liste: con chi stanno", "Ordine alfabetico. Ricavato dalle schede qui sopra, con le stesse fonti.", "bilancia") +
-      '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Partito o lista</th><th>Candidato sindaco</th><th>Stato</th></tr></thead><tbody>' +
-      righe.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b>" + (r[1] ? ' <span class="tipo">' + esc(r[1]) + "</span>" : "") + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td></tr>"; }).join("") + "</tbody></table></div></section>";
+    // tabellone partenze: ogni candidato ha una sigla colorata (colori solo per distinguerli, non sono i colori dei partiti)
+    var COL_CAND = ["#E07B00", "#0E7C86", "#C8102E", "#2F6DB5", "#7A9A01", "#B5179E", "#6B4F2A", "#008F5A"], colCand = {};
+    (E.candidati || []).forEach(function (c, i) { colCand[c.nome] = COL_CAND[i % COL_CAND.length]; });
+    var sigla = function (n) { var p = n.trim().split(/\s+/); return p[p.length - 1].slice(0, 3).toUpperCase(); };
+    var nonAncora = '<span class="tp-scorre" aria-label="Candidato non ancora indicato"><span aria-hidden="true">' + new Array(5).join("CANDIDATO NON ANCORA INDICATO · ") + "</span></span>";
+    html += '<section class="sezione" id="partiti">' + intestazione("Partiti e liste: con chi stanno", "Ordine alfabetico. Ricavato dalle schede dei candidati, con le stesse fonti.", "bilancia") +
+      '<div class="tab-partiti"><div class="tp-testa"><span class="tp-m4">M4</span><b>Partenze · Sindaco 2027</b><span class="tp-ora" id="tp-ora"></span></div>' +
+      '<div class="tp-riga tp-h"><span>Linea</span><span>Partito o lista</span><span>Candidato sindaco</span><span>Stato</span></div>' +
+      righe.map(function (r) {
+        var c = r[2], k = r[4] || (/annunciato/.test(r[3]) ? "annunciato" : /probabile/.test(r[3]) ? "probabile" : "");
+        return '<div class="tp-riga"><span>' + (c ? '<i class="tp-sig" style="background:' + colCand[c] + '">' + esc(sigla(c)) + "</i>" : '<i class="tp-sig nd" aria-hidden="true">?</i>') + "</span>" +
+          '<span class="tp-pa">' + esc(r[0]) + (r[1] ? "<small>" + esc(r[1]) + "</small>" : "") + "</span>" +
+          "<span>" + (c ? '<span class="tp-flap" data-t="' + esc(c.toUpperCase()) + '">' + esc(c.toUpperCase()) + "</span>" : nonAncora) + "</span>" +
+          '<span class="tp-st ' + k + '">' + esc(r[3]) + "</span></div>";
+      }).join("") + "</div></section>";
     // dati ufficiali (riempiti da avviaElezioni)
     html += '<section class="sezione" id="dati-2021">' + intestazione("Voto 2021", "Risultati ufficiali delle ultime comunali (3 e 4 ottobre 2021), pubblicati dal Comune di Bologna e scaricati in automatico ogni notte.", "citta") + '<div id="el-2021" class="griglia el-griglia"><p class="caricamento">Caricamento…</p></div></section>';
     // programmi e confronto
@@ -2818,7 +2830,22 @@
       (o.esperto ? '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div><div class="dettagli">' + o.esperto + "</div></div>" : "") +
       '<div class="fonte">Fonte: ' + o.fonti.map(function (u) { return '<a href="' + esc(u[1]) + '" target="_blank" rel="noopener">' + esc(u[0]) + "</a>"; }).join(" · ") + "</div></article>";
   }
+  // tabellone Partiti: orologio e nomi che girano a palette
+  function avviaTabPartiti() {
+    var ora = document.getElementById("tp-ora");
+    if (!ora) return;
+    var t = function () { var d = new Date(); ora.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+    t(); setInterval(t, 10000);
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    [].forEach.call(document.querySelectorAll(".tp-flap"), function (el, k) {
+      var s = el.getAttribute("data-t");
+      var giro = function () { var n = 0, tm = setInterval(function () { el.textContent = n < 8 ? s.replace(/[^ ]/g, function () { return L[Math.floor(Math.random() * 26)]; }) : s; if (++n > 8) clearInterval(tm); }, 55); };
+      setTimeout(function () { giro(); setInterval(giro, 9000); }, k * 250);
+    });
+  }
   function avviaElezioni() {
+    avviaTabPartiti();
     unaSezione("candidati");
     var box = document.getElementById("el-2021");
     fetch("data/elezioni.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {

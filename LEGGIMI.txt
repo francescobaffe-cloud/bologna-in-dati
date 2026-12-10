@@ -1,11 +1,5 @@
-CONSEGNA 75
+CONSEGNA 76
 
-Cartella principale del sito: app.js, style.css e tutti i file .html (?v=75)
-Cartella scripts/: politiche.py, regioni.py
-Cartella tests/: test_aggiorna.py
-
-Novità: timer con giorni/ore/minuti; «Candidatura annunciata» su una riga;
-dati stimati/provvisori segnalati sempre (non solo in modalità esperto);
-regioni: nuovo indicatore «Famiglie con internet a casa» (Eurostat isoc_r_iacc_h);
-Voto 2022 Camera: il programma ora legge il formato del file della Camera.
-Dopo il caricamento: nel log di Actions cercare «Politiche 2022» e «internet_casa».
+Tutto nella cartella principale del sito: app.js, style.css e tutti i file .html (?v=76).
+Novità: tabellone «Partiti e liste» stile metro (Sindaco Bo. 2027).
+Se non hai ancora caricato la 75, carica prima quella (ha anche file in scripts/ e tests/).

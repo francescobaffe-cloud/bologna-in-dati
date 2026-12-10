@@ -1718,14 +1718,6 @@ body[data-pagina="elezioni"] .candidato h4 { font: 700 11.5px "Work Sans", sans-
 body[data-pagina="elezioni"] .sostegni, body[data-pagina="elezioni"] .candidato .chi, body[data-pagina="elezioni"] .partiti-riga { font-family: "Work Sans", sans-serif; }
 body[data-pagina="elezioni"] .nota-cand { background: #FFFBEA; border: 2px solid #2B2218; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
 body[data-pagina="elezioni"] details summary { font: 600 13px "Work Sans", sans-serif; color: #534AB7; cursor: pointer; }
-/* partiti e liste: tabellone nero */
-body[data-pagina="elezioni"] #partiti .tabella-scorre { background: #0B0B0B; border-radius: 12px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 6px 10px; }
-body[data-pagina="elezioni"] #partiti .tabella { background: transparent; color: #E8E4DA; font-family: "Work Sans", sans-serif; }
-body[data-pagina="elezioni"] #partiti .tabella th { background: transparent; color: #FFC21A; font: 700 11px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid #333; }
-body[data-pagina="elezioni"] #partiti .tabella td { border-bottom: 1px solid #222; background: transparent; }
-body[data-pagina="elezioni"] #partiti .tabella td b { color: #fff; }
-body[data-pagina="elezioni"] #partiti .tabella .tipo { color: #9A9A9A; }
-body[data-pagina="elezioni"] #partiti .tabella tr:hover td { background: #161616; }
 /* voto 2021: classifiche con nomi lunghi (candidati e liste) */
 body[data-pagina="elezioni"] .el-griglia .cl-bo .cl-riga { grid-template-columns: 20px minmax(0, 150px) 1fr 54px; }
 body[data-pagina="elezioni"] .el-griglia .cl-bo .cl-nome { white-space: normal; line-height: 1.2; font-size: 13px; }
@@ -1770,3 +1762,30 @@ body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
 @media (prefers-reduced-motion: reduce) { .nastro span, .gru-braccio, .gru-gancio, .gru-luce, .tabella.futura td i, .timer-voto .tv-led { animation: none; } }
 @media (max-width: 599px) { .gru { width: 150px; } }
 .dato-stato { font-weight: 600; }
+/* partiti e liste: tabellone partenze in blu notte (stile metro) */
+.tab-partiti { background: #0E1B3D; border-radius: 14px; overflow: hidden; color: #fff; font-family: "Work Sans", sans-serif; }
+.tp-testa { display: flex; align-items: center; gap: 12px; background: #534AB7; padding: 10px 16px; }
+.tp-testa b { font: 800 15px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.tp-m4 { background: #fff; color: #534AB7; font: 800 14px "Work Sans", sans-serif; border-radius: 6px; padding: 2px 8px; }
+.tp-ora { margin-left: auto; font: 900 24px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; line-height: 1; }
+.tp-riga { display: grid; grid-template-columns: 54px minmax(0, 1.3fr) minmax(0, 1.2fr) 150px; gap: 12px; align-items: center; padding: 8px 16px; border-bottom: 1px solid #1f2f5c; font-size: 14px; }
+.tp-riga:nth-child(odd) { background: #12224a; }
+.tp-riga > span { min-width: 0; }
+.tp-riga.tp-h { background: #0B1633; font: 700 10.5px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #FFC21A; padding-top: 7px; padding-bottom: 7px; }
+.tp-sig { display: inline-block; min-width: 44px; text-align: center; font: 800 12px "Work Sans", sans-serif; font-style: normal; color: #fff; border-radius: 6px; padding: 3px 4px; }
+.tp-sig.nd { background: repeating-linear-gradient(45deg, #FFC21A 0 6px, #1d1d1b 6px 12px); text-shadow: 0 0 3px #000; }
+.tp-pa { font: 700 15px "Work Sans", sans-serif; }
+.tp-pa small { display: block; font: 500 11px "Work Sans", sans-serif; color: #9FB2E8; }
+.tp-flap { font: 700 14px "IBM Plex Mono", monospace; letter-spacing: .04em; color: #F4F1EA; }
+.tp-scorre { display: block; overflow: hidden; white-space: nowrap; background: #FFC21A; color: #1d1d1b; border-radius: 4px; padding: 3px 0; font: 800 12px "Work Sans", sans-serif; letter-spacing: .12em; }
+.tp-scorre > span { display: inline-block; animation: tp-scorri 14s linear infinite; }
+@keyframes tp-scorri { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tp-st { font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #9FB2E8; }
+.tp-st.annunciato { color: #fff; } .tp-st.probabile { color: #9FB2E8; } .tp-st.nd { color: #FFC21A; }
+@media (prefers-reduced-motion: reduce) { .tp-scorre > span { animation: none; } }
+@media (max-width: 640px) {
+  .tp-riga { grid-template-columns: 48px minmax(0, 1fr); row-gap: 4px; padding: 8px 12px; }
+  .tp-riga > span:nth-child(3), .tp-riga > span:nth-child(4) { grid-column: 2; }
+  .tp-riga.tp-h > span:nth-child(n+3) { display: none; }
+  .tp-testa b { font-size: 12px; letter-spacing: .08em; }
+}
