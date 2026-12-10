@@ -857,8 +857,8 @@
       ["Energia e ambiente", [["Energia", "europa.html#energia"], ["Ambiente", "europa.html#ambiente"]]],
       ["Mappa", [["Mappa dei 27 paesi", "europa.html#mappa-ue"]]]] },
     { nome: "Elezioni", url: "elezioni.html", icona: "urna", pagine: ["elezioni", "governo"], gruppi: [
-      ["Sindaco Bo. 2027", [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Dati del 2021", "elezioni.html#dati-2021"], ["Programmi", "elezioni.html#programmi"], ["Confronto dei programmi", "elezioni.html#confronto"]]],
-      ["Elezioni Gov. 2027", [["Elezioni politiche 2027", "governo.html"]]]] },
+      ["Sindaco Bo. 2027", [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Voto 2021", "elezioni.html#dati-2021"], ["Programmi", "elezioni.html#programmi"], ["Confronto dei programmi", "elezioni.html#confronto"]]],
+      ["Elezioni Gov. 2027", [["Candidati premier", "governo.html#candidati-premier"], ["Coalizioni e partiti", "governo.html#coalizioni"], ["Voto 2022", "governo.html#voto-2022"], ["Programmi", "governo.html#programmi"], ["Confronto dei programmi", "governo.html#confronto"]]]] },
     { nome: "Strumenti", url: "analisi.html", icona: "chiave", pagine: ["analisi", "calcolatrice", "chi-decide"], gruppi: [
       ["Analisi", [["Curva di Phillips", "analisi.html#phillips"], ["Legge di Okun", "analisi.html#okun"], ["Energia e inflazione", "analisi.html#energia"]]],
       ["Calcolatrice", [["Quanto valgono i tuoi soldi", "calcolatrice.html"]]],
@@ -1191,8 +1191,9 @@
     var E = (DATI && DATI.manuale && DATI.manuale.elezioni_2027) || {};
     var R = [
       { k: "S", nome: "Sindaco Bo. 2027", url: "elezioni.html", icona: "voto", f: [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Voto 2021", "elezioni.html#dati-2021"],
-        ["Programmi", (E.programmi || []).length ? "elezioni.html#programmi" : ""], ["Confronto dei programmi", (E.proposte || []).length ? "elezioni.html#confronto" : ""]] },
-      { k: "G", nome: "Elezioni Gov. 2027", url: "governo.html", icona: "palazzo", f: [["Candidati premier", ""], ["Coalizioni e partiti", ""], ["Voto 2022", ""], ["Programmi", ""], ["Confronto dei programmi", ""]] }];
+        ["Programmi", "elezioni.html#programmi", !(E.programmi || []).length], ["Confronto dei programmi", "elezioni.html#confronto", !(E.proposte || []).length]] },
+      { k: "G", nome: "Elezioni Gov. 2027", url: "governo.html", icona: "palazzo", f: [["Candidati premier", "governo.html#candidati-premier", true], ["Coalizioni e partiti", "governo.html#coalizioni", true],
+        ["Voto 2022", "governo.html#voto-2022"], ["Programmi", "governo.html#programmi", true], ["Confronto dei programmi", "governo.html#confronto", true]] }];
     var bin = box.querySelector(".m4-bin"), velo = document.querySelector(".m4-velo"), tend = document.querySelector(".m4-tendina"), ff = tend.querySelector(".m4-ff");
     document.body.appendChild(velo); document.body.appendChild(tend);
     tend.style.setProperty("--c", box.style.getPropertyValue("--c"));   // fuori dalla testata il colore della linea va ripassato
@@ -1223,11 +1224,11 @@
         b.addEventListener("mouseenter", function () { apri(ri, -1); });
         b.addEventListener("click", function (e) { corsa(e, ri, -1, r.url); });
         r.f.forEach(function (f, i) {
-          var s = at(el("m4-sm" + (f[1] ? "" : " presto"), "", f[1] ? "a" : "span"), xy(ri, i));
-          s.setAttribute("data-r", ri); s.setAttribute("data-i", i); s.setAttribute("aria-label", f[0] + (f[1] ? "" : " (in costruzione)"));
-          if (f[1]) s.href = f[1];
+          var s = at(el("m4-sm" + (f[2] ? " presto" : ""), "", "a"), xy(ri, i));
+          s.setAttribute("data-r", ri); s.setAttribute("data-i", i); s.setAttribute("aria-label", f[0] + (f[2] ? " (in costruzione)" : ""));
+          s.href = f[1];
           s.addEventListener("mouseenter", function () { apri(ri, i); });
-          s.addEventListener("click", function (e) { if (f[1]) corsa(e, ri, i, f[1]); else { e.preventDefault(); apri(ri, i); } });
+          s.addEventListener("click", function (e) { corsa(e, ri, i, f[1]); });
         });
       });
       at(el("m4-scambio"), [G.xi, G.y[0] - 10]).style.height = (G.y[1] - G.y[0] + 20) + "px";
@@ -1244,8 +1245,8 @@
       if (aperta !== ri) {
         aperta = ri; var r = R[ri];
         ff.innerHTML = '<div class="m4-tit">' + esc(r.nome.toUpperCase()) + "</div>" + r.f.map(function (f, j) {
-          var t = "<i></i><span>" + esc(f[0]) + (f[1] ? "" : "<em>IN COSTRUZIONE</em>") + "</span>";
-          return f[1] ? '<a href="' + f[1] + '" data-i="' + j + '">' + t + "</a>" : '<span class="presto" data-i="' + j + '">' + t + "</span>";
+          var t = "<i></i><span>" + esc(f[0]) + (f[2] ? "<em>IN COSTRUZIONE</em>" : "") + "</span>";
+          return '<a href="' + f[1] + '" data-i="' + j + '"' + (f[2] ? ' class="presto"' : "") + ">" + t + "</a>";
         }).join("");
         ff.style.setProperty("--p", G.P + "px"); ff.classList.toggle("dritte", G.P >= 100);   // con spazio i nomi stanno dritti
         [].forEach.call(ff.children, function (a) {
@@ -2701,9 +2702,9 @@
         return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titolo) + "</a> · " + esc(x.testata) + (x.data ? ", " + esc(dataIt(x.data)) : "") + "</li>";
       }).join("") + "</ul>";
     }
-    var html = '<h1 class="titolo-pagina">Elezioni comunali 2027</h1><p class="intro-pagina">Chi si candida a sindaco di Bologna, chi lo sostiene, e cosa dicono i dati ufficiali delle ultime elezioni. Ogni informazione ha la sua fonte.</p>';
-    html += '<nav class="sottomenu" aria-label="Sezioni della pagina"><a href="#candidati">Candidati</a><a href="#partiti">Partiti</a><a href="#dati-2021">Dati 2021</a><a href="#programmi">Programmi</a><a href="#confronto">Confronto</a></nav>';
-    html += '<div class="data-voto"><b>Quando si vota.</b> ' + esc(E.data_voto || "Data non ancora fissata.") + "</div>";
+    var html = '<h1 class="titolo-pagina">Elezioni comunali 2027</h1>';
+    html += '<nav class="sottomenu" aria-label="Sezioni della pagina"><a href="#candidati">Candidati</a><a href="#partiti">Partiti</a><a href="#dati-2021">Voto 2021</a><a href="#programmi">Programmi</a><a href="#confronto">Confronto</a></nav>';
+    html += bannerVoto("S", E.data_voto);
     // candidati
     html += '<section class="sezione" id="candidati">' + intestazione("Chi si candida", "Aggiornato a mano al " + esc(dataIt(E.aggiornato || "")) + ". Non sono ancora le liste ufficiali.", "voto");
     html += '<div class="candidati">' + (E.candidati || []).map(function (c) {
@@ -2764,7 +2765,12 @@
       }).join("");
     }
     html += "</section>";
-    html += collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["bologna.html", "Bologna", "citta", "la situazione di partenza"], ["analisi.html", "Analisi", "grafico", ""]]);
+    if (!progr.length) html = html.replace(/<section class="sezione" id="programmi">[\s\S]*?<\/section>/, cantiere("programmi", "I programmi", "lente",
+      "Qui ci sarà il programma ufficiale di ogni candidato sindaco, con il link alla fonte e una copia archiviata. Apre quando il primo candidato pubblica il suo.",
+      ["Candidato", "Programma", "Pubblicato il", "Copia archiviata", "Proposte schedate"], nomiCand));
+    if (!prop.length) html = html.replace(/<section class="sezione" id="confronto">[\s\S]*?<\/section>/, cantiere("confronto", "Confronto dei programmi", "bilancia",
+      "Qui le proposte dei candidati, tema per tema, con gli stessi criteri per tutti: è misurabile, ha una scadenza, dice con quali soldi, lo decide il Comune, qual è il dato di partenza. Apre quando almeno due candidati avranno pubblicato il programma.",
+      ["Tema"].concat(nomiCand), TEMI));
     return html;
   }
   function dataIt(s) {
@@ -2804,6 +2810,7 @@
       '<div class="fonte">Fonte: ' + o.fonti.map(function (u) { return '<a href="' + esc(u[1]) + '" target="_blank" rel="noopener">' + esc(u[0]) + "</a>"; }).join(" · ") + "</div></article>";
   }
   function avviaElezioni() {
+    unaSezione("candidati");
     var box = document.getElementById("el-2021");
     fetch("data/elezioni.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       var c = d.comunali_2021 || {}, st = d.affluenza_storica || [];
@@ -2854,11 +2861,71 @@
     }).catch(function () { box.innerHTML = '<p class="avviso">Dati non ancora disponibili: arrivano con il prossimo aggiornamento notturno.</p>'; });
   }
 
+  // ---- Banner «Quando si vota» con due timer piccoli (comunali e politiche)
+  // Comunali: turno ordinario tra il 15 aprile e il 15 giugno (legge 182/1991, art. 1); il timer conta fino all'apertura della finestra.
+  // Politiche: le Camere durano 5 anni dalla prima riunione (13 ottobre 2022, art. 60 Cost.); si vota entro 70 giorni dalla fine (art. 61).
+  var DATE_VOTO = { S: ["2027-04-15", "Comunali Bologna", "all'apertura della finestra del voto (15 aprile 2027)"],
+    G: ["2027-10-13", "Politiche", "alla fine naturale della legislatura (13 ottobre 2027)"] };
+  function giorniA(iso) { var p = iso.split("-"), oggi = new Date(), t = new Date(+p[0], +p[1] - 1, +p[2]); oggi.setHours(0, 0, 0, 0); return Math.round((t - oggi) / 864e5); }
+  function bannerVoto(chi, testo) {
+    var timer = ["S", "G"].map(function (k) {
+      var d = DATE_VOTO[k], g = giorniA(d[0]);
+      return '<div class="timer-voto' + (k === chi ? " qui" : "") + '"><span class="tv-chi">' + esc(d[1]) + '</span><span class="tv-led">' + (g > 0 ? led(numero(g, 0)) : "0") + '</span><span class="tv-cosa">giorni ' + esc(d[2]) + "</span></div>";
+    }).join("");
+    return '<div class="data-voto"><b>Quando si vota</b><div class="dv-testo">' + esc(testo) + '</div><div class="dv-timer">' + timer + "</div>" +
+      '<p class="dv-nota">Le date esatte non sono ancora fissate: i timer contano fino alla prima data prevista dalle regole. Fonti: <a href="https://www.normattiva.it/eli/id/1991/06/18/091G0220/CONSOLIDATED/20210309" target="_blank" rel="noopener">legge 182/1991, art. 1</a> · <a href="https://www.senato.it/istituzione/la-costituzione/parte-ii/titolo-i/sezione-i" target="_blank" rel="noopener">Costituzione, art. 60 e 61</a>.</p></div>';
+  }
+  // ---- Fermata «in costruzione»: cantiere animato + la tabella che ci sarà, ancora vuota
+  function cantiere(id, titolo, ic, testo, colonne, righe) {
+    var gru = '<svg class="gru" viewBox="0 0 220 150" aria-hidden="true"><rect x="40" y="20" width="10" height="126" fill="#2B2218"/>' +
+      [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<path d="M40 ' + (30 + i * 16) + 'l10 8M50 ' + (30 + i * 16) + 'l-10 8" stroke="#FFC21A" stroke-width="2"/>'; }).join("") +
+      '<g class="gru-braccio"><rect x="10" y="14" width="190" height="8" fill="#534AB7"/><rect x="14" y="22" width="22" height="14" fill="#2B2218"/>' +
+      '<g class="gru-gancio"><line x1="160" y1="22" x2="160" y2="70" stroke="#2B2218" stroke-width="1.5"/><rect x="138" y="70" width="44" height="22" rx="2" fill="#FFFDF8" stroke="#2B2218" stroke-width="2"/>' +
+      '<path d="M138 77h44M138 84h44M153 70v22M168 70v22" stroke="#2B2218" stroke-width="1"/></g></g><circle class="gru-luce" cx="45" cy="12" r="5" fill="#FF8A00"/>' +
+      '<rect x="20" y="140" width="200" height="8" fill="#2B2218"/><path d="M110 140l8-22l8 22z" fill="#FF8A00"/><path d="M113 132h10M115 125h6" stroke="#fff" stroke-width="2.5"/></svg>';
+    return '<section class="sezione" id="' + id + '">' + intestazione(titolo, "Fermata in costruzione", ic) +
+      '<div class="cantiere"><div class="nastro"><span>LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · </span></div>' +
+      '<div class="cantiere-corpo">' + gru + '<div><div class="cartello-lavori">LAVORI IN CORSO</div><p>' + esc(testo) + "</p></div></div>" +
+      '<div class="g-titolo">Cosa ci sarà qui</div><div class="tabella-scorre"><table class="tabella futura"><thead><tr>' + colonne.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      (righe && righe.length ? righe : [1, 2, 3, 4]).map(function (r) { return "<tr>" + colonne.map(function (c, i) { return "<td>" + (i === 0 && typeof r === "string" ? "<b>" + esc(r) + "</b>" : "<i></i>") + "</td>"; }).join("") + "</tr>"; }).join("") +
+      '</tbody></table></div><div class="nastro basso"><span>LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · LAVORI IN CORSO · </span></div></div></section>';
+  }
+  // una fermata alla volta, come Italia, Europa e Bologna: si vede solo la sezione scelta dall'indirizzo
+  function unaSezione(prima) {
+    var sez = [].slice.call(document.querySelectorAll("#contenuto section.sezione[id]"));
+    var h = decodeURIComponent((location.hash || window.ANTEPRIMA_HASH || "").slice(1)), scelta = sez.filter(function (x) { return x.id === h; })[0] || document.getElementById(prima) || sez[0];
+    sez.forEach(function (x) { x.hidden = x !== scelta; });
+    document.querySelectorAll(".sottomenu a").forEach(function (a) { a.classList.toggle("attivo", a.getAttribute("href") === "#" + (scelta && scelta.id)); });
+  }
+
   function paginaGoverno() {
-    return '<h1 class="titolo-pagina">Elezioni politiche 2027</h1><p class="intro-pagina">Camera e Senato: candidati premier, coalizioni, partiti e dati ufficiali delle elezioni del 2022. Stessa impostazione della pagina sul sindaco di Bologna.</p>' +
-      '<p class="avviso">Pagina in preparazione: la riempiamo nei prossimi giorni.</p>' +
-      '<div class="data-voto"><b>Per chi si vota.</b> Con le regole attuali si eleggono Camera e Senato; il presidente del Consiglio lo nomina poi il presidente della Repubblica e deve avere la fiducia delle Camere. La riforma che introdurrebbe l\'elezione diretta del presidente del Consiglio («premierato») non è in vigore: se cambiasse prima del voto, questa pagina lo dirà con la fonte.</div>' +
-      collegati([["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa decide il governo"], ["italia.html", "Italia", "italia", "la situazione di partenza"]]);
+    var nomiCoal = ["Centrodestra", "Centrosinistra", "Movimento 5 Stelle", "Altre liste"];
+    return '<h1 class="titolo-pagina">Elezioni politiche 2027</h1>' +
+      '<nav class="sottomenu" aria-label="Sezioni della pagina"><a href="#candidati-premier">Candidati premier</a><a href="#coalizioni">Coalizioni e partiti</a><a href="#voto-2022">Voto 2022</a><a href="#programmi">Programmi</a><a href="#confronto">Confronto</a></nav>' +
+      bannerVoto("G", "Si eleggono Camera e Senato. Il presidente del Consiglio lo nomina poi il presidente della Repubblica e deve avere la fiducia delle Camere. La riforma per l'elezione diretta del presidente del Consiglio («premierato») non è in vigore: se cambiasse prima del voto, questa pagina lo dirà con la fonte.") +
+      cantiere("candidati-premier", "Candidati premier", "voto", "Qui chi si propone come presidente del Consiglio, coalizione per coalizione, con le fonti. Apre quando i partiti presentano i loro nomi.", ["Coalizione", "Candidato premier", "Annunciato il", "Fonti"], nomiCoal) +
+      cantiere("coalizioni", "Coalizioni e partiti", "bilancia", "Qui quali partiti corrono insieme e con chi, come per il sindaco di Bologna. Apre quando le alleanze saranno annunciate.", ["Partito", "Coalizione", "Stato", "Fonti"], null) +
+      '<section class="sezione" id="voto-2022">' + intestazione("Voto 2022", "Risultati ufficiali delle ultime politiche (25 settembre 2022), dal riepilogo della Camera dei deputati su dati del Ministero dell'Interno.", "palazzo") +
+      '<div id="pol-2022" class="griglia el-griglia"><p class="caricamento">Caricamento…</p></div></section>' +
+      cantiere("programmi", "I programmi", "lente", "Qui i programmi ufficiali delle coalizioni e dei partiti, con il link alla fonte e una copia archiviata. Apre quando vengono depositati.", ["Coalizione", "Programma", "Pubblicato il", "Copia archiviata"], nomiCoal) +
+      cantiere("confronto", "Confronto dei programmi", "bilancia", "Qui le proposte messe a confronto tema per tema, con gli stessi criteri per tutti. Apre quando ci saranno almeno due programmi.", ["Tema"].concat(nomiCoal.slice(0, 3)), ["Lavoro", "Tasse", "Sanità", "Casa", "Energia"]);
+  }
+  function avviaGoverno() {
+    unaSezione("voto-2022");
+    var box = document.getElementById("pol-2022");
+    fetch("data/elezioni.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var c = ((d.politiche_2022 || {}).camera) || {};
+      if (c.stato !== "ok") { box.innerHTML = '<p class="avviso">I risultati del 2022 arrivano con il prossimo aggiornamento automatico (ogni notte): il programma li scarica dal sito della Camera e li controlla prima di pubblicarli.</p>'; return; }
+      var Li = c.liste, sum3 = Li.slice(0, 3).reduce(function (t, l) { return t + l.perc; }, 0);
+      box.innerHTML = schedaEl({ id: "camera-2022", titolo: "Camera: il voto alle liste", v: Li[0].perc, dec: 2, sotto: nomeBello(Li[0].nome), periodo: c.data + ", " + c.ramo,
+        def: "È la percentuale dei voti validi andata a ogni lista nella parte proporzionale della Camera, in tutta Italia. Il sito somma le circoscrizioni del riepilogo nazionale e calcola le percentuali sul totale dei voti alle liste.",
+        corpo: classificaEl(Li.slice(0, 12).map(function (l) { return [nomeBello(l.nome), l.perc]; }), 2, 3, "la soglia di sbarramento del 3% per le liste", "Le prime " + Math.min(12, Li.length) + " liste su " + Li.length + " · % dei voti validi", nomeBello(Li[0].nome)),
+        frasi: ["La prima lista ha avuto il " + numero(Li[0].perc, 2) + "% dei voti alle liste (" + numero(Li[0].voti, 0) + " voti su " + numero(c.voti_validi_liste, 0) + ").",
+          "Le prime tre liste insieme fanno il " + numero(sum3, 2) + "%.", Li.filter(function (l) { return l.perc >= 3; }).length + " liste hanno superato il 3%."],
+        esperto: "<table><tr><th>Lista</th><th>Voti</th><th>%</th></tr>" + Li.map(function (l) { return "<tr><td>" + esc(nomeBello(l.nome)) + "</td><td>" + numero(l.voti, 0) + "</td><td>" + numero(l.perc, 2) + "%</td></tr>"; }).join("") + "</table>" +
+          '<p class="nota-dati"><b>I dati</b> Le percentuali sono calcolate dal sito sul totale dei voti alle liste del riepilogo; possono differire di qualche centesimo da quelle ufficiali, che per la soglia usano regole proprie (per esempio le liste in coalizione).</p>',
+        fonti: [["Camera dei deputati, risultati elettorali 2022 (CSV)", c.fonti[0]], ["pagina dei file", c.fonti[1]]] });
+    }).catch(function () { box.innerHTML = '<p class="avviso">Dati non ancora disponibili: arrivano con il prossimo aggiornamento notturno.</p>'; });
   }
 
   // ---------------------------------------------------------- METODO
@@ -2892,7 +2959,7 @@
     home: paginaHome, italia: paginaItalia, verifica: paginaVerifica, "chi-decide": paginaChiDecide, bologna: paginaBologna,
     europa: paginaEuropa, analisi: paginaAnalisi, casa: paginaCasa, calcolatrice: paginaCalcolatrice, elezioni: paginaElezioni, governo: paginaGoverno
   };
-  var DOPO = { italia: function () { avviaMappaRegioni(); riempiRadarMini(); }, home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
+  var DOPO = { italia: function () { avviaMappaRegioni(); riempiRadarMini(); }, home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, governo: avviaGoverno, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
   function mostra() {
     var main = document.getElementById("contenuto");
@@ -2926,7 +2993,7 @@
         contoAllaRovescia(dt);
       }
       mostra();
-      if (PAGINA === "italia" || PAGINA === "europa" || PAGINA === "bologna") window.addEventListener("hashchange", function () { location.reload(); });
+      if (PAGINA === "italia" || PAGINA === "europa" || PAGINA === "bologna" || PAGINA === "elezioni" || PAGINA === "governo") window.addEventListener("hashchange", function () { location.reload(); });
     })
     .catch(function (e) {
       console.error(e);

@@ -1,0 +1,7 @@
+CONSEGNA 74 - Elezioni 2027: pagine separate, timer, cantieri, Voto 2022
+
+Cartella principale del sito: app.js, style.css e tutti i file .html (?v=74)
+Cartella scripts/: politiche.py (NUOVO), aggiorna.py
+Cartella tests/: test_aggiorna.py
+
+Dopo il caricamento: nel log di GitHub Actions cercare la riga «Politiche 2022 Camera».
