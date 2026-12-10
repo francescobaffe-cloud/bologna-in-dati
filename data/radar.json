@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T05:57:15.625412+00:00",
+ "generato": "2026-12-10T13:19:26.648999+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 142,
+   "titoli": 164,
    "errori": []
   },
   "Corriere della Sera": {
@@ -35,21 +35,22 @@
    "errori": []
   },
   "Il Sole 24 Ore": {
-   "stato": "ok",
-   "feed": [
-    "https://www.ilsole24ore.com/rss/italia.xml",
-    "https://www.ilsole24ore.com/rss/economia.xml",
-    "https://www.ilsole24ore.com/rss/finanza.xml"
-   ],
-   "titoli": 33,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.ilsole24ore.com/rss/italia.xml: HTTPError HTTP Error 503: Service Unavailable",
+    "https://www.ilsole24ore.com/rss/economia.xml: HTTPError HTTP Error 503: Service Unavailable",
+    "https://www.ilsole24ore.com/rss/finanza.xml: TimeoutError The read operation timed out",
+    "ricerca nella home: TimeoutError The read operation timed out"
+   ]
   },
   "La Stampa": {
    "stato": "ok",
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 52,
+   "titoli": 61,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,14 +93,14 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 17,
+   "ultimi_7": 19,
    "precedenti_7": 0
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 15,
+   "ultimi_7": 16,
    "precedenti_7": 0
   },
   {
@@ -113,14 +114,14 @@
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 10,
+   "ultimi_7": 12,
    "precedenti_7": 0
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 9,
+   "ultimi_7": 10,
    "precedenti_7": 0
   },
   {
@@ -145,6 +146,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 3,
+   "precedenti_7": 0
+  },
+  {
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
@@ -159,13 +167,6 @@
    "precedenti_7": 0
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 2,
-   "precedenti_7": 0
-  },
-  {
    "id": "natalita",
    "nome": "Nascite",
    "pagina": "italia.html#societa",
@@ -174,6 +175,134 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "Bankitalia, accelera crescita prestiti, lieve rialzo per i tassi sui mutui",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/bankitalia-accelera-crescita-prestiti-lieve-rialzo-per-i-tassi-sui-mutui_cebf96d4-6807-4332-9977-d0164fd74fea.html",
+   "data": "2026-12-10T12:30:05+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: l'Europa conferma il calo con i tecnologici, lente su inflazione Usa",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-conferma-il-calo-con-i-tecnologici-lente-su-inflazione-usa_4a7d647e-1caf-4eb1-b19e-c94674da5295.html",
+   "data": "2026-12-10T12:13:42+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Tredicesime in arrivo ma tra bollette e tasse solo il 9% resterà per regali e cene",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/tredicesime-in-arrivo-ma-tra-bollette-e-tasse-solo-il-9-restera-per-regali-e-cene_9e548edf-c9da-4eec-b83f-f7b8ef752477.html",
+   "data": "2026-12-10T10:51:10+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 9.0,
+    "dove": "titolo",
+    "indicatore": "inflazione_energia",
+    "nome": "Prezzi dell'energia",
+    "unita": "%",
+    "ultimo": 32.4,
+    "periodo": "2026-11",
+    "nota": "il sito usa la variazione annua dei prezzi dell'energia nell'indice armonizzato; i titoli parlano spesso di bollette o tariffe, che sono un'altra misura",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: l'Europa si conferma in calo dopo la Fed, lente su inflazione Usa",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-si-conferma-in-calo-dopo-la-fed-lente-su-inflazione-usa_7135b243-7b87-4b86-891f-e428525b2ddc.html",
+   "data": "2026-12-10T09:31:07+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund in avvio sale a 100 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/lo-spread-tra-btp-e-bund-in-avvio-sale-a-100-punti-base_ad357b2d-590f-474b-b877-c0af7665bad4.html",
+   "data": "2026-12-10T07:33:37+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 100.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas viaggia in rialzo a 76,6 euro al megawattora",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/il-prezzo-del-gas-viaggia-in-rialzo-a-766-euro-al-megawattora_d9f99730-c09d-4761-97e1-5972300b3d6a.html",
+   "data": "2026-12-10T07:06:01+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Giovani fragili. Il convegno a Palazzo d’Accursio",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/giovani-fragili-il-convegno-a-ae5833ed",
+   "data": "2026-12-10T05:55:38+00:00",
+   "visto": "2026-12-10T13:19:26.648999+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
   {
    "testata": "il Resto del Carlino",
    "titolo": "Più Uno al debutto: \"Lepore? Ha guardato alle future generazioni\"",
@@ -187,7 +316,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Più Uno",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -202,7 +334,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -217,7 +352,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
@@ -247,7 +385,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -262,7 +403,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -287,7 +431,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
