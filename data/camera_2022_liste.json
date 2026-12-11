@@ -1,0 +1,155 @@
+{
+ "stato": "ok",
+ "data": "25 settembre 2022",
+ "ramo": "Camera dei deputati",
+ "area": "Italia, esclusa la Valle d'Aosta (collegio uninominale unico) ed estero",
+ "misura": "voti alla lista, senza la quota dei voti dati solo al candidato uninominale",
+ "elettori": 46021956,
+ "voti_liste": 27069655,
+ "liste": [
+  {
+   "nome": "FRATELLI D'ITALIA CON GIORGIA MELONI",
+   "voti": 7098555,
+   "perc": 26.22
+  },
+  {
+   "nome": "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+   "voti": 5128861,
+   "perc": 18.95
+  },
+  {
+   "nome": "MOVIMENTO 5 STELLE",
+   "voti": 4178360,
+   "perc": 15.44
+  },
+  {
+   "nome": "LEGA PER SALVINI PREMIER",
+   "voti": 2392976,
+   "perc": 8.84
+  },
+  {
+   "nome": "FORZA ITALIA",
+   "voti": 2218466,
+   "perc": 8.2
+  },
+  {
+   "nome": "AZIONE - ITALIA VIVA - CALENDA",
+   "voti": 2065444,
+   "perc": 7.63
+  },
+  {
+   "nome": "ALLEANZA VERDI E SINISTRA",
+   "voti": 972919,
+   "perc": 3.59
+  },
+  {
+   "nome": "+EUROPA",
+   "voti": 759872,
+   "perc": 2.81
+  },
+  {
+   "nome": "ITALEXIT PER L'ITALIA",
+   "voti": 516465,
+   "perc": 1.91
+  },
+  {
+   "nome": "UNIONE POPOLARE CON DE MAGISTRIS",
+   "voti": 378959,
+   "perc": 1.4
+  },
+  {
+   "nome": "ITALIA SOVRANA E POPOLARE",
+   "voti": 336648,
+   "perc": 1.24
+  },
+  {
+   "nome": "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC",
+   "voti": 247436,
+   "perc": 0.91
+  },
+  {
+   "nome": "SUD CHIAMA NORD",
+   "voti": 208793,
+   "perc": 0.77
+  },
+  {
+   "nome": "VITA",
+   "voti": 192038,
+   "perc": 0.71
+  },
+  {
+   "nome": "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO",
+   "voti": 161624,
+   "perc": 0.6
+  },
+  {
+   "nome": "SUDTIROLER VOLKSPARTEI (SVP) - PATT",
+   "voti": 106092,
+   "perc": 0.39
+  },
+  {
+   "nome": "MASTELLA NOI DI CENTRO EUROPEISTI",
+   "voti": 43712,
+   "perc": 0.16
+  },
+  {
+   "nome": "PARTITO COMUNISTA ITALIANO",
+   "voti": 23736,
+   "perc": 0.09
+  },
+  {
+   "nome": "PARTITO ANIMALISTA - UCDL - 10 VOLTE MEGLIO",
+   "voti": 20082,
+   "perc": 0.07
+  },
+  {
+   "nome": "ALTERNATIVA PER L'ITALIA - NO GREEN PASS",
+   "voti": 15814,
+   "perc": 0.06
+  },
+  {
+   "nome": "PARTITO DELLA FOLLIA CREATIVA",
+   "voti": 1304,
+   "perc": 0.0
+  },
+  {
+   "nome": "FORZA DEL POPOLO",
+   "voti": 763,
+   "perc": 0.0
+  },
+  {
+   "nome": "FREE",
+   "voti": 736,
+   "perc": 0.0
+  }
+ ],
+ "coalizioni": [
+  {
+   "voti": 11957433,
+   "perc": 44.17,
+   "collegi": 146,
+   "liste": [
+    "FRATELLI D'ITALIA CON GIORGIA MELONI",
+    "LEGA PER SALVINI PREMIER",
+    "FORZA ITALIA",
+    "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"
+   ]
+  },
+  {
+   "voti": 7023276,
+   "perc": 25.95,
+   "collegi": 146,
+   "liste": [
+    "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+    "ALLEANZA VERDI E SINISTRA",
+    "+EUROPA",
+    "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"
+   ]
+  }
+ ],
+ "fonti": [
+  "https://elezionistorico.interno.gov.it/eligendo/opendata.php",
+  "https://elezionistorico.interno.gov.it/index.php?tpel=C&dtel=25/09/2022&es0=S&tpa=I&lev0=0&levsut0=0&ms=S&tpe=A"
+ ],
+ "file": "camera2022_Italia_LivComune.csv"
+}

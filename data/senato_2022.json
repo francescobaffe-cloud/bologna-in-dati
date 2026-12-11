@@ -1,0 +1,150 @@
+{
+ "stato": "ok",
+ "data": "25 settembre 2022",
+ "ramo": "Senato della Repubblica",
+ "area": "Italia, escluse Valle d'Aosta e Trentino-Alto Adige (collegi con regole proprie) ed estero",
+ "misura": "voti alla lista, senza la quota dei voti dati solo al candidato uninominale",
+ "elettori": 45210950,
+ "voti_liste": 26601426,
+ "liste": [
+  {
+   "nome": "FRATELLI D'ITALIA CON GIORGIA MELONI",
+   "voti": 6975727,
+   "perc": 26.22
+  },
+  {
+   "nome": "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+   "voti": 5019511,
+   "perc": 18.87
+  },
+  {
+   "nome": "MOVIMENTO 5 STELLE",
+   "voti": 4128240,
+   "perc": 15.52
+  },
+  {
+   "nome": "LEGA PER SALVINI PREMIER",
+   "voti": 2371657,
+   "perc": 8.92
+  },
+  {
+   "nome": "FORZA ITALIA",
+   "voti": 2223392,
+   "perc": 8.36
+  },
+  {
+   "nome": "AZIONE - ITALIA VIVA - CALENDA",
+   "voti": 2016702,
+   "perc": 7.58
+  },
+  {
+   "nome": "ALLEANZA VERDI E SINISTRA",
+   "voti": 933196,
+   "perc": 3.51
+  },
+  {
+   "nome": "+EUROPA",
+   "voti": 776455,
+   "perc": 2.92
+  },
+  {
+   "nome": "ITALEXIT PER L'ITALIA",
+   "voti": 497741,
+   "perc": 1.87
+  },
+  {
+   "nome": "UNIONE POPOLARE CON DE MAGISTRIS",
+   "voti": 351640,
+   "perc": 1.32
+  },
+  {
+   "nome": "ITALIA SOVRANA E POPOLARE",
+   "voti": 298902,
+   "perc": 1.12
+  },
+  {
+   "nome": "SUD CHIAMA NORD",
+   "voti": 267079,
+   "perc": 1.0
+  },
+  {
+   "nome": "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC",
+   "voti": 236258,
+   "perc": 0.89
+  },
+  {
+   "nome": "VITA",
+   "voti": 188258,
+   "perc": 0.71
+  },
+  {
+   "nome": "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO",
+   "voti": 147460,
+   "perc": 0.55
+  },
+  {
+   "nome": "PARTITO COMUNISTA ITALIANO",
+   "voti": 68000,
+   "perc": 0.26
+  },
+  {
+   "nome": "MASTELLA NOI DI CENTRO EUROPEISTI",
+   "voti": 40101,
+   "perc": 0.15
+  },
+  {
+   "nome": "ALTERNATIVA PER L'ITALIA - NO GREEN PASS",
+   "voti": 38033,
+   "perc": 0.14
+  },
+  {
+   "nome": "PARTITO ANIMALISTA - UCDL - 10 VOLTE MEGLIO",
+   "voti": 15801,
+   "perc": 0.06
+  },
+  {
+   "nome": "PARTITO COMUNISTA DEI LAVORATORI",
+   "voti": 4247,
+   "perc": 0.02
+  },
+  {
+   "nome": "DESTRE UNITE",
+   "voti": 2205,
+   "perc": 0.01
+  },
+  {
+   "nome": "FORZA DEL POPOLO",
+   "voti": 821,
+   "perc": 0.0
+  }
+ ],
+ "coalizioni": [
+  {
+   "voti": 11807034,
+   "perc": 44.38,
+   "collegi": 67,
+   "liste": [
+    "FRATELLI D'ITALIA CON GIORGIA MELONI",
+    "LEGA PER SALVINI PREMIER",
+    "FORZA ITALIA",
+    "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"
+   ]
+  },
+  {
+   "voti": 6876622,
+   "perc": 25.85,
+   "collegi": 67,
+   "liste": [
+    "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+    "ALLEANZA VERDI E SINISTRA",
+    "+EUROPA",
+    "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"
+   ]
+  }
+ ],
+ "fonti": [
+  "https://elezionistorico.interno.gov.it/eligendo/opendata.php",
+  "https://elezionistorico.interno.gov.it/index.php?tpel=S&dtel=25/09/2022&es0=S&tpa=I&lev0=0&levsut0=0&ms=S&tpe=A"
+ ],
+ "file": "Senato_Italia_LivComune.csv"
+}

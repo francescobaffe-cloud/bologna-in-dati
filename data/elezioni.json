@@ -285,8 +285,9 @@
   "elezioni-amministrative-1995-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1999-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "storico affluenza: anni [2011, 2021]",
-  "politiche 2022: HTTPError: HTTP Error 503: Service Unavailable",
-  "politiche 2022: tenuti i dati del giorno prima"
+  "politiche 2022: colonne del CSV Camera = NUMERO CIRCOSCRIZIONE | SIGLA CIRCOSCRIZIONE | CIRCOSCRIZIONE | NUMERO SEZIONI | ELETTORI ISCRITTI | ELETTORI AGGIUNTI | ELETTORI TOTALI | VOTANTI | VOTANTI % | VOTI VALIDI | VOTI VALIDI % | SCHEDE BIANCHE | SCHEDE BIANCHE % | SCHEDE E VOTI NULLI | SCHEDE E VOTI NULLI % | COALIZIONE FDI-FI-LEGA-NOI MOD (CIFRA ELETTORALE CIRCOSCRIZIONALE) | COALIZIONE FDI-FI-LEGA-NOI MOD (VOTI VALIDI) | COALIZIONE FDI-FI-LEGA-NOI MOD (VOTI CONTESTATI E ASSEGNATI UCC) | COALIZIONE FDI-FI-LEGA-NOI MOD (VOTI PRO QUOTA) | FDI (CIFRA ELETTORALE CIRCOSCRIZIONALE) …",
+  "politiche 2022: Camera, 27 circoscrizioni, 23 liste, prima FDI 26.07%",
+  "politiche 2022: Senato ok, link trovati: 0"
  ],
  "politiche_2022": {
   "camera": {
@@ -443,19 +444,336 @@
     {
      "nome": "FDI-FI-LEGA-NOI MOD",
      "voti": 12306500,
-     "perc": 43.79
+     "perc": 43.79,
+     "liste": [
+      "FDI",
+      "LEGA",
+      "FI",
+      "NOI MODERATI"
+     ]
     },
     {
      "nome": "+EUROPA-AVS-IMP CIV-CD-PD-IDP",
      "voti": 7340989,
-     "perc": 26.12
+     "perc": 26.12,
+     "liste": [
+      "PD-IDP",
+      "ALL-VER-SIN",
+      "+EUROPA",
+      "IMP CIV-CD"
+     ]
     }
    ],
    "fonti": [
     "https://documenti.camera.it/leg19/risultatiElettorali2022/UGE/VotiListe/ItaliaVotiListeCIRC.csv",
     "https://www.camera.it/deputati/elezioni/risultati-19-relazioni-csv-excel"
    ]
+  },
+  "camera_liste": {
+   "stato": "ok",
+   "data": "25 settembre 2022",
+   "ramo": "Camera dei deputati",
+   "area": "Italia, esclusa la Valle d'Aosta (collegio uninominale unico) ed estero",
+   "misura": "voti alla lista, senza la quota dei voti dati solo al candidato uninominale",
+   "elettori": 46021956,
+   "voti_liste": 27069655,
+   "liste": [
+    {
+     "nome": "FRATELLI D'ITALIA CON GIORGIA MELONI",
+     "voti": 7098555,
+     "perc": 26.22
+    },
+    {
+     "nome": "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+     "voti": 5128861,
+     "perc": 18.95
+    },
+    {
+     "nome": "MOVIMENTO 5 STELLE",
+     "voti": 4178360,
+     "perc": 15.44
+    },
+    {
+     "nome": "LEGA PER SALVINI PREMIER",
+     "voti": 2392976,
+     "perc": 8.84
+    },
+    {
+     "nome": "FORZA ITALIA",
+     "voti": 2218466,
+     "perc": 8.2
+    },
+    {
+     "nome": "AZIONE - ITALIA VIVA - CALENDA",
+     "voti": 2065444,
+     "perc": 7.63
+    },
+    {
+     "nome": "ALLEANZA VERDI E SINISTRA",
+     "voti": 972919,
+     "perc": 3.59
+    },
+    {
+     "nome": "+EUROPA",
+     "voti": 759872,
+     "perc": 2.81
+    },
+    {
+     "nome": "ITALEXIT PER L'ITALIA",
+     "voti": 516465,
+     "perc": 1.91
+    },
+    {
+     "nome": "UNIONE POPOLARE CON DE MAGISTRIS",
+     "voti": 378959,
+     "perc": 1.4
+    },
+    {
+     "nome": "ITALIA SOVRANA E POPOLARE",
+     "voti": 336648,
+     "perc": 1.24
+    },
+    {
+     "nome": "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC",
+     "voti": 247436,
+     "perc": 0.91
+    },
+    {
+     "nome": "SUD CHIAMA NORD",
+     "voti": 208793,
+     "perc": 0.77
+    },
+    {
+     "nome": "VITA",
+     "voti": 192038,
+     "perc": 0.71
+    },
+    {
+     "nome": "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO",
+     "voti": 161624,
+     "perc": 0.6
+    },
+    {
+     "nome": "SUDTIROLER VOLKSPARTEI (SVP) - PATT",
+     "voti": 106092,
+     "perc": 0.39
+    },
+    {
+     "nome": "MASTELLA NOI DI CENTRO EUROPEISTI",
+     "voti": 43712,
+     "perc": 0.16
+    },
+    {
+     "nome": "PARTITO COMUNISTA ITALIANO",
+     "voti": 23736,
+     "perc": 0.09
+    },
+    {
+     "nome": "PARTITO ANIMALISTA - UCDL - 10 VOLTE MEGLIO",
+     "voti": 20082,
+     "perc": 0.07
+    },
+    {
+     "nome": "ALTERNATIVA PER L'ITALIA - NO GREEN PASS",
+     "voti": 15814,
+     "perc": 0.06
+    },
+    {
+     "nome": "PARTITO DELLA FOLLIA CREATIVA",
+     "voti": 1304,
+     "perc": 0.0
+    },
+    {
+     "nome": "FORZA DEL POPOLO",
+     "voti": 763,
+     "perc": 0.0
+    },
+    {
+     "nome": "FREE",
+     "voti": 736,
+     "perc": 0.0
+    }
+   ],
+   "coalizioni": [
+    {
+     "voti": 11957433,
+     "perc": 44.17,
+     "collegi": 146,
+     "liste": [
+      "FRATELLI D'ITALIA CON GIORGIA MELONI",
+      "LEGA PER SALVINI PREMIER",
+      "FORZA ITALIA",
+      "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"
+     ]
+    },
+    {
+     "voti": 7023276,
+     "perc": 25.95,
+     "collegi": 146,
+     "liste": [
+      "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+      "ALLEANZA VERDI E SINISTRA",
+      "+EUROPA",
+      "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"
+     ]
+    }
+   ],
+   "fonti": [
+    "https://elezionistorico.interno.gov.it/eligendo/opendata.php",
+    "https://elezionistorico.interno.gov.it/index.php?tpel=C&dtel=25/09/2022&es0=S&tpa=I&lev0=0&levsut0=0&ms=S&tpe=A"
+   ],
+   "file": "camera2022_Italia_LivComune.csv"
+  },
+  "senato": {
+   "stato": "ok",
+   "data": "25 settembre 2022",
+   "ramo": "Senato della Repubblica",
+   "area": "Italia, escluse Valle d'Aosta e Trentino-Alto Adige (collegi con regole proprie) ed estero",
+   "misura": "voti alla lista, senza la quota dei voti dati solo al candidato uninominale",
+   "elettori": 45210950,
+   "voti_liste": 26601426,
+   "liste": [
+    {
+     "nome": "FRATELLI D'ITALIA CON GIORGIA MELONI",
+     "voti": 6975727,
+     "perc": 26.22
+    },
+    {
+     "nome": "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+     "voti": 5019511,
+     "perc": 18.87
+    },
+    {
+     "nome": "MOVIMENTO 5 STELLE",
+     "voti": 4128240,
+     "perc": 15.52
+    },
+    {
+     "nome": "LEGA PER SALVINI PREMIER",
+     "voti": 2371657,
+     "perc": 8.92
+    },
+    {
+     "nome": "FORZA ITALIA",
+     "voti": 2223392,
+     "perc": 8.36
+    },
+    {
+     "nome": "AZIONE - ITALIA VIVA - CALENDA",
+     "voti": 2016702,
+     "perc": 7.58
+    },
+    {
+     "nome": "ALLEANZA VERDI E SINISTRA",
+     "voti": 933196,
+     "perc": 3.51
+    },
+    {
+     "nome": "+EUROPA",
+     "voti": 776455,
+     "perc": 2.92
+    },
+    {
+     "nome": "ITALEXIT PER L'ITALIA",
+     "voti": 497741,
+     "perc": 1.87
+    },
+    {
+     "nome": "UNIONE POPOLARE CON DE MAGISTRIS",
+     "voti": 351640,
+     "perc": 1.32
+    },
+    {
+     "nome": "ITALIA SOVRANA E POPOLARE",
+     "voti": 298902,
+     "perc": 1.12
+    },
+    {
+     "nome": "SUD CHIAMA NORD",
+     "voti": 267079,
+     "perc": 1.0
+    },
+    {
+     "nome": "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC",
+     "voti": 236258,
+     "perc": 0.89
+    },
+    {
+     "nome": "VITA",
+     "voti": 188258,
+     "perc": 0.71
+    },
+    {
+     "nome": "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO",
+     "voti": 147460,
+     "perc": 0.55
+    },
+    {
+     "nome": "PARTITO COMUNISTA ITALIANO",
+     "voti": 68000,
+     "perc": 0.26
+    },
+    {
+     "nome": "MASTELLA NOI DI CENTRO EUROPEISTI",
+     "voti": 40101,
+     "perc": 0.15
+    },
+    {
+     "nome": "ALTERNATIVA PER L'ITALIA - NO GREEN PASS",
+     "voti": 38033,
+     "perc": 0.14
+    },
+    {
+     "nome": "PARTITO ANIMALISTA - UCDL - 10 VOLTE MEGLIO",
+     "voti": 15801,
+     "perc": 0.06
+    },
+    {
+     "nome": "PARTITO COMUNISTA DEI LAVORATORI",
+     "voti": 4247,
+     "perc": 0.02
+    },
+    {
+     "nome": "DESTRE UNITE",
+     "voti": 2205,
+     "perc": 0.01
+    },
+    {
+     "nome": "FORZA DEL POPOLO",
+     "voti": 821,
+     "perc": 0.0
+    }
+   ],
+   "coalizioni": [
+    {
+     "voti": 11807034,
+     "perc": 44.38,
+     "collegi": 67,
+     "liste": [
+      "FRATELLI D'ITALIA CON GIORGIA MELONI",
+      "LEGA PER SALVINI PREMIER",
+      "FORZA ITALIA",
+      "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"
+     ]
+    },
+    {
+     "voti": 6876622,
+     "perc": 25.85,
+     "collegi": 67,
+     "liste": [
+      "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA",
+      "ALLEANZA VERDI E SINISTRA",
+      "+EUROPA",
+      "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"
+     ]
+    }
+   ],
+   "fonti": [
+    "https://elezionistorico.interno.gov.it/eligendo/opendata.php",
+    "https://elezionistorico.interno.gov.it/index.php?tpel=S&dtel=25/09/2022&es0=S&tpa=I&lev0=0&levsut0=0&ms=S&tpe=A"
+   ],
+   "file": "Senato_Italia_LivComune.csv"
   }
  },
- "generato": "2026-12-11T16:14:00Z"
+ "generato": "2026-12-11T16:19:00Z"
 }
