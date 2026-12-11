@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-11T13:32:00.429600+00:00",
+ "generato": "2026-12-11T13:37:45.129634+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -24,15 +24,16 @@
    ]
   },
   "la Repubblica": {
-   "stato": "ok",
-   "feed": [
-    "https://www.repubblica.it/rss/homepage/rss2.0.xml",
-    "https://www.repubblica.it/rss/economia/rss2.0.xml",
-    "https://www.repubblica.it/rss/politica/rss2.0.xml",
-    "https://bologna.repubblica.it/rss/rss2.0.xml"
-   ],
-   "titoli": 180,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://bologna.repubblica.it/rss/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
+   ]
   },
   "Il Sole 24 Ore": {
    "stato": "ok",
@@ -45,14 +46,14 @@
    "errori": []
   },
   "La Stampa": {
-   "stato": "ok",
-   "feed": [
-    "https://www.lastampa.it/rss/copertina.xml"
-   ],
-   "titoli": 36,
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
    "errori": [
-    "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
-    "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
+    "https://www.lastampa.it/rss/copertina.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.lastampa.it/rss/economia.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.lastampa.it/rss/politica.xml: HTTPError HTTP Error 403: Forbidden",
+    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
    ]
   },
   "Il Messaggero": {
