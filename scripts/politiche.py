@@ -143,8 +143,17 @@ def camera_2022(scarica=scarica_testo):
 
 
 def tutto(scarica=scarica_testo):
+    letto = {}
+
+    def scarica_e_tieni(url):
+        letto["testo"] = scarica(url)
+        return letto["testo"]
     try:
-        c, note = camera_2022(scarica)
+        c, note = camera_2022(scarica_e_tieni)
         return {"camera": c}, note
     except Exception as e:
-        return {"camera": {"stato": "non_disponibile", "errore": str(e)[:300]}}, [f"politiche 2022: {str(e)[:3000]}"]
+        out = {"stato": "non_disponibile", "errore": str(e)[:300]}
+        # se il file è arrivato ma non è stato capito, se ne tengono le prime righe per sistemare il lettore
+        if letto.get("testo"):
+            out["campione"] = "\n".join(letto["testo"].splitlines()[:30])[:6000]
+        return {"camera": out}, [f"politiche 2022: {str(e)[:3000]}"]
