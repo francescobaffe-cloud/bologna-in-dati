@@ -116,30 +116,79 @@ def voti_liste(intest, righe):
     return tot
 
 
+# sigle del file della Camera -> nome della lista (solo quelle certe; le altre restano con la sigla)
+NOMI_LISTE = {
+    "FDI": "Fratelli d'Italia", "LEGA": "Lega", "FI": "Forza Italia", "NOI MODERATI": "Noi Moderati",
+    "PD-IDP": "Partito Democratico – Italia Democratica e Progressista", "ALL-VER-SIN": "Alleanza Verdi e Sinistra",
+    "+EUROPA": "+Europa", "IMP CIV-CD": "Impegno Civico – Centro Democratico", "M5S": "Movimento 5 Stelle",
+    "AZ-IV": "Azione – Italia Viva", "ITALEXIT": "Italexit per l'Italia", "UPDM": "Unione Popolare con de Magistris",
+    "ISP": "Italia Sovrana e Popolare", "SCN": "Sud chiama Nord", "VITA": "Vita", "SVP-PATT": "SVP – PATT",
+    "NDCE": "Noi di Centro – Europeisti", "PCI": "Partito Comunista Italiano",
+}
+CIFRA = re.compile(r"^(.*?)\s*\(CIFRA ELETTORALE CIRCOSCRIZIONALE\)$", re.I)
+
+
+def cifre_camera(intest, righe):
+    """File della Camera (formato largo): per ogni lista e coalizione la colonna «(CIFRA ELETTORALE CIRCOSCRIZIONALE)»
+    = voti validi + voti contestati assegnati + voti pro quota dei soli candidati uninominali.
+    Si sommano le circoscrizioni. Controllo: in ogni circoscrizione le cifre delle liste sommano i voti validi (±1%)."""
+    c_circ = _colonna(intest, r"^circoscrizione$")
+    c_validi = _colonna(intest, r"^voti validi$")
+    c_el = _colonna(intest, r"^elettori totali$")
+    c_vot = _colonna(intest, r"^votanti$")
+    liste, coal = {}, {}
+    for i, h in enumerate(intest):
+        m = CIFRA.match(h)
+        if m:
+            nome = m.group(1).strip()
+            (coal if nome.upper().startswith("COALIZIONE") else liste)[i] = re.sub(r"^COALIZIONE\s*", "", nome, flags=re.I)
+    if c_circ is None or c_validi is None or len(liste) < 10:
+        raise ValueError("colonne della Camera non trovate in: " + " | ".join(intest[:30]))
+    tl, tc, tot = {}, {}, {"elettori": 0, "votanti": 0, "voti_validi": 0}
+    n = 0
+    for r in righe:
+        if len(r) <= max(liste):
+            continue
+        circ = r[c_circ].strip()
+        validi = _num(r[c_validi])
+        if not circ or validi is None or re.search(r"totale|^italia$", circ, re.I):
+            continue
+        somma = 0
+        for i, nome in liste.items():
+            v = _num(r[i]) or 0
+            tl[nome] = tl.get(nome, 0) + v
+            somma += v
+        if not 0.99 * validi <= somma <= 1.01 * validi:
+            raise ValueError(f"in {circ} le cifre delle liste sommano {int(somma)} su {int(validi)} voti validi")
+        for i, nome in coal.items():
+            tc[nome] = tc.get(nome, 0) + (_num(r[i]) or 0)
+        tot["voti_validi"] += validi
+        tot["elettori"] += _num(r[c_el]) or 0 if c_el is not None else 0
+        tot["votanti"] += _num(r[c_vot]) or 0 if c_vot is not None else 0
+        n += 1
+    return tl, tc, tot, n
+
+
 def camera_2022(scarica=scarica_testo):
     note = []
     testo = scarica(URL_CAMERA)
     intest, righe = leggi_csv(testo)
-    note.append("politiche 2022: colonne del CSV Camera = " + " | ".join(intest))
-    if righe:
-        note.append("politiche 2022: prima riga = " + " | ".join(righe[0]))
-    largo = _colonna(intest, r"^voti validi$") is not None and _colonna(intest, r"^(desc\w*\s*)?lista$|contrassegno") is None
-    if largo:
-        tot, n_circ = voti_liste_largo(intest, righe)
-        note.append(f"politiche 2022: formato largo, {n_circ} circoscrizioni sommate")
-    else:
-        tot, n_circ = voti_liste(intest, righe), None
-    somma = sum(tot.values())
-    if len(tot) < 10:
-        raise ValueError(f"solo {len(tot)} liste riconosciute")
+    note.append("politiche 2022: colonne del CSV Camera = " + " | ".join(intest[:20]) + " …")
+    tl, tc, tot, n = cifre_camera(intest, righe)
+    somma = sum(tl.values())
     if not VOTI_MIN <= somma <= VOTI_MAX:
-        raise ValueError(f"somma dei voti alle liste non plausibile: {int(somma)}")
-    liste = sorted(({"nome": n, "voti": int(v), "perc": round(100 * v / somma, 2)} for n, v in tot.items()), key=lambda x: -x["voti"])
+        raise ValueError(f"somma delle cifre elettorali non plausibile: {int(somma)}")
+    liste = sorted(({"sigla": k, "nome": NOMI_LISTE.get(k.upper(), k), "voti": int(v), "perc": round(100 * v / somma, 2)}
+                    for k, v in tl.items() if v > 0), key=lambda x: -x["voti"])
     if not 15 <= liste[0]["perc"] <= 40:
         raise ValueError(f"prima lista al {liste[0]['perc']}%: non plausibile")
+    coalizioni = sorted(({"nome": k, "voti": int(v), "perc": round(100 * v / somma, 2)} for k, v in tc.items() if v > 0), key=lambda x: -x["voti"])
+    note.append(f"politiche 2022: Camera, {n} circoscrizioni, {len(liste)} liste, prima {liste[0]['sigla']} {liste[0]['perc']}%")
     return {"stato": "ok", "data": "25 settembre 2022", "ramo": "Camera dei deputati, parte proporzionale",
-            "voti_validi_liste": int(somma), "liste": liste, "circoscrizioni": n_circ,
-            "fonti": [URL_CAMERA, PAGINA_CAMERA]}, note
+            "misura": "cifra elettorale (voti alla lista più la quota dei voti dati solo al candidato uninominale)",
+            "circoscrizioni": n, "elettori": int(tot["elettori"]), "votanti": int(tot["votanti"]),
+            "voti_validi": int(tot["voti_validi"]), "cifra_totale_liste": int(somma),
+            "liste": liste, "coalizioni": coalizioni, "fonti": [URL_CAMERA, PAGINA_CAMERA]}, note
 
 
 def tutto(scarica=scarica_testo):
