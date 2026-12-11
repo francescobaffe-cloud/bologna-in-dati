@@ -136,12 +136,24 @@ def cifre_camera(intest, righe):
     c_validi = _colonna(intest, r"^voti validi$")
     c_el = _colonna(intest, r"^elettori totali$")
     c_vot = _colonna(intest, r"^votanti$")
-    liste, coal = {}, {}
+    liste, coal, membri = {}, {}, {}
+    pro_quota = {re.sub(r"\s*\(VOTI PRO QUOTA\)$", "", h, flags=re.I).strip() for h in intest if re.search(r"\(VOTI PRO QUOTA\)$", h, re.I)}
+    cur = None
     for i, h in enumerate(intest):
         m = CIFRA.match(h)
         if m:
             nome = m.group(1).strip()
-            (coal if nome.upper().startswith("COALIZIONE") else liste)[i] = re.sub(r"^COALIZIONE\s*", "", nome, flags=re.I)
+            if nome.upper().startswith("COALIZIONE"):
+                cur = re.sub(r"^COALIZIONE\s*", "", nome, flags=re.I)
+                coal[i] = cur
+                membri[cur] = []
+            else:
+                liste[i] = nome
+                # nel file le liste di una coalizione seguono la coalizione e hanno anche la colonna «voti pro quota»
+                if cur and nome in pro_quota:
+                    membri[cur].append(nome)
+                else:
+                    cur = None
     if c_circ is None or c_validi is None or len(liste) < 10:
         raise ValueError("colonne della Camera non trovate in: " + " | ".join(intest[:30]))
     tl, tc, tot = {}, {}, {"elettori": 0, "votanti": 0, "voti_validi": 0}
@@ -166,7 +178,7 @@ def cifre_camera(intest, righe):
         tot["elettori"] += _num(r[c_el]) or 0 if c_el is not None else 0
         tot["votanti"] += _num(r[c_vot]) or 0 if c_vot is not None else 0
         n += 1
-    return tl, tc, tot, n
+    return tl, tc, tot, n, membri
 
 
 def camera_2022(scarica=scarica_testo):
@@ -174,7 +186,7 @@ def camera_2022(scarica=scarica_testo):
     testo = scarica(URL_CAMERA)
     intest, righe = leggi_csv(testo)
     note.append("politiche 2022: colonne del CSV Camera = " + " | ".join(intest[:20]) + " …")
-    tl, tc, tot, n = cifre_camera(intest, righe)
+    tl, tc, tot, n, membri = cifre_camera(intest, righe)
     somma = sum(tl.values())
     if not VOTI_MIN <= somma <= VOTI_MAX:
         raise ValueError(f"somma delle cifre elettorali non plausibile: {int(somma)}")
@@ -182,13 +194,96 @@ def camera_2022(scarica=scarica_testo):
                     for k, v in tl.items() if v > 0), key=lambda x: -x["voti"])
     if not 15 <= liste[0]["perc"] <= 40:
         raise ValueError(f"prima lista al {liste[0]['perc']}%: non plausibile")
-    coalizioni = sorted(({"nome": k, "voti": int(v), "perc": round(100 * v / somma, 2)} for k, v in tc.items() if v > 0), key=lambda x: -x["voti"])
+    coalizioni = sorted(({"nome": k, "voti": int(v), "perc": round(100 * v / somma, 2), "liste": membri.get(k, [])}
+                         for k, v in tc.items() if v > 0), key=lambda x: -x["voti"])
+    for k in coalizioni:
+        dentro = sum(tl.get(x, 0) for x in k["liste"])
+        if not k["liste"] or abs(dentro - k["voti"]) > 0.01 * k["voti"]:
+            raise ValueError(f"coalizione {k['nome']}: le liste riconosciute ({', '.join(k['liste'])}) non sommano la cifra della coalizione")
     note.append(f"politiche 2022: Camera, {n} circoscrizioni, {len(liste)} liste, prima {liste[0]['sigla']} {liste[0]['perc']}%")
     return {"stato": "ok", "data": "25 settembre 2022", "ramo": "Camera dei deputati, parte proporzionale",
             "misura": "cifra elettorale (voti alla lista più la quota dei voti dati solo al candidato uninominale)",
             "circoscrizioni": n, "elettori": int(tot["elettori"]), "votanti": int(tot["votanti"]),
             "voti_validi": int(tot["voti_validi"]), "cifra_totale_liste": int(somma),
             "liste": liste, "coalizioni": coalizioni, "fonti": [URL_CAMERA, PAGINA_CAMERA]}, note
+
+
+URL_SENATO = "https://elezionistorico.interno.gov.it/index.php?tpel=S&dtel=25/09/2022&es0=S&tpa=I&lev0=0&levsut0=0&ms=S&tpe=A"
+
+
+def righe_tabella(html):
+    """Testo delle celle di ogni riga <tr> di una pagina HTML (solo libreria standard)."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.righe, self.riga, self.cella = [], None, None
+
+        def handle_starttag(self, tag, a):
+            if tag == "tr": self.riga = []
+            elif tag in ("td", "th") and self.riga is not None: self.cella = []
+            elif tag == "img" and self.cella is not None:
+                t = dict(a).get("title") or dict(a).get("alt")
+                if t: self.cella.append(" " + t + " ")
+
+        def handle_endtag(self, tag):
+            if tag in ("td", "th") and self.cella is not None and self.riga is not None:
+                self.riga.append(re.sub(r"\s+", " ", "".join(self.cella)).strip()); self.cella = None
+            elif tag == "tr" and self.riga is not None:
+                if any(self.riga): self.righe.append(self.riga)
+                self.riga = None
+
+        def handle_data(self, d):
+            if self.cella is not None: self.cella.append(d)
+    p = P(); p.feed(html)
+    return p.righe
+
+
+def senato_2022(scarica=scarica_testo):
+    """Senato 2022, Italia (escluse Valle d'Aosta e Trentino-Alto Adige), dalla pagina dell'Archivio storico
+    delle elezioni del Ministero dell'Interno. Ogni blocco «CANDIDATI UNINOMINALI» è seguito dalle liste collegate.
+    Controlli: in ogni blocco le liste sommano i voti del blocco; totale e prima lista plausibili;
+    le percentuali calcolate tornano con quelle della pagina."""
+    html = scarica(URL_SENATO)
+    righe = righe_tabella(html)
+    blocchi, cur = [], None
+    for r in righe:
+        testo = [c for c in r if c]
+        nums = [c for c in testo if re.fullmatch(r"[\d.]+(,\d+)?", c)]
+        nomi = [c for c in testo if not re.fullmatch(r"[\d.]+(,\d+)?%?", c)]
+        if not nums or not nomi:
+            continue
+        nome = max(nomi, key=len)
+        voti = _num(nums[0])
+        perc = _num(nums[1]) if len(nums) > 1 else None
+        if re.search(r"candidati uninominali", nome, re.I):
+            cur = {"voti": voti, "liste": []}
+            blocchi.append(cur)
+        elif cur is not None and voti and perc is not None and perc < 100:
+            cur["liste"].append({"nome": nome.strip(), "voti": int(voti), "perc_pagina": perc})
+    blocchi = [b for b in blocchi if b["liste"]]
+    if len(blocchi) < 3:
+        raise ValueError(f"Senato: solo {len(blocchi)} blocchi riconosciuti nella pagina")
+    for b in blocchi:
+        if abs(sum(x["voti"] for x in b["liste"]) - b["voti"]) > 0.001 * b["voti"] + 2:
+            raise ValueError("Senato: le liste di un blocco non sommano i voti del blocco (" + ", ".join(x["nome"] for x in b["liste"]) + ")")
+    liste = [x for b in blocchi for x in b["liste"]]
+    somma = sum(x["voti"] for x in liste)
+    if not VOTI_MIN <= somma <= VOTI_MAX:
+        raise ValueError(f"Senato: somma dei voti alle liste non plausibile: {somma}")
+    for x in liste:
+        x["perc"] = round(100 * x["voti"] / somma, 2)
+    scarto = max(abs(x["perc"] - x["perc_pagina"]) for x in liste)
+    if scarto > 0.1:
+        raise ValueError(f"Senato: le percentuali calcolate si scostano da quelle della pagina fino a {scarto:.2f} punti")
+    liste.sort(key=lambda x: -x["voti"])
+    if not 15 <= liste[0]["perc"] <= 40:
+        raise ValueError(f"Senato: prima lista al {liste[0]['perc']}%: non plausibile")
+    coal = sorted(({"voti": b["voti"], "perc": round(100 * b["voti"] / somma, 2), "liste": [x["nome"] for x in sorted(b["liste"], key=lambda y: -y["voti"])]}
+                   for b in blocchi if len(b["liste"]) > 1), key=lambda k: -k["voti"])
+    return {"stato": "ok", "data": "25 settembre 2022", "ramo": "Senato della Repubblica",
+            "area": "Italia, escluse Valle d'Aosta e Trentino-Alto Adige (collegi a regole proprie)",
+            "voti_liste": somma, "liste": liste, "coalizioni": coal, "fonti": [URL_SENATO]}
 
 
 def tutto(scarica=scarica_testo):
@@ -199,10 +294,30 @@ def tutto(scarica=scarica_testo):
         return letto["testo"]
     try:
         c, note = camera_2022(scarica_e_tieni)
-        return {"camera": c}, note
+        return {"camera": c, "camera_liste": _statico("camera_2022_liste.json"), "senato": _senato(scarica)}, note
     except Exception as e:
         out = {"stato": "non_disponibile", "errore": str(e)[:300]}
         # se il file è arrivato ma non è stato capito, se ne tengono le prime righe per sistemare il lettore
         if letto.get("testo"):
             out["campione"] = "\n".join(letto["testo"].splitlines()[:30])[:6000]
-        return {"camera": out}, [f"politiche 2022: {str(e)[:3000]}"]
+        return {"camera": out, "camera_liste": _statico("camera_2022_liste.json"), "senato": _senato(scarica)}, [f"politiche 2022: {str(e)[:3000]}"]
+
+
+def _statico(nome):
+    from pathlib import Path
+    import json
+    try:
+        return json.loads((Path(__file__).resolve().parent.parent / "data" / nome).read_text(encoding="utf-8"))
+    except Exception as e:
+        return {"stato": "non_disponibile", "errore": str(e)[:300]}
+
+
+def _senato(scarica):
+    """Senato 2022: totali calcolati una volta dal file open data del Ministero (scripts/senato_2022.py)."""
+    from pathlib import Path
+    import json
+    f = Path(__file__).resolve().parent.parent / "data" / "senato_2022.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except Exception as e:
+        return {"stato": "non_disponibile", "errore": str(e)[:300]}

@@ -501,12 +501,13 @@ def main():
         # politiche 2022 (Camera): se oggi non va, si tengono i dati del giorno prima
         pol, npol = politiche.tutto()
         if pol["camera"].get("stato") != "ok" and vecchio.get("politiche_2022", {}).get("camera", {}).get("stato") == "ok":
-            pol = vecchio["politiche_2022"]
-            npol.append("politiche 2022: tenuti i dati del giorno prima")
+            pol["camera"] = vecchio["politiche_2022"]["camera"]
+            npol.append("politiche 2022: Camera, tenuti i dati del giorno prima")
         el["politiche_2022"] = pol
+        npol.append("politiche 2022: Senato " + str(pol.get("senato", {}).get("stato")) + ", link trovati: " + str(len(pol.get("senato", {}).get("link_trovati", []))))
         el["note"] += npol
         pc = pol.get("camera", {})
-        print(f"Politiche 2022 Camera: {pc.get('stato')} · liste {len(pc.get('liste', []))} · voti validi {pc.get('voti_validi_liste')}")
+        print(f"Politiche 2022 Camera: {pc.get('stato')} · liste {len(pc.get('liste', []))} · cifra totale {pc.get('cifra_totale_liste')}")
         for x in pc.get("liste", [])[:5]:
             print(f"        {x['nome']}: {x['voti']} ({x['perc']}%)")
         el["generato"] = adesso
