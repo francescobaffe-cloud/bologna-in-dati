@@ -1,7 +1,10 @@
-CONSEGNA 79
+Consegna 80 - Gov. 2027: Voto 2022 (Camera e Senato con la stessa misura) e Coalizioni e partiti
 
-Cartella principale del sito: app.js, style.css e tutti i file .html (?v=79)
-Cartella scripts/: politiche.py
+Cartella principale del repo: app.js, style.css e i 10 file .html (?v=80)
+Cartella scripts/: politiche.py, aggiorna.py, senato_2022.py (nuovo)
 Cartella tests/: test_aggiorna.py
+Cartella data/: senato_2022.json (nuovo), camera_2022_liste.json (nuovo)
 
-Novita: lettore del file della Camera 2022 riscritto sul formato vero (Voto 2022 Gov.).
+Fonti: open data Eligendo, Ministero dell'Interno (Senato_Italia_LivComune.csv e
+camera2022_Italia_LivComune.csv, politiche 25/9/2022); Camera dei deputati,
+ItaliaVotiListeCIRC.csv (cifre elettorali circoscrizionali).

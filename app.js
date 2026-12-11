@@ -2809,7 +2809,8 @@
   function nomeBello(s) {
     s = String(s || "");
     if (s !== s.toUpperCase()) return s;
-    return s.toLowerCase().replace(/(^|[\s'’\-])([a-zàèéìòù])/g, function (m, a, b) { return a + b.toUpperCase(); });
+    return s.toLowerCase().replace(/(^|[\s'’\-\/])([a-zàèéìòù])/g, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/(\s)(D|Dell|Della|Di|Del|E|Per|Con|Il|La|Le|Lo|In)(?=[\s'’])/g, function (m, sp, w) { return sp + w.toLowerCase(); });
   }
   function qCanon(n) {
     var s = slug(n || "");
@@ -2981,17 +2982,62 @@
       '<nav class="sottomenu" aria-label="Sezioni della pagina"><a href="#candidati-premier">Candidati premier</a><a href="#coalizioni">Coalizioni e partiti</a><a href="#voto-2022">Voto 2022</a><a href="#programmi">Programmi</a><a href="#confronto">Confronto</a></nav>' +
       bannerVoto("G", "Si eleggono Camera e Senato. Il presidente del Consiglio lo nomina poi il presidente della Repubblica e deve avere la fiducia delle Camere. La riforma per l'elezione diretta del presidente del Consiglio («premierato») non è in vigore: se cambiasse prima del voto, questa pagina lo dirà con la fonte.") +
       cantiere("candidati-premier", "Candidati premier", "voto", "Qui chi si propone come presidente del Consiglio, coalizione per coalizione, con le fonti. Apre quando i partiti presentano i loro nomi.", ["Coalizione", "Candidato premier", "Annunciato il", "Fonti"], nomiCoal) +
-      cantiere("coalizioni", "Coalizioni e partiti", "bilancia", "Qui quali partiti corrono insieme e con chi, come per il sindaco di Bologna. Apre quando le alleanze saranno annunciate.", ["Partito", "Coalizione", "Stato", "Fonti"], null) +
-      '<section class="sezione" id="voto-2022">' + intestazione("Voto 2022", "Risultati ufficiali delle ultime politiche (25 settembre 2022), dal riepilogo della Camera dei deputati su dati del Ministero dell'Interno.", "palazzo") +
+      '<section class="sezione" id="coalizioni">' + intestazione("Coalizioni e partiti", "Come si sono presentati nel 2022, dal riepilogo ufficiale della Camera. Le alleanze per il 2027 non sono ancora state annunciate.", "bilancia") +
+      '<div class="cantiere-mini"><span class="cartello-lavori">LAVORI IN CORSO</span> Le coalizioni del 2027 compariranno qui quando i partiti le presenteranno, con le fonti. Intanto, per confronto, quelle del 2022.</div>' +
+      '<div id="coal-2022" class="griglia el-griglia"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="voto-2022">' + intestazione("Voto 2022", "Risultati ufficiali delle ultime politiche (25 settembre 2022): Camera dal riepilogo della Camera dei deputati, Senato dall'Archivio storico del Ministero dell'Interno.", "palazzo") +
       '<div id="pol-2022" class="griglia el-griglia"><p class="caricamento">Caricamento…</p></div></section>' +
       cantiere("programmi", "I programmi", "lente", "Qui i programmi ufficiali delle coalizioni e dei partiti, con il link alla fonte e una copia archiviata. Apre quando vengono depositati.", ["Coalizione", "Programma", "Pubblicato il", "Copia archiviata"], nomiCoal) +
       cantiere("confronto", "Confronto dei programmi", "bilancia", "Qui le proposte messe a confronto tema per tema, con gli stessi criteri per tutti. Apre quando ci saranno almeno due programmi.", ["Tema"].concat(nomiCoal.slice(0, 3)), ["Lavoro", "Tasse", "Sanità", "Casa", "Energia"]);
+  }
+  // coalizioni 2022: composizione e cifra dal file della Camera; le liste da sole insieme in una scheda
+  function coalizioni2022(c) {
+    var box = document.getElementById("coal-2022");
+    if (!box) return;
+    if (c.stato !== "ok" || !(c.coalizioni || []).length || !c.coalizioni[0].liste) { box.innerHTML = '<p class="avviso">Le coalizioni del 2022 arrivano con il prossimo aggiornamento automatico.</p>'; return; }
+    var perSigla = {}; c.liste.forEach(function (l) { perSigla[l.sigla] = l; });
+    var inCoal = {};
+    var schede = c.coalizioni.map(function (k, i) {
+      var L = k.liste.map(function (s) { inCoal[s] = 1; return perSigla[s]; }).filter(Boolean).sort(function (a, b) { return b.perc - a.perc; });
+      return schedaEl({ id: "coal-" + i, titolo: "Coalizione " + (i + 1) + " · " + L.length + " liste", v: k.perc, dec: 2, sotto: L.map(function (l) { return l.nome; }).join(", "), periodo: c.data + ", Camera, parte proporzionale",
+        def: "Una coalizione è un gruppo di liste collegate che presentano candidati comuni nei collegi uninominali. Nel file della Camera si chiama «" + k.nome + "».",
+        corpo: classificaEl(L.map(function (l) { return [l.nome, l.perc]; }), 2, 3, "la soglia del 3% per le liste", "Le liste della coalizione · % della cifra elettorale nazionale", L[0] ? L[0].nome : null),
+        frasi: ["La coalizione ha avuto il " + numero(k.perc, 2) + "% (" + numero(k.voti, 0) + ").", "La lista più votata della coalizione è " + (L[0] ? L[0].nome + " con il " + numero(L[0].perc, 2) + "%" : "—") + ".", "Per la Camera una coalizione supera lo sbarramento con il 10%, ma contano solo le sue liste che hanno almeno l'1%."],
+        fonti: [["Camera dei deputati, risultati elettorali 2022 (CSV)", c.fonti[0]]] });
+    });
+    var sole = c.liste.filter(function (l) { return !inCoal[l.sigla] && l.perc >= 1; });
+    if (sole.length) schede.push(schedaEl({ id: "coal-sole", titolo: "Liste da sole", v: sole.reduce(function (t, l) { return t + l.perc; }, 0), dec: 2, sotto: "liste fuori dalle coalizioni con almeno l'1%", periodo: c.data + ", Camera, parte proporzionale",
+      def: "Le liste che nel 2022 si sono presentate senza coalizione. Qui solo quelle con almeno l'1%; la classifica completa è nella fermata Voto 2022.",
+      corpo: classificaEl(sole.map(function (l) { return [l.nome, l.perc]; }), 2, 3, "la soglia del 3% per le liste", "Liste fuori dalle coalizioni · % della cifra elettorale nazionale", sole[0].nome),
+      frasi: [sole.length + " liste fuori dalle coalizioni hanno avuto almeno l'1%.", "Per una lista da sola la soglia di sbarramento della Camera è il 3%."],
+      fonti: [["Camera dei deputati, risultati elettorali 2022 (CSV)", c.fonti[0]]] }));
+    box.innerHTML = schede.join("");
   }
   function avviaGoverno() {
     unaSezione("voto-2022");
     var box = document.getElementById("pol-2022");
     fetch("data/elezioni.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      var c = ((d.politiche_2022 || {}).camera) || {};
+      var c = ((d.politiche_2022 || {}).camera) || {}, sen = ((d.politiche_2022 || {}).senato) || {};
+      coalizioni2022(c);
+      var cl = ((d.politiche_2022 || {}).camera_liste) || {};
+      // Camera e Senato con la stessa misura: voti alla lista dal file open data del Ministero, sommati comune per comune
+      var schedaRamo = function (x, id, titolo, extra) {
+        var S = x.liste;
+        return schedaEl({ id: id, titolo: titolo, v: S[0].perc, dec: 2, sotto: nomeBello(S[0].nome), periodo: x.data + ", " + x.area,
+          def: "È la quota di ogni lista sul totale dei voti alle liste, in " + x.area.replace(/^Italia/, "tutta Italia") + ". Il sito somma comune per comune il file open data ufficiale del Ministero dell'Interno. Qui contano i voti dati alla lista, come per l'altra Camera, così i due rami si confrontano allo stesso modo." + (extra || ""),
+          corpo: classificaEl(S.slice(0, 12).map(function (l) { return [nomeBello(l.nome), l.perc]; }), 2, 3, "la soglia di sbarramento del 3% per le liste", "Le prime " + Math.min(12, S.length) + " liste su " + S.length + " · % dei voti alle liste", nomeBello(S[0].nome)),
+          frasi: ["La prima lista ha avuto il " + numero(S[0].perc, 2) + "% (" + numero(S[0].voti, 0) + " voti su " + numero(x.voti_liste, 0) + ").", (x.coalizioni || []).length ? "Le coalizioni: " + x.coalizioni.map(function (k) { return numero(k.perc, 2) + "% (" + k.liste.map(nomeBello).join(", ") + ")"; }).join("; ") + "." : "", S.filter(function (l) { return l.perc >= 3; }).length + " liste hanno superato il 3%."],
+          esperto: "<table><tr><th>Lista</th><th>Voti</th><th>%</th></tr>" + S.map(function (l) { return "<tr><td>" + esc(nomeBello(l.nome)) + "</td><td>" + numero(l.voti, 0) + "</td><td>" + numero(l.perc, 2) + "%</td></tr>"; }).join("") + "</table>",
+          fonti: [["Ministero dell'Interno, Eligendo open data: file " + x.file, x.fonti[0]], ["Archivio storico delle elezioni, 25/09/2022, area Italia", x.fonti[1]]] });
+      };
+      var schedaSenato = function () {
+        if (sen.stato !== "ok") return "";
+        return schedaRamo(sen, "senato-2022", "Senato: il voto alle liste", " Le pagine del Ministero aggiungono anche la quota dei voti dati solo al candidato del collegio: per Fratelli d'Italia 7.168.875 voti e 26,00%, qui 6.975.727 e 26,22%.");
+      };
+      if (cl.stato === "ok") {
+        box.innerHTML = schedaRamo(cl, "camera-2022", "Camera: il voto alle liste", c.stato === "ok" ? " Per i seggi conta la «cifra elettorale», che aggiunge la quota dei voti dati solo al candidato del collegio: con quella, dal riepilogo della Camera, la prima lista ha il " + numero(c.liste[0].perc, 2) + "%." : "") + schedaSenato();
+        return;
+      }
       if (c.stato !== "ok") { box.innerHTML = '<p class="avviso">I risultati del 2022 arrivano con il prossimo aggiornamento automatico (ogni notte): il programma li scarica dal sito della Camera e li controlla prima di pubblicarli.</p>'; return; }
       var Li = c.liste, sum3 = Li.slice(0, 3).reduce(function (t, l) { return t + l.perc; }, 0);
       box.innerHTML = schedaEl({ id: "camera-2022", titolo: "Camera: il voto alle liste", v: Li[0].perc, dec: 2, sotto: nomeBello(Li[0].nome), periodo: c.data + ", " + c.ramo,
@@ -3001,7 +3047,7 @@
           "Le prime tre liste insieme fanno il " + numero(sum3, 2) + "%.", c.elettori && c.votanti ? "Hanno votato " + numero(c.votanti, 0) + " elettori su " + numero(c.elettori, 0) + " (" + numero(100 * c.votanti / c.elettori, 1) + "%)." : "", (c.coalizioni || []).length ? "Coalizioni: " + c.coalizioni.map(function (k) { return k.nome + " " + numero(k.perc, 2) + "%"; }).join("; ") + "." : "", Li.filter(function (l) { return l.perc >= 3; }).length + " liste hanno superato il 3%."],
         esperto: "<table><tr><th>Lista</th><th>Voti</th><th>%</th></tr>" + Li.map(function (l) { return "<tr><td>" + esc(nomeBello(l.nome)) + "</td><td>" + numero(l.voti, 0) + "</td><td>" + numero(l.perc, 2) + "%</td></tr>"; }).join("") + "</table>" +
           '<p class="nota-dati"><b>I dati</b> Le percentuali sono calcolate dal sito sul totale dei voti alle liste del riepilogo; possono differire di qualche centesimo da quelle ufficiali, che per la soglia usano regole proprie (per esempio le liste in coalizione).</p>',
-        fonti: [["Camera dei deputati, risultati elettorali 2022 (CSV)", c.fonti[0]], ["pagina dei file", c.fonti[1]]] });
+        fonti: [["Camera dei deputati, risultati elettorali 2022 (CSV)", c.fonti[0]], ["pagina dei file", c.fonti[1]]] }) + schedaSenato();
     }).catch(function () { box.innerHTML = '<p class="avviso">Dati non ancora disponibili: arrivano con il prossimo aggiornamento notturno.</p>'; });
   }
 

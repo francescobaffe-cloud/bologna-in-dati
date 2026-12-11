@@ -1807,3 +1807,5 @@ body[data-pagina="elezioni"] .cand-sost .sostegni b, body[data-pagina="elezioni"
 body[data-pagina="elezioni"] .cand-chi { background: #fff; border: 2px dashed #534AB7; border-radius: 10px; padding: 10px 12px; }
 body[data-pagina="elezioni"] .cand-chi .cc-et { display: inline-block; background: #FFC21A; color: #1d1d1b; font: 800 10.5px "Work Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
 body[data-pagina="elezioni"] .cand-chi .chi { margin: 0; font: italic 700 16px/1.55 "Lora", Georgia, serif; color: #2B2218; }
+.cantiere-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 2px dashed #FFC21A; background: repeating-linear-gradient(45deg, #FFFDF8 0 14px, #FFF6DA 14px 28px); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font: 600 14px/1.5 "Work Sans", sans-serif; }
+.cantiere-mini .cartello-lavori { margin: 0; }
