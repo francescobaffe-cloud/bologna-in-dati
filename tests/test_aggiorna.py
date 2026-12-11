@@ -671,18 +671,20 @@ def test_politiche_csv_camera():
               "COALIZIONE   L0-L1   (CIFRA ELETTORALE   CIRCOSCRIZIONALE)", "COALIZIONE   L0-L1   (VOTI VALIDI)"]
     for s_ in sig:
         intest += [f"{s_}   (CIFRA ELETTORALE   CIRCOSCRIZIONALE)", f"{s_}   (VOTI VALIDI)", f"{s_}   (VOTI CONTESTATI   E ASSEGNATI UCC)"]
+        if s_ in ("L0", "L1"):
+            intest.append(f"{s_}   (VOTI PRO QUOTA)")
     righe = [";".join(intest)]
     for n, circ in enumerate(("PIEMONTE 1", "LAZIO 1")):
         cifre = [(12 - i) * 200_000 for i in range(12)]
         r = [str(n + 1), "X", circ, "20000000", "13000000", str(sum(cifre)), str(cifre[0] + cifre[1]), "1"]
-        for c in cifre:
-            r += [str(c), str(c - 5), "0"]
+        for k, c in enumerate(cifre):
+            r += [str(c), str(c - 5), "0"] + (["5"] if k < 2 else [])
         righe.append(";".join(r))
     pol, note = politiche.tutto(lambda url: "\n".join(righe))
     c = pol["camera"]
     assert c["stato"] == "ok", note
     assert c["circoscrizioni"] == 2 and c["liste"][0]["sigla"] == "L0" and c["liste"][0]["voti"] == 4_800_000
-    assert c["coalizioni"][0]["nome"] == "L0-L1" and abs(sum(x["perc"] for x in c["liste"]) - 100) < 0.1
+    assert c["coalizioni"][0]["nome"] == "L0-L1" and c["coalizioni"][0]["liste"] == ["L0", "L1"] and abs(sum(x["perc"] for x in c["liste"]) - 100) < 0.1
     # se le cifre delle liste non tornano con i voti validi, non si pubblica nulla
     righe[1] = righe[1].replace(";" + str(sum((12 - i) * 200_000 for i in range(12))) + ";", ";1000;", 1)
     pol2, _ = politiche.tutto(lambda url: "\n".join(righe))
@@ -693,3 +695,29 @@ def test_politiche_csv_non_plausibile():
     import politiche
     pol, note = politiche.tutto(lambda url: "LISTA;VOTI\nA;10\nB;5")
     assert pol["camera"]["stato"] == "non_disponibile"
+
+
+def test_politiche_senato_pagina():
+    """Pagina del Ministero: blocchi «CANDIDATI UNINOMINALI» seguiti dalle liste; le liste devono sommare il blocco."""
+    import politiche
+    def riga(n, v, p):
+        return f'<tr><td><img alt="{n}"></td><td>{n}</td><td>{v:,}'.replace(",", ".") + f'</td><td>{p}</td><td></td></tr>'
+    liste = [[("A", 7_000_000), ("B", 2_500_000)], [("C", 4_000_000)], [("D", 3_000_000), ("E", 500_000)], [("F", 2_000_000)]]
+    tot = sum(v for g in liste for _, v in g)
+    html = "<table>"
+    for g in liste:
+        s_ = sum(v for _, v in g)
+        html += f"<tr><td>CANDIDATI UNINOMINALI</td><td>{s_:,}".replace(",", ".") + "</td><td>1,00</td><td>3</td></tr>"
+        for n, v in g:
+            html += riga(n, v, f"{100 * v / tot:.2f}".replace(".", ","))
+    html += "</table>"
+    politiche.VOTI_MIN, vecchio = 1_000_000, politiche.VOTI_MIN
+    try:
+        s = politiche.senato_2022(lambda url: html)
+    finally:
+        politiche.VOTI_MIN = vecchio
+    assert s["stato"] == "ok" and s["liste"][0]["nome"] == "A" and s["coalizioni"][0]["liste"] == ["A", "B"]
+    rotto = html.replace("2.500.000", "2.400.000", 1)
+    import pytest
+    with pytest.raises(ValueError):
+        politiche.senato_2022(lambda url: rotto)
