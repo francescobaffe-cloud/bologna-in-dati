@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-11T09:47:01Z",
+ "generato": "2026-12-11T09:53:13Z",
  "risultati": {
   "quartieri": [
    {
@@ -274,6 +274,20 @@
     ]
    },
    {
+    "id": "bilancio-partecipativo-votanti-per-quartiere-e-genere",
+    "titolo": "Bilancio partecipativo: votanti per quartiere e genere",
+    "modificato": "2019-03-27T09:48:26+00:00",
+    "righe": 90,
+    "campi": [
+     "eta:text",
+     "femmine:int",
+     "maschi:int",
+     "voti_totali:int",
+     "quartiere:text",
+     "anno:date"
+    ]
+   },
+   {
     "id": "patrimonio-abitativo",
     "titolo": "Intero patrimonio abitativo esistente",
     "modificato": "2025-12-31T07:18:06+00:00",
@@ -287,20 +301,6 @@
      "shape_area:double",
      "uiu_abitaz:int",
      "data_ril:date"
-    ]
-   },
-   {
-    "id": "bilancio-partecipativo-votanti-per-quartiere-e-genere",
-    "titolo": "Bilancio partecipativo: votanti per quartiere e genere",
-    "modificato": "2019-03-27T09:48:26+00:00",
-    "righe": 90,
-    "campi": [
-     "eta:text",
-     "femmine:int",
-     "maschi:int",
-     "voti_totali:int",
-     "quartiere:text",
-     "anno:date"
     ]
    },
    {
@@ -337,55 +337,6 @@
      "latitude:text",
      "longitude:text",
      "geopoint:geo_point_2d"
-    ]
-   },
-   {
-    "id": "aree-statistiche",
-    "titolo": "Aree statistiche di Bologna",
-    "modificato": "2026-06-30T22:01:44.949000+00:00",
-    "righe": 90,
-    "campi": [
-     "codice_area_statistica:int",
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "area_statistica:text",
-     "cod_quar:int",
-     "quartiere:text",
-     "cod_zona:text",
-     "zona:text"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-navile",
-    "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Navile",
-    "modificato": "2021-10-05T11:31:30+00:00",
-    "righe": 72,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "bfc_bologna_forum_civico_insieme_per_bologna_andalo_raffaello:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_angiolini_paolo:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_arseni_magdalena:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_ballocchi_silvia:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_battaglia_davide:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_bentivogli_simona:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_casaburo_raffaela:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_ferri_olindo:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_kotbi_rachid:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_montagnini_barbara:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_morbitelli_raimondo:int",
-     "bfc_bologna_forum_civico_insieme_per_bologna_psik_pietro_edward:int",
-     "lega_salvini_premier_aldrovandi_lisa:int",
-     "lega_salvini_premier_barattini_simone:int",
-     "lega_salvini_premier_chiusoli_massimo:int",
-     "lega_salvini_premier_colangiuolo_francesco:int",
-     "lega_salvini_premier_crosali_claudio:int",
-     "lega_salvini_premier_de_rosa_paolo:int",
-     "lega_salvini_premier_gal_cristian_florin:int",
-     "lega_salvini_premier_menna_vincenzo:int",
-     "lega_salvini_premier_minarelli_fabrizio:int"
     ]
    },
    {
@@ -434,6 +385,44 @@
      "percentuale8:double",
      "rosa_tricolore:int",
      "percentuale9:double"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-1996-voti-liste-senato-della-repubblica",
+    "titolo": "Elezioni politiche 1996 - Voti liste Senato della Repubblica",
+    "modificato": "1996-04-22T14:19:48+00:00",
+    "righe": 2772,
+    "campi": [
+     "sezione:int",
+     "numero_lista:int",
+     "descrizione_lista:text",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text",
+     "collegio:text"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-2006-voti-liste-senato-della-repubblica",
+    "titolo": "Elezioni politiche 2006 - Voti liste Senato della Repubblica",
+    "modificato": "2021-12-15T11:59:38.041000+00:00",
+    "righe": 8064,
+    "campi": [
+     "sezione:int",
+     "numero_lista:int",
+     "nome_lista:text",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "quartiere:int",
+     "nome_quartiere:text",
+     "zona:text",
+     "nome_zona:text",
+     "collegio:int"
     ]
    }
   ],
@@ -1092,64 +1081,10 @@
   ],
   "edilizia": [
    {
-    "id": "autorizzazioni-paesaggistiche-rilasciate",
-    "titolo": "Autorizzazioni paesaggistiche",
-    "modificato": "2025-12-31T14:40:57+00:00",
-    "righe": 4197,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
     "id": "autorizzazioni-sismiche",
     "titolo": "Autorizzazioni sismiche rilasciate",
     "modificato": "2025-12-31T13:57:08+00:00",
     "righe": 461,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "agibilita-e-schede-tecniche-descrittive-depositate",
-    "titolo": "Agibilità",
-    "modificato": "2025-12-31T11:41:30+00:00",
-    "righe": 46099,
-    "campi": [
-     "richiesta_ndeg_prot:text",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:text",
-     "civico:text",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "permessi-di-costruire-rilasciati",
-    "titolo": "Permessi di costruire",
-    "modificato": "2025-12-31T12:14:52+00:00",
-    "righe": 1759,
     "campi": [
      "richiesta_ndeg_prot:int",
      "richiesta_anno_prot:date",
@@ -1179,6 +1114,60 @@
      "comune0:text",
      "foglio:text",
      "mappale:text"
+    ]
+   },
+   {
+    "id": "autorizzazioni-paesaggistiche-rilasciate",
+    "titolo": "Autorizzazioni paesaggistiche",
+    "modificato": "2025-12-31T14:40:57+00:00",
+    "righe": 4197,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "permessi-di-costruire-rilasciati",
+    "titolo": "Permessi di costruire",
+    "modificato": "2025-12-31T12:14:52+00:00",
+    "righe": 1759,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "agibilita-e-schede-tecniche-descrittive-depositate",
+    "titolo": "Agibilità",
+    "modificato": "2025-12-31T11:41:30+00:00",
+    "righe": 46099,
+    "campi": [
+     "richiesta_ndeg_prot:text",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:text",
+     "civico:text",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
     ]
    },
    {
@@ -1227,10 +1216,10 @@
     ]
    },
    {
-    "id": "cila-comunicazioni-inizio-lavori",
-    "titolo": "CILA-comunicazioni inizio lavori",
-    "modificato": "2025-12-31T09:03:43+00:00",
-    "righe": 75148,
+    "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
+    "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
+    "modificato": "2025-12-31T10:41:26+00:00",
+    "righe": 10962,
     "campi": [
      "richiesta_ndeg_prot:int",
      "richiesta_anno_prot:date",
@@ -1245,10 +1234,10 @@
     ]
    },
    {
-    "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
-    "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
-    "modificato": "2025-12-31T10:41:26+00:00",
-    "righe": 10962,
+    "id": "cila-comunicazioni-inizio-lavori",
+    "titolo": "CILA-comunicazioni inizio lavori",
+    "modificato": "2025-12-31T09:03:43+00:00",
+    "righe": 75148,
     "campi": [
      "richiesta_ndeg_prot:int",
      "richiesta_anno_prot:date",
@@ -1479,26 +1468,6 @@
     ]
    },
    {
-    "id": "referendum-2011-affluenza-quesito-03",
-    "titolo": "Referendum 2011 - affluenza - Quesito 03",
-    "modificato": "2011-06-14T17:54:14+00:00",
-    "righe": 449,
-    "campi": [
-     "sezione:int",
-     "elettori:int",
-     "elettrici:int",
-     "totale_elettori:int",
-     "votanti:int",
-     "c:int",
-     "bianche:int",
-     "nulle:int",
-     "quartiere:int",
-     "column_10:text",
-     "zona:text",
-     "column_12:text"
-    ]
-   },
-   {
     "id": "zone30_new_pl",
     "titolo": "Nuove zone 30 (NZ30 (zone30_new_pl))",
     "modificato": "2026-04-17T09:00:09+00:00",
@@ -1531,6 +1500,26 @@
      "descrizione_quartiere:text",
      "zona:text",
      "descrizione_zona:text"
+    ]
+   },
+   {
+    "id": "referendum-2011-affluenza-quesito-03",
+    "titolo": "Referendum 2011 - affluenza - Quesito 03",
+    "modificato": "2011-06-14T17:54:14+00:00",
+    "righe": 449,
+    "campi": [
+     "sezione:int",
+     "elettori:int",
+     "elettrici:int",
+     "totale_elettori:int",
+     "votanti:int",
+     "c:int",
+     "bianche:int",
+     "nulle:int",
+     "quartiere:int",
+     "column_10:text",
+     "zona:text",
+     "column_12:text"
     ]
    },
    {
@@ -1955,39 +1944,6 @@
     ]
    },
    {
-    "id": "musei_gallerie_luoghi_e_teatri_storici",
-    "titolo": "Luoghi di interesse",
-    "modificato": "2024-05-28T11:11:03.834000+00:00",
-    "righe": 761,
-    "campi": [
-     "titolo:text",
-     "indirizzo:text",
-     "latitudine:text",
-     "longitudine:text",
-     "id_scheda:int",
-     "descbreve:text",
-     "desclunga:text",
-     "macrozona:text",
-     "zona:text",
-     "subcategoria:text",
-     "civico:text",
-     "cap:text",
-     "citta:text",
-     "provincia:text",
-     "note:text",
-     "accessibilita:text",
-     "telefono:text",
-     "email:text",
-     "sito:text",
-     "orarigenerici:text",
-     "orarilunedi:text",
-     "orarimartedi:text",
-     "orarimercoledi:text",
-     "orarigiovedi:text",
-     "orarivenerdi:text"
-    ]
-   },
-   {
     "id": "database_rockalmambo_vgtu",
     "titolo": "ROCK - MAMbo Julian Charrière",
     "modificato": "2021-03-21T11:42:39+00:00",
@@ -2042,6 +1998,39 @@
      "attivita_commerciali_produttive_2:text",
      "attivita_commerciali_produttive_3:text",
      "attivita_commerciali_produttive_4:text"
+    ]
+   },
+   {
+    "id": "musei_gallerie_luoghi_e_teatri_storici",
+    "titolo": "Luoghi di interesse",
+    "modificato": "2024-05-28T11:11:03.834000+00:00",
+    "righe": 761,
+    "campi": [
+     "titolo:text",
+     "indirizzo:text",
+     "latitudine:text",
+     "longitudine:text",
+     "id_scheda:int",
+     "descbreve:text",
+     "desclunga:text",
+     "macrozona:text",
+     "zona:text",
+     "subcategoria:text",
+     "civico:text",
+     "cap:text",
+     "citta:text",
+     "provincia:text",
+     "note:text",
+     "accessibilita:text",
+     "telefono:text",
+     "email:text",
+     "sito:text",
+     "orarigenerici:text",
+     "orarilunedi:text",
+     "orarimartedi:text",
+     "orarimercoledi:text",
+     "orarigiovedi:text",
+     "orarivenerdi:text"
     ]
    },
    {
@@ -2579,39 +2568,6 @@
     ]
    },
    {
-    "id": "elezioni-amministrative-2021-preferenze-lista-partito-comunista-dei-lavoratori",
-    "titolo": "Elezioni amministrative 2021 - Preferenze lista PARTITO COMUNISTA DEI LAVORATORI",
-    "modificato": "2021-10-05T10:27:47+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "nome_lista:text",
-     "bettuzzi_paolo:int",
-     "biacca_bruno:int",
-     "bombardieri_sara:int",
-     "bonci_linda:int",
-     "busetto_alessandro:int",
-     "carrabba_antonio:int",
-     "castellano_elisabetta:int",
-     "cortellessa_domenico:int",
-     "dalle_donne_luca:int",
-     "deliu_claudia:int",
-     "ecoretti_alessio:int",
-     "falai_stefano:int",
-     "falgares_elisabetta_maria:int",
-     "fornaciari_fausto:int",
-     "fornaciari_tommaso:int",
-     "frediani_alessandro:int",
-     "gagliano_luca:int",
-     "gavagni_arrigo:int",
-     "lascialfari_maria:int",
-     "lombardi_rossana:int"
-    ]
-   },
-   {
     "id": "elezioni-politiche-2018-voti-liste-camera-dei-deputati-collegio-n-7",
     "titolo": "Elezioni politiche 2018 - Voti liste Camera dei Deputati collegio n. 7",
     "modificato": "2021-03-19T17:17:56.447000+00:00",
@@ -2642,6 +2598,39 @@
      "totale_voti_non_validi:int",
      "totale_schede_nulle:int",
      "totale_schede_bianche:int"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2021-preferenze-lista-partito-comunista-dei-lavoratori",
+    "titolo": "Elezioni amministrative 2021 - Preferenze lista PARTITO COMUNISTA DEI LAVORATORI",
+    "modificato": "2021-10-05T10:27:47+00:00",
+    "righe": 445,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "nome_lista:text",
+     "bettuzzi_paolo:int",
+     "biacca_bruno:int",
+     "bombardieri_sara:int",
+     "bonci_linda:int",
+     "busetto_alessandro:int",
+     "carrabba_antonio:int",
+     "castellano_elisabetta:int",
+     "cortellessa_domenico:int",
+     "dalle_donne_luca:int",
+     "deliu_claudia:int",
+     "ecoretti_alessio:int",
+     "falai_stefano:int",
+     "falgares_elisabetta_maria:int",
+     "fornaciari_fausto:int",
+     "fornaciari_tommaso:int",
+     "frediani_alessandro:int",
+     "gagliano_luca:int",
+     "gavagni_arrigo:int",
+     "lascialfari_maria:int",
+     "lombardi_rossana:int"
     ]
    },
    {
@@ -2716,6 +2705,22 @@
      "schede_nulle:int",
      "voti_nulli:int",
      "collegio:text"
+    ]
+   },
+   {
+    "id": "referendum-2025-quesito-5-voti",
+    "titolo": "Referendum 2025 - Quesito 5 - Più integrazione con la cittadinanza italiana - voti",
+    "modificato": "2025-06-11T14:02:42+00:00",
+    "righe": 454,
+    "campi": [
+     "quartiere:text",
+     "zona:text",
+     "sezione:int",
+     "si:int",
+     "no:int",
+     "voti_non_validi:int",
+     "schede_bianche:int",
+     "v_cont_noass:int"
     ]
    },
    {
@@ -2799,24 +2804,6 @@
      "nicoli_catia:int",
      "osio_felice:int",
      "piacentini_magda:int"
-    ]
-   },
-   {
-    "id": "elezioni-europee-2009-dati-affluenza",
-    "titolo": "Elezioni europee 2009 - Dati votanti",
-    "modificato": "2009-06-08T08:29:28+00:00",
-    "righe": 450,
-    "campi": [
-     "sezione:int",
-     "voti_validi:int",
-     "voti_contestati:int",
-     "voti_nulli:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text"
     ]
    }
   ],

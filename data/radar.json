@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-11T09:52:18.694100+00:00",
+ "generato": "2026-12-11T09:57:05.727988+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 156,
+   "titoli": 155,
    "errori": []
   },
   "Corriere della Sera": {
@@ -185,8 +185,8 @@
    "testata": "Il Messaggero",
    "titolo": "Stipendi, notturni e festivi fanno crescere la busta paga: flat tax fino a 1.500 euro anche nel 2027",
    "link": "https://www.ilmessaggero.it/economia/news/manovra_stipendi_flat_tax_notturni_festivi_cosa_cambia-9944890.html",
-   "data": "2026-12-11T09:52:18.694100+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "data": "2026-12-11T09:57:05.727988+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "stipendi"
    ],
@@ -204,7 +204,7 @@
    "titolo": "Traffico di rifiuti, lavoratori in nero, delitti ambientali: l’indagine della procura di Prato sugli scarti dell’industria tessile",
    "link": "https://www.ilfattoquotidiano.it/2026/12/11/traffico-rifiuti-tessili-prato-sequestri-notizie/8599354/",
    "data": "2026-12-11T09:03:04+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "sicurezza"
    ],
@@ -219,7 +219,7 @@
    "titolo": "Lo spread tra Btp e Bund apre in rialzo a 103 punti",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/lo-spread-tra-btp-e-bund-apre-in-rialzo-a-103-punti_9f52fc22-0c4e-48d0-b181-604c0a4a3913.html",
    "data": "2026-12-11T07:45:52+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "spread"
    ],
@@ -244,7 +244,7 @@
    "titolo": "Il prezzo del gas in avvio scende a 76,67 euro al megawattora",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/il-prezzo-del-gas-in-avvio-scende-a-7667-euro-al-megawattora_f3401cdf-d79c-43ec-b69a-e7f4f05bec5e.html",
    "data": "2026-12-11T07:17:11+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "inflazione_energia"
    ],
@@ -259,7 +259,7 @@
    "titolo": "Lite sul Colosseo in affitto allo youtuber dei record. Il Campidoglio: “Serviva un confronto”",
    "link": "https://www.lastampa.it/cronaca/2026/12/11/news/colosseo_in_affitto_youtuber_polemica_campidoglio-15824716/",
    "data": "2026-12-11T07:12:00+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "affitti"
    ],
@@ -274,7 +274,7 @@
    "titolo": "La crescita e la tenuta. Pil in aumento nel 2025 ma disoccupati a +19,4%",
    "link": "https://www.ilrestodelcarlino.it/reggio-emilia/cronaca/la-crescita-e-la-tenuta-54f32da8",
    "data": "2026-12-11T06:12:12+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "disoccupazione",
     "pil"
@@ -290,7 +290,7 @@
    "titolo": "Bis del sindaco Lepore, ecco la grande coalizione: \"Per una città più unita\"",
    "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/bis-del-sindaco-lepore-ecco-183488c6",
    "data": "2026-12-11T05:51:40+00:00",
-   "visto": "2026-12-11T09:52:18.694100+00:00",
+   "visto": "2026-12-11T09:57:05.727988+00:00",
    "temi": [
     "comunali_bo"
    ],

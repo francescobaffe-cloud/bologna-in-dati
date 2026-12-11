@@ -123,13 +123,13 @@
  ],
  "promesse": [],
  "elezioni_2027": {
-  "aggiornato": "2026-12-09",
+  "aggiornato": "2026-12-11",
   "data_voto": "Primavera 2027 (turno ordinario delle comunali, tra il 15 aprile e il 15 giugno). La data esatta la fissa il Ministro dell'Interno con un decreto, di solito un paio di mesi prima.",
   "candidati": [
    {
     "nome": "Giovanni Favia",
     "stato": "dichiarato",
-    "chi": "Imprenditore, ex consigliere regionale del Movimento 5 Stelle",
+    "chi": "Imprenditore, nato a Bologna nel 1981. Nel 2009 è stato eletto in consiglio comunale e nel 2010 in consiglio regionale dell'Emilia-Romagna con la lista del Movimento 5 Stelle, da cui si è separato nel 2012 in polemica con Beppe Grillo e Gianroberto Casaleggio.",
     "dal": "marzo 2026",
     "sostegni": [
      {
@@ -163,13 +163,25 @@
       "data": "2026-05-16",
       "titolo": "Comunali di Bologna, il centrodestra. Alla ricerca del candidato",
       "url": "https://www.ilrestodelcarlino.it/bologna/politica/comunali-2027-centrodestra-ricerca-candidato-civico-ytnundcq"
+     },
+     {
+      "testata": "Linkiesta",
+      "data": "2012-09-10",
+      "titolo": "Giovanni Favia, chi è il «ribelle» del Movimento 5 stelle",
+      "url": "https://www.linkiesta.it/giovanni-favia"
+     },
+     {
+      "testata": "Il Fatto Quotidiano",
+      "data": "2013-01-11",
+      "titolo": "Favia si candida con Ingroia",
+      "url": "https://www.ilfattoquotidiano.it/2013/01/11/favia-si-candida-con-ingroia/467418/"
      }
     ]
    },
    {
     "nome": "Elisabetta Gualmini",
     "stato": "dichiarato",
-    "chi": "Europarlamentare di Azione (eletta con il Pd, passata ad Azione nel febbraio 2026), ex vicepresidente della Regione",
+    "chi": "Europarlamentare dal 2024: eletta con il Pd, a febbraio 2026 è passata ad Azione (gruppo Renew Europe). Professoressa di Scienza politica all'Università di Bologna, dal 2015 al 2019 è stata vicepresidente della Regione Emilia-Romagna, con deleghe a welfare e politiche abitative.",
     "dal": "novembre 2026",
     "sostegni": [
      {
@@ -190,13 +202,25 @@
       "data": "2026-11-27",
       "titolo": "Gualmini standing as a candidate in Bologna",
       "url": "https://www.ilfoglio.it/en/politics/2026/11/27/news/gualmini-standing-as-a-candidate-in-bologna-a-thorn-in-calendas-side-whilst-lepore-is-popular-with-the-right-fdi-an-interesting-candidacy--415010"
+     },
+     {
+      "testata": "Parlamento europeo",
+      "data": "2026-12-11",
+      "titolo": "Curriculum vitae di Elisabetta Gualmini",
+      "url": "https://www.europarl.europa.eu/meps/en/197618/name/cv"
+     },
+     {
+      "testata": "Renew Europe",
+      "data": "2026-02-24",
+      "titolo": "Elisabetta Gualmini MEP joins Renew Europe",
+      "url": "https://www.reneweuropegroup.eu/news/2026-02-24/elisabetta-gualmini-mep-joins-renew-europe"
      }
     ]
    },
    {
     "nome": "Matteo Lepore",
     "stato": "dichiarato",
-    "chi": "Sindaco uscente (eletto nel 2021), Partito Democratico",
+    "chi": "Sindaco di Bologna dal 2021, eletto al primo turno con il Partito Democratico. Nato nel 1980, laureato in Scienze politiche. Dal 2011 al 2021 è stato assessore nelle giunte di Virginio Merola: prima a Economia, promozione della città, turismo e relazioni internazionali, poi a Cultura e turismo (2016-2021).",
     "dal": "maggio 2025",
     "sostegni": [
      {
@@ -246,13 +270,19 @@
       "testata": "il Resto del Carlino",
       "titolo": "Il sindaco verso il 2027 (coalizione)",
       "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-sindaco-verso-il-2027-b55c8154"
+     },
+     {
+      "testata": "Open",
+      "data": "2021-09-16",
+      "titolo": "Chi è Matteo Lepore, candidato di centrosinistra alle elezioni comunali di Bologna",
+      "url": "https://www.open.online/2021/09/16/chi-e-matteo-lepore"
      }
     ]
    },
    {
     "nome": "Alberto Zanni",
     "stato": "dichiarato",
-    "chi": "Presidente nazionale di Confabitare (associazione dei proprietari immobiliari)",
+    "chi": "Presidente nazionale di Confabitare, l'associazione dei proprietari immobiliari. Corre con la lista civica «Una Nuova Bologna»; al progetto è legato il comitato «Bologna Sicura», nato dopo gli scontri del 20 luglio 2026, che secondo il Carlino ha raccolto circa 3.000 firme.",
     "dal": "",
     "sostegni": [
      {
@@ -272,12 +302,12 @@
       "nota": "Adesione a Una Nuova Bologna annunciata il 2 dicembre 2026; presenterà un proprio candidato al consiglio comunale nella lista"
      }
     ],
-    "nota": "Al progetto è affiancato il comitato «Bologna Sicura».",
     "fonti": [
      {
       "testata": "il Resto del Carlino",
       "titolo": "Il candidato civico Alberto Zanni",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-candidato-civico-alberto-zanni-6571fefd"
+      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-candidato-civico-alberto-zanni-6571fefd",
+      "data": "2026-08-02"
      },
      {
       "testata": "il Resto del Carlino",
