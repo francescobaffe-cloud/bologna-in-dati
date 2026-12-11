@@ -280,13 +280,13 @@
   "elezioni-amministrative-1999-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-2004-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-2009-affluenza: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
-  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-2009-affluenza-consiglio: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
+  "elezioni-amministrative-1995-affluenza-consiglio-comunale: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1995-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "elezioni-amministrative-1999-affluenza-sindaco: scartato (la tabella non contiene il numero degli elettori, quindi l'affluenza non si può calcolare)",
   "storico affluenza: anni [2011, 2021]",
-  "politiche 2022: colonne del CSV Camera = NUMERO CIRCOSCRIZIONE | SIGLA CIRCOSCRIZIONE | CIRCOSCRIZIONE | NUMERO SEZIONI | ELETTORI ISCRITTI | ELETTORI AGGIUNTI | ELETTORI TOTALI | VOTANTI | VOTANTI % | VOTI VALIDI | VOTI VALIDI % | SCHEDE BIANCHE | SCHEDE BIANCHE % | SCHEDE E VOTI NULLI | SCHEDE E VOTI NULLI % | COALIZIONE FDI-FI-LEGA-NOI MOD (CIFRA ELETTORALE CIRCOSCRIZIONALE) | COALIZIONE FDI-FI-LEGA-NOI MOD (VOTI VALIDI) | COALIZIONE FDI-FI-LEGA-NOI MOD (VOTI CONTESTATI E ASSEGNATI UCC) | COALIZIONE FDI-FI-LEGA-NOI MOD (VOTI PRO QUOTA) | FDI (CIFRA ELETTORALE CIRCOSCRIZIONALE) …",
-  "politiche 2022: Camera, 27 circoscrizioni, 23 liste, prima FDI 26.07%"
+  "politiche 2022: HTTPError: HTTP Error 503: Service Unavailable",
+  "politiche 2022: tenuti i dati del giorno prima"
  ],
  "politiche_2022": {
   "camera": {
@@ -457,5 +457,5 @@
    ]
   }
  },
- "generato": "2026-12-11T13:32:51Z"
+ "generato": "2026-12-11T16:14:00Z"
 }

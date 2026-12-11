@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-11T13:37:45.129634+00:00",
+ "generato": "2026-12-11T16:18:11.374548+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 141,
+   "titoli": 145,
    "errori": []
   },
   "Corriere della Sera": {
@@ -24,16 +24,15 @@
    ]
   },
   "la Repubblica": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
-   "errori": [
-    "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://bologna.repubblica.it/rss/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
-   ]
+   "stato": "ok",
+   "feed": [
+    "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "https://www.repubblica.it/rss/economia/rss2.0.xml",
+    "https://www.repubblica.it/rss/politica/rss2.0.xml",
+    "https://bologna.repubblica.it/rss/rss2.0.xml"
+   ],
+   "titoli": 180,
+   "errori": []
   },
   "Il Sole 24 Ore": {
    "stato": "ok",
@@ -46,14 +45,14 @@
    "errori": []
   },
   "La Stampa": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
+   "stato": "ok",
+   "feed": [
+    "https://www.lastampa.it/rss/copertina.xml"
+   ],
+   "titoli": 61,
    "errori": [
-    "https://www.lastampa.it/rss/copertina.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.lastampa.it/rss/economia.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.lastampa.it/rss/politica.xml: HTTPError HTTP Error 403: Forbidden",
-    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
+    "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
+    "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
    ]
   },
   "Il Messaggero": {
@@ -135,7 +134,7 @@
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 10,
+   "ultimi_7": 11,
    "precedenti_7": 0
   },
   {
@@ -156,14 +155,14 @@
    "id": "case",
    "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
-   "ultimi_7": 3,
+   "ultimi_7": 4,
    "precedenti_7": 0
   },
   {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 2,
+   "ultimi_7": 3,
    "precedenti_7": 0
   },
   {
@@ -182,6 +181,51 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Turismo, da Portofino a Madonna di Campiglio: le località con i prezzi delle case più alti",
+   "link": "https://www.ilsole24ore.com/art/turismo-portofino-madonna-campiglio-localita-i-prezzi-case-piu-alti-AJHerPiC",
+   "data": "2026-12-11T15:43:00+00:00",
+   "visto": "2026-12-11T16:18:11.374548+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Stallo Vigilanza Rai, La Russa e Fontana impongono i membri alle opposizioni. M5s: “Occupazione nell’anno elettorale”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/11/vigilanza-rai-nomine-ufficio-opposizione-notizie/8599822/",
+   "data": "2026-12-11T14:42:50+00:00",
+   "visto": "2026-12-11T16:18:11.374548+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "M5s",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Omicidio Argint – Il padre di David Gatti, il braccialetto elettronico e le denunce degli ex vicini: “Avevamo paura”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/11/omicidio-argint-padre-david-gatti-stalking-notizie/8599847/",
+   "data": "2026-12-11T14:26:21+00:00",
+   "visto": "2026-12-11T16:18:11.374548+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
   {
    "testata": "ANSA",
    "titolo": "Borsa: Milano con l'Europa dimezza il rosso all'1,5%, lo spread scende a 101 punti",
