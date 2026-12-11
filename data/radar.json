@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-11T09:57:05.727988+00:00",
+ "generato": "2026-12-11T13:04:08.244768+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 155,
+   "titoli": 141,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 66,
+   "titoli": 59,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -103,6 +103,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 16,
+   "precedenti_7": 0
+  },
+  {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
@@ -114,13 +121,6 @@
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 14,
-   "precedenti_7": 0
-  },
-  {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 12,
    "precedenti_7": 0
   },
   {
@@ -148,7 +148,7 @@
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
-   "ultimi_7": 4,
+   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -181,6 +181,126 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: Milano con l'Europa dimezza il rosso all'1,5%, lo spread scende a 101 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/borsa-leuropa-resta-in-tensione.-non-si-arresta-il-tonfo-del-petrolio_8275c078-555c-457f-a383-c94f7d3fcda5.html",
+   "data": "2026-12-11T12:52:27+00:00",
+   "visto": "2026-12-11T13:04:08.244768+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 101.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "non_confrontabile",
+    "motivo": "sembra riferito a un territorio diverso dall'Italia intera"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: Milano con l'Europa dimezza rosso all'1,5%, spread cala a 101 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/borsa-milano-con-leuropa-dimezza-rosso-all15-spread-cala-a-101_9cce8ddf-5dc5-49a5-891b-d562effa93ed.html",
+   "data": "2026-12-11T12:38:14+00:00",
+   "visto": "2026-12-11T13:04:08.244768+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 101.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "non_confrontabile",
+    "motivo": "sembra riferito a un territorio diverso dall'Italia intera"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il Mef colloca Btp per 5 miliardi, rendimenti in calo",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/il-mef-colloca-btp-per-5-miliardi-rendimenti-in-calo_de250db2-c634-4213-868f-0b1747940a46.html",
+   "data": "2026-12-11T11:05:19+00:00",
+   "visto": "2026-12-11T13:04:08.244768+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund lima e si muove sotto i 102 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/lo-spread-tra-btp-e-bund-lima-e-si-muove-sotto-i-102-punti-base_d36ba93a-b1e6-4de6-b85f-7b9e96fa8133.html",
+   "data": "2026-12-11T10:54:47+00:00",
+   "visto": "2026-12-11T13:04:08.244768+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 102.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il Pil Gb si ferma a ottobre, crescita zero contro attese di +0,1%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/il-pil-gb-si-ferma-a-ottobre-crescita-zero-contro-attese-di-01_ebbd4882-dbb5-488a-8497-e0f7ab86457e.html",
+   "data": "2026-12-11T10:15:42+00:00",
+   "visto": "2026-12-11T13:04:08.244768+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 0.1,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Stipendi, notturni e festivi fanno crescere la busta paga: flat tax fino a 1.500 euro anche nel 2027",
@@ -237,7 +357,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -252,7 +375,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -283,7 +409,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -2500,23 +2629,23 @@
   "spread": [
    {
     "nome": "Spread BTP-Bund (media del mese)",
-    "valore": 126,
-    "periodo": "2026-10",
+    "valore": 120,
+    "periodo": "2026-11",
     "unita": "punti base",
     "decimali": 0,
-    "prima": 83,
-    "periodo_prima": "2025-10",
+    "prima": 80,
+    "periodo_prima": "2025-11",
     "ue": null,
     "fonte": "Eurostat, irt_lt_mcby_m (BTP e Bund a 10 anni)"
    },
    {
     "nome": "Rendimento del BTP a 10 anni",
-    "valore": 4.68,
-    "periodo": "2026-10",
+    "valore": 4.497,
+    "periodo": "2026-11",
     "unita": "%",
     "decimali": 2,
-    "prima": 3.442,
-    "periodo_prima": "2025-10",
+    "prima": 3.459,
+    "periodo_prima": "2025-11",
     "ue": null,
     "fonte": "Eurostat, irt_lt_mcby_m"
    }
