@@ -2832,7 +2832,7 @@
       '<div class="' + clsValore(numero(o.v, o.dec)) + '">' + led(numero(o.v, o.dec)) + '<span class="pc">%</span>' + (o.sotto ? "<small>" + esc(o.sotto) + "</small>" : "") + "</div>" +
       '<div class="periodo">' + esc(o.periodo) + "</div>" +
       '<p class="definizione"><b>Che cos\'è</b> ' + esc(o.def) + "</p>" + (o.corpo || "") +
-      '<div class="come lettura"><b>Come leggerlo</b><ul>' + o.frasi.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="come lettura"><b>Come leggerlo</b><ul>' + o.frasi.filter(Boolean).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
       (o.esperto ? '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div><div class="dettagli">' + o.esperto + "</div></div>" : "") +
       '<div class="fonte">Fonte: ' + o.fonti.map(function (u) { return '<a href="' + esc(u[1]) + '" target="_blank" rel="noopener">' + esc(u[0]) + "</a>"; }).join(" · ") + "</div></article>";
   }
@@ -2995,10 +2995,10 @@
       if (c.stato !== "ok") { box.innerHTML = '<p class="avviso">I risultati del 2022 arrivano con il prossimo aggiornamento automatico (ogni notte): il programma li scarica dal sito della Camera e li controlla prima di pubblicarli.</p>'; return; }
       var Li = c.liste, sum3 = Li.slice(0, 3).reduce(function (t, l) { return t + l.perc; }, 0);
       box.innerHTML = schedaEl({ id: "camera-2022", titolo: "Camera: il voto alle liste", v: Li[0].perc, dec: 2, sotto: nomeBello(Li[0].nome), periodo: c.data + ", " + c.ramo,
-        def: "È la percentuale dei voti validi andata a ogni lista nella parte proporzionale della Camera, in tutta Italia. Il sito somma le circoscrizioni del riepilogo nazionale e calcola le percentuali sul totale dei voti alle liste.",
-        corpo: classificaEl(Li.slice(0, 12).map(function (l) { return [nomeBello(l.nome), l.perc]; }), 2, 3, "la soglia di sbarramento del 3% per le liste", "Le prime " + Math.min(12, Li.length) + " liste su " + Li.length + " · % dei voti validi", nomeBello(Li[0].nome)),
-        frasi: ["La prima lista ha avuto il " + numero(Li[0].perc, 2) + "% dei voti alle liste (" + numero(Li[0].voti, 0) + " voti su " + numero(c.voti_validi_liste, 0) + ").",
-          "Le prime tre liste insieme fanno il " + numero(sum3, 2) + "%.", Li.filter(function (l) { return l.perc >= 3; }).length + " liste hanno superato il 3%."],
+        def: "È la quota di ogni lista nella parte proporzionale della Camera, sulle " + c.circoscrizioni + " circoscrizioni del riepilogo nazionale pubblicato dalla Camera. Si usa la «cifra elettorale»: i voti dati alla lista più la sua quota dei voti dati solo al candidato del collegio uninominale.",
+        corpo: classificaEl(Li.slice(0, 12).map(function (l) { return [nomeBello(l.nome), l.perc]; }), 2, 3, "la soglia di sbarramento del 3% per le liste", "Le prime " + Math.min(12, Li.length) + " liste su " + Li.length + " · % della cifra elettorale", nomeBello(Li[0].nome)),
+        frasi: ["La prima lista ha avuto il " + numero(Li[0].perc, 2) + "% dei voti alle liste (" + numero(Li[0].voti, 0) + " su " + numero(c.cifra_totale_liste, 0) + ").",
+          "Le prime tre liste insieme fanno il " + numero(sum3, 2) + "%.", c.elettori && c.votanti ? "Hanno votato " + numero(c.votanti, 0) + " elettori su " + numero(c.elettori, 0) + " (" + numero(100 * c.votanti / c.elettori, 1) + "%)." : "", (c.coalizioni || []).length ? "Coalizioni: " + c.coalizioni.map(function (k) { return k.nome + " " + numero(k.perc, 2) + "%"; }).join("; ") + "." : "", Li.filter(function (l) { return l.perc >= 3; }).length + " liste hanno superato il 3%."],
         esperto: "<table><tr><th>Lista</th><th>Voti</th><th>%</th></tr>" + Li.map(function (l) { return "<tr><td>" + esc(nomeBello(l.nome)) + "</td><td>" + numero(l.voti, 0) + "</td><td>" + numero(l.perc, 2) + "%</td></tr>"; }).join("") + "</table>" +
           '<p class="nota-dati"><b>I dati</b> Le percentuali sono calcolate dal sito sul totale dei voti alle liste del riepilogo; possono differire di qualche centesimo da quelle ufficiali, che per la soglia usano regole proprie (per esempio le liste in coalizione).</p>',
         fonti: [["Camera dei deputati, risultati elettorali 2022 (CSV)", c.fonti[0]], ["pagina dei file", c.fonti[1]]] });
