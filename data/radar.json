@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-10T16:38:51.845041+00:00",
+ "generato": "2026-12-11T05:54:46.460436+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 164,
+   "titoli": 165,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 44,
+   "titoli": 67,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,7 +92,7 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 19,
+   "ultimi_7": 20,
    "precedenti_7": 0
   },
   {
@@ -106,7 +106,7 @@
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 15,
+   "ultimi_7": 16,
    "precedenti_7": 0
   },
   {
@@ -120,28 +120,28 @@
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 10,
+   "ultimi_7": 11,
    "precedenti_7": 0
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 10,
+   "ultimi_7": 11,
    "precedenti_7": 0
   },
   {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 7,
+   "ultimi_7": 9,
    "precedenti_7": 0
   },
   {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
-   "ultimi_7": 7,
+   "ultimi_7": 8,
    "precedenti_7": 0
   },
   {
@@ -174,6 +174,124 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il bilancio della Provincia: 3,5 milioni per le bollette",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/il-bilancio-della-provincia-35-efaefade",
+   "data": "2026-12-11T05:42:50+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Il",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il prefetto: \"Furti in calo ma servono telecamere e più allarmi nelle case\"",
+   "link": "https://www.ilrestodelcarlino.it/reggio-emilia/cronaca/il-prefetto-furti-in-calo-b9fe59d0",
+   "data": "2026-12-11T05:40:54+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Il",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Turismo irregolare in Umbria, ville di lusso affittate in nero: emersa evasione per oltre 4,3 milioni",
+   "link": "https://www.ilsole24ore.com/art/turismo-irregolare-umbria-ville-lusso-affittate-nero-emersa-evasione-oltre-43-milioni-AJYqmEiC",
+   "data": "2026-12-11T05:39:33+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Progetto sicurezza urbana . Luci, pattuglioni e decoro: dal ministero 57mila euro",
+   "link": "https://www.ilrestodelcarlino.it/imola/cronaca/progetto-sicurezza-urbana-luci-9aee2ba4",
+   "data": "2026-12-11T05:11:05+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Progetto",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Da Pesaro ad Ascoli, 22mila poveri",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/da-pesaro-ad-ascoli-22mila-f0ad376e",
+   "data": "2026-12-11T04:27:10+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: Milano scivola con l'Europa e Wall street, pesano Ai e inflazione Usa",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-milano-scivola-con-leuropa-e-wall-street-pesano-ai-e-inflazione-usa_1d8d7dcc-5d91-464f-8699-e4a9becf563f.html",
+   "data": "2026-12-10T18:59:10+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund chiude in rialzo a 102 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/lo-spread-tra-btp-e-bund-chiude-in-rialzo-a-102-punti-base_30b88f66-7510-49a2-bad4-917e1d63dbb6.html",
+   "data": "2026-12-10T17:03:18+00:00",
+   "visto": "2026-12-11T05:54:46.460436+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 102.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 126,
+    "periodo": "2026-10",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Fatto Quotidiano",
    "titolo": "“È la cosa più folle che abbia mai fatto. Per 1.500 anni nessuno ha più giocato qui. Fino ad ora”: Mr Beast affitta il Colosseo per il gran finale da 5 milioni di dollari dei “Beast Games”, scoppia la polemica",
@@ -2207,12 +2325,12 @@
   "occupazione": [
    {
     "nome": "Tasso di occupazione (20-64 anni)",
-    "valore": 68.2,
-    "periodo": "2026-Q2",
+    "valore": 68.1,
+    "periodo": "2026-Q3",
     "unita": "%",
     "decimali": 1,
-    "prima": 67.4,
-    "periodo_prima": "2025-Q2",
+    "prima": 67.5,
+    "periodo_prima": "2025-Q3",
     "ue": 76.4,
     "fonte": "Eurostat, lfsi_emp_q"
    }
