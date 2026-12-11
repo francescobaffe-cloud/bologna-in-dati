@@ -1795,3 +1795,15 @@ body[data-pagina="elezioni"] .tabella { font-family: "Work Sans", sans-serif; }
 .tp-simbolo img { width: 100%; height: 100%; object-fit: contain; }
 .tp-simbolo b { font: 800 11px "Work Sans", sans-serif; color: #0E1B3D; }
 .tp-sotto .tp-sig { min-width: 38px; font-size: 10.5px; padding: 2px 3px; }
+/* schede candidati: nome sul display a puntini, sostegni nel riquadro viola come «Che cos'è» */
+body[data-pagina="elezioni"] .candidato h3.cand-led { background: #0B0B0B; border-radius: 10px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 10px 14px; margin: 4px 0 2px; }
+body[data-pagina="elezioni"] .candidato h3.cand-led span { font: 900 25px/1.15 "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.45); text-transform: uppercase; letter-spacing: .02em; }
+body[data-pagina="elezioni"] .candidato .chi { font-weight: 700; color: #2B2218; line-height: 1.5; }
+body[data-pagina="elezioni"] .cand-sost { position: relative; border: 2px solid #534AB7; background: #ECEAFB; border-radius: 14px; padding: 22px 14px 10px; margin: 16px 0 2px; box-shadow: 0 3px 0 #3A3288; font-weight: 700; }
+body[data-pagina="elezioni"] .cand-sost .cs-tab { position: absolute; top: -13px; left: 12px; background: #534AB7; color: #fff; padding: 4px 12px 4px 30px; border-radius: 999px; font: 700 11.5px "Work Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+body[data-pagina="elezioni"] .cand-sost .cs-tab::before { content: "i"; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; border-radius: 50%; background: #fff; color: #534AB7; display: grid; place-items: center; font: italic 800 12px Georgia, serif; }
+body[data-pagina="elezioni"] .cand-sost .sostegni { margin: 0; }
+body[data-pagina="elezioni"] .cand-sost .sostegni b, body[data-pagina="elezioni"] .cand-sost .tipo, body[data-pagina="elezioni"] .cand-sost .nota-sost { font-weight: 700; }
+body[data-pagina="elezioni"] .cand-chi { background: #fff; border: 2px dashed #534AB7; border-radius: 10px; padding: 10px 12px; }
+body[data-pagina="elezioni"] .cand-chi .cc-et { display: inline-block; background: #FFC21A; color: #1d1d1b; font: 800 10.5px "Work Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+body[data-pagina="elezioni"] .cand-chi .chi { margin: 0; font: italic 700 16px/1.55 "Lora", Georgia, serif; color: #2B2218; }

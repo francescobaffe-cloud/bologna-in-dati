@@ -2717,10 +2717,10 @@
     // candidati
     html += '<section class="sezione" id="candidati">' + intestazione("Chi si candida", "Aggiornato a mano al " + esc(dataIt(E.aggiornato || "")) + ". Non sono ancora le liste ufficiali.", "voto");
     html += '<div class="candidati">' + (E.candidati || []).map(function (c) {
-      return '<article class="candidato"><div class="etichetta-stato ok">Candidatura annunciata' + (c.dal ? " · " + esc(c.dal) : "") + "</div><h3>" + esc(c.nome) + '</h3><p class="chi">' + esc(c.chi) + "</p>" +
-        '<h4>Chi lo sostiene</h4><ul class="sostegni">' + c.sostegni.map(function (s) {
+      return '<article class="candidato"><div class="etichetta-stato ok">Candidatura annunciata' + (c.dal ? " · " + esc(c.dal) : "") + "</div><h3 class=\"cand-led\"><span>" + esc(c.nome) + '</span></h3><div class="cand-chi"><span class="cc-et">Chi è</span><p class="chi">' + esc(c.chi) + "</p></div>" +
+        '<div class="cand-sost"><b class="cs-tab">Chi lo sostiene</b><ul class="sostegni">' + c.sostegni.map(function (s) {
           return '<li><span class="pill ' + esc(s.stato) + '">' + esc(STATO[s.stato] || s.stato) + "</span> <b>" + esc(s.nome) + "</b> <span class=\"tipo\">" + esc(s.tipo) + "</span>" + (s.nota ? '<div class="nota-sost">' + esc(s.nota) + "</div>" : "") + "</li>";
-        }).join("") + "</ul>" + (c.nota ? '<p class="nota-cand">' + esc(c.nota) + "</p>" : "") +
+        }).join("") + "</ul></div>" + (c.nota ? '<p class="nota-cand">' + esc(c.nota) + "</p>" : "") +
         '<details><summary>Fonti (' + c.fonti.length + ")</summary>" + fonti(c.fonti) + "</details></article>";
     }).join("") + "</div>";
     html += (E.in_discussione || []).map(function (d) {

@@ -1,6 +1,7 @@
-CONSEGNA 77
+CONSEGNA 78
 
-Cartella principale del sito: app.js, style.css e tutti i file .html (?v=77)
-Cartella img/partiti/ (NUOVA): i 16 simboli dei partiti (crea la cartella img e dentro partiti)
+Cartella principale del sito: app.js, style.css e tutti i file .html (?v=78)
+Cartella scripts/: politiche.py
+Cartella data/: manuale.json
 
-Novita: colonna «Sottolinea» con i simboli nel tabellone Partiti e liste.
+Novita: schede candidati (nome su display, riquadro «Chi e», «Chi lo sostiene» viola, descrizioni piu lunghe con fonti).
