@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-12T12:42:22.732551+00:00",
+ "generato": "2026-12-12T18:58:21.945389+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 113,
+   "titoli": 96,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 38,
+   "titoli": 63,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,15 +92,22 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 25,
-   "precedenti_7": 0
+   "ultimi_7": 23,
+   "precedenti_7": 2
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 19,
+   "precedenti_7": 1
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 18,
-   "precedenti_7": 0
+   "ultimi_7": 17,
+   "precedenti_7": 2
   },
   {
    "id": "comunali_bo",
@@ -117,13 +124,6 @@
    "precedenti_7": 0
   },
   {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 15,
-   "precedenti_7": 1
-  },
-  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
@@ -134,8 +134,8 @@
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 12,
-   "precedenti_7": 1
+   "ultimi_7": 11,
+   "precedenti_7": 2
   },
   {
    "id": "poverta",
@@ -148,6 +148,13 @@
    "id": "case",
    "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
+   "ultimi_7": 6,
+   "precedenti_7": 0
+  },
+  {
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
    "ultimi_7": 5,
    "precedenti_7": 0
   },
@@ -156,13 +163,6 @@
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
    "ultimi_7": 5,
-   "precedenti_7": 0
-  },
-  {
-   "id": "occupazione",
-   "nome": "Occupazione",
-   "pagina": "italia.html#lavoro",
-   "ultimi_7": 4,
    "precedenti_7": 0
   },
   {
@@ -181,6 +181,111 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "Corteo a Roma contro il carovita e il riarmo. Tensione con la polizia, usati gli idranti",
+   "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/12/corteo-a-roma-contro-il-carovita-e-il-riarmo.-tensione-con-la-polizia-usati-gli_91e8bab2-27cb-4056-a260-59aa847aa792.html",
+   "data": "2026-12-12T18:07:32+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Corteo di studenti e Usb a Roma contro carovita e guerra: scontri con le forze dell’ordine. Due fermati, 8 poliziotti feriti",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/12/corteo-roma-studenti-usb-scontri-notizie/8601006/",
+   "data": "2026-12-12T16:41:37+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Con i 225mila euro vinti a La Ruota della Fortuna estinguerò il mutuo della mia pizzeria. Ho mantenuto la promessa fatta a mia nonna”: la storia di Michele Bardeggia",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/12/con-i-225mila-euro-vinti-a-la-ruota-della-fortuna-estinguero-il-mutuo-della-mia-pizzeria-ho-mantenuto-la-promessa-fatta-a-mia-nonna-la-storia-di-michele-bardeggia/8600974/",
+   "data": "2026-12-12T16:12:24+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Sciopero nei supermercati Gs (ex Carrefour) il 23 dicembre, allarme occupazione",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/12/sciopero-nei-supermercati-gs-ex-carrefour-il-23-dicembre-allarme-occupazione_34c7bf7f-610c-436c-a40d-ac5ca1607587.html",
+   "data": "2026-12-12T15:29:46+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Il figlio di Cristiano Ronaldo sta per firmare il primo contratto da professionista: quanto guadagnerà tra stipendio e sponsor",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/12/cristiano-ronaldo-figlio-contratto-professionista-quanto-guadagna-soldi-stipendio/8600920/",
+   "data": "2026-12-12T15:23:51+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Manifestazione a Roma contro carovita, riarmo e governo: cariche e scontri, ci sono feriti",
+   "link": "https://www.repubblica.it/cronaca/2026/12/12/diretta/manifestazione_roma_oggi_news-425790628/",
+   "data": "2026-12-12T14:13:10+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Manifestazione",
+   "dichiarazione": true
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Roma, manifestazione contro il carovita, le armi e il governo. Scontri in piazza",
+   "link": "https://www.lastampa.it/cronaca/2026/12/12/diretta/manifestazione_roma_oggi_news-15825926/",
+   "data": "2026-12-12T13:26:00+00:00",
+   "visto": "2026-12-12T18:58:21.945389+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Fatto Quotidiano",
    "titolo": "Caso Phica, blitz della Polizia Postale in tutta Italia: due arresti e 40 denunce. Sequestrati migliaia di file pedopornografici",
@@ -224,7 +329,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
@@ -239,7 +347,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -254,7 +365,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Samb",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
