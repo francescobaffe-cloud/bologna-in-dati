@@ -2724,7 +2724,16 @@
         '<details><summary>Fonti (' + c.fonti.length + ")</summary>" + fonti(c.fonti) + "</details></article>";
     }).join("") + "</div>";
     html += (E.in_discussione || []).map(function (d) {
-      return '<article class="in-discussione"><div class="etichetta-stato">In discussione · non sono candidature</div><h3>' + esc(d.titolo) + '</h3><p class="partiti-riga">' + d.partiti.map(esc).join(" · ") + "</p><p>" + esc(d.testo) + "</p>" +
+      var tt = d.titolo.split(":"), nome = tt[0].trim(), stato = (tt[1] || "candidato sindaco non indicato").trim();
+      var ferm = d.partiti.map(function (p) {
+        var f = SIMBOLI_PARTITI[p], im = f ? [].concat(f).map(function (x) { return '<img src="' + esc(x) + '" alt="" loading="lazy">'; }).join("") : '<span class="dl-vuoto"></span>';
+        return '<li class="dl-fermata"><span class="dl-simb">' + im + "</span><i>" + esc(p) + "</i></li>";
+      }).join("");
+      return '<article class="in-discussione disc">' +
+        '<div class="disc-etichetta">In discussione · non sono candidature</div>' +
+        '<div class="disc-display"><h3 class="dd-nome">' + esc(nome) + '</h3><div class="dd-scorre"><span>' + esc(stato) + " · " + esc(stato) + " · </span><span>" + esc(stato) + " · " + esc(stato) + " · </span></div></div>" +
+        '<ul class="disc-linea">' + ferm + '<li class="dl-fine"><span class="dl-simb">?</span><i>Candidato sindaco</i></li></ul>' +
+        '<div class="disc-cosa"><span class="cc-et">Cosa sappiamo</span><p>' + esc(d.testo) + "</p></div>" +
         '<details><summary>Fonti (' + d.fonti.length + ")</summary>" + fonti(d.fonti) + "</details></article>";
     }).join("");
     html += '<p class="periodo">' + esc(E.regole || "") + "</p></section>";

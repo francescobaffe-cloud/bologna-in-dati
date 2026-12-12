@@ -1809,3 +1809,36 @@ body[data-pagina="elezioni"] .cand-chi .cc-et { display: inline-block; backgroun
 body[data-pagina="elezioni"] .cand-chi .chi { margin: 0; font: italic 700 16px/1.55 "Lora", Georgia, serif; color: #2B2218; }
 .cantiere-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 2px dashed #FFC21A; background: repeating-linear-gradient(45deg, #FFFDF8 0 14px, #FFF6DA 14px 28px); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font: 600 14px/1.5 "Work Sans", sans-serif; }
 .cantiere-mini .cartello-lavori { margin: 0; }
+/* in discussione: base comune */
+body[data-pagina="elezioni"] .in-discussione.disc { position: relative; overflow: hidden; gap: 12px; }
+.disc .disc-etichetta, .disc .dl-fine i { font: 800 11.5px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.disc .disc-display { background: #0B0B0B; border-radius: 10px; box-shadow: inset 0 0 0 3px #1E1E1E; padding: 10px 14px 8px; }
+body[data-pagina="elezioni"] .disc .dd-nome { margin: 0; font: 900 25px/1.15 "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.45); text-transform: uppercase; }
+.disc .dd-scorre { overflow: hidden; white-space: nowrap; display: flex; margin-top: 4px; }
+.disc .dd-scorre span { flex: none; padding-right: 0; animation: tab-scorri 14s linear infinite; font: 700 13px "IBM Plex Mono", monospace; color: #FFE07A; text-transform: uppercase; letter-spacing: .08em; }
+.disc .disc-linea { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.disc .dl-fermata, .disc .dl-fine { display: flex; align-items: center; gap: 8px; }
+.disc .dl-simb { display: flex; align-items: center; justify-content: center; }
+.disc .dl-simb img { width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+.disc .dl-simb img + img { margin-left: -8px; }
+.disc .dl-vuoto { width: 34px; height: 34px; border-radius: 50%; background: repeating-linear-gradient(45deg, #FFC21A 0 6px, #1d1d1b 6px 12px); }
+.disc .dl-fermata i, .disc .dl-fine i { font: 600 13.5px "Work Sans", sans-serif; font-style: normal; color: #2B2218; }
+.disc .dl-fine .dl-simb { width: 34px; height: 34px; border-radius: 50%; border: 3px dashed #534AB7; color: #534AB7; font: 900 18px "Work Sans", sans-serif; background: #fff; box-sizing: border-box; }
+.disc .disc-cosa { background: #fff; border: 2px dashed #534AB7; border-radius: 10px; padding: 10px 12px; }
+.disc .disc-cosa .cc-et { display: inline-block; background: #FFC21A; color: #1d1d1b; font: 800 10.5px "Work Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+.disc .disc-cosa p { margin: 0; font: 400 16px/1.6 "Lora", Georgia, serif; color: #2B2218; }
+
+/* C: binario in costruzione: i partiti sono fermate, l'ultima (il candidato) è un cantiere */
+body[data-pagina="elezioni"] .in-discussione.disc { border: 2px solid #2B2218; border-top: 8px solid #534AB7; }
+body[data-pagina="elezioni"] .disc .disc-etichetta { position: absolute; top: 18px; right: -44px; transform: rotate(35deg); background: #FFC21A; color: #1d1d1b; padding: 4px 50px; font-size: 9.5px; box-shadow: 0 2px 0 #1d1d1b; }
+body[data-pagina="elezioni"] .disc .disc-display { margin-right: 70px; }
+body[data-pagina="elezioni"] .disc .disc-linea { flex-wrap: nowrap; overflow-x: auto; gap: 0; padding: 4px 0 2px; }
+body[data-pagina="elezioni"] .disc .dl-fermata, body[data-pagina="elezioni"] .disc .dl-fine { flex: 1 0 104px; flex-direction: column; gap: 6px; position: relative; text-align: center; }
+body[data-pagina="elezioni"] .disc .dl-fermata::before, body[data-pagina="elezioni"] .disc .dl-fine::before { content: ""; position: absolute; top: 21px; left: 0; right: 0; height: 6px; background: #534AB7; z-index: 0; }
+body[data-pagina="elezioni"] .disc .dl-fermata:first-child::before { left: 50%; }
+body[data-pagina="elezioni"] .disc .dl-fine::before { right: 50%; background: repeating-linear-gradient(90deg, #FFC21A 0 10px, #1d1d1b 10px 20px); }
+body[data-pagina="elezioni"] .disc .dl-simb { position: relative; z-index: 1; }
+body[data-pagina="elezioni"] .disc .dl-simb img, body[data-pagina="elezioni"] .disc .dl-vuoto { width: 48px; height: 48px; box-shadow: 0 0 0 4px #534AB7; }
+body[data-pagina="elezioni"] .disc .dl-fine .dl-simb { width: 48px; height: 48px; border: 4px dashed #1d1d1b; background: repeating-linear-gradient(45deg, #FFC21A 0 7px, #FFF6DA 7px 14px); color: #1d1d1b; }
+body[data-pagina="elezioni"] .disc .dl-fermata i, body[data-pagina="elezioni"] .disc .dl-fine i { font-size: 12px; line-height: 1.25; padding: 0 4px; }
+@media (max-width: 640px) { body[data-pagina="elezioni"] .disc .disc-display { margin-right: 0; margin-top: 18px; } }
