@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-11T16:23:16.505860+00:00",
+ "generato": "2026-12-12T05:41:08.174890+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 145,
+   "titoli": 147,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 61,
+   "titoli": 67,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,21 +92,28 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 21,
+   "ultimi_7": 23,
    "precedenti_7": 0
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 18,
+   "ultimi_7": 19,
+   "precedenti_7": 0
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 17,
    "precedenti_7": 0
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 16,
+   "ultimi_7": 17,
    "precedenti_7": 0
   },
   {
@@ -117,20 +124,6 @@
    "precedenti_7": 1
   },
   {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 14,
-   "precedenti_7": 0
-  },
-  {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 12,
-   "precedenti_7": 0
-  },
-  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
@@ -138,10 +131,24 @@
    "precedenti_7": 0
   },
   {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 11,
+   "precedenti_7": 1
+  },
+  {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
    "ultimi_7": 8,
+   "precedenti_7": 0
+  },
+  {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -152,35 +159,209 @@
    "precedenti_7": 0
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 4,
-   "precedenti_7": 0
-  },
-  {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 3,
+   "ultimi_7": 4,
    "precedenti_7": 0
   },
   {
    "id": "disoccupazione",
    "nome": "Disoccupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 1,
+   "ultimi_7": 2,
    "precedenti_7": 0
   },
   {
    "id": "natalita",
    "nome": "Nascite",
    "pagina": "italia.html#societa",
-   "ultimi_7": 1,
+   "ultimi_7": 2,
    "precedenti_7": 0
   }
  ],
  "titoli": [
+  {
+   "testata": "La Stampa",
+   "titolo": "Salgono i tassi di interesse, mutui casa e prestiti sempre più cari",
+   "link": "https://www.lastampa.it/economia/2026/12/12/news/salgono_i_tassi_di_interesse_mutui_casa_e_prestiti_sempre_piu_cari-15825255/",
+   "data": "2026-12-12T03:00:00+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 4.16,
+    "dove": "sommario",
+    "indicatore": "prezzi_case",
+    "nome": "Prezzi delle case",
+    "unita": "%",
+    "ultimo": 4.0,
+    "periodo": "2026-Q2",
+    "nota": "il sito usa la variazione annua dell'indice dei prezzi delle abitazioni",
+    "esito": "non_confrontabile",
+    "motivo": "sembra una previsione o un obiettivo, non un dato già misurato"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Busta paga trasparente, il governo apre il cantiere: “Più chiara per i giovani”",
+   "link": "https://www.lastampa.it/economia/2026/12/12/news/busta_paga_trasparente_il_governo_apre_il_cantiere-15825593/",
+   "data": "2026-12-12T03:00:00+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Busta",
+   "dichiarazione": true
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Lavoro, crescono più i disoccupati che gli occupati. Dopo tre anni tornano a salire gli scoraggiati",
+   "link": "https://www.repubblica.it/economia/2026/12/12/news/lavoro_terzo_trimestre_disoccupati_scoraggiati-425789619/?rss",
+   "data": "2026-12-12T00:00:00+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "disoccupazione",
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Prestiti, buoni spesa e aiuti in bolletta: ecco i nuovi sostegni ai redditi medi",
+   "link": "https://www.ilrestodelcarlino.it/bologna/economia/prestiti-buoni-spesa-aiuti-redditi-medi-133422ad",
+   "data": "2026-12-11T21:15:31+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Manovra, aumentano gli stipendi dei magistrati onorari. Ma sull’Imu precompilata interviene il Mef",
+   "link": "https://www.repubblica.it/economia/2026/12/11/news/manovra_aumentano_gli_stipendi_dei_magistrati_onorari_e_arriva_l_imu_precompilata-425789076/?rss",
+   "data": "2026-12-11T20:23:20+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Virtus-Maccabi Tel Aviv, presidio pro Pal in San Donato: “Normalizzazione del genocidio”. E attaccano Lepore",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/virtus-maccabi-presidio-pro-pal-uscjrkfa",
+   "data": "2026-12-11T19:05:37+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "San Donato",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Mattarella: 'Ostinati nel difendere il diritto contro l'uso della forza'",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/11/mattarella-visita-la-mostra-dedicata-a-fanfani-allestita-alliila_1b464fb0-7c5c-4e72-a9bd-97d58ffccc7e.html",
+   "data": "2026-12-11T18:28:00+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Mattarella",
+   "dichiarazione": true,
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Stipendi, da 3.584 a 1.732 euro al mese: la classifica delle paghe in Italia",
+   "link": "https://www.repubblica.it/economia/2026/12/11/news/istat_la_classifica_delle_paghe_italia_stipendi-425788823/?rss",
+   "data": "2026-12-11T17:43:21+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Stipendi",
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas scivola come il petrolio, ad Amsterdam è scambiato a 73 euro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/il-prezzo-del-gas-scivola-come-il-petrolio-ad-amsterdam-e-scambiato-a-73-euro_7f7cf13d-4367-44bc-aef1-e76c24a5437b.html",
+   "data": "2026-12-11T17:20:15+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread Btp-Bund chiude in calo a 101 punti nell'ultima seduta della settimana",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/11/lo-spread-btp-bund-chiude-in-calo-a-101-punti-nellultima-seduta-della_2e5e273f-6231-4ea1-bd58-bdad337eb1fa.html",
+   "data": "2026-12-11T17:19:53+00:00",
+   "visto": "2026-12-12T05:41:08.174890+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 101.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Sole 24 Ore",
    "titolo": "Turismo, da Portofino a Madonna di Campiglio: le località con i prezzi delle case più alti",
@@ -194,7 +375,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
