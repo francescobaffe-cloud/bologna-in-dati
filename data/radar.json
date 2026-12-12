@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-12T05:41:08.174890+00:00",
+ "generato": "2026-12-12T12:42:22.732551+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 147,
+   "titoli": 113,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 33,
+   "titoli": 32,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 67,
+   "titoli": 38,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,22 +92,22 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 23,
-   "precedenti_7": 0
-  },
-  {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 19,
+   "ultimi_7": 25,
    "precedenti_7": 0
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 17,
+   "ultimi_7": 18,
    "precedenti_7": 0
+  },
+  {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 17,
+   "precedenti_7": 3
   },
   {
    "id": "spread",
@@ -127,14 +127,14 @@
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 11,
+   "ultimi_7": 12,
    "precedenti_7": 0
   },
   {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 11,
+   "ultimi_7": 12,
    "precedenti_7": 1
   },
   {
@@ -182,6 +182,99 @@
  ],
  "titoli": [
   {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Caso Phica, blitz della Polizia Postale in tutta Italia: due arresti e 40 denunce. Sequestrati migliaia di file pedopornografici",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/12/phica-net-arresti-perquisizioni-notizie/8600605/",
+   "data": "2026-12-12T10:00:54+00:00",
+   "visto": "2026-12-12T12:42:22.732551+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "'Per le famiglie 10 miliardi in più di spesa a fine anno per le bollette'",
+   "link": "https://www.ansa.it/sito/notizie/economia/pmi/2026/12/12/cgia-mestre-per-le-famiglie-10-miliardi-in-piu-a-fine-anno-per-le-bollette_b3bb6c16-3a72-4758-9f77-f1eeadf2fbd5.html",
+   "data": "2026-12-12T09:39:40+00:00",
+   "visto": "2026-12-12T12:42:22.732551+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "“Svenduto il Colosseo”. Scintille nel governo sul monumento affittato a MrBeast",
+   "link": "https://roma.repubblica.it/cronaca/2026/12/12/news/colosseo_mrbeast_scontro_governo-425790131/",
+   "data": "2026-12-12T09:05:00+00:00",
+   "visto": "2026-12-12T12:42:22.732551+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Cgia Mestre, 'per le famiglie 10 miliardi in più a fine anno per le bollette'",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/12/cgia-mestre-per-le-famiglie-10-miliardi-in-piu-a-fine-anno-per-le-bollette_c5bfd735-6440-49ec-8710-a7dd4d0b264c.html",
+   "data": "2026-12-12T08:40:33+00:00",
+   "visto": "2026-12-12T12:42:22.732551+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Samb, Polcino: \"Stipendi pagati. Ora un nuovo progetto tecnico\"",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/samb-polcino-stipendi-pagati-ora-9cce3c8c",
+   "data": "2026-12-12T07:08:15+00:00",
+   "visto": "2026-12-12T12:42:22.732551+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Samb",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Zanni a Lepore: \"La sua? Una fabbrica di vuote promesse\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/zanni-a-lepore-la-sua-005efda1",
+   "data": "2026-12-12T05:51:32+00:00",
+   "visto": "2026-12-12T12:42:22.732551+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Zanni",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "La Stampa",
    "titolo": "Salgono i tassi di interesse, mutui casa e prestiti sempre più cari",
    "link": "https://www.lastampa.it/economia/2026/12/12/news/salgono_i_tassi_di_interesse_mutui_casa_e_prestiti_sempre_piu_cari-15825255/",
@@ -205,7 +298,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -220,7 +316,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Busta",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -236,7 +335,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -269,7 +371,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -320,7 +425,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Stipendi",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
@@ -335,7 +443,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -360,7 +471,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
