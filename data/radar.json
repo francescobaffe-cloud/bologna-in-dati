@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-13T06:13:56.620178+00:00",
+ "generato": "2026-12-13T12:47:38.431565+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 98,
+   "titoli": 93,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 32,
+   "titoli": 33,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 61,
+   "titoli": 58,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -93,14 +93,21 @@
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 23,
-   "precedenti_7": 3
+   "precedenti_7": 4
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 20,
+   "ultimi_7": 21,
    "precedenti_7": 1
+  },
+  {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 17,
+   "precedenti_7": 6
   },
   {
    "id": "stipendi",
@@ -115,13 +122,6 @@
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 17,
    "precedenti_7": 0
-  },
-  {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 16,
-   "precedenti_7": 6
   },
   {
    "id": "sicurezza",
@@ -189,6 +189,36 @@
  ],
  "titoli": [
   {
+   "testata": "ANSA",
+   "titolo": "Il carovita ridisegna il Natale, 900 euro in più nel 2026 per gli stessi consumi",
+   "link": "https://www.ansa.it/sito/notizie/economia/pmi/2026/12/13/cna-il-carovita-ridisegna-il-natale-900-euro-in-piu-nel-2026-per_87f32e0d-c80d-4140-8de7-e9b6afcb3034.html",
+   "data": "2026-12-13T10:33:49+00:00",
+   "visto": "2026-12-13T12:47:38.431565+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Luce e gas, bollette sempre più pazze. Ecco come si può evitare il salasso: “Attenzione anche alle mini-truffe”",
+   "link": "https://www.ilrestodelcarlino.it/economia/luce-gas-bollette-pazze-come-risparmiare-772a3f58",
+   "data": "2026-12-13T09:50:29+00:00",
+   "visto": "2026-12-13T12:47:38.431565+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Nuovi falchi, stesso menù. Da quando l'Italia ha cominciato a stabilizzare il debito pubblico è stato il Paese più \"frugale\" al mondo",
    "link": "https://www.ilmessaggero.it/economia/numeri_veri/euro_germania_conti_pubblici_italia_weidel_le_pen-9947396.html",
@@ -208,6 +238,24 @@
   },
   {
    "testata": "il Resto del Carlino",
+   "titolo": "Favia all’attacco: \"Dalla giunta un continuo svicolare\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/favia-allattacco-dalla-giunta-un-6256198a",
+   "data": "2026-12-13T06:13:53+00:00",
+   "visto": "2026-12-13T12:47:38.431565+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Favia",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
    "titolo": "Luce e gas, bollette sempre più su. I rincari pesano sulle famiglie: aumento di 428 euro sul 2025",
    "link": "https://www.ilrestodelcarlino.it/macerata/cronaca/luce-e-gas-bollette-sempre-176594bf",
    "data": "2026-12-13T06:11:24+00:00",
@@ -219,7 +267,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -234,7 +285,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Piscina",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
