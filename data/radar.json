@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-12T18:58:21.945389+00:00",
+ "generato": "2026-12-13T06:13:56.620178+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 96,
+   "titoli": 98,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 63,
+   "titoli": 61,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -93,13 +93,13 @@
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 23,
-   "precedenti_7": 2
+   "precedenti_7": 3
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 19,
+   "ultimi_7": 20,
    "precedenti_7": 1
   },
   {
@@ -110,13 +110,6 @@
    "precedenti_7": 2
   },
   {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 17,
-   "precedenti_7": 3
-  },
-  {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
@@ -124,18 +117,25 @@
    "precedenti_7": 0
   },
   {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 16,
+   "precedenti_7": 6
+  },
+  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 12,
+   "ultimi_7": 13,
    "precedenti_7": 0
   },
   {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 11,
-   "precedenti_7": 2
+   "ultimi_7": 10,
+   "precedenti_7": 3
   },
   {
    "id": "poverta",
@@ -166,6 +166,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "natalita",
+   "nome": "Nascite",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 3,
+   "precedenti_7": 0
+  },
+  {
    "id": "disoccupazione",
    "nome": "Disoccupazione",
    "pagina": "italia.html#lavoro",
@@ -173,14 +180,128 @@
    "precedenti_7": 0
   },
   {
-   "id": "natalita",
-   "nome": "Nascite",
-   "pagina": "italia.html#societa",
-   "ultimi_7": 2,
+   "id": "debito",
+   "nome": "Debito pubblico",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 1,
    "precedenti_7": 0
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Nuovi falchi, stesso menù. Da quando l'Italia ha cominciato a stabilizzare il debito pubblico è stato il Paese più \"frugale\" al mondo",
+   "link": "https://www.ilmessaggero.it/economia/numeri_veri/euro_germania_conti_pubblici_italia_weidel_le_pen-9947396.html",
+   "data": "2026-12-13T06:13:56.620178+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "debito"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Luce e gas, bollette sempre più su. I rincari pesano sulle famiglie: aumento di 428 euro sul 2025",
+   "link": "https://www.ilrestodelcarlino.it/macerata/cronaca/luce-e-gas-bollette-sempre-176594bf",
+   "data": "2026-12-13T06:11:24+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Piscina sotto le Torri, Gualmini: \"Non sono state fatte verifiche, il Comune deve chiarire il motivo\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/piscina-sotto-le-torri-db4887e0",
+   "data": "2026-12-13T06:11:04+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Piscina",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Giovani in marcia contro il carovita: \"Guerre e costi alle stelle, ora basta\"",
+   "link": "https://www.ilrestodelcarlino.it/ferrara/cronaca/giovani-in-marcia-contro-il-6499d08f",
+   "data": "2026-12-13T05:53:48+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Giovani",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Razziarono la collezione di cimeli sportivi di Mihajlovic. Trovato il bottino: due denunce",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/razziarono-la-collezione-di-cimeli-7313489b",
+   "data": "2026-12-13T05:51:21+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Caro-giocattoli, stangata negli Stati Uniti. In Italia il settore frena col calo delle nascite",
+   "link": "https://www.lastampa.it/economia/2026/12/13/news/caro-giocattoli_a_natale_stangata_negli_stati_uniti_in_italia_pesa_calo_delle_nascite-15826386/",
+   "data": "2026-12-13T03:00:00+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Lepore, il bilancio e la corsa al bis: “In piazza per Fakir? Sì, lo rifarei. E dal Governo mi aspettavo di più”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/politica/lepore-intervista-bilancio-sfida-bh8h7asg",
+   "data": "2026-12-13T02:00:00+00:00",
+   "visto": "2026-12-13T06:13:56.620178+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Lepore",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
   {
    "testata": "ANSA",
    "titolo": "Corteo a Roma contro il carovita e il riarmo. Tensione con la polizia, usati gli idranti",
@@ -194,7 +315,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
@@ -209,7 +333,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
@@ -224,7 +351,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "ANSA",
@@ -239,7 +369,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
@@ -269,7 +402,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Manifestazione",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -284,7 +420,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
