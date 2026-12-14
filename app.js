@@ -537,8 +537,8 @@
   function radarMini(ind, estero) {
     var temi = TEMI_RADAR[ind.id];
     if (!temi) return "";
-    return '<div class="radar-mini" data-temi="' + esc(temi.join(",")) + '"' + (estero ? ' data-estero="1"' : "") + '><div class="rm-testa"><span class="rm-linea">M6</span> RADAR <span class="rm-ferm">' + (estero ? "notizie da altri paesi" : "fermata: Tutti i titoli") + '</span></div><div class="rm-righe"><p class="rm-vuoto">Caricamento…</p></div>' +
-      '<div class="rm-piede"><a href="verifica.html">M6 Radar · In evidenza oggi</a><a href="verifica.html#radar">Tutti i titoli →</a></div></div>';
+    return '<div class="radar-mini" data-temi="' + esc(temi.join(",")) + '"' + (estero ? ' data-estero="1"' : "") + '><div class="rm-testa"><span class="rm-linea">M6</span> STAMPA <span class="rm-ferm">' + (estero ? "notizie da altri paesi" : "titoli sul tema") + '</span></div><div class="rm-righe"><p class="rm-vuoto">Caricamento…</p></div>' +
+      '<div class="rm-piede"><a href="verifica.html">M6 Stampa · In evidenza oggi</a><a href="verifica.html#italia-e-mondo">Tutti i titoli →</a></div></div>';
   }
   function riempiRadarMini() {
     var box = document.querySelectorAll(".radar-mini");
@@ -553,7 +553,7 @@
           return '<a class="rm-riga" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow"><span class="rm-ora">' + g + '</span><span class="rm-test">' + esc(t.testata) + '</span><span class="rm-tit">' + esc(t.titolo) + (t.dichiarazione ? ' <em>dichiarazione</em>' : "") + "</span></a>";
         }).join("") : '<p class="rm-vuoto">' + (estero ? "Nessun titolo su altri paesi su questo tema negli ultimi 14 giorni." : "Nessun titolo sull'Italia su questo tema negli ultimi 14 giorni.") + "</p>";
       });
-    }).catch(function () { [].forEach.call(box, function (b) { b.querySelector(".rm-righe").innerHTML = '<p class="rm-vuoto">Radar non disponibile in questo momento.</p>'; }); });
+    }).catch(function () { [].forEach.call(box, function (b) { b.querySelector(".rm-righe").innerHTML = '<p class="rm-vuoto">Stampa non disponibile in questo momento.</p>'; }); });
   }
 
   // ---------------------------------------------------------- scheda indicatore
@@ -759,6 +759,11 @@
   ICONE.chiave = '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5l2.3 2.3 2-2z"/><path d="M6 18l-2 2"/>';
   ICONE.urna = '<path d="M4 11h16v9H4z"/><path d="M8 11V5h8v6"/><path d="M10 8h4"/><path d="M9 15h6"/>';
   ICONE.radar = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.2"/>';
+  // M6 Stampa: icone scelte da Francesco il 14/12 (orologio di stazione, Due Torri storte, mappamondo, giornale)
+  ICONE.orologio = '<circle cx="12" cy="12" r="9"/><path d="M12 4.6v1.4M12 18v1.4M4.6 12H6M18 12h1.4"/><path d="M12 7.5V12l3.2 2"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>';
+  ICONE.torri = '<path d="M12 21.5s-6.5-5.7-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.8-6.5 11.5-6.5 11.5z"/><path d="M10 13.6 10.6 5.4h1.5l-.4 8.2"/><path d="M12.9 13.6l1.5-5.1 1.4.4-1.2 4.7"/><path d="M9 13.6h7"/>';
+  ICONE.mondo = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18"/>';
+  ICONE.giornale = '<path d="M4 4h12v14.5a2.5 2.5 0 0 0 2.5 2.5H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M16 8h4v10.5a2.5 2.5 0 0 1-2.5 2.5"/><path d="M7 7.5h6M7 11h6M7 14h6M7 17h4"/>';
   ICONE.moneta = '<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.6 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5"/><path d="M12 6v12"/>';
   ICONE.freccia = '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>';
   ICONE.palazzo = '<path d="M3 21h18"/><path d="M5 21V10M9 21V10M15 21V10M19 21V10"/><path d="M2 10h20L12 3z"/>';
@@ -813,7 +818,7 @@
     ["bologna.html", "Bologna", "bologna"],
     ["europa.html", "Europa", "europa"],
     ["analisi.html", "Analisi", "analisi"],
-    ["verifica.html", "Radar", "verifica"],
+    ["verifica.html", "Stampa", "verifica"],
     ["chi-decide.html", "Chi decide cosa", "chi-decide"],
     ["calcolatrice.html", "Calcolatrice", "calcolatrice"],
     ["elezioni.html", "Sindaco Bo. 2027", "elezioni"],
@@ -856,7 +861,7 @@
       ["Trasporti", [["Trasporto pubblico", "bologna.html#trasporto-pubblico"], ["Auto e strade", "bologna.html#auto-e-strade"]]],
       ["Ambiente", [["Rifiuti", "bologna.html#rifiuti"], ["Clima", "bologna.html#clima"]]],
       ["Mappa", [["Mappa dei quartieri", "bologna.html#quartieri"]]],
-      ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Radar)", "verifica.html"]]]] },
+      ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Stampa)", "verifica.html#bologna"]]]] },
     { nome: "Europa", url: "europa.html", bandiera: "europa", pagine: ["europa"], gruppi: [
       ["Moneta", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
       ["Economia", [["Crescita", "europa.html#crescita"], ["Lavoro", "europa.html#lavoro"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza"]]],
@@ -870,10 +875,13 @@
       ["Analisi", [["Curva di Phillips", "analisi.html#phillips"], ["Legge di Okun", "analisi.html#okun"], ["Energia e inflazione", "analisi.html#energia"]]],
       ["Calcolatrice", [["Quanto valgono i tuoi soldi", "calcolatrice.html"]]],
       ["Chi decide cosa", [["Comune, Regione, Stato, UE", "chi-decide.html"]]]] },
-    { nome: "Radar", url: "verifica.html", icona: "radar", pagine: ["verifica"] }
+    { nome: "Stampa", url: "verifica.html", icona: "giornale", pagine: ["verifica"], gruppi: [
+      ["In evidenza oggi", [["Il treno dei titoli", "verifica.html#in-evidenza"]]],
+      ["Bologna", [["Titoli su Bologna", "verifica.html#bologna"]]],
+      ["Italia e mondo", [["Titoli su Italia e mondo", "verifica.html#italia-e-mondo"]]]] }
   ];
   var ICONA_GRUPPO = { "Moneta": "moneta", "Economia": "crescita", "Società": "societa", "Vedi anche": "freccia", "La città": "citta", "Sicurezza": "sicurezza",
-    "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "Chi decide cosa": "bilancia" };
+    "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "In evidenza oggi": "orologio", "Bologna": "torri", "Italia e mondo": "mondo", "Chi decide cosa": "bilancia" };
   function testata() {
     var nav = MENU.map(function (v, i) {
       var attiva = v.pagine.indexOf(PAGINA) >= 0;
@@ -971,7 +979,7 @@
   // ---------------------------------------------------------- HOME: mappa della metro + tabellone delle partenze
   var LINEE = [
     ["M1", "Italia", "#00703C"], ["M2", "Bologna", "#C8102E"], ["M3", "Europa", "#2346A8"],
-    ["M4", "Elezioni", "#534AB7"], ["M5", "Strumenti", "#6B6A64"], ["M6", "Radar", "#0F7A5F"]
+    ["M4", "Elezioni", "#534AB7"], ["M5", "Strumenti", "#6B6A64"], ["M6", "Stampa", "#0F7A5F"]
   ];
   var NOMI_LINEA = { Elezioni: "Elezioni 2027" };
   // percorsi: [larga (computer), stretta (telefono)]; il primo punto è la Home
@@ -985,14 +993,14 @@
   };
   // Tabellone della home: per Italia, Bologna ed Europa le macro fermate (Moneta, Economia, ...), per le altre linee le fermate
   function fermateHome(nome) {
-    if (nome !== "Italia" && nome !== "Europa" && nome !== "Bologna") return fermateLinea(nome);
+    if (nome !== "Italia" && nome !== "Europa" && nome !== "Bologna" && nome !== "Stampa") return fermateLinea(nome);
     var v = MENU.filter(function (m) { return m.nome === nome; })[0] || {};
     return (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche" && g[1].length; }).map(function (g) { return [g[0], g[1][0][1]]; });
   }
   function fermateLinea(nome) {
     var v = MENU.filter(function (m) { return m.nome === nome; })[0];
     if (!v) return [];
-    if (!v.gruppi) return nome === "Radar" ? [["In evidenza oggi", "verifica.html"], ["Tutti i titoli", "verifica.html#radar"]] : [];
+    if (!v.gruppi) return [];
     var out = [], visti = {};
     v.gruppi.forEach(function (g) { if (g[0] === "Vedi anche") return; g[1].forEach(function (x) { if (!visti[x[1]]) { visti[x[1]] = 1; out.push(x); } }); });
     return out.slice(0, 6);
@@ -1388,7 +1396,7 @@
       var giorni = agg ? (new Date(oggi) - new Date(agg)) / 86400000 : 99;
       return [giorni > 7 ? "att" : "ok", "● CANDIDATI AL " + dataIt(agg).toUpperCase().replace(/ \d{4}$/, "")];
     }
-    if (nome === "Radar") return ["ok", '● <span id="stato-radar">RADAR ATTIVO</span>'];
+    if (nome === "Stampa") return ["ok", '● <span id="stato-radar">STAMPA ATTIVA</span>'];
     return dati;
   }
   // «Come si usa»: tre passi su un piccolo tabellone a palette (le lettere si compongono all'apertura)
@@ -1533,10 +1541,10 @@
   // ---------------------------------------------------------- ITALIA (a schede)
   var COLLEGAMENTI = {
     "Prezzi": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "quanto pesa l'inflazione sui tuoi soldi"], ["italia.html#casa", "Casa", "casa", "affitti e prezzi delle case"], ["chi-decide.html", "Chi decide cosa", "bilancia", "perché il Comune non può fermare l'inflazione"]],
-    "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Radar", "lente", "cosa scrivono i giornali"]],
+    "Crescita": [["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["verifica.html", "Stampa", "giornale", "cosa scrivono i giornali"]],
     "Casa": [["bologna.html#abitazioni", "Abitazioni per quartiere a Bologna", "citta", "quante case e quanti residenti per casa"], ["calcolatrice.html", "Calcolatrice", "calcolatrice", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]],
     "Redditi e bollette": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "il tuo stipendio contro l'inflazione"], ["europa.html", "Europa", "europa", "redditi e bollette negli altri paesi"]],
-    "Lavoro": [["verifica.html", "Radar", "lente", "cosa scrivono i giornali sul lavoro"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
+    "Lavoro": [["verifica.html", "Stampa", "giornale", "cosa scrivono i giornali sul lavoro"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
     "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Sindaco Bo. 2027", "voto", "le promesse hanno un costo"]],
     "Società": [["bologna.html", "Bologna", "citta", "residenti e quartieri"], ["chi-decide.html", "Chi decide cosa", "bilancia", "sanità e servizi sociali"]],
     "Sicurezza": [["bologna.html#auto-e-strade", "Incidenti a Bologna", "citta", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "chi comanda polizia e carabinieri"]]
@@ -1781,14 +1789,13 @@
 
   // ---------------------------------------------------------- VERIFICA
   function paginaVerifica() {
-    return '<h1 class="titolo-pagina">Radar</h1><p class="intro-pagina">Cosa scrivono i giornali sui temi che il sito misura, con i dati ufficiali accanto. Ogni notte il sito legge i titoli di 8 testate: ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino.</p>' +
-      '<div id="nastro-box"></div>' +
-      '<section class="sezione" id="radar">' + intestazione("Tutti i titoli", "Gli ultimi 14 giorni, dal più recente.", "lente") +
-      '<p class="periodo">Nessun verdetto automatico. Per ogni titolo trovi i dati ufficiali più recenti sul tema; se il titolo o il sommario contengono un numero su un indicatore del sito, lo mettiamo accanto al dato ufficiale e diciamo solo se coincide o no: un valore diverso è un invito a controllare, non la prova di un errore. Le dichiarazioni dei politici sono segnalate. Del giornale riportiamo solo titolo e link.</p><div id="radar-corpo"><p class="caricamento">Caricamento…</p></div></section>' +
-      collegati([["chi-decide.html", "Chi decide cosa", "bilancia", ""], ["#metodo-radar", "Come funziona il radar", "info", "in fondo alla pagina"]]);
+    return '<h1 class="titolo-pagina">Stampa</h1><p class="intro-pagina">Cosa scrivono i giornali sui temi che il sito misura, con i dati ufficiali accanto. Ogni mattina il sito legge i titoli di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e mostra quelli degli ultimi 7 giorni: solo titolo, link e data, nessun verdetto automatico.</p>' +
+      '<section class="sezione" id="in-evidenza">' + intestazione("In evidenza oggi", "I titoli delle ultime 24 ore. Tocca un vagone per aprire la notizia.", "orologio") + '<div id="rg-evidenza"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna">' + intestazione("Bologna", "I titoli su Bologna degli ultimi 7 giorni, dal più recente.", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="italia-e-mondo">' + intestazione("Italia e mondo", "Tutti gli altri titoli degli ultimi 7 giorni, dal più recente.", "mondo") + '<div id="rg-italia"><p class="caricamento">Caricamento…</p></div></section>';
   }
 
-  // ---------------------------------------------------------- RADAR
+  // ---------------------------------------------------------- RADAR GIORNALISTICO
   var ESITI = { coincide: ["coincide", "Coincide con l'ultimo dato"], dato_precedente: ["precedente", "Coincide con un dato precedente"], coincide_ue: ["coincide", "Coincide con il dato UE"],
     diverso: ["controllare", "Da controllare"], non_confrontabile: ["neutro", "Non confrontabile"] };
   function unitaBreve(u) { return /%/.test(u) ? "%" : u === "punti base" ? " punti" : " " + u; }
@@ -1813,89 +1820,127 @@
     if (f.ue != null) t += " · media UE " + numero(f.ue, d) + u;
     return "<li>" + t + ' <span class="tipo">' + esc(f.fonte) + "</span></li>";
   }
-  function nastro(temi, titoli, CONT, nomeTema) {
-    var dove = document.getElementById("nastro-box");
-    if (!dove) return;
-    var scelti = [], usati = {};
-    function punti(t) { return (t.confronto ? 2 : 0) + (t.dichiarazione ? 1 : 0) - (t.altro_paese ? 2 : 0); }
-    temi.forEach(function (tm) {
-      if (scelti.length >= 5 || !tm.ultimi_7) return;
-      var c = titoli.filter(function (t) { return t.temi.indexOf(tm.id) >= 0 && !usati[t.link] && !t.altro_paese; })
-        .sort(function (a, b) { return punti(b) - punti(a) || (a.data < b.data ? 1 : -1); })[0];
-      if (c) { usati[c.link] = 1; scelti.push([tm, c]); }
-    });
-    if (!scelti.length) { dove.innerHTML = ""; return; }
-    var carta = function (x) {
-      var tm = x[0], t = x[1], f = (CONT[tm.id] || [])[0], e = t.confronto ? ESITI[t.confronto.esito] : null;
-      return '<a class="nastro-carta" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow"><span class="nastro-tema">' + esc(tm.nome) + "</span>" +
-        '<span class="nastro-titolo">' + esc(t.titolo) + '</span><span class="nastro-meta">' + esc(t.testata) + " · " + esc(dataIt(String(t.data).slice(0, 10))) + "</span>" +
-        (e ? '<span class="pill ' + e[0] + '">' + esc(e[1]) + "</span>" : f ? '<span class="nastro-dato">' + esc(f.nome) + ": <b>" + numero(f.valore, f.decimali) + esc(unitaBreve(f.unita)) + "</b> (" + esc(periodo(f.periodo)) + ")</span>" : "") + "</a>";
-    };
-    var giro = scelti.map(carta).join(""), volte = Math.max(1, Math.ceil(1400 / (314 * scelti.length)));
-    giro = new Array(volte + 1).join(giro);   // con pochi titoli il giro si ripete, così il nastro non ha buchi
-    dove.innerHTML = '<section class="nastro" aria-label="In evidenza oggi: un titolo per tema">' +
-      '<div class="nastro-testa"><b>In evidenza oggi</b><span>un titolo per tema, scelto ogni notte</span></div>' +
-      '<div class="nastro-finestra"><div class="nastro-binario">' + giro + '<span class="nastro-copia" aria-hidden="true">' + giro + "</span></div></div></section>";
+  function oraRoma(s) { var d = new Date(s); return isNaN(d) ? "" : d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }); }
+  function giornoRoma(s) { var d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Rome" }); }
+  function fattiTitolo(t, CONT) { var f = []; (t.temi || []).forEach(function (k) { (CONT[k] || []).forEach(function (x) { if (f.indexOf(x) < 0) f.push(x); }); }); return f; }
+  function pillTemi(t, nomeTema) {
+    return (t.temi || []).map(function (k) { return '<span class="pill neutro">' + esc(nomeTema[k] || k) + "</span>"; }).join(" ") +
+      (t.dichiarazione ? ' <span class="pill dichiarazione">' + (t.chi ? "Dichiarazione: " + esc(t.chi) : "Contiene una dichiarazione") + "</span>" : "") +
+      (t.altro_paese ? ' <span class="pill neutro">Altro paese</span>' : "");
   }
-  function avviaVerifica() {
-    var box = document.getElementById("radar-corpo");
+  // il treno ad alta velocità: 5 vagoni, uno per titolo; clic su un vagone = treno fermo e scheda sotto
+  function rgCabina(dietro) {
+    return '<svg class="rg-cab" width="150" height="78" viewBox="0 0 150 78" aria-hidden="true"' + (dietro ? ' style="transform:scaleX(-1)"' : "") + ">" +
+      '<path d="M150 2H70C38 2 12 30 3 60Q0 74 14 76H150Z" fill="#FDFDFB" stroke="#9C9C96" stroke-width="2"/><path d="M64 8C44 10 28 24 18 38H72Z" fill="#1E2A2A"/>' +
+      '<path d="M14 58H150V66H8Z" fill="#0F7A5F"/><path d="M6 66H150V76H14Q2 74 6 66Z" fill="#2B2B2B"/><path d="M30 49H150V52H24Z" fill="#FFC21A"/>' +
+      '<rect x="92" y="14" width="40" height="15" rx="3" fill="#1E2A2A"/><circle cx="16" cy="60" r="3" fill="#FFE9A8"/>' +
+      '<text x="112" y="46" font-family="Work Sans,sans-serif" font-size="13" font-weight="900" fill="#0F7A5F" text-anchor="middle"' + (dietro ? ' transform="translate(224 0) scale(-1 1)"' : "") + ">M6</text></svg>";
+  }
+  function trenoRadar(box, lista, CONT, nomeTema) {
+    if (!lista.length) { box.innerHTML = '<p class="avviso">Nessun titolo nelle ultime 24 ore: il treno riparte con il prossimo aggiornamento.</p>'; return; }
+    var fermo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pos = 0, aperto = -1, uscita = null, gruppo = [], vuota = '<p class="rg-vuota">Tocca un vagone per aprire la notizia.</p>';
+    box.innerHTML = '<div class="rg-binario"><span class="rg-cartello">BINARIO 6 · IN EVIDENZA OGGI</span><div class="rg-treno"></div></div>' +
+      '<div class="rg-comandi"><button type="button" class="rg-avanti">Prossimo treno ›</button><span class="rg-stato"></span></div><div class="rg-scheda">' + vuota + "</div>";
+    var tr = box.querySelector(".rg-treno"), bin = box.querySelector(".rg-binario"), stato = box.querySelector(".rg-stato"), sk = box.querySelector(".rg-scheda");
+    function scala() { return Math.min(1, (bin.clientWidth - 20) / (tr.scrollWidth || 1)); }
+    function metti(x, anima) { if (!anima || fermo) tr.style.transition = "none"; tr.style.transform = "translateX(" + x + "px) scale(" + scala() + ")"; void tr.offsetWidth; tr.style.transition = ""; }
+    function carica() {
+      gruppo = []; for (var r = 0; r < Math.min(5, lista.length); r++) gruppo.push(lista[(pos + r) % lista.length]);
+      pos = (pos + 5) % lista.length;
+      tr.innerHTML = rgCabina(false) + gruppo.map(function (t, i) {
+        return '<button type="button" class="rg-vagone" data-i="' + i + '" aria-label="' + esc(t.testata + ": " + t.titolo) + '"><span class="rg-dsp">' + esc(oraRoma(t.data) + " " + t.testata) + '</span><span class="rg-fin"></span><span class="rg-riga"></span><span class="rg-nr">' + (i + 1) + "</span></button>";
+      }).join("") + rgCabina(true);
+      tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.addEventListener("click", function () { apri(+b.getAttribute("data-i")); }); });
+    }
+    function entra() {
+      carica(); aperto = -1; metti(bin.clientWidth + 20, false);
+      metti(Math.max(10, (bin.clientWidth - tr.scrollWidth * scala()) / 2), true);
+      stato.textContent = lista.length > 5 ? "Riparte tra pochi secondi con i titoli successivi" : "";
+      clearTimeout(uscita); if (lista.length > 5) uscita = setTimeout(esci, 9000);
+    }
+    function esci() { if (aperto >= 0) return; metti(-tr.scrollWidth - 30, true); setTimeout(entra, fermo ? 0 : 2300); }
+    function apri(i) {
+      aperto = i; clearTimeout(uscita);
+      tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-i") === i); });
+      stato.textContent = "Treno fermo finché la scheda è aperta";
+      var t = gruppo[i], c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null, f = fattiTitolo(t, CONT);
+      sk.innerHTML = '<article class="rg-sk"><div class="rg-sk-testa"><span class="rg-targa"><i>M6</i>Vagone ' + (i + 1) + '</span><span class="rg-meta">' + esc(t.testata) + " · " + esc(giornoRoma(t.data)) + ", ore " + esc(oraRoma(t.data)) + "</span></div>" +
+        '<h3 class="rg-sk-titolo">' + esc(t.titolo) + "</h3><div>" + pillTemi(t, nomeTema) + "</div>" +
+        (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") +
+        (f.length ? '<div class="rg-dati"><b>I dati ufficiali su questo tema</b>' + (t.altro_paese ? '<p class="tipo">La notizia riguarda un altro paese: questi sono i dati dell\'Italia, per confronto.</p>' : "") + "<ul>" + f.slice(0, 3).map(fattoContesto).join("") + "</ul></div>" : "") +
+        '<div class="rg-sk-testa"><a class="rg-vai" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">Leggi l\'articolo su ' + esc(t.testata) + ' ↗</a><button type="button" class="rg-chiudi">Chiudi e fai ripartire</button></div></article>';
+      sk.querySelector(".rg-chiudi").addEventListener("click", function () { chiudi(); esci(); });
+    }
+    function chiudi() { aperto = -1; sk.innerHTML = vuota; tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.classList.remove("on"); }); }
+    box.querySelector(".rg-avanti").addEventListener("click", function () { chiudi(); esci(); });
+    if (lista.length <= 5) box.querySelector(".rg-avanti").hidden = true;
+    entra();
+  }
+  // elenco dei titoli (Bologna, Italia e mondo) con filtri, raggruppati per giorno
+  function elencoRadar(box, titoli, CONT, nomeTema, temi) {
     if (!box) return;
+    var filtro = "tutti", quanti = 40;
+    var presenti = temi.filter(function (tm) { return titoli.some(function (t) { return (t.temi || []).indexOf(tm.id) >= 0; }); }).slice(0, 8);
+    box.innerHTML = '<div class="comandi-mappa radar-filtri"><button class="bottone-mappa attivo" data-f="tutti">Tutti (' + titoli.length + ')</button><button class="bottone-mappa" data-f="dichiarazioni">Dichiarazioni</button><button class="bottone-mappa" data-f="numeri">Con un numero</button>' +
+      presenti.map(function (t) { return '<button class="bottone-mappa" data-f="t:' + esc(t.id) + '">' + esc(t.nome) + "</button>"; }).join("") + '</div><div class="rg-lista"></div>';
+    function passa(t) {
+      if (filtro === "tutti") return true;
+      if (filtro === "numeri") return !!t.confronto;
+      if (filtro === "dichiarazioni") return !!t.dichiarazione;
+      return (t.temi || []).indexOf(filtro.slice(2)) >= 0;
+    }
+    function disegna() {
+      var scelti = titoli.filter(passa), giorno = "", out = "";
+      scelti.slice(0, quanti).forEach(function (t) {
+        var g = giornoRoma(t.data);
+        if (g !== giorno) { out += '<h4 class="radar-giorno">' + esc(g) + "</h4>"; giorno = g; }
+        var c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null, f = fattiTitolo(t, CONT);
+        out += '<div class="radar-voce"><div class="radar-meta"><b>' + esc(t.testata) + "</b>" + (t.testate && t.testate.length > 1 ? " e altre" : "") + " · " + esc(oraRoma(t.data)) + " · " + pillTemi(t, nomeTema) + "</div>" +
+          '<a class="radar-titolo" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">' + esc(t.titolo) + "</a>" +
+          (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") +
+          (f.length ? '<details class="radar-dati"><summary>' + (t.dichiarazione ? "Cosa dicono i dati ufficiali su questa affermazione" : "I dati ufficiali su questo tema") + "</summary>" +
+            (t.altro_paese ? '<p class="tipo">La notizia riguarda un altro paese: questi sono i dati dell\'Italia, per confronto.</p>' : "") + "<ul>" + f.slice(0, 3).map(fattoContesto).join("") + "</ul></details>" :
+            (t.temi || []).indexOf("comunali_bo") >= 0 ? '<p class="radar-link"><a href="elezioni.html">Candidati, partiti e dati del 2021 nella pagina Sindaco Bo. 2027 →</a></p>' : "") + "</div>";
+      });
+      if (!scelti.length) out = '<p class="avviso">Nessun titolo per questo filtro negli ultimi 7 giorni.</p>';
+      if (scelti.length > quanti) out += '<button class="radar-altri">Mostra altri ' + Math.min(40, scelti.length - quanti) + " titoli (" + (scelti.length - quanti) + " in tutto)</button>";
+      box.querySelector(".rg-lista").innerHTML = out;
+      var b = box.querySelector(".radar-altri"); if (b) b.addEventListener("click", function () { quanti += 40; disegna(); });
+    }
+    box.querySelectorAll(".radar-filtri button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        box.querySelectorAll(".radar-filtri button").forEach(function (x) { x.classList.remove("attivo"); });
+        b.classList.add("attivo"); filtro = b.getAttribute("data-f"); quanti = 40; disegna();
+      });
+    });
+    disegna();
+  }
+  function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\//.test(t.link || ""); }
+  function avviaVerifica() {
+    unaSezione("in-evidenza");
+    var ev = document.getElementById("rg-evidenza");
+    if (!ev) return;
     fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
-      var temi = R.temi || [], titoli = R.titoli || [], filtro = "tutti", quanti = 40, CONT = R.contesto || {};
-      var nomeTema = {}; temi.forEach(function (t) { nomeTema[t.id] = t.nome; });
+      var temi = R.temi || [], CONT = R.contesto || {}, nomeTema = {};
+      temi.forEach(function (t) { nomeTema[t.id] = t.nome; });
+      var gen = new Date(R.generato || Date.now()).getTime();
+      var sett = (R.titoli || []).filter(function (t) { return new Date(t.data).getTime() >= gen - 7 * 864e5; })
+        .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+      var oggi = sett.filter(function (t) { return new Date(t.data).getTime() >= gen - 864e5; }).slice(0, 15);
+      if (!document.getElementById("in-evidenza").hidden) trenoRadar(ev, oggi, CONT, nomeTema);
+      elencoRadar(document.getElementById("rg-bologna"), sett.filter(suBologna), CONT, nomeTema, temi);
+      var it = document.getElementById("rg-italia");
+      elencoRadar(it, sett.filter(function (t) { return !suBologna(t); }), CONT, nomeTema, temi);
       var max = Math.max.apply(null, temi.map(function (t) { return t.ultimi_7; }).concat([1]));
-      var html = '<h3 class="sottotitolo-tabella">Di cosa si parla negli ultimi 7 giorni</h3><div class="barre radar-temi">' +
+      it.insertAdjacentHTML("beforeend", '<h3 class="sottotitolo-tabella">Di cosa si parla negli ultimi 7 giorni</h3><div class="barre radar-temi">' +
         temi.filter(function (t) { return t.ultimi_7 > 0; }).slice(0, 10).map(function (t) {
-          return '<div class="barra-riga"><span class="barra-nome"><a href="' + esc(t.pagina) + '">' + esc(t.nome) + '</a></span><span class="barra-traccia"><i style="width:' + (100 * t.ultimi_7 / max).toFixed(1) + '%"></i></span><span class="barra-val">' + t.ultimi_7 + (t.ultimi_7 === 1 ? " titolo" : " titoli") + " · settimana prima " + t.precedenti_7 + "</span></div>";
-        }).join("") + "</div>" +
-        '<p class="periodo">Conta i titoli, non gli articoli letti: dice di cosa scrivono le testate, non quanto è importante un tema.</p>' +
-        '<div class="comandi-mappa radar-filtri"><button class="bottone-mappa attivo" data-f="tutti">Tutti</button><button class="bottone-mappa" data-f="dichiarazioni">Dichiarazioni</button><button class="bottone-mappa" data-f="numeri">Con un numero</button><button class="bottone-mappa" data-f="bologna">Bologna</button>' +
-        temi.slice(0, 8).map(function (t) { return '<button class="bottone-mappa" data-f="t:' + esc(t.id) + '">' + esc(t.nome) + "</button>"; }).join("") + "</div>" +
-        '<div id="radar-lista"></div>' +
+          return '<div class="barra-riga"><span class="barra-nome"><a href="' + esc(t.pagina) + '">' + esc(t.nome) + '</a></span><span class="barra-traccia"><i style="width:' + (100 * t.ultimi_7 / max).toFixed(1) + '%"></i></span><span class="barra-val">' + t.ultimi_7 + "</span></div>";
+        }).join("") + '</div><p class="periodo">Conta i titoli, non gli articoli letti: dice di cosa scrivono le testate, non quanto è importante un tema.</p>' +
         '<div class="solo-esperto"><h3 class="sottotitolo-tabella">Stato delle testate</h3><div class="tabella-scorre"><table class="tabella"><thead><tr><th>Testata</th><th>Stato</th><th>Titoli letti</th><th>Feed usati</th></tr></thead><tbody>' +
         Object.keys(R.testate || {}).map(function (n) { var s = R.testate[n]; return "<tr><td>" + esc(n) + "</td><td>" + (s.stato === "ok" ? "leggibile" : "non leggibile") + "</td><td>" + (s.titoli || 0) + "</td><td>" + (s.feed || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + esc(u.replace(/^https?:\/\//, "").slice(0, 50)) + "</a>"; }).join("<br>") + "</td></tr>"; }).join("") +
-        '</tbody></table></div></div><p class="fonte-riga">Aggiornato il ' + esc(dataIt(String(R.generato || "").slice(0, 10))) + ". " + esc(R.regole || "") + "</p>";
-      box.innerHTML = html;
-      nastro(temi, titoli, CONT, nomeTema);
-      function passa(t) {
-        if (filtro === "tutti") return true;
-        if (filtro === "numeri") return !!t.confronto;
-        if (filtro === "dichiarazioni") return !!t.dichiarazione;
-        if (filtro === "bologna") return t.bologna || t.temi.indexOf("comunali_bo") >= 0;
-        return t.temi.indexOf(filtro.slice(2)) >= 0;
-      }
-      function disegna() {
-        var scelti = titoli.filter(passa), giorno = "", out = "";
-        scelti.slice(0, quanti).forEach(function (t) {
-          var g = dataIt(String(t.data).slice(0, 10));
-          if (g !== giorno) { out += '<h4 class="radar-giorno">' + esc(g) + "</h4>"; giorno = g; }
-          var c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null;
-          out += '<div class="radar-voce"><div class="radar-meta"><b>' + esc(t.testata) + "</b>" + (t.testate && t.testate.length > 1 ? " e altre" : "") + " · " + t.temi.map(function (k) { return '<span class="pill neutro">' + esc(nomeTema[k] || k) + "</span>"; }).join(" ") +
-            (t.dichiarazione ? ' <span class="pill dichiarazione">' + (t.chi ? "Dichiarazione: " + esc(t.chi) : "Contiene una dichiarazione") + "</span>" : "") +
-            (t.altro_paese ? ' <span class="pill neutro">Altro paese</span>' : "") + "</div>" +
-            '<a class="radar-titolo" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">' + esc(t.titolo) + "</a>" +
-            (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") +
-            (function () {
-              var fatti = []; t.temi.forEach(function (k) { (CONT[k] || []).forEach(function (f) { if (fatti.indexOf(f) < 0) fatti.push(f); }); });
-              if (!fatti.length) return t.temi.indexOf("comunali_bo") >= 0 ? '<p class="radar-link"><a href="elezioni.html">Candidati, partiti e dati del 2021 nella pagina Sindaco Bo. 2027 →</a></p>' : "";
-              return '<details class="radar-dati"><summary>' + (t.dichiarazione ? "Cosa dicono i dati ufficiali su questa affermazione" : "I dati ufficiali su questo tema") + "</summary>" +
-                (t.altro_paese ? '<p class="tipo">La notizia riguarda un altro paese: questi sono i dati dell\'Italia, per confronto.</p>' : "") +
-                "<ul>" + fatti.slice(0, 3).map(fattoContesto).join("") + "</ul></details>";
-            })() + "</div>";
-        });
-        if (!scelti.length) out = '<p class="avviso">Nessun titolo per questo filtro negli ultimi giorni.</p>';
-        if (scelti.length > quanti) out += '<button class="radar-altri">Mostra altri ' + Math.min(40, scelti.length - quanti) + " titoli (" + (scelti.length - quanti) + " in tutto)</button>";
-        document.getElementById("radar-lista").innerHTML = out;
-        var b = box.querySelector(".radar-altri"); if (b) b.addEventListener("click", function () { quanti += 40; disegna(); });
-      }
-      box.querySelectorAll(".radar-filtri button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          box.querySelectorAll(".radar-filtri button").forEach(function (x) { x.classList.remove("attivo"); });
-          b.classList.add("attivo"); filtro = b.getAttribute("data-f"); quanti = 40; disegna();
-        });
-      });
-      disegna();
-    }).catch(function () { box.innerHTML = '<p class="avviso">Il radar non è ancora disponibile: parte con il prossimo aggiornamento notturno.</p>'; });
+        '</tbody></table></div></div><p class="fonte-riga">Aggiornato il ' + esc(dataIt(String(R.generato || "").slice(0, 10))) + ". " + esc(R.regole || "") + " Bologna: titoli segnati come Bologna, sulle comunali 2027 o dalla cronaca di Bologna del Carlino.</p>");
+    }).catch(function () { ev.innerHTML = '<p class="avviso">La pagina Stampa non è disponibile in questo momento: riprova più tardi.</p>'; });
   }
 
   // ---------------------------------------------------------- CHI DECIDE
@@ -2170,7 +2215,7 @@
     }
       if (!man.length) html += '<p class="avviso">Nessun dato disponibile.</p>';
     }
-    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html", "Radar", "lente", "le notizie su Bologna"], ["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
+    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#bologna", "Stampa", "torri", "le notizie su Bologna"], ["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
     return testaPagina + html;
   }
 
@@ -3062,7 +3107,7 @@
 
   // ---------------------------------------------------------- METODO
   // Metodo e fonti: non è una pagina, si apre in fondo a ogni pagina
-  var METODO_HTML = "<section class=\"sezione\">\n    <div class=\"metodo\">\n      <p id=\"metodo-autore\"><strong>Come è stato fatto.</strong> Il sito (codice, programmi che scaricano e controllano i dati, analisi e testi) è stato realizzato con <b>Claude</b>, un'intelligenza artificiale di Anthropic. L'idea è dell'autore del progetto, che ha scelto argomenti, fonti e impostazione e ha guidato e rivisto il lavoro passo per passo. I numeri non sono scritti a mano dall'IA: li scaricano ogni giorno i programmi dalle fonti ufficiali indicate, con controlli automatici di plausibilità. Un'IA può comunque sbagliare: se trovi un errore, segnalalo.</p><p><strong>Da dove vengono i numeri.</strong> I dati su Italia e Unione europea arrivano da <a href=\"https://ec.europa.eu/eurostat\">Eurostat</a>, l'ufficio statistico dell'UE, che pubblica i dati trasmessi dall'Istat in forma armonizzata: così Italia e media UE sono confrontabili. Ogni scheda indica il codice della tabella e, in modalità esperto, il link all'interrogazione esatta. I dati su Bologna (residenti, abitazioni, quartieri, elezioni) arrivano dal portale open data del Comune; i pochi inseriti a mano, come la sicurezza stradale, riportano fonte e data di verifica.</p>\n      <p><strong>Come si aggiorna.</strong> Ogni notte un programma scarica di nuovo tutte le tabelle. Quasi nessun dato cambia ogni giorno: i prezzi escono ogni mese, il PIL ogni trimestre, nascite, morti e reati ogni anno e con mesi di ritardo. Per questo ogni scheda dice a quale periodo si riferisce il dato.</p>\n      <p><strong>Quando qualcosa non funziona.</strong> Se una fonte non risponde, il sito non inventa nulla: mostra l'ultimo dato buono con l'etichetta «non aggiornato», oppure «non disponibile».</p>\n      <p><strong>Chi decide cosa.</strong> Le indicazioni su quale livello di governo ha la leva principale su ogni dato sono una sintesi semplificata: molte competenze sono condivise. La pagina <a href=\"chi-decide.html\">Chi decide cosa</a> spiega i dettagli.</p>\n      <p><strong>Bologna.</strong> I dati del Comune vengono letti dal portale open data. Prima di essere pubblicati passano un controllo di plausibilità (per esempio, la somma dei residenti dei quartieri deve coincidere con il totale e risultare credibile per Bologna); se il controllo fallisce, il dato non viene mostrato.</p>\n      <p><strong>Cosa il sito non fa.</strong> Non dà giudizi su partiti o persone e non pubblica verdetti automatici su articoli o dichiarazioni.</p>\n      <p id=\"metodo-radar\"><strong>Come funziona il Radar.</strong> Ogni notte il sito legge i feed RSS pubblici di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e prende solo titolo, link e data degli articoli. Tiene i titoli che parlano di temi misurati dal sito, riconosciuti da parole chiave, e li conserva per 14 giorni. Per ogni titolo mostra i dati ufficiali più recenti sul tema. Se il titolo, o il breve sommario che la testata allega al feed, contiene un numero su un indicatore del sito, lo confronta con il dato ufficiale e dice solo se coincide, se coincide con un dato precedente o se è diverso: un valore diverso può dipendere da una misura, un periodo o un territorio diversi, ed è un invito a controllare, non un errore accertato. Previsioni, dati di altri paesi o di singole regioni sono segnati come non confrontabili. Il sommario serve solo a cercare il numero e non viene ripubblicato. «In evidenza oggi» mostra un titolo per ciascuno dei temi più presenti nella settimana, scelto preferendo quelli con un numero da confrontare o con una dichiarazione.</p>\n      <p><strong>Limiti da conoscere.</strong> Le definizioni europee a volte differiscono da quelle citate nei comunicati Istat (le note lo segnalano). I dati recenti sono spesso provvisori e vengono rivisti. I reati denunciati non sono tutti i reati commessi.</p>\n    </div>\n  </section>";
+  var METODO_HTML = "<section class=\"sezione\">\n    <div class=\"metodo\">\n      <p id=\"metodo-autore\"><strong>Come è stato fatto.</strong> Il sito (codice, programmi che scaricano e controllano i dati, analisi e testi) è stato realizzato con <b>Claude</b>, un'intelligenza artificiale di Anthropic. L'idea è dell'autore del progetto, che ha scelto argomenti, fonti e impostazione e ha guidato e rivisto il lavoro passo per passo. I numeri non sono scritti a mano dall'IA: li scaricano ogni giorno i programmi dalle fonti ufficiali indicate, con controlli automatici di plausibilità. Un'IA può comunque sbagliare: se trovi un errore, segnalalo.</p><p><strong>Da dove vengono i numeri.</strong> I dati su Italia e Unione europea arrivano da <a href=\"https://ec.europa.eu/eurostat\">Eurostat</a>, l'ufficio statistico dell'UE, che pubblica i dati trasmessi dall'Istat in forma armonizzata: così Italia e media UE sono confrontabili. Ogni scheda indica il codice della tabella e, in modalità esperto, il link all'interrogazione esatta. I dati su Bologna (residenti, abitazioni, quartieri, elezioni) arrivano dal portale open data del Comune; i pochi inseriti a mano, come la sicurezza stradale, riportano fonte e data di verifica.</p>\n      <p><strong>Come si aggiorna.</strong> Ogni notte un programma scarica di nuovo tutte le tabelle. Quasi nessun dato cambia ogni giorno: i prezzi escono ogni mese, il PIL ogni trimestre, nascite, morti e reati ogni anno e con mesi di ritardo. Per questo ogni scheda dice a quale periodo si riferisce il dato.</p>\n      <p><strong>Quando qualcosa non funziona.</strong> Se una fonte non risponde, il sito non inventa nulla: mostra l'ultimo dato buono con l'etichetta «non aggiornato», oppure «non disponibile».</p>\n      <p><strong>Chi decide cosa.</strong> Le indicazioni su quale livello di governo ha la leva principale su ogni dato sono una sintesi semplificata: molte competenze sono condivise. La pagina <a href=\"chi-decide.html\">Chi decide cosa</a> spiega i dettagli.</p>\n      <p><strong>Bologna.</strong> I dati del Comune vengono letti dal portale open data. Prima di essere pubblicati passano un controllo di plausibilità (per esempio, la somma dei residenti dei quartieri deve coincidere con il totale e risultare credibile per Bologna); se il controllo fallisce, il dato non viene mostrato.</p>\n      <p><strong>Cosa il sito non fa.</strong> Non dà giudizi su partiti o persone e non pubblica verdetti automatici su articoli o dichiarazioni.</p>\n      <p id=\"metodo-radar\"><strong>Come funziona la pagina Stampa.</strong> Ogni mattina il sito legge i feed RSS pubblici di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e prende solo titolo, link e data degli articoli. Tiene i titoli che parlano di temi misurati dal sito, riconosciuti da parole chiave, e li conserva per 14 giorni. Per ogni titolo mostra i dati ufficiali più recenti sul tema. Se il titolo, o il breve sommario che la testata allega al feed, contiene un numero su un indicatore del sito, lo confronta con il dato ufficiale e dice solo se coincide, se coincide con un dato precedente o se è diverso: un valore diverso può dipendere da una misura, un periodo o un territorio diversi, ed è un invito a controllare, non un errore accertato. Previsioni, dati di altri paesi o di singole regioni sono segnati come non confrontabili. Il sommario serve solo a cercare il numero e non viene ripubblicato. «In evidenza oggi» mostra un titolo per ciascuno dei temi più presenti nella settimana, scelto preferendo quelli con un numero da confrontare o con una dichiarazione.</p>\n      <p><strong>Limiti da conoscere.</strong> Le definizioni europee a volte differiscono da quelle citate nei comunicati Istat (le note lo segnalano). I dati recenti sono spesso provvisori e vengono rivisti. I reati denunciati non sono tutti i reati commessi.</p>\n    </div>\n  </section>";
   function impostaMetodo() {
     var d = document.getElementById("metodo");
     if (!d) return;
@@ -3125,7 +3170,7 @@
         contoAllaRovescia(dt);
       }
       mostra();
-      if (PAGINA === "italia" || PAGINA === "europa" || PAGINA === "bologna" || PAGINA === "elezioni" || PAGINA === "governo") window.addEventListener("hashchange", function () { location.reload(); });
+      if (PAGINA === "italia" || PAGINA === "europa" || PAGINA === "bologna" || PAGINA === "elezioni" || PAGINA === "governo" || PAGINA === "verifica") window.addEventListener("hashchange", function () { location.reload(); });
     })
     .catch(function (e) {
       console.error(e);

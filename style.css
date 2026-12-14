@@ -1842,3 +1842,70 @@ body[data-pagina="elezioni"] .disc .dl-simb img, body[data-pagina="elezioni"] .d
 body[data-pagina="elezioni"] .disc .dl-fine .dl-simb { width: 48px; height: 48px; border: 4px dashed #1d1d1b; background: repeating-linear-gradient(45deg, #FFC21A 0 7px, #FFF6DA 7px 14px); color: #1d1d1b; }
 body[data-pagina="elezioni"] .disc .dl-fermata i, body[data-pagina="elezioni"] .disc .dl-fine i { font-size: 12px; line-height: 1.25; padding: 0 4px; }
 @media (max-width: 640px) { body[data-pagina="elezioni"] .disc .disc-display { margin-right: 0; margin-top: 18px; } }
+
+/* M6 Radar Giornalistico: pagina avorio come Italia, in verde petrolio (consegna 82) */
+body[data-pagina="verifica"] {
+  --fondo: #FBF7EE; --fondo-testata: #F6EFE0; --carta: #FFFDF8; --fondo-tenue: #F3EBDA; --bordo: #E6DAC4;
+  --inchiostro: #2B2218; --grigio: #7A6A55; --testo-intro: #3E3226; --fondo-interruttore: #EADFC9;
+  --font-titolo: "Playfair Display", Georgia, serif; --font-testo: "Lora", Georgia, serif; --font-ui: "Work Sans", system-ui, sans-serif; --font-sottotitolo: "Work Sans", system-ui, sans-serif;
+  --accento: #0F7A5F; --accento-tenue: #DCEFE8;
+}
+body[data-pagina="verifica"] .titolo-pagina { color: #000; font-family: "Playfair Display", Georgia, serif; }
+body[data-pagina="verifica"] .intro-pagina { font-family: "Lora", Georgia, serif; }
+body[data-pagina="verifica"] .sezione-testa h2 { font-family: "Playfair Display", Georgia, serif; color: #000; }
+body[data-pagina="verifica"] .sezione-testa .icona { color: #0F7A5F; background: #E2F1EC; }
+body[data-pagina="verifica"] .scheda h3 { font-family: "Playfair Display", Georgia, serif; color: #000; font-size: 18px; }
+body[data-pagina="verifica"] .scheda p, body[data-pagina="verifica"] .scheda { font-family: "Lora", Georgia, serif; }
+body[data-pagina="verifica"] .valore { font-family: "Work Sans", system-ui, sans-serif; font-weight: 600; }
+body[data-pagina="verifica"] .periodo, body[data-pagina="verifica"] .confronti, body[data-pagina="verifica"] .andamento b, body[data-pagina="verifica"] .fonte { font-family: "Work Sans", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { body[data-pagina="verifica"] { --fondo: #FBF7EE; --carta: #FFFDF8; --inchiostro: #2B2218; --grigio: #7A6A55; --bordo: #E6DAC4; --fondo-testata: #F6EFE0; --fondo-tenue: #F3EBDA; color-scheme: light; } body[data-pagina="verifica"] .linea-metro .ln-nome span, body[data-pagina="verifica"] .mc-st.qui span { filter: none; } body[data-pagina="verifica"] .mc-st i { background: #fff; } body[data-pagina="verifica"] .mc-st.qui i { background: var(--c); } body[data-pagina="verifica"] .mc-st span { color: #3a3731; } body[data-pagina="verifica"] .mc-st:not(.qui) i { color: var(--c); } }
+body[data-pagina="verifica"] .sezione-testa { background: #0F7A5F; color: #fff; border-radius: 14px; padding: 12px 18px; align-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+body[data-pagina="verifica"] .sezione-testa h2 { color: #fff; font-family: "Work Sans", sans-serif; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 22px; }
+body[data-pagina="verifica"] .sezione-testa h2::before { content: "M6"; display: inline-block; background: #fff; color: #0F7A5F; border-radius: 6px; padding: 1px 8px; margin-right: 12px; font-size: 16px; vertical-align: 3px; }
+body[data-pagina="verifica"] .sezione-testa p { color: #D5EEE6; font-family: "Lora", serif; }
+body[data-pagina="verifica"] .sezione-testa .icona { background: rgba(255,255,255,.15); color: #fff; }
+body[data-pagina="verifica"] .valore { background: #0B0B0B; color: #FFC21A; font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; font-size: 46px; letter-spacing: .04em; padding: 12px 16px; border-radius: 12px; text-shadow: 0 0 8px rgba(255,180,0,.45); box-shadow: inset 0 0 0 3px #1E1E1E; display: inline-flex; align-items: baseline; gap: 8px; align-self: flex-start; }
+body[data-pagina="verifica"] .valore small { color: #E8E8E8; font-family: "IBM Plex Mono", monospace; font-size: 13px; text-shadow: none; letter-spacing: 0; }
+body[data-pagina="verifica"] .confronti strong { font-family: "IBM Plex Mono", monospace; }
+body[data-pagina="verifica"] .confronti .ue strong { color: #2346A8; }
+body[data-pagina="verifica"] .scheda { border: 2px solid #2B2218; border-radius: 14px; }
+body[data-pagina="verifica"] .scheda h3 { align-self: flex-start; padding: 7px 14px 7px 10px; background: #0F7A5F; color: #fff; border: 2px solid #0A5A46; border-radius: 10px; font: 700 14px "Work Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 #0A5A46; }
+body[data-pagina="verifica"] .scheda h3::before { content: "M6"; background: #fff; color: #0F7A5F; border-radius: 5px; padding: 0 6px; font-size: 12px; font-weight: 800; }
+body[data-pagina="verifica"] .valore .pc { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 800; font-size: .92em; line-height: 1; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.35); letter-spacing: 0; margin-left: 3px; -webkit-font-smoothing: antialiased; }
+body[data-pagina="verifica"] .valore small { font-family: "Work Sans", Arial, sans-serif !important; font-weight: 600; font-size: 13px; color: #F1E9D8; text-shadow: none; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+body[data-pagina="verifica"] .mappa-regioni .avviso { border: 2px solid #0F7A5F; border-left-width: 6px; background: #FFFDF8; color: #2B2218; border-radius: 12px; }
+
+/* M6 Radar Giornalistico: treno «In evidenza oggi» (consegna 82) */
+.rg-binario { position: relative; height: 200px; overflow: hidden; border: 1px solid var(--bordo); border-radius: 14px; background: linear-gradient(#FBF7EE 0 70%, #E9E0CC 70% 74%, #FBF7EE 74%); }
+.rg-binario::before { content: ""; position: absolute; left: 0; right: 0; bottom: 30px; height: 3px; background: #8C7C64; }
+.rg-binario::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 8px; background: repeating-linear-gradient(90deg, #8C7C64 0 8px, transparent 8px 26px); }
+.rg-cartello { position: absolute; left: 14px; top: 10px; font: 800 11px "Work Sans", sans-serif; letter-spacing: .14em; color: #7A6A55; }
+.rg-treno { position: absolute; left: 0; bottom: 33px; display: flex; align-items: flex-end; gap: 3px; transform-origin: left bottom; transition: transform 2.2s cubic-bezier(.45, 0, .2, 1); will-change: transform; }
+.rg-cab { display: block; flex: none; }
+.rg-vagone { position: relative; flex: none; width: clamp(96px, 12vw, 128px); height: 74px; border-radius: 9px; background: linear-gradient(#FDFDFB 0 66%, #E5E5E1 66% 78%, #0F7A5F 78% 88%, #2B2B2B 88%); border: 2px solid #9C9C96; cursor: pointer; padding: 0; overflow: hidden; }
+.rg-vagone:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.rg-vagone .rg-fin { position: absolute; left: 8px; right: 8px; top: 30px; height: 15px; border-radius: 4px; background: repeating-linear-gradient(90deg, #1E2A2A 0 15px, #5B6E6E 15px 17px); }
+.rg-vagone .rg-dsp { position: absolute; left: 6px; right: 6px; top: 5px; height: 20px; background: #0B0B0B; border-radius: 3px; font: 900 12px/20px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; white-space: nowrap; overflow: hidden; padding: 0 5px; text-overflow: ellipsis; text-align: left; }
+.rg-vagone .rg-nr { position: absolute; right: 6px; bottom: 15px; font: 800 10px "Work Sans", sans-serif; color: #555; }
+.rg-vagone .rg-riga { position: absolute; left: 0; right: 0; top: 48px; height: 3px; background: #FFC21A; }
+.rg-vagone.on { border-color: #000; box-shadow: 0 0 0 3px #FFC21A; }
+.rg-vagone.on .rg-dsp { color: #000; background: #FFC21A; }
+.rg-comandi { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font: 600 13px "Work Sans", sans-serif; color: #7A6A55; }
+.rg-comandi button, .rg-chiudi { font: 700 13px "Work Sans", sans-serif; border: 2px solid #2B2218; background: #fff; color: #2B2218; border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.rg-vuota { margin: 12px 0 0; font: 600 14px "Work Sans", sans-serif; color: #7A6A55; border: 2px dashed #E6DAC4; border-radius: 14px; padding: 14px; text-align: center; }
+.rg-sk { margin-top: 12px; background: #FFFDF8; border: 2px solid #2B2218; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; animation: rg-apri .35s ease; }
+@keyframes rg-apri { from { opacity: 0; transform: translateY(-8px); } }
+.rg-sk-testa { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rg-targa { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px 4px 6px; background: #0F7A5F; color: #fff; border: 2px solid #0A5A46; border-radius: 9px; font: 700 12px "Work Sans", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+.rg-targa i { font-style: normal; background: #fff; color: #0F7A5F; border-radius: 4px; padding: 0 5px; font-size: 11px; font-weight: 800; }
+.rg-meta { font: 600 12px "Work Sans", sans-serif; color: #7A6A55; text-transform: uppercase; letter-spacing: .04em; }
+.rg-sk-titolo { margin: 0; font: 700 22px/1.3 "Playfair Display", Georgia, serif; color: #000; }
+.rg-dati { background: #E2F1EC; border: 1px solid #9CCFC0; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; }
+.rg-dati > b { display: block; font: 700 12px "Work Sans", sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #0F7A5F; margin-bottom: 4px; }
+.rg-dati ul { margin: 0; padding-left: 18px; }
+.rg-vai { display: inline-flex; align-items: center; gap: 6px; font: 700 13.5px "Work Sans", sans-serif; color: #fff; background: #0F7A5F; border: 2px solid #0A5A46; border-radius: 9px; padding: 7px 13px; text-decoration: none; }
+.rg-vai:hover { background: #0A5A46; }
+body[data-pagina="verifica"] .radar-giorno { font: 800 13px "Work Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0F7A5F; border-bottom: 2px solid #0F7A5F; padding-bottom: 3px; }
+body[data-pagina="verifica"] .radar-titolo { font-family: "Lora", Georgia, serif; font-weight: 700; color: #000; }
+body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-mappa { font-family: "Work Sans", sans-serif; }
+@media (prefers-reduced-motion: reduce) { .rg-treno { transition: none; } .rg-sk { animation: none; } }
