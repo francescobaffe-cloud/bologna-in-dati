@@ -1909,3 +1909,17 @@ body[data-pagina="verifica"] .radar-giorno { font: 800 13px "Work Sans", sans-se
 body[data-pagina="verifica"] .radar-titolo { font-family: "Lora", Georgia, serif; font-weight: 700; color: #000; }
 body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-mappa { font-family: "Work Sans", sans-serif; }
 @media (prefers-reduced-motion: reduce) { .rg-treno { transition: none; } .rg-sk { animation: none; } }
+
+/* M6 Stampa: messaggio di benvenuto (prima pagina che si apre) */
+.rg-msg { margin: 0 0 14px; }
+.m3-giornale { background: #FFFDF8; border: 2px solid #2B2218; border-radius: 4px; padding: 14px 18px; box-shadow: 4px 4px 0 #2B2218; transform-origin: top center; }
+.m3-giornale.apri { animation: m3-apri .9s cubic-bezier(.2,.7,.2,1); }
+@keyframes m3-apri { from { transform: perspective(900px) rotateX(-75deg); opacity: 0; } }
+.m3-testata { display: flex; justify-content: space-between; border-bottom: 3px double #2B2218; padding-bottom: 6px; font: 800 12px "Work Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.m3-testata span:last-child { background: #0F7A5F; color: #fff; border-radius: 4px; padding: 0 6px; }
+.m3-tit { margin: 10px 0 8px; font: 700 34px/1.1 "Playfair Display", Georgia, serif; color: #000; }
+.m3-col { columns: 3 220px; column-gap: 22px; column-rule: 1px solid #E6DAC4; font: 15px/1.5 "Lora", Georgia, serif; }
+.m3-col p { margin: 0 0 8px; } .m3-col p:first-child::first-letter { float: left; font: 700 40px/0.9 "Playfair Display", serif; margin: 4px 6px 0 0; color: #0F7A5F; }
+.m3-fine { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid #2B2218; font: 800 16px "Work Sans", sans-serif; color: #0F7A5F; text-align: right; }
+@media (max-width: 600px) { .m3-tit { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .m3-giornale.apri { animation: none !important; } }

@@ -1789,8 +1789,8 @@
 
   // ---------------------------------------------------------- VERIFICA
   function paginaVerifica() {
-    return '<h1 class="titolo-pagina">Stampa</h1><p class="intro-pagina">Cosa scrivono i giornali sui temi che il sito misura, con i dati ufficiali accanto. Ogni mattina il sito legge i titoli di 8 testate (ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano, il Resto del Carlino) e mostra quelli degli ultimi 7 giorni: solo titolo, link e data, nessun verdetto automatico.</p>' +
-      '<section class="sezione" id="in-evidenza">' + intestazione("In evidenza oggi", "I titoli delle ultime 24 ore. Tocca un vagone per aprire la notizia.", "orologio") + '<div id="rg-evidenza"><p class="caricamento">Caricamento…</p></div></section>' +
+    return '<h1 class="titolo-pagina">Stampa</h1>' +
+      '<section class="sezione" id="in-evidenza">' + intestazione("In evidenza oggi", "I titoli delle ultime 24 ore, un vagone per titolo.", "orologio") + '<div id="rg-msg"></div><div id="rg-evidenza"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="bologna">' + intestazione("Bologna", "I titoli su Bologna degli ultimi 7 giorni, dal più recente.", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="italia-e-mondo">' + intestazione("Italia e mondo", "Tutti gli altri titoli degli ultimi 7 giorni, dal più recente.", "mondo") + '<div id="rg-italia"><p class="caricamento">Caricamento…</p></div></section>';
   }
@@ -1916,9 +1916,25 @@
     });
     disegna();
   }
+  // M6 Stampa: messaggio di benvenuto nella fermata «In evidenza oggi» come prima pagina di giornale che si apre
+  var MSG_STAMPA = {
+    tit: "Questa è la sezione Stampa!",
+    testo: ["Qui trovi i titoli di otto testate giornalistiche italiane: ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano e il Resto del Carlino.",
+      "Si aggiornano ogni mattina e restano in linea per sette giorni: sono solo quelli che riguardano i temi dei dati raccolti nel sito.",
+      "Presto arriverà anche la sezione «Fact checking»: potrai caricare un articolo e i suoi numeri verranno confrontati con i dati delle altre stazioni della metro."],
+    fine: "Intanto… scegli il tuo vagone!"
+  };
+  function messaggioStampa(box) {
+    if (!box) return;
+    var M = MSG_STAMPA, fermo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.className = "rg-msg";
+    box.innerHTML = '<article class="m3-giornale' + (fermo ? "" : " apri") + '"><div class="m3-testata"><span>DataSubway · edizione del giorno</span><span>M6</span></div><h3 class="m3-tit">' + esc(M.tit) + '</h3><div class="m3-col">' +
+      M.testo.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + '</div><p class="m3-fine">' + esc(M.fine) + "</p></article>";
+  }
   function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\//.test(t.link || ""); }
   function avviaVerifica() {
     unaSezione("in-evidenza");
+    messaggioStampa(document.getElementById("rg-msg"));
     var ev = document.getElementById("rg-evidenza");
     if (!ev) return;
     fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
