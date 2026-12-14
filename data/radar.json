@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-13T12:47:38.431565+00:00",
+ "generato": "2026-12-14T06:01:35.512368+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 93,
+   "titoli": 73,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 33,
+   "titoli": 32,
    "errori": []
   },
   "La Stampa": {
@@ -89,65 +89,72 @@
  },
  "temi": [
   {
-   "id": "inflazione_energia",
-   "nome": "Prezzi dell'energia",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 23,
-   "precedenti_7": 4
-  },
-  {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 21,
-   "precedenti_7": 1
+   "ultimi_7": 19,
+   "precedenti_7": 3
+  },
+  {
+   "id": "inflazione_energia",
+   "nome": "Prezzi dell'energia",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 19,
+   "precedenti_7": 8
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 17,
+   "ultimi_7": 18,
    "precedenti_7": 6
-  },
-  {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 17,
-   "precedenti_7": 2
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 17,
-   "precedenti_7": 0
+   "ultimi_7": 16,
+   "precedenti_7": 1
   },
   {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
-   "ultimi_7": 13,
-   "precedenti_7": 0
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 15,
+   "precedenti_7": 5
   },
   {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 10,
+   "ultimi_7": 11,
    "precedenti_7": 3
   },
   {
-   "id": "poverta",
-   "nome": "Povertà",
-   "pagina": "italia.html#societa",
-   "ultimi_7": 8,
-   "precedenti_7": 0
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 9,
+   "precedenti_7": 4
   },
   {
    "id": "case",
    "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
+   "ultimi_7": 7,
+   "precedenti_7": 0
+  },
+  {
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 7,
+   "precedenti_7": 2
+  },
+  {
+   "id": "pil",
+   "nome": "Crescita (PIL)",
+   "pagina": "italia.html#crescita",
    "ultimi_7": 6,
    "precedenti_7": 0
   },
@@ -155,15 +162,8 @@
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 5,
-   "precedenti_7": 0
-  },
-  {
-   "id": "pil",
-   "nome": "Crescita (PIL)",
-   "pagina": "italia.html#crescita",
-   "ultimi_7": 5,
-   "precedenti_7": 0
+   "ultimi_7": 4,
+   "precedenti_7": 1
   },
   {
    "id": "natalita",
@@ -189,6 +189,99 @@
  ],
  "titoli": [
   {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Ricchezza, Parma in testa. A Sud non basta il Pil in crescita",
+   "link": "https://www.ilsole24ore.com/art/ricchezza-parma-testa-sud-non-basta-pil-crescita-AJsN1VdC",
+   "data": "2026-12-14T05:58:08+00:00",
+   "visto": "2026-12-14T06:01:35.512368+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Dalla sicurezza al tram, i civici bocciano Lepore : \"Ora un percorso condiviso per l’alternativa\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/dalla-sicurezza-al-tram-i-bf8f7110",
+   "data": "2026-12-14T04:51:04+00:00",
+   "visto": "2026-12-14T06:01:35.512368+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Dalla",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "La crisi non attacca il mattone piceno. In aumento i mutui per l’acquisto di case",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/la-crisi-non-attacca-il-e94a953c",
+   "data": "2026-12-14T04:23:18+00:00",
+   "visto": "2026-12-14T06:01:35.512368+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "\"Poveri, persone sole e famiglie. Il Natale della Caritas accoglie tutti\"",
+   "link": "https://www.ilrestodelcarlino.it/macerata/cronaca/poveri-persone-sole-e-famiglie-ef4d17d1",
+   "data": "2026-12-14T04:16:17+00:00",
+   "visto": "2026-12-14T06:01:35.512368+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Ricostruzione, protestano gli operai della Crucianelli Rest Edile: “Da mesi senza stipendio”",
+   "link": "https://www.ilrestodelcarlino.it/macerata/cronaca/ricostruzione-operai-crucianelli-xuyfre6g",
+   "data": "2026-12-14T01:25:00+00:00",
+   "visto": "2026-12-14T06:01:35.512368+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Rest Edile",
+   "dichiarazione": true
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Primarie a Milano, il programma di Carlotta Cossutta: tetto agli affitti e pedaggi per i Suv",
+   "link": "https://milano.repubblica.it/cronaca/2026/12/13/news/carlotta_cossutta_primarie_milano_programma-425792657/?rss",
+   "data": "2026-12-13T16:50:44+00:00",
+   "visto": "2026-12-14T06:01:35.512368+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
    "testata": "ANSA",
    "titolo": "Il carovita ridisegna il Natale, 900 euro in più nel 2026 per gli stessi consumi",
    "link": "https://www.ansa.it/sito/notizie/economia/pmi/2026/12/13/cna-il-carovita-ridisegna-il-natale-900-euro-in-piu-nel-2026-per_87f32e0d-c80d-4140-8de7-e9b6afcb3034.html",
@@ -201,7 +294,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -216,7 +312,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "Il Messaggero",
