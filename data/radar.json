@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-14T06:01:35.512368+00:00",
+ "generato": "2026-12-14T13:27:51.030530+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 73,
+   "titoli": 101,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 58,
+   "titoli": 57,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -89,18 +89,18 @@
  },
  "temi": [
   {
+   "id": "inflazione_energia",
+   "nome": "Prezzi dell'energia",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 19,
+   "precedenti_7": 10
+  },
+  {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
    "ultimi_7": 19,
    "precedenti_7": 3
-  },
-  {
-   "id": "inflazione_energia",
-   "nome": "Prezzi dell'energia",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 19,
-   "precedenti_7": 8
   },
   {
    "id": "comunali_bo",
@@ -114,21 +114,28 @@
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 16,
-   "precedenti_7": 1
+   "precedenti_7": 2
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 15,
-   "precedenti_7": 5
+   "ultimi_7": 14,
+   "precedenti_7": 6
   },
   {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 11,
+   "ultimi_7": 12,
    "precedenti_7": 3
+  },
+  {
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 10,
+   "precedenti_7": 2
   },
   {
    "id": "sicurezza",
@@ -145,24 +152,17 @@
    "precedenti_7": 0
   },
   {
-   "id": "poverta",
-   "nome": "Povertà",
-   "pagina": "italia.html#societa",
-   "ultimi_7": 7,
-   "precedenti_7": 2
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 5,
+   "precedenti_7": 1
   },
   {
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
-   "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "occupazione",
-   "nome": "Occupazione",
-   "pagina": "italia.html#lavoro",
-   "ultimi_7": 4,
+   "ultimi_7": 5,
    "precedenti_7": 1
   },
   {
@@ -188,6 +188,140 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "In E-R l'occupazione femminile al 68%, sopra la media nazionale",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/14/in-e-r-loccupazione-femminile-al-68-sopra-la-media-nazionale_bdd8b11f-8f6d-473a-855a-1b8f0cedb0ed.html",
+   "data": "2026-12-14T12:43:38+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 68.0,
+    "dove": "titolo",
+    "indicatore": "occupazione",
+    "nome": "Tasso di occupazione 20-64 anni",
+    "unita": "%",
+    "ultimo": 68.1,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa il tasso di occupazione 20-64 anni (Eurostat); Istat pubblica anche quello 15-64",
+    "esito": "dato_precedente",
+    "periodo_trovato": "2026-Q1"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Mattarella: 'Divario insostenibile tra poveri e ricchi, ricorda 'ancien regime''",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/14/mattarella-divario-insostenibile-tra-poveri-e-ricchi-ricorda-ancien-regime_b96b884c-8b86-45db-8567-e0715a397ff4.html",
+   "data": "2026-12-14T12:28:35+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Mattarella",
+   "dichiarazione": true,
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Mattarella, divario insostenibile tra poveri e ricchi, ricorda 'ancien regime'",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/14/mattarella-divario-insostenibile-tra-poveri-e-ricchi-ricorda-ancien-regime_d0852896-4b48-4bfa-aff7-a4e99e816e07.html",
+   "data": "2026-12-14T11:52:44+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund in avvio è poco mosso a 101,6 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/14/lo-spread-tra-btp-e-bund-in-avvio-e-poco-mosso-a-1016-punti-base_b3d8d430-1812-45a9-a735-c9708bfcfb39.html",
+   "data": "2026-12-14T07:27:51+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "La Taurus piega Pesaro. Colpo salvezza al Triccoli. Laffitte guida la riscossa",
+   "link": "https://www.ilrestodelcarlino.it/ancona/cronaca/la-taurus-piega-pesaro-colpo-2421d5e4",
+   "data": "2026-12-14T07:19:20+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Sei famiglie su cento non arrivano a fine mese. Piemonte nella morsa della povertà",
+   "link": "https://www.lastampa.it/nord-ovest/2026/12/14/news/poverta_sicurezza_istat_benessere_piemonte-15827064/",
+   "data": "2026-12-14T07:12:00+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas in avvio di settimana è in deciso calo a 72 euro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/14/il-prezzo-del-gas-in-avvio-di-settimana-e-in-deciso-calo-a-72-euro_d7062ad4-24a4-4d37-b26e-2582d5a101b6.html",
+   "data": "2026-12-14T07:10:06+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "L’anno nero delle bollette ecco chi ha pagato il conto",
+   "link": "https://www.repubblica.it/economia/2026/12/14/news/l_anno_nero_delle_bollette_ecco_chi_ha_pagato_il_conto-425788519/?rss",
+   "data": "2026-12-14T07:00:00+00:00",
+   "visto": "2026-12-14T13:27:51.030530+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Sole 24 Ore",
    "titolo": "Ricchezza, Parma in testa. A Sud non basta il Pil in crescita",
@@ -279,7 +413,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
