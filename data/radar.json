@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-14T20:27:04.665841+00:00",
+ "generato": "2026-12-15T05:56:54.001846+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 113,
+   "titoli": 114,
    "errori": []
   },
   "Corriere della Sera": {
@@ -24,15 +24,16 @@
    ]
   },
   "la Repubblica": {
-   "stato": "ok",
-   "feed": [
-    "https://www.repubblica.it/rss/homepage/rss2.0.xml",
-    "https://www.repubblica.it/rss/economia/rss2.0.xml",
-    "https://www.repubblica.it/rss/politica/rss2.0.xml",
-    "https://bologna.repubblica.it/rss/rss2.0.xml"
-   ],
-   "titoli": 180,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://bologna.repubblica.it/rss/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
+    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
+   ]
   },
   "Il Sole 24 Ore": {
    "stato": "ok",
@@ -41,18 +42,18 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 32,
+   "titoli": 33,
    "errori": []
   },
   "La Stampa": {
-   "stato": "ok",
-   "feed": [
-    "https://www.lastampa.it/rss/copertina.xml"
-   ],
-   "titoli": 53,
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
    "errori": [
-    "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
-    "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
+    "https://www.lastampa.it/rss/copertina.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.lastampa.it/rss/economia.xml: HTTPError HTTP Error 403: Forbidden",
+    "https://www.lastampa.it/rss/politica.xml: HTTPError HTTP Error 403: Forbidden",
+    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
    ]
   },
   "Il Messaggero": {
@@ -92,28 +93,14 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 19,
+   "ultimi_7": 20,
    "precedenti_7": 10
-  },
-  {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 18,
-   "precedenti_7": 6
-  },
-  {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 17,
-   "precedenti_7": 5
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 16,
+   "ultimi_7": 17,
    "precedenti_7": 6
   },
   {
@@ -124,11 +111,25 @@
    "precedenti_7": 3
   },
   {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 16,
+   "precedenti_7": 8
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 16,
+   "precedenti_7": 6
+  },
+  {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 12,
-   "precedenti_7": 3
+   "ultimi_7": 11,
+   "precedenti_7": 4
   },
   {
    "id": "poverta",
@@ -138,24 +139,24 @@
    "precedenti_7": 3
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 7,
-   "precedenti_7": 0
-  },
-  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 7,
+   "ultimi_7": 8,
    "precedenti_7": 6
   },
   {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 5,
+   "ultimi_7": 7,
+   "precedenti_7": 1
+  },
+  {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 7,
    "precedenti_7": 1
   },
   {
@@ -188,6 +189,105 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Minghetti, 18enne rapinato all’occupazione. Quattro studenti incastrati dai video: indagati",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/minghetti-18enne-rapinato-alloccupazione-quattro-2e17bdae",
+   "data": "2026-12-15T05:53:20+00:00",
+   "visto": "2026-12-15T05:56:54.001846+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Stipendi migliori e no al subappalto. La svolta della refezione scolastica: \"Stesso lavoro, stesso contratto\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/stipendi-migliori-e-no-al-c32039e0",
+   "data": "2026-12-15T05:45:16+00:00",
+   "visto": "2026-12-15T05:56:54.001846+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Andrey X racconta la Cisgiordania. Reportage nei territori occupati",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/andrey-x-racconta-la-cisgiordania-f7fd5e45",
+   "data": "2026-12-15T05:42:17+00:00",
+   "visto": "2026-12-15T05:56:54.001846+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Cantiere Rocca sforzesca . Il Comune apre il mutuo . Sul tavolo altri 1,5 milioni",
+   "link": "https://www.ilrestodelcarlino.it/imola/cronaca/cantiere-rocca-sforzesca-il-cbb72c83",
+   "data": "2026-12-15T05:30:55+00:00",
+   "visto": "2026-12-15T05:56:54.001846+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Energia, una campagna per abbattere le bollette",
+   "link": "https://www.ilrestodelcarlino.it/ferrara/cronaca/energia-una-campagna-per-6a5f1648",
+   "data": "2026-12-15T05:25:35+00:00",
+   "visto": "2026-12-15T05:56:54.001846+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Criminalità, invertire la rotta è possibile",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/criminalita-invertire-la-rotta-e-8f699cfc",
+   "data": "2026-12-15T04:19:49+00:00",
+   "visto": "2026-12-15T05:56:54.001846+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
   {
    "testata": "la Repubblica",
    "titolo": "A&F Live Welfare: “Senza innovazione non si risale la china del calo-stipendi”",
