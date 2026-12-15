@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-15T05:56:54.001846+00:00",
+ "generato": "2026-12-15T13:15:31.704620+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 114,
+   "titoli": 142,
    "errori": []
   },
   "Corriere della Sera": {
@@ -24,16 +24,15 @@
    ]
   },
   "la Repubblica": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
-   "errori": [
-    "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://bologna.repubblica.it/rss/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
-   ]
+   "stato": "ok",
+   "feed": [
+    "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "https://www.repubblica.it/rss/economia/rss2.0.xml",
+    "https://www.repubblica.it/rss/politica/rss2.0.xml",
+    "https://bologna.repubblica.it/rss/rss2.0.xml"
+   ],
+   "titoli": 180,
+   "errori": []
   },
   "Il Sole 24 Ore": {
    "stato": "ok",
@@ -46,14 +45,14 @@
    "errori": []
   },
   "La Stampa": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
+   "stato": "ok",
+   "feed": [
+    "https://www.lastampa.it/rss/copertina.xml"
+   ],
+   "titoli": 63,
    "errori": [
-    "https://www.lastampa.it/rss/copertina.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.lastampa.it/rss/economia.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.lastampa.it/rss/politica.xml: HTTPError HTTP Error 403: Forbidden",
-    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
+    "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
+    "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
    ]
   },
   "Il Messaggero": {
@@ -90,39 +89,39 @@
  },
  "temi": [
   {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 18,
+   "precedenti_7": 9
+  },
+  {
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 20,
-   "precedenti_7": 10
+   "ultimi_7": 18,
+   "precedenti_7": 13
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 17,
-   "precedenti_7": 6
+   "precedenti_7": 7
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 16,
-   "precedenti_7": 3
-  },
-  {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 16,
-   "precedenti_7": 8
+   "ultimi_7": 15,
+   "precedenti_7": 5
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 16,
-   "precedenti_7": 6
+   "ultimi_7": 15,
+   "precedenti_7": 7
   },
   {
    "id": "affitti",
@@ -174,21 +173,145 @@
    "precedenti_7": 0
   },
   {
+   "id": "debito",
+   "nome": "Debito pubblico",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 2,
+   "precedenti_7": 0
+  },
+  {
    "id": "disoccupazione",
    "nome": "Disoccupazione",
    "pagina": "italia.html#lavoro",
    "ultimi_7": 2,
    "precedenti_7": 0
-  },
-  {
-   "id": "debito",
-   "nome": "Debito pubblico",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 1,
-   "precedenti_7": 0
   }
  ],
  "titoli": [
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Santori e la sua assunzione nello staff di Lepore: “Favia parla di me perché non ha altri argomenti”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/politica/santori-assunzione-staff-lepore-ca95413e",
+   "data": "2026-12-15T13:00:37+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Lepore",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Bankitalia, a ottobre il debito pubblico sale di 41,2 miliardi a 3.252,8",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/15/bankitalia-a-ottobre-il-debito-pubblico-sale-di-412-miliardi-a-3.2528_0f98e0a0-292d-4cfc-a9ed-43c0ef6aff74.html",
+   "data": "2026-12-15T09:53:08+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "debito"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread Btp-Bund a 101,8 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/15/lo-spread-btp-bund-a-1018-punti_7ca76a9a-1738-42cf-98e9-baca8b451e0f.html",
+   "data": "2026-12-15T08:00:14+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Per le imprese di Brescia sale a due miliardi (+53%) la bolletta dell’energia",
+   "link": "https://www.ilsole24ore.com/art/per-imprese-brescia-sale-due-miliardi-53percento-bolletta-dell-energia-AJOIV0lC",
+   "data": "2026-12-15T07:30:01+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 53.0,
+    "dove": "titolo",
+    "indicatore": "inflazione_energia",
+    "nome": "Prezzi dell'energia",
+    "unita": "%",
+    "ultimo": 32.4,
+    "periodo": "2026-11",
+    "nota": "il sito usa la variazione annua dei prezzi dell'energia nell'indice armonizzato; i titoli parlano spesso di bollette o tariffe, che sono un'altra misura",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Sud, salari più bassi del 31%. E il fisco si mangia due stipendi",
+   "link": "https://www.repubblica.it/economia/2026/12/15/news/sud_salari_fiscal_drag_inflazione_fisco_mezzogiorno-425794890/?rss",
+   "data": "2026-12-15T07:00:00+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Santori nello staff di Lepore. Favia: \"C’è poca trasparenza. Ora bisogna fare chiarezza \"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/santori-nello-staff-di-lepore-d5222494",
+   "data": "2026-12-15T06:13:12+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Santori",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Le Due Torri al sesto posto. Lepore: \"Città ancora attrattiva\". Sicurezza, sempre più in fondo",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/le-due-torri-al-sesto-67603a2d",
+   "data": "2026-12-15T05:55:10+00:00",
+   "visto": "2026-12-15T13:15:31.704620+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Lepore",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
   {
    "testata": "il Resto del Carlino",
    "titolo": "Minghetti, 18enne rapinato all’occupazione. Quattro studenti incastrati dai video: indagati",
