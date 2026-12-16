@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T19:09:57.983990+00:00",
+ "generato": "2026-12-16T19:16:02.175738+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 156,
+   "titoli": 154,
    "errori": []
   },
   "Corriere della Sera": {
@@ -200,7 +200,7 @@
    "titolo": "Oipe, in calo a 2,2 milioni le famiglie in povertà energetica nel 2025",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/oipe-in-calo-a-22-milioni-le-famiglie-in-poverta-energetica-nel-2025_ae9c37c5-6ad3-4b7f-b805-7962535d754c.html",
    "data": "2026-12-16T18:07:54+00:00",
-   "visto": "2026-12-16T19:09:57.983990+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
    "temi": [
     "poverta"
    ],
@@ -215,7 +215,7 @@
    "titolo": "Il prezzo del gas scende a 67,74 euro, ai minimi da agosto scorso",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/il-prezzo-del-gas-scende-a-6774-euro-ai-minimi-da-agosto-scorso_7b95897a-a3c6-45aa-9326-ebd85fe99442.html",
    "data": "2026-12-16T17:34:58+00:00",
-   "visto": "2026-12-16T19:09:57.983990+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
    "temi": [
     "inflazione_energia"
    ],
@@ -230,7 +230,7 @@
    "titolo": "Lo spread tra Btp e Bund chiude in rialzo a 013 punti",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/lo-spread-tra-btp-e-bund-chiude-in-rialzo-a-013-punti_9b794334-407f-4b59-a678-0d4345062d95.html",
    "data": "2026-12-16T17:09:59+00:00",
-   "visto": "2026-12-16T19:09:57.983990+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
    "temi": [
     "spread"
    ],
@@ -266,6 +266,44 @@
    "dichiarazione": true,
    "testate": [
     "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Cade dal carrello elevatore, operaio di 36 anni ferito sul cantiere",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/cade-dal-carrello-elevatore-operaio-di-36-anni-ferito-sul-cantiere-ph7tnw3g",
+   "data": "2026-12-16T16:55:51+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "cantieri"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Mondadori apre una nuova libreria in stazione centrale: inaugurazione, firmacopie e ospiti",
+   "link": "https://www.ilrestodelcarlino.it/bologna/economia/mondadori-nuova-apertura-stazione-q7wo37sh",
+   "data": "2026-12-16T16:45:00+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "treni"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -333,6 +371,26 @@
    ]
   },
   {
+   "testata": "il Resto del Carlino",
+   "titolo": "Nettuno, Accursio e Raffaella Carrà: i bimbi delle scuole e il sondaggio per dare il nome al tram",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/nome-tram-scuole-0c5a5572",
+   "data": "2026-12-16T14:19:01+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Nettuno",
+   "dichiarazione": true,
+   "citta": [
+    "tram",
+    "scuole"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "La Stampa",
    "titolo": "Confprofessioni: \"Retribuzioni, gender gap ancora troppo ampio\"",
    "link": "https://www.lastampa.it/economia/speciali/professioni/2026/12/16/video/confprofessioni_retribuzioni_gender_gap_ancora_troppo_ampio-15829477/",
@@ -348,6 +406,22 @@
    "dichiarazione": true,
    "testate": [
     "La Stampa"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Partorisce davanti scuola a Bologna, aiutata da una collaboratrice scolastica",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/16/partorisce-davanti-scuola-a-bologna-aiutata-da-una-collaboratrice-scolastica_fd119631-ecf5-4feb-b13e-6e8e70b963bc.html",
+   "data": "2026-12-16T12:56:21+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "scuole"
    ]
   },
   {
@@ -394,6 +468,25 @@
    "dichiarazione": true,
    "testate": [
     "ANSA"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Partorisce davanti alla scuola, la collaboratrice Piera fa nascere la bimba: “E’ stata un fulmine, l’ho avvolta con la mia maglia”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/parto-scuola-lz4jqmv4",
+   "data": "2026-12-16T12:23:09+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "citta": [
+    "scuole"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -475,6 +568,26 @@
    ]
   },
   {
+   "testata": "il Resto del Carlino",
+   "titolo": "Traffico in tilt a Bologna: diversi incidenti e cantieri durati più del previsto in A1",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/traffico-in-tilt-bologna-qoywpzh2",
+   "data": "2026-12-16T10:04:28+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Traffico",
+   "dichiarazione": true,
+   "citta": [
+    "traffico",
+    "cantieri"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "ANSA",
    "titolo": "Istat: Inflazione novembre a +5,4%, stime riviste al ribasso, decelera il carrello della spesa (+2,2% su anno)",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/istat-inflazione-novembre-a-54-stime-riviste-al-ribasso_9354568d-7daa-420a-b1d2-1734f818dde3.html",
@@ -490,6 +603,22 @@
    "dichiarazione": false,
    "testate": [
     "ANSA"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Cadavere sui binari, treni in ritardo fino a 3 ore sull’Alta Velocità tra Milano e Bologna",
+   "link": "https://www.ilrestodelcarlino.it/reggio-emilia/cronaca/cadavere-treni-ritardo-milano-bologna-f0p8vexj",
+   "data": "2026-12-16T09:11:49+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "treni"
    ]
   },
   {
@@ -586,6 +715,101 @@
    ]
   },
   {
+   "testata": "il Resto del Carlino",
+   "titolo": "La stazione mobile dei carabinieri: \"Commercianti e cittadini più sicuri durante le feste\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/stazione-mobile-dei-carabinieri-commercianti-b9a2ec8c",
+   "data": "2026-12-16T06:03:29+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "La",
+   "dichiarazione": true,
+   "citta": [
+    "treni"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Giovani rapinati in strada: tre in manette",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/giovani-rapinati-in-strada-tre-4fd06ef6",
+   "data": "2026-12-16T05:53:22+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Giovani",
+   "dichiarazione": true,
+   "citta": [
+    "sicurezza"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Post alluvione, i cittadini ‘progettano’ il futuro",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/post-alluvione-i-cittadini-progettano-5c3ba934",
+   "data": "2026-12-16T05:42:32+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "aria"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Irrompe nel locale e aggredisce la barista: \"Insultata e picchiata\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/irrompe-nel-locale-e-aggredisce-02c41812",
+   "data": "2026-12-16T05:15:38+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "citta": [
+    "sicurezza"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Aeroporto, oggi lo sciopero del personale delle pulizie",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/aeroporto-oggi-lo-sciopero-del-2ec76098",
+   "data": "2026-12-16T04:59:08+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "treni"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Giovanbattista Fazzolari: «Abisso tra Meloni e opposizioni. Salari cresciuti e tasse ridotte»",
    "link": "https://www.ilmessaggero.it/politica/fazzolari_meloni_opposizioni_aiuti_ucraina_tasse_vannacci-9953569.html",
@@ -663,6 +887,63 @@
   },
   {
    "testata": "il Resto del Carlino",
+   "titolo": "Tram, in arrivo asfaltature. Via al concorso per il nome",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/tram-in-arrivo-asfaltature-via-228941f6",
+   "data": "2026-12-16T04:40:08+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "tram"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Accoltellò dirigente al Baraccano. Confermata la condanna a 14 anni",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/accoltello-dirigente-al-baraccano-b920afb3",
+   "data": "2026-12-16T04:38:42+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "sicurezza"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Arriva la tariffa puntuale. Conferimenti limitati per i rifiuti indifferenziati",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/arriva-la-tariffa-puntuale-conferimenti-6a26f69b",
+   "data": "2026-12-16T04:37:52+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "rifiuti"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
    "titolo": "Paola Villani, scenografa al terzo Ubu: \"Il teatro non è uno spazio neutro. L’occupazione femminile è al 35%\"",
    "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/paola-villani-scenografa-al-terzo-bd1d940d",
    "data": "2026-12-16T04:27:02+00:00",
@@ -705,6 +986,41 @@
    "dichiarazione": false,
    "testate": [
     "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Unipol Hall, inaugurata la nuova casa della Virtus",
+   "link": "https://www.ilrestodelcarlino.it/bologna/sport/virtus/unipol-hall-inaugurazione-ceb0f119",
+   "data": "2026-12-15T21:12:00+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "casa"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Giovane aggredito alla Montagnola a Bologna, è grave",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/15/giovane-aggredito-alla-montagnola-a-bologna-e-grave_fde03927-2b54-4f09-b25a-5957d6358b70.html",
+   "data": "2026-12-15T19:27:09+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "sicurezza"
    ]
   },
   {
@@ -800,6 +1116,25 @@
   },
   {
    "testata": "il Resto del Carlino",
+   "titolo": "Quattro arresti in un giorno a Bologna. Aggressioni, rapine e furti tra centro e periferia",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/quattro-arresti-e3ce4578",
+   "data": "2026-12-15T15:13:15+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "sicurezza"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
    "titolo": "Santori e la sua assunzione nello staff di Lepore: “Favia parla di me perché non ha altri argomenti”",
    "link": "https://www.ilrestodelcarlino.it/bologna/politica/santori-assunzione-staff-lepore-ca95413e",
    "data": "2026-12-15T13:00:37+00:00",
@@ -812,6 +1147,25 @@
    "altro_paese": false,
    "chi": "Lepore",
    "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Privacy, hacker e sicurezza. Impatto sulla qualità della vita: a Bologna i più positivi d’Italia",
+   "link": "https://www.ilrestodelcarlino.it/bologna/economia/privacy-hacker-e-sicurezza-impatto-sulla-qualita-della-vita-a-bologna-i-piu-positivi-ditalia-a1ju1zfk",
+   "data": "2026-12-15T11:15:16+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "sicurezza"
+   ],
    "testate": [
     "il Resto del Carlino"
    ]
@@ -933,6 +1287,26 @@
   },
   {
    "testata": "il Resto del Carlino",
+   "titolo": "Il centrodestra ha il programma. Sicurezza, casa, mobilità e verde",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-centrodestra-ha-il-programma-5cd2bc10",
+   "data": "2026-12-15T06:04:00+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "sicurezza",
+    "casa"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
    "titolo": "Le Due Torri al sesto posto. Lepore: \"Città ancora attrattiva\". Sicurezza, sempre più in fondo",
    "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/le-due-torri-al-sesto-67603a2d",
    "data": "2026-12-15T05:55:10+00:00",
@@ -987,6 +1361,25 @@
   },
   {
    "testata": "il Resto del Carlino",
+   "titolo": "Bici, per il Comune è boom: \"Nel mandato il 24% in più\". La Consulta: \"Non basta\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/bici-per-il-comune-e-cb7424fd",
+   "data": "2026-12-15T05:44:06+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Bici",
+   "dichiarazione": true,
+   "citta": [
+    "bici"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
    "titolo": "Andrey X racconta la Cisgiordania. Reportage nei territori occupati",
    "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/andrey-x-racconta-la-cisgiordania-f7fd5e45",
    "data": "2026-12-15T05:42:17+00:00",
@@ -1029,6 +1422,25 @@
    "altro_paese": false,
    "chi": null,
    "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "La prima bici a diventare reliquia. Il Papa: \"È quella di don Fornasini\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/la-prima-bici-a-diventare-61804ce2",
+   "data": "2026-12-15T05:13:05+00:00",
+   "visto": "2026-12-16T19:16:02.175738+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Il Papa",
+   "dichiarazione": true,
+   "citta": [
+    "bici"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
