@@ -1027,12 +1027,12 @@
   }
   // ---------------------------------------------------------- MAPPA "STAZIONE CENTRALE" (home)
   function lineaDi(nome) { return LINEE.filter(function (l) { return l[1] === nome; })[0]; }
-  function reteHome() {
+  function reteHome(soloCapi) {
     return LINEE.map(function (l, i) {
       var v = MENU.filter(function (m) { return m.nome === l[1]; })[0] || {};
       var gr = (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche"; }).map(function (g) {
         // gruppi con capi (Stampa · Bologna): sulla mappa solo i capi, non tutti gli argomenti
-        return g[1].some(function (f) { return f[2] === "capo"; }) ? [g[0], g[1].filter(function (f) { return f[2] === "capo"; })] : g;
+        return soloCapi && g[1].some(function (f) { return f[2] === "capo"; }) ? [g[0], g[1].filter(function (f) { return f[2] === "capo"; })] : g;
       });
       if (!gr.length) gr = [["Notizie", fermateLinea(l[1])]];
       return { i: i, s: l[0], n: NOMI_LINEA[l[1]] || l[1], c: l[2], u: v.url, g: gr };
@@ -1040,7 +1040,7 @@
   }
   function aCapo(t, n) { var w = t.split(" "), r = [], c = ""; w.forEach(function (x) { if (c && (c + " " + x).length > n) { r.push(c); c = x; } else c = c ? c + " " + x : x; }); if (c) r.push(c); return r; }
   function svgHub() {
-    var R = reteHome(), CW = 130, LG = 34, PY = 372, PH = 34, s = "";
+    var R = reteHome(true), CW = 130, LG = 34, PY = 372, PH = 34, s = "";
     // larghezza della tela: almeno 1440, di più se le linee di una riga non ci stanno (niente braccia tagliate ai lati)
     var largo = function (ids) { var col = 0; ids.forEach(function (i) { col += R[i].g.length; }); return col * CW + (ids.length - 1) * LG + 120; };
     var W = Math.max(1440, largo([0, 1, 3]), largo([2, 4, 5]));
@@ -1093,7 +1093,7 @@
     return g;
   }
   // tendina di un ramo: se ci sono fermate «capo» (Stampa · Bologna) restano in verticale sul ramo;
-  // le loro fermate si vedono solo passando sopra al capo (o col tasto Tab), in un riquadro a destra che non sposta niente
+  // le loro fermate scendono sotto il capo solo passandoci sopra (o col tasto Tab)
   function fermateRamo(lista, fe) {
     if (!lista.some(function (f) { return f[2] === "capo"; })) return '<div class="ff">' + lista.map(fe).join("") + "</div>";
     var gr = [];
