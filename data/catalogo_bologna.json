@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T19:42:12Z",
+ "generato": "2026-12-16T19:51:57Z",
  "risultati": {
   "quartieri": [
    {
@@ -164,6 +164,28 @@
     ]
    },
    {
+    "id": "scuole-di-quartiere-interventi-puntuali",
+    "titolo": "Scuole di quartiere - interventi puntuali",
+    "modificato": "2021-01-06T10:05:59.243000+00:00",
+    "righe": 36,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "fid:text",
+     "codice_intervento:text",
+     "codice_progetto_pon:text",
+     "cup:text",
+     "titolo_breve_progetto_pon:text",
+     "titolo_intervento:text",
+     "quartieri_o_distretti:text",
+     "aree_bersaglio:text",
+     "ente_capofila:text",
+     "partenariato:text",
+     "risorse_assegnate:text",
+     "link_scuole_di_quartiere:text"
+    ]
+   },
+   {
     "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-savena",
     "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Savena",
     "modificato": "2021-10-05T11:31:30+00:00",
@@ -194,28 +216,6 @@
      "sinistra_unita_per_bologna_fiormarino_francesco:int",
      "sinistra_unita_per_bologna_garruto_clemente:int",
      "sinistra_unita_per_bologna_grassi_gianni:int"
-    ]
-   },
-   {
-    "id": "scuole-di-quartiere-interventi-puntuali",
-    "titolo": "Scuole di quartiere - interventi puntuali",
-    "modificato": "2021-01-06T10:05:59.243000+00:00",
-    "righe": 36,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "fid:text",
-     "codice_intervento:text",
-     "codice_progetto_pon:text",
-     "cup:text",
-     "titolo_breve_progetto_pon:text",
-     "titolo_intervento:text",
-     "quartieri_o_distretti:text",
-     "aree_bersaglio:text",
-     "ente_capofila:text",
-     "partenariato:text",
-     "risorse_assegnate:text",
-     "link_scuole_di_quartiere:text"
     ]
    },
    {
@@ -346,30 +346,6 @@
     ]
    },
    {
-    "id": "elezioni-politiche-2001-voti-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2001 - Voti liste Senato della Repubblica",
-    "modificato": "2021-12-14T14:37:50.516000+00:00",
-    "righe": 450,
-    "campi": [
-     "sezioni:int",
-     "quartiere:text",
-     "zona:text",
-     "collegio_senato:int",
-     "rifondazione_comunista:int",
-     "percentuale:double",
-     "democrazia_europea:int",
-     "percentuale0:double",
-     "lista_pannella_bonino:int",
-     "percentuale1:double",
-     "casa_delle_liberta:int",
-     "percentuale2:double",
-     "l_ulivo_per_rutelli:int",
-     "percentuale3:double",
-     "lista_di_pietro:int",
-     "percentuale4:double"
-    ]
-   },
-   {
     "id": "urp-incassi",
     "titolo": "UCP - incassi",
     "modificato": "2025-12-31T11:55:12+00:00",
@@ -387,62 +363,6 @@
      "area_stati:text",
      "quartiere:text",
      "zona_pross:text"
-    ]
-   },
-   {
-    "id": "colonnine-elettriche",
-    "titolo": "Parcheggi dotati di colonnine elettriche ricarica autoveicoli",
-    "modificato": "2025-07-28T10:06:19.879000+00:00",
-    "righe": 129,
-    "campi": [
-     "operatore:text",
-     "ubicazione:text",
-     "quartiere:text",
-     "anno:text",
-     "numstalli:int",
-     "stato:text",
-     "geo_shape:geo_shape",
-     "cobo_id:int",
-     "potenza:text",
-     "suolo:text",
-     "ordinanza:text",
-     "disposizio:text",
-     "area_statistica:text",
-     "nomezona:text",
-     "geo_point_2d:geo_point_2d"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2016-consigli-circoscrizionali-quartiere-san-donato-san-",
-    "titolo": "Elezioni amministrative 2016. Consigli Circoscrizionali - Quartiere San Donato - San Vitale",
-    "modificato": "2016-06-20T11:31:30+00:00",
-    "righe": 76,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "vecchia_denominazione_quartiere:text",
-     "partito_comunista_dei_lavoratori_costantino_posito:int",
-     "partito_comunista_dei_lavoratori_michele_terra:int",
-     "partito_comunista_dei_lavoratori_stefania_de_salvador:int",
-     "partito_comunista_dei_lavoratori_fabio_cacciamani:int",
-     "partito_comunista_dei_lavoratori_luca_dalle_donne:int",
-     "partito_comunista_dei_lavoratori_elisabetta_maria:int",
-     "partito_comunista_dei_lavoratori_enrico_monti:int",
-     "partito_comunista_dei_lavoratori_annalinda_mosca:int",
-     "partito_comunista_dei_lavoratori_daniele_musiani:int",
-     "partito_comunista_dei_lavoratori_gianni_musiani:int",
-     "partito_comunista_dei_lavoratori_marta_posito:int",
-     "partito_comunista_dei_lavoratori_marianna_puscio:int",
-     "partito_comunista_dei_lavoratori_cristina_rizzinelli:int",
-     "partito_comunista_dei_lavoratori_giovanna_trombetti:int",
-     "centro_destra_annalisa_formelli:int",
-     "centro_destra_nicolo_andrioli:int",
-     "centro_destra_michele_baiesi:int",
-     "centro_destra_giulio_favalini:int",
-     "centro_destra_valentina_lucia:int",
-     "centro_destra_davide_lugli:int"
     ]
    },
    {
@@ -479,6 +399,25 @@
     ]
    },
    {
+    "id": "elezioni-politiche-2006-voti-liste-camera-dei-deputati",
+    "titolo": "Elezioni politiche 2006 - Voti liste Camera dei Deputati",
+    "modificato": "2021-12-15T11:58:18.833000+00:00",
+    "righe": 7168,
+    "campi": [
+     "sezione:int",
+     "numero_lista:int",
+     "nome_lista:text",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "quartiere:int",
+     "nome_quartiere:text",
+     "zona:text",
+     "nome_zona:text",
+     "collegio:int"
+    ]
+   },
+   {
     "id": "presenze-musei",
     "titolo": "Performance dei Musei Civici di Bologna",
     "modificato": "2025-12-31T09:49:19+00:00",
@@ -493,6 +432,53 @@
      "latitude:text",
      "longitude:text",
      "geopoint:geo_point_2d"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-2001-voti-liste-senato-della-repubblica",
+    "titolo": "Elezioni politiche 2001 - Voti liste Senato della Repubblica",
+    "modificato": "2021-12-14T14:37:50.516000+00:00",
+    "righe": 450,
+    "campi": [
+     "sezioni:int",
+     "quartiere:text",
+     "zona:text",
+     "collegio_senato:int",
+     "rifondazione_comunista:int",
+     "percentuale:double",
+     "democrazia_europea:int",
+     "percentuale0:double",
+     "lista_pannella_bonino:int",
+     "percentuale1:double",
+     "casa_delle_liberta:int",
+     "percentuale2:double",
+     "l_ulivo_per_rutelli:int",
+     "percentuale3:double",
+     "lista_di_pietro:int",
+     "percentuale4:double"
+    ]
+   },
+   {
+    "id": "colonnine-elettriche",
+    "titolo": "Parcheggi dotati di colonnine elettriche ricarica autoveicoli",
+    "modificato": "2025-07-28T10:06:19.879000+00:00",
+    "righe": 129,
+    "campi": [
+     "operatore:text",
+     "ubicazione:text",
+     "quartiere:text",
+     "anno:text",
+     "numstalli:int",
+     "stato:text",
+     "geo_shape:geo_shape",
+     "cobo_id:int",
+     "potenza:text",
+     "suolo:text",
+     "ordinanza:text",
+     "disposizio:text",
+     "area_statistica:text",
+     "nomezona:text",
+     "geo_point_2d:geo_point_2d"
     ]
    }
   ],
@@ -819,19 +805,15 @@
     ]
    },
    {
-    "id": "alloggi_persone_acer",
-    "titolo": "Alloggi pubblici e abitanti per zona di prossimità",
-    "modificato": "2025-12-31T08:16:06+00:00",
-    "righe": 25,
+    "id": "c_a9443c1bca7b-1739-41a0-b068-fa2d4a8cbee3",
+    "titolo": "Porto-Saragozza Solidale",
+    "modificato": "2020-07-31T08:07:27+00:00",
+    "righe": 9,
     "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "zona_fiu:text",
-     "cod_zona_f:text",
-     "quartiere:text",
-     "all_acer:int",
-     "per_acer:int",
-     "anno_di_riferimento:date"
+     "negozio:text",
+     "via:text",
+     "cosa_fa:text",
+     "contatti:text"
     ]
    }
   ],
@@ -1061,25 +1043,6 @@
     ]
    },
    {
-    "id": "spesa-a-domicilio",
-    "titolo": "Spesa a domicilio",
-    "modificato": "2020-05-28T12:19:27+00:00",
-    "righe": 659,
-    "campi": [
-     "id:int",
-     "azienda:text",
-     "numero_telefono:text",
-     "telefono_cellulare:text",
-     "indirizzo:text",
-     "tipologia:text",
-     "note:text",
-     "quartiere:text",
-     "longitudine:double",
-     "latitudine:double",
-     "geopoint:geo_point_2d"
-    ]
-   },
-   {
     "id": "idise-2021-per-area-statistica",
     "titolo": "IDISE per area statistica",
     "modificato": "2023-12-31T11:11:17+00:00",
@@ -1110,6 +1073,25 @@
      "con4:double",
      "con5:double",
      "con6:double"
+    ]
+   },
+   {
+    "id": "spesa-a-domicilio",
+    "titolo": "Spesa a domicilio",
+    "modificato": "2020-05-28T12:19:27+00:00",
+    "righe": 659,
+    "campi": [
+     "id:int",
+     "azienda:text",
+     "numero_telefono:text",
+     "telefono_cellulare:text",
+     "indirizzo:text",
+     "tipologia:text",
+     "note:text",
+     "quartiere:text",
+     "longitudine:double",
+     "latitudine:double",
+     "geopoint:geo_point_2d"
     ]
    },
    {
@@ -1288,24 +1270,6 @@
     ]
    },
    {
-    "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
-    "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
-    "modificato": "2025-12-31T10:41:26+00:00",
-    "righe": 10962,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
     "id": "c_a944ctc_edifici_pl",
     "titolo": "CARTA TECNICA COMUNALE - Edifici volumetrici",
     "modificato": "2026-11-22T05:02:21.074000+00:00",
@@ -1325,6 +1289,24 @@
      "volume:double",
      "origine:text",
      "area_ogg:double"
+    ]
+   },
+   {
+    "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
+    "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
+    "modificato": "2025-12-31T10:41:26+00:00",
+    "righe": 10962,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
     ]
    }
   ],
@@ -1655,24 +1637,6 @@
     ]
    },
    {
-    "id": "referendum-2009-affluenza-quesito-01",
-    "titolo": "Referendum 2009 - affluenza - Quesito 01",
-    "modificato": "2009-06-23T17:54:14+00:00",
-    "righe": 449,
-    "campi": [
-     "sezioni:int",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_cont:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "column_8:text",
-     "zona:text",
-     "column_10:text"
-    ]
-   },
-   {
     "id": "lavori-pubblici",
     "titolo": "Lavori in corso in città",
     "modificato": "2026-12-16T06:00:33.646000+00:00",
@@ -1716,6 +1680,24 @@
      "descrizione_quartiere:text",
      "zona:text",
      "descrizione_zona:text"
+    ]
+   },
+   {
+    "id": "referendum-2009-affluenza-quesito-01",
+    "titolo": "Referendum 2009 - affluenza - Quesito 01",
+    "modificato": "2009-06-23T17:54:14+00:00",
+    "righe": 449,
+    "campi": [
+     "sezioni:int",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_cont:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "quartiere:int",
+     "column_8:text",
+     "zona:text",
+     "column_10:text"
     ]
    },
    {
@@ -1848,6 +1830,22 @@
     ]
    },
    {
+    "id": "origini-di-bologna-condotti-coperti",
+    "titolo": "Origini di Bologna - condotti coperti",
+    "modificato": "2020-07-16T10:34:15+00:00",
+    "righe": 513,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "link1:text",
+     "link2:text",
+     "stato:text",
+     "notetesto:text"
+    ]
+   },
+   {
     "id": "presenze-musei",
     "titolo": "Performance dei Musei Civici di Bologna",
     "modificato": "2025-12-31T09:49:19+00:00",
@@ -1895,22 +1893,6 @@
      "attivita_commerciali_produttive_2:text",
      "attivita_commerciali_produttive_3:text",
      "attivita_commerciali_produttive_4:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-condotti-coperti",
-    "titolo": "Origini di Bologna - condotti coperti",
-    "modificato": "2020-07-16T10:34:15+00:00",
-    "righe": 513,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "link1:text",
-     "link2:text",
-     "stato:text",
-     "notetesto:text"
     ]
    },
    {
@@ -2815,36 +2797,36 @@
     ]
    },
    {
-    "id": "elezioni2022_civici_sezioni",
-    "titolo": "Elezioni politiche 2022 - Numero civico-sezione elettorale",
-    "modificato": "2022-09-16T09:54:56+00:00",
-    "righe": 77490,
+    "id": "elezioni-amministrative-2016-preferenze-lista-fratelli-ditalia-alleanza-nazional",
+    "titolo": "Elezioni amministrative 2016 - Preferenze lista FRATELLI D'ITALIA - ALLEANZA NAZIONALE",
+    "modificato": "2016-06-20T10:27:47+00:00",
+    "righe": 445,
     "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "numprog:int",
-     "codvia:int",
-     "civico:int",
-     "subciv:text",
-     "principa:int",
-     "codarco:int",
-     "codedif:int",
-     "partkey:text",
-     "ncivsub:text",
-     "civkey:text",
-     "data_isti:text",
-     "data_cess:text",
-     "cap:int",
-     "serv_rsu:text",
-     "denominazi:text",
-     "sez81:int",
-     "sez91:int",
-     "sez01:int",
-     "sez2011:int",
+     "sezione:int",
+     "iscritti:int",
      "quartiere:text",
      "zona:text",
-     "isolato:text",
-     "messi:text"
+     "vecchia_denominazione_quartiere:text",
+     "lista:text",
+     "fabio_garagnani:int",
+     "felice_caracciolo:int",
+     "lisa_agati:int",
+     "michela_autiero:int",
+     "maria_cristina_baglio:int",
+     "corrado_bartolomei:int",
+     "angelo_bergo:int",
+     "pietro_berti:int",
+     "letizia_bizzoca:int",
+     "silvia_boninsegni:int",
+     "riccardo_bonzi:int",
+     "carmine_campitelli:int",
+     "eleonora_carestini:int",
+     "alessandro_cerrone:int",
+     "miriam_corrente:int",
+     "barbara_festi:int",
+     "gabriele_giordani:int",
+     "alessandra_govoni:int",
+     "lorenza_lapenna:int"
     ]
    },
    {
