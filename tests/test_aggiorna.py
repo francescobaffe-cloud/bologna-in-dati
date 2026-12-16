@@ -721,3 +721,20 @@ def test_politiche_senato_pagina():
     import pytest
     with pytest.raises(ValueError):
         politiche.senato_2022(lambda url: rotto)
+
+
+def test_radar_temi_citta_bologna():
+    import radar
+    from datetime import datetime, timezone
+    assert radar.temi_citta("Linea rossa del tram, nuovi cantieri in via Marconi") == ["tram", "cantieri"]
+    assert radar.temi_citta("Bologna-Inter 2-1, Orsolini decisivo") == []
+    adesso = datetime(2026, 12, 16, 6, tzinfo=timezone.utc)
+    nuovi = [{"testata": "il Resto del Carlino", "titolo": "Linea rossa del tram, nuovi cantieri in via Marconi", "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/tram-1", "data": "2026-12-15T10:00:00+00:00"},
+             {"testata": "il Resto del Carlino", "titolo": "Festa in piazza per i 100 anni della signora Rina", "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/rina-2", "data": "2026-12-15T11:00:00+00:00"},
+             {"testata": "ANSA", "titolo": "Cantieri sulla A1 a Firenze, code", "link": "https://www.ansa.it/toscana/x-3", "data": "2026-12-15T12:00:00+00:00"}]
+    r = radar.aggiorna_radar(_dati_radar(), {}, adesso=adesso, raccogli_fn=lambda: (nuovi, {}))
+    per = {x["link"]: x for x in r["titoli"]}
+    assert per["https://www.ilrestodelcarlino.it/bologna/cronaca/tram-1"]["citta"] == ["tram", "cantieri"]
+    assert per["https://www.ilrestodelcarlino.it/bologna/cronaca/tram-1"]["bologna"] is True
+    assert "https://www.ilrestodelcarlino.it/bologna/cronaca/rina-2" not in per   # nessun tema caldo nominato
+    assert "https://www.ansa.it/toscana/x-3" not in per                          # cantieri, ma non a Bologna
