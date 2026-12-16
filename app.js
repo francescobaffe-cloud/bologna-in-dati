@@ -856,7 +856,7 @@
       ["Mappa", [["Mappa delle regioni", "italia.html#mappa-delle-regioni"]]],
       ["Vedi anche", [["Confronto con l'UE", "europa.html"], ["Calcolatrice", "calcolatrice.html"], ["Chi decide cosa", "chi-decide.html"]]]] },
     { nome: "Bologna", url: "bologna.html", bandiera: "bologna", pagine: ["bologna", "mappa"], gruppi: [
-      ["Persone", [["Popolazione", "bologna.html#popolazione"], ["Nascite e morti", "bologna.html#nascite-e-morti"], ["Residenti per quartiere", "bologna.html#residenti"]]],
+      ["Società", [["Popolazione", "bologna.html#popolazione"], ["Nascite e morti", "bologna.html#nascite-e-morti"], ["Residenti per quartiere", "bologna.html#residenti"]]],
       ["Economia e casa", [["Redditi", "bologna.html#redditi"], ["Lavoro e prezzi", "bologna.html#lavoro-e-prezzi"], ["Casa", "bologna.html#abitazioni"], ["Turismo", "bologna.html#turismo"]]],
       ["Trasporti", [["Trasporto pubblico", "bologna.html#trasporto-pubblico"], ["Auto e strade", "bologna.html#auto-e-strade"]]],
       ["Ambiente", [["Rifiuti", "bologna.html#rifiuti"], ["Clima", "bologna.html#clima"]]],
@@ -877,11 +877,11 @@
       ["Chi decide cosa", [["Comune, Regione, Stato, UE", "chi-decide.html"]]]] },
     { nome: "Stampa", url: "verifica.html", icona: "giornale", pagine: ["verifica"], gruppi: [
       ["In evidenza oggi", [["Il treno dei titoli", "verifica.html#in-evidenza"]]],
-      ["Bologna", [["Titoli su Bologna", "verifica.html#bologna"]]],
+      ["Bologna", [["Per argomento", "verifica.html#bologna", "capo"], ["Società", "verifica.html#bo-arg-societa"], ["Economia e casa", "verifica.html#bo-arg-economia-e-casa"], ["Trasporti", "verifica.html#bo-arg-trasporti"], ["Ambiente", "verifica.html#bo-arg-ambiente"], ["Comunali 2027", "verifica.html#bo-arg-comunali-2027"], ["Chi parla", "verifica.html#bologna-chi-parla", "capo"], ["Matteo Lepore", "verifica.html#bo-chi-matteo-lepore"], ["Elisabetta Gualmini", "verifica.html#bo-chi-elisabetta-gualmini"], ["Giovanni Favia", "verifica.html#bo-chi-giovanni-favia"], ["Alberto Zanni", "verifica.html#bo-chi-alberto-zanni"], ["Elena Ugolini", "verifica.html#bo-chi-elena-ugolini"], ["Temi caldi", "verifica.html#bologna-temi-caldi", "capo"], ["Tram", "verifica.html#bo-caldi-tram"], ["Traffico", "verifica.html#bo-caldi-traffico"], ["Cantieri", "verifica.html#bo-caldi-cantieri"], ["Bus e Tper", "verifica.html#bo-caldi-bus-e-tper"], ["Parcheggi", "verifica.html#bo-caldi-parcheggi"], ["Bici e pedoni", "verifica.html#bo-caldi-bici-e-pedoni"], ["Treni e stazione", "verifica.html#bo-caldi-treni-e-stazione"], ["Sicurezza", "verifica.html#bo-caldi-sicurezza"], ["Casa e affitti", "verifica.html#bo-caldi-casa-e-affitti"], ["Rifiuti e pulizia", "verifica.html#bo-caldi-rifiuti-e-pulizia"], ["Aria e clima", "verifica.html#bo-caldi-aria-e-clima"], ["Scuole e nidi", "verifica.html#bo-caldi-scuole-e-nidi"]]],
       ["Italia e mondo", [["Titoli su Italia e mondo", "verifica.html#italia-e-mondo"]]]] }
   ];
   var ICONA_GRUPPO = { "Moneta": "moneta", "Economia": "crescita", "Società": "societa", "Vedi anche": "freccia", "La città": "citta", "Sicurezza": "sicurezza",
-    "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "In evidenza oggi": "orologio", "Bologna": "torri", "Italia e mondo": "mondo", "Chi decide cosa": "bilancia" };
+    "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Società": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "In evidenza oggi": "orologio", "Bologna": "torri", "Italia e mondo": "mondo", "Chi decide cosa": "bilancia" };
   function testata() {
     var nav = MENU.map(function (v, i) {
       var attiva = v.pagine.indexOf(PAGINA) >= 0;
@@ -1089,12 +1089,22 @@
     var g = l.g.map(function (x) { return [x[0], x[1].slice()]; });
     return g;
   }
+  // tendina di un ramo: se ci sono fermate «capo» (Stampa · Bologna) restano in verticale sul ramo;
+  // le loro fermate si vedono solo passando sopra al capo (o col tasto Tab), in un riquadro a destra che non sposta niente
+  function fermateRamo(lista, fe) {
+    if (!lista.some(function (f) { return f[2] === "capo"; })) return '<div class="ff">' + lista.map(fe).join("") + "</div>";
+    var gr = [];
+    lista.forEach(function (f) { if (f[2] === "capo" || !gr.length) gr.push([f, []]); else gr[gr.length - 1][1].push(f); });
+    return '<div class="ff gruppi">' + gr.map(function (g) {
+      return '<div class="ff-gr">' + fe(g[0]) + (g[1].length ? '<div class="ff-sub' + "" + '">' + g[1].map(fe).join("") + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
   function htmlLineaMetro() {
     var l = lineaPagina(); if (!l) return "";
     var g = macroFermate(l), ic = function (n) { return iconaMenu(ICONA_GRUPPO[n] || (n === "Notizie" ? "radar" : "freccia")); };
     // nomi in due parti («Redditi e bollette»): si va a capo dopo la «e», così i rami vicini non si accavallano
     var nomeRamo = function (t) { return esc(t).replace(" e ", " e<br>"); };
-    var fe = function (f) { return f[1] ? '<a class="mc-fe" href="' + f[1] + '"><span>' + nomeRamo(f[0]) + "</span></a>" : '<span class="mc-fe presto"><span>' + nomeRamo(f[0]) + "</span><em>in arrivo</em></span>"; };
+    var fe = function (f) { return f[1] ? '<a class="mc-fe' + (f[2] === "capo" ? " mc-capo" : "") + '" href="' + f[1] + '"><span>' + nomeRamo(f[0]) + "</span></a>" : '<span class="mc-fe presto"><span>' + nomeRamo(f[0]) + "</span><em>in arrivo</em></span>"; };
     var cambia = '<div class="ln-cambia"><button type="button" aria-expanded="false">⇄ Cambia linea</button><div class="ln-elenco"><div class="ln-tit">Scegli un\'altra linea</div>' +
       reteHome().map(function (m) { return '<a href="' + m.u + '"><b style="background:' + m.c + '">' + m.s + "</b>" + esc(m.n) + (m.s === l.s ? "<i>sei qui</i>" : "") + "</a>"; }).join("") + "</div></div>";
     // M4 Elezioni: linea a due binari (Sindaco sopra, Gov. sotto) disegnata da avviaLineaM4
@@ -1105,7 +1115,7 @@
       '<div class="ln-binario"><a class="ln-nome" href="' + l.u + '"><b>' + l.s + "</b><span>" + esc(l.n) + "</span></a>" +
       g.map(function (x, i) { return '<button type="button" class="mc-st" data-g="' + i + '" aria-expanded="false"><span>' + esc(x[0]).replace(" e ", " e<br>") + "</span><i>" + ic(x[0]) + '</i><b class="freccia" aria-hidden="true">▼</b></button>'; }).join("") +
       '<span class="mc-treno" aria-hidden="true"></span><span class="mc-aiuto">passa o tocca ▾</span></div>' + cambia +
-      '<div class="mc-rami">' + g.map(function (x, i) { return '<div class="mc-ramo" data-g="' + i + '"><span class="gamba"></span><div class="ff">' + x[1].map(fe).join("") + "</div></div>"; }).join("") + "</div>" +
+      '<div class="mc-rami">' + g.map(function (x, i) { return '<div class="mc-ramo" data-g="' + i + '"><span class="gamba"></span>' + fermateRamo(x[1], fe) + "</div>"; }).join("") + "</div>" +
       '</div></div><div class="mc-velo"></div><button type="button" class="mc-chiudi">Chiudi ▲</button>';
   }
   function avviaLineaMetro() {
@@ -1147,8 +1157,17 @@
     disponi();
     window.addEventListener("resize", disponi);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(disponi);
+    rami.forEach(function (m) {
+      var gr = [].slice.call(m.querySelectorAll(".ff-gr")), t = null;
+      gr.forEach(function (g) {
+        var c = g.querySelector(".mc-capo"), apriGr = function () { gr.forEach(function (x) { x.classList.toggle("aperto", x === g); }); };
+        c.addEventListener("mouseenter", function () { clearTimeout(t); t = setTimeout(apriGr, 120); });
+        c.addEventListener("mouseleave", function () { clearTimeout(t); });
+        c.addEventListener("focus", apriGr);
+      });
+    });
     var fisso = false, timer = null;
-    var misura = function () { rami.forEach(function (m) { var ff = m.querySelectorAll(".mc-fe"), u = ff[ff.length - 1]; m.style.setProperty("--h", (u.offsetTop + u.offsetHeight / 2) + "px"); }); };
+    var misura = function () { rami.forEach(function (m) { var ff = [].filter.call(m.querySelectorAll(".mc-fe"), function (a) { return !a.closest(".ff-sub"); }), u = m.querySelector(".ff.gruppi") ? ff[0] : ff[ff.length - 1]; m.style.setProperty("--h", (u.offsetTop + u.offsetHeight / 2) + "px"); }); };
     var punta = function (i) { r.classList.toggle("punta", i != null); rami.forEach(function (m, j) { m.classList.toggle("su", j === i); }); st.forEach(function (b, j) { b.setAttribute("aria-expanded", String(r.classList.contains("aperti"))); }); };
     var apri = function () {
       clearTimeout(timer); if (r.classList.contains("aperti")) return;
@@ -1791,7 +1810,9 @@
   function paginaVerifica() {
     return '<h1 class="titolo-pagina">Stampa</h1>' +
       '<section class="sezione" id="in-evidenza">' + intestazione("In evidenza oggi", "I titoli delle ultime 24 ore, un vagone per titolo.", "orologio") + '<div id="rg-msg"></div><div id="rg-evidenza"><p class="caricamento">Caricamento…</p></div></section>' +
-      '<section class="sezione" id="bologna">' + intestazione("Bologna", "I titoli su Bologna degli ultimi 7 giorni, dal più recente.", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna">' + intestazione("Bologna · per argomento", "I titoli su Bologna degli ultimi 7 giorni, divisi come le fermate della linea M2.", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna-chi-parla">' + intestazione("Bologna · chi parla", "I titoli che nominano i candidati sindaco 2027, negli ultimi 7 giorni.", "voto") + '<div id="rg-bologna-chi"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna-temi-caldi">' + intestazione("Bologna · temi caldi", "Tram, traffico, cantieri e gli altri temi della città, solo quando il titolo li nomina.", "bus") + '<div id="rg-bologna-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="italia-e-mondo">' + intestazione("Italia e mondo", "Tutti gli altri titoli degli ultimi 7 giorni, dal più recente.", "mondo") + '<div id="rg-italia"><p class="caricamento">Caricamento…</p></div></section>';
   }
 
@@ -1948,9 +1969,65 @@
     box.innerHTML = '<article class="m3-giornale' + (fermo ? "" : " apri") + '"><div class="m3-testata"><span>DataSubway · edizione del giorno</span><span>M6</span></div><h3 class="m3-tit">' + esc(M.tit) + '</h3><div class="m3-col">' +
       M.testo.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + '</div><p class="m3-fine">' + esc(M.fine) + "</p></article>";
   }
-  function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\//.test(t.link || ""); }
+  // M6 Stampa, fermata Bologna: un titolo entra in un gruppo SOLO se nel titolo compare una delle parole del gruppo (o il tema del sito)
+  var BO_CANDIDATI = [["Matteo Lepore", /lepore/i, "candidato dichiarato"], ["Elisabetta Gualmini", /gualmini/i, "candidata dichiarata"], ["Giovanni Favia", /favia/i, "candidato dichiarato"],
+    ["Alberto Zanni", /zanni/i, "candidato dichiarato"], ["Elena Ugolini", /ugolini/i, "nome in discussione nel centrodestra"]];
+  var BO_CALDI = [
+    ["Tram", /\btram\b|tranvi/i, "bus"], ["Traffico", /traffic|ingorg|tangenziale|città 30|autovelox/i, "bus"], ["Cantieri", /cantier|lavori in corso|deviazion/i, "chiave"],
+    ["Bus e Tper", /\bbus\b|autobus|\btper\b|filobus|navett/i, "bus"], ["Parcheggi", /parchegg|strisce blu/i, "mappa"], ["Bici e pedoni", /\bbici|ciclabil|monopattin|pedon/i, "mappa"],
+    ["Treni e stazione", /stazione|\btren[io]\b|passante|aeroporto|people mover/i, "bus"], ["Sicurezza", /sicurezza|criminalit|rapin|furt[oi]|spaccio|aggre|accoltell/i, "sicurezza"],
+    ["Casa e affitti", /affitt|case popolari|\bcasa\b|alloggi|studentat|sfratt/i, "casa"], ["Rifiuti e pulizia", /rifiut|raccolta differenziata|\bhera\b|degrado/i, "foglia"],
+    ["Aria e clima", /smog|\baria\b|pm10|alluvion|maltempo|allerta/i, "foglia"], ["Scuole e nidi", /scuol|\bnid[io]\b|asil|refezione/i, "societa"]];
+  var BO_M2 = [
+    ["Società", /giovani|anzian|student|nascit|popolazione|famigli|scuol/i, ["natalita"]],
+    ["Economia e casa", /affitt|\bcasa\b|lavor|stipend|turism|negoz|commerc|bilancio|bollett|reddit|povert|prezz/i, ["affitti", "case", "stipendi", "occupazione", "disoccupazione", "poverta", "pil", "inflazione", "inflazione_energia"]],
+    ["Trasporti", /\btram\b|\bbus\b|autobus|\btper\b|traffic|parchegg|\bbici|stazione|\btren[io]\b|aeroporto|passante|cantier/i, []],
+    ["Ambiente", /rifiut|smog|\baria\b|\bverde\b|alber|alluvion|clima|maltempo/i, []],
+    ["Comunali 2027", /lepore|gualmini|favia|zanni|ugolini|comunali|candidat|sindaco|giunta|coalizion/i, ["comunali_bo"]]];
+  function voceBreve(t, nomeTema, CONT) {
+    var c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null;
+    return '<div class="radar-voce"><div class="radar-meta"><b>' + esc(t.testata) + "</b> · " + esc(giornoRoma(t.data)) + ", " + esc(oraRoma(t.data)) + "</div>" +
+      '<a class="radar-titolo" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">' + esc(t.titolo) + "</a>" +
+      (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") + "</div>";
+  }
+  function bolognaStampa(box, lista, CONT, nomeTema, temi, stile) {
+    if (!box) return;
+    var pre = ["", "bo-arg-", "bo-chi-", "bo-caldi-"][stile];
+    var gruppi, testa = "";
+    if (stile === 2) gruppi = BO_CANDIDATI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
+    else if (stile === 3) gruppi = BO_CALDI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
+    else gruppi = BO_M2.map(function (g) { return [g[0], lista.filter(function (t) { return g[1].test(t.titolo) || (t.temi || []).some(function (k) { return g[2].indexOf(k) >= 0; }); })]; });
+    var usati = {}; gruppi.forEach(function (g) { g[1].forEach(function (t) { usati[t.link] = 1; }); });
+    var altri = lista.filter(function (t) { return !usati[t.link]; });
+    if (stile !== 3) gruppi.push(["Altri titoli", altri, ""]);
+    var html = "";
+    if (stile === 2) {
+      html += '<p class="bo-nota">Un titolo compare sotto un nome solo se il nome è scritto nel titolo. Contare i titoli non dice chi ha ragione: dice di chi scrivono i giornali questa settimana.</p><div class="bo-cand">' +
+        gruppi.map(function (g, i) {
+          return '<section class="bo-c" id="' + pre + slug(g[0]) + '"><div class="bo-c-testa"><span class="bo-led">' + esc(g[0].toUpperCase()) + '</span><span class="bo-n">' + g[1].length + '</span></div>' + (g[2] ? '<p class="bo-ruolo">' + esc(g[2]) + "</p>" : "") +
+            (g[1].length ? g[1].slice(0, 6).map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + (g[1].length > 6 ? '<p class="bo-ruolo">+ altri ' + (g[1].length - 6) + "</p>" : "") : '<p class="bo-vuoto">Nessun titolo questa settimana.</p>') + "</section>";
+        }).join("") + "</div>";
+    } else if (stile === 3) {
+      html += '<div class="bo-tab"><div class="bo-tab-testa"><span>TEMA</span><span>TITOLI</span><span>ULTIMO TITOLO</span></div>' + gruppi.map(function (g, i) {
+        var u = g[1][0];
+        return '<div class="bo-riga' + (g[1].length ? "" : " vuota") + '" id="' + pre + slug(g[0]) + '"><button type="button" class="bo-r" data-i="' + i + '"' + (g[1].length ? "" : " disabled") + '><span class="bo-tema">' + iconaMenu(g[2]) + esc(g[0]) + '</span><span class="bo-n">' + g[1].length + '</span><span class="bo-ult"><span>' + (u ? esc(u.titolo) : "nessun titolo questa settimana") + "</span></span></button>" +
+          '<div class="bo-apri" hidden>' + g[1].map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + "</div></div>";
+      }).join("") + '</div><p class="bo-nota">Un titolo entra in un tema solo se lo nomina. Parole cercate: ' + BO_CALDI.map(function (c) { return "<b>" + esc(c[0]) + "</b> " + esc(String(c[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ")); }).join(" · ") + ".</p>";
+      if (altri.length) html += '<details class="bo-altri"><summary>Gli altri ' + altri.length + " titoli su Bologna</summary>" + altri.map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + "</details>";
+    } else {
+      html += gruppi.map(function (g, i) {
+        return '<section class="bo-g" id="' + pre + slug(g[0]) + '"><h3 class="bo-g-tit"><span class="bo-pal">M6</span>' + esc(g[0]) + " <small>" + g[1].length + (g[1].length === 1 ? " titolo" : " titoli") + "</small></h3>" +
+          (g[1].length ? g[1].slice(0, 5).map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + (g[1].length > 5 ? '<p class="bo-ruolo">+ altri ' + (g[1].length - 5) + "</p>" : "") : '<p class="bo-vuoto">Nessun titolo questa settimana.</p>') + "</section>";
+      }).join("") + '<p class="bo-nota">Un titolo può stare in più fermate. Entra in una fermata se ne nomina il tema o se il sito l\'ha già collegato a un dato di quel gruppo.</p>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll(".bo-r").forEach(function (b) { b.addEventListener("click", function () { var a = b.parentNode.querySelector(".bo-apri"); a.hidden = !a.hidden; b.parentNode.classList.toggle("aperta", !a.hidden); }); });
+  }
+  function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\/|bologna\.repubblica\.it|corrieredibologna/.test(t.link || ""); }
   function avviaVerifica() {
-    unaSezione("in-evidenza");
+    var hGr = decodeURIComponent((location.hash || window.ANTEPRIMA_HASH || "").slice(1));
+    var padre = /^bo-arg-/.test(hGr) ? "bologna" : /^bo-chi-/.test(hGr) ? "bologna-chi-parla" : /^bo-caldi-/.test(hGr) ? "bologna-temi-caldi" : "in-evidenza";
+    unaSezione(padre);
     messaggioStampa(document.getElementById("rg-msg"));
     var ev = document.getElementById("rg-evidenza");
     if (!ev) return;
@@ -1962,7 +2039,12 @@
         .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
       var oggi = sett.filter(function (t) { return new Date(t.data).getTime() >= gen - 864e5; }).slice(0, 30);
       if (!document.getElementById("in-evidenza").hidden) trenoRadar(ev, oggi, CONT, nomeTema, 2);
-      elencoRadar(document.getElementById("rg-bologna"), sett.filter(suBologna), CONT, nomeTema, temi);
+      var boLista = sett.filter(suBologna);
+      bolognaStampa(document.getElementById("rg-bologna"), boLista, CONT, nomeTema, temi, 1);
+      bolognaStampa(document.getElementById("rg-bologna-chi"), boLista, CONT, nomeTema, temi, 2);
+      bolognaStampa(document.getElementById("rg-bologna-caldi"), boLista, CONT, nomeTema, temi, 3);
+      var gr = padre !== "in-evidenza" && document.getElementById(hGr);
+      if (gr) { var r = gr.querySelector(".bo-r"); if (r && !r.disabled) r.click(); setTimeout(function () { gr.scrollIntoView({ block: "start" }); }, 50); }
       var it = document.getElementById("rg-italia");
       elencoRadar(it, sett.filter(function (t) { return !suBologna(t); }), CONT, nomeTema, temi);
       var max = Math.max.apply(null, temi.map(function (t) { return t.ultimi_7; }).concat([1]));

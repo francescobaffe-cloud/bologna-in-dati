@@ -1933,3 +1933,51 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .rg-scheda.su { max-height: 1200px; }
 .rg-scheda .rg-sk { margin-top: 0; animation: none; }
 @media (prefers-reduced-motion: reduce) { .rg-vagone, .rg-scheda, .rg-stazione .rg-binario { transition: none; } }
+/* M6 Stampa, fermata Bologna (verde M6) */
+.bo-nota { font: 13px "Work Sans", sans-serif; color: #7A6A55; margin: 8px 0; }
+.bo-vuoto { font: 600 13px "Work Sans", sans-serif; color: #9A8C76; margin: 4px 0; }
+.bo-ruolo { font: 600 12px "Work Sans", sans-serif; color: #7A6A55; margin: 2px 0 6px; }
+/* 1: macro fermate M2 */
+.bo-g { margin: 0 0 16px; scroll-margin-top: 90px; }
+.bo-g-tit { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 800 16px "Work Sans", sans-serif; text-transform: uppercase; color: #0F7A5F; border-bottom: 2px solid #0F7A5F; padding-bottom: 4px; }
+.bo-g-tit small { margin-left: auto; font: 600 12px "Work Sans", sans-serif; color: #7A6A55; text-transform: none; }
+.bo-pal { background: #0F7A5F; color: #fff; border-radius: 5px; padding: 0 6px; font-size: 12px; }
+/* 2: chi parla */
+.bo-cand { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.bo-c { background: #FFFDF8; border: 2px solid #2B2218; border-radius: 14px; padding: 12px; scroll-margin-top: 90px; }
+.bo-c-testa { display: flex; align-items: center; gap: 8px; background: #0B0B0B; border-radius: 8px; padding: 6px 10px; box-shadow: inset 0 0 0 3px #1E1E1E; }
+.bo-led { font: 900 17px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.45); }
+.bo-c-testa .bo-n, .bo-r .bo-n { margin-left: auto; font: 900 20px "Doto", "IBM Plex Mono", monospace; color: #0B0B0B; background: #FFC21A; border-radius: 5px; padding: 0 7px; }
+/* 3: temi caldi su tabellone */
+.bo-tab { background: #0B0B0B; border-radius: 14px; box-shadow: inset 0 0 0 4px #1E1E1E; overflow: hidden; }
+.bo-tab-testa { display: grid; grid-template-columns: 200px 70px 1fr; gap: 10px; background: #0F7A5F; color: #fff; font: 800 11px "Work Sans", sans-serif; letter-spacing: .14em; padding: 8px 14px; }
+.bo-riga { border-top: 1px solid #222; scroll-margin-top: 90px; }
+.bo-r { width: 100%; display: grid; grid-template-columns: 200px 70px 1fr; gap: 10px; align-items: center; background: none; border: 0; color: #EDE6D6; padding: 9px 14px; cursor: pointer; text-align: left; }
+.bo-r:hover:not([disabled]) { background: #161616; }
+.bo-r .bo-n { margin-left: 0; justify-self: start; }
+.bo-tema { display: flex; align-items: center; gap: 8px; font: 800 14px "Work Sans", sans-serif; text-transform: uppercase; color: #fff; }
+.bo-tema svg { width: 18px; height: 18px; color: #FFC21A; }
+.bo-ult { overflow: hidden; white-space: nowrap; }
+.bo-ult span { display: inline-block; font: 900 15px "Doto", "IBM Plex Mono", monospace; color: #FFC21A; text-shadow: 0 0 6px rgba(255,180,0,.45); }
+.bo-riga:not(.vuota) .bo-ult span { padding-left: 100%; animation: tab-scorri 14s linear infinite; }
+.bo-riga.vuota .bo-r { cursor: default; } .bo-riga.vuota .bo-tema, .bo-riga.vuota .bo-ult span { color: #6B6B6B; text-shadow: none; } .bo-riga.vuota .bo-n { background: #333; color: #888; }
+.bo-apri { background: #FBF7EE; padding: 4px 14px 10px; }
+.bo-altri { margin-top: 10px; } .bo-altri summary { font: 700 13px "Work Sans", sans-serif; color: #0F7A5F; cursor: pointer; }
+@media (max-width: 640px) { .bo-tab-testa, .bo-r { grid-template-columns: 1fr 54px; } .bo-tab-testa span:last-child, .bo-ult { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bo-riga .bo-ult span { animation: none !important; padding-left: 0 !important; } }
+/* tendina a gruppi (Stampa · Bologna): capi in verticale sulla gamba; passando su un capo scende sotto di lui una seconda tendina (diramazione con le sue fermate) */
+.mc-ramo .ff.gruppi { white-space: nowrap; }
+.mc-ramo .ff-gr { position: relative; }
+.mc-ramo .ff-gr:not(:last-child)::before { content: ""; position: absolute; left: 5px; width: 4px; top: 15px; bottom: -15px; background: var(--c); border-radius: 2px; }
+.mc-ramo .ff-gr.aperto:last-child::before { content: ""; position: absolute; left: 5px; width: 4px; top: 15px; height: 18px; background: var(--c); border-radius: 2px; }
+.mc-ramo .mc-fe.mc-capo { font-weight: 800; }
+.mc-ramo .ff-gr > .mc-fe.mc-capo::after { content: "▾"; margin-left: 2px; color: #FFC21A; font-size: 12px; transition: transform .2s; }
+.mc-ramo .ff-gr:not(.aperto) > .mc-fe.mc-capo::after { transform: rotate(-90deg); }
+.mc-ramo .ff-gr.aperto > .mc-fe.mc-capo { color: #FFC21A !important; }
+.mc-ramo .ff-sub { position: relative; margin-left: 22px; max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+.mc-ramo .ff-gr.aperto > .ff-sub { max-height: 520px; padding-bottom: 4px; }
+.mc-ramo .ff-sub::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 17px; width: 4px; background: var(--c); border-radius: 2px; opacity: .8; }
+.mc-ramo .ff-sub::after { content: ""; position: absolute; left: -17px; top: 0; width: 25px; height: 4px; background: var(--c); border-radius: 2px; opacity: .8; }
+.mc-ramo .ff-sub .mc-fe { padding: 4px 0; font-size: 13.5px; }
+.mc-ramo .ff-sub .mc-fe::before { width: 12px; height: 12px; border-width: 3px; }
+.mc-rami.aperti .mc-ramo:has(.ff.gruppi) { z-index: 3; }
