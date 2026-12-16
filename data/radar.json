@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T16:56:50.681165+00:00",
+ "generato": "2026-12-16T19:09:57.983990+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 151,
+   "titoli": 156,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 60,
+   "titoli": 53,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -93,7 +93,7 @@
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 19,
-   "precedenti_7": 16
+   "precedenti_7": 17
   },
   {
    "id": "stipendi",
@@ -121,7 +121,7 @@
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 14,
-   "precedenti_7": 8
+   "precedenti_7": 9
   },
   {
    "id": "sicurezza",
@@ -148,7 +148,7 @@
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
-   "ultimi_7": 7,
+   "ultimi_7": 8,
    "precedenti_7": 7
   },
   {
@@ -196,6 +196,61 @@
  ],
  "titoli": [
   {
+   "testata": "ANSA",
+   "titolo": "Oipe, in calo a 2,2 milioni le famiglie in povertà energetica nel 2025",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/oipe-in-calo-a-22-milioni-le-famiglie-in-poverta-energetica-nel-2025_ae9c37c5-6ad3-4b7f-b805-7962535d754c.html",
+   "data": "2026-12-16T18:07:54+00:00",
+   "visto": "2026-12-16T19:09:57.983990+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas scende a 67,74 euro, ai minimi da agosto scorso",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/il-prezzo-del-gas-scende-a-6774-euro-ai-minimi-da-agosto-scorso_7b95897a-a3c6-45aa-9326-ebd85fe99442.html",
+   "data": "2026-12-16T17:34:58+00:00",
+   "visto": "2026-12-16T19:09:57.983990+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund chiude in rialzo a 013 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/lo-spread-tra-btp-e-bund-chiude-in-rialzo-a-013-punti_9b794334-407f-4b59-a678-0d4345062d95.html",
+   "data": "2026-12-16T17:09:59+00:00",
+   "visto": "2026-12-16T19:09:57.983990+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 13.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Caro energia: i consigli di A.R.T.E. per gestire i consumi e contenere i costi",
    "link": "https://www.ilmessaggero.it/economia/risparmio/caro_energie_bollette_inverno-9955168.html",
@@ -208,7 +263,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Caro",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -241,7 +299,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -266,7 +327,10 @@
    },
    "altro_paese": false,
    "chi": "Energia",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -281,7 +345,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Confprofessioni",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "Il Messaggero",
