@@ -1828,7 +1828,7 @@
       (t.dichiarazione ? ' <span class="pill dichiarazione">' + (t.chi ? "Dichiarazione: " + esc(t.chi) : "Contiene una dichiarazione") + "</span>" : "") +
       (t.altro_paese ? ' <span class="pill neutro">Altro paese</span>' : "");
   }
-  // il treno ad alta velocità: 5 vagoni, uno per titolo; clic su un vagone = treno fermo e scheda sotto
+  // cabina del treno ad alta velocità (muso aerodinamico, colori M6)
   function rgCabina(dietro) {
     return '<svg class="rg-cab" width="150" height="78" viewBox="0 0 150 78" aria-hidden="true"' + (dietro ? ' style="transform:scaleX(-1)"' : "") + ">" +
       '<path d="M150 2H70C38 2 12 30 3 60Q0 74 14 76H150Z" fill="#FDFDFB" stroke="#9C9C96" stroke-width="2"/><path d="M64 8C44 10 28 24 18 38H72Z" fill="#1E2A2A"/>' +
@@ -1836,46 +1836,63 @@
       '<rect x="92" y="14" width="40" height="15" rx="3" fill="#1E2A2A"/><circle cx="16" cy="60" r="3" fill="#FFE9A8"/>' +
       '<text x="112" y="46" font-family="Work Sans,sans-serif" font-size="13" font-weight="900" fill="#0F7A5F" text-anchor="middle"' + (dietro ? ' transform="translate(224 0) scale(-1 1)"' : "") + ">M6</text></svg>";
   }
-  function trenoRadar(box, lista, CONT, nomeTema) {
-    if (!lista.length) { box.innerHTML = '<p class="avviso">Nessun titolo nelle ultime 24 ore: il treno riparte con il prossimo aggiornamento.</p>'; return; }
+  // i treni dei titoli: 2 treni (uno per binario, M6 - I e M6 - II) da lati alterni, 5 vagoni ciascuno; si fermano 5 secondi e ripartono con i titoli successivi.
+  // Clic su un vagone: tutti i treni restano fermi, i vagoni vicini si scostano e sotto il binario si apre la scheda della notizia.
+  function trenoRadar(box, lista, CONT, nomeTema, quanti) {
+    if (!lista.length) { box.innerHTML = '<p class="avviso">Nessun titolo nelle ultime 24 ore: i treni ripartono con il prossimo aggiornamento.</p>'; return; }
+    (box._timer || []).forEach(clearTimeout); box._timer = [];
     var fermo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var pos = 0, aperto = -1, uscita = null, gruppo = [], vuota = '<p class="rg-vuota">Tocca un vagone per aprire la notizia.</p>';
-    box.innerHTML = '<div class="rg-binario"><span class="rg-cartello">BINARIO 6 · IN EVIDENZA OGGI</span><div class="rg-treno"></div></div>' +
-      '<div class="rg-comandi"><button type="button" class="rg-avanti">Prossimo treno ›</button><span class="rg-stato"></span></div><div class="rg-scheda">' + vuota + "</div>";
-    var tr = box.querySelector(".rg-treno"), bin = box.querySelector(".rg-binario"), stato = box.querySelector(".rg-stato"), sk = box.querySelector(".rg-scheda");
-    function scala() { return Math.min(1, (bin.clientWidth - 20) / (tr.scrollWidth || 1)); }
-    function metti(x, anima) { if (!anima || fermo) tr.style.transition = "none"; tr.style.transform = "translateX(" + x + "px) scale(" + scala() + ")"; void tr.offsetWidth; tr.style.transition = ""; }
-    function carica() {
-      gruppo = []; for (var r = 0; r < Math.min(5, lista.length); r++) gruppo.push(lista[(pos + r) % lista.length]);
+    var N = Math.max(1, Math.min(quanti || 2, Math.ceil(lista.length / 5))), SOSTA = 5000, VIAGGIO = 2200;
+    var pos = 0, aperto = null, giro = 0;
+    box.innerHTML = '<div class="rg-stazione">' + Array.apply(null, Array(N)).map(function (x, k) {
+      return '<div class="rg-binario" data-k="' + k + '"><span class="rg-cartello">BINARIO M6 - ' + ["I", "II", "III"][k] + '</span><div class="rg-treno"></div></div>';
+    }).join("") + '</div><div class="rg-comandi"><span class="rg-stato"></span></div>';
+    var bin = [].slice.call(box.querySelectorAll(".rg-binario")), stato = box.querySelector(".rg-stato");
+    var T = bin.map(function (b, k) { return { b: b, tr: b.querySelector(".rg-treno"), dir: k % 2 ? 1 : -1, gruppo: [] }; });
+    function dopo(f, ms) { var t = setTimeout(f, ms); box._timer.push(t); return t; }
+    function scala(t) { return Math.min(1, (t.b.clientWidth - 20) / (t.tr.scrollWidth || 1)); }
+    function metti(t, x, anima) { if (!anima || fermo) t.tr.style.transition = "none"; t.tr.style.transform = "translateX(" + x + "px) scale(" + scala(t) + ")"; void t.tr.offsetWidth; t.tr.style.transition = ""; }
+    function fuori(t, uscita) { var w = t.tr.scrollWidth * scala(t) + 30; return (t.dir < 0) === !uscita ? t.b.clientWidth + 20 : -w; }
+    function carica(t) {
+      t.gruppo = []; for (var r = 0; r < 5 && r < lista.length; r++) t.gruppo.push(lista[(pos + r) % lista.length]);
       pos = (pos + 5) % lista.length;
-      tr.innerHTML = rgCabina(false) + gruppo.map(function (t, i) {
-        return '<button type="button" class="rg-vagone" data-i="' + i + '" aria-label="' + esc(t.testata + ": " + t.titolo) + '"><span class="rg-dsp">' + esc(oraRoma(t.data) + " " + t.testata) + '</span><span class="rg-fin"></span><span class="rg-riga"></span><span class="rg-nr">' + (i + 1) + "</span></button>";
+      t.tr.innerHTML = rgCabina(false) + t.gruppo.map(function (x, i) {
+        return '<button type="button" class="rg-vagone" data-i="' + i + '" aria-label="' + esc(x.testata + ": " + x.titolo) + '"><span class="rg-dsp">' + esc(oraRoma(x.data) + " " + x.testata) + '</span><span class="rg-fin"></span><span class="rg-riga"></span><span class="rg-nr">' + (i + 1) + "</span></button>";
       }).join("") + rgCabina(true);
-      tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.addEventListener("click", function () { apri(+b.getAttribute("data-i")); }); });
+      t.tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.addEventListener("click", function () { apri(t, +b.getAttribute("data-i")); }); });
     }
-    function entra() {
-      carica(); aperto = -1; metti(bin.clientWidth + 20, false);
-      metti(Math.max(10, (bin.clientWidth - tr.scrollWidth * scala()) / 2), true);
-      stato.textContent = lista.length > 5 ? "Riparte tra pochi secondi con i titoli successivi" : "";
-      clearTimeout(uscita); if (lista.length > 5) uscita = setTimeout(esci, 9000);
+    function arriva() {
+      if (aperto) return;
+      T.forEach(function (t, k) { dopo(function () { carica(t); metti(t, fuori(t, false), false); metti(t, Math.max(10, (t.b.clientWidth - t.tr.scrollWidth * scala(t)) / 2), true); }, k * 500); });
+      stato.textContent = lista.length > 5 * N ? "Ripartono tra 5 secondi con i titoli successivi · tocca un vagone per fermarli" : "Tocca un vagone per aprire la notizia";
+      if (lista.length > 5 * N) dopo(parti, VIAGGIO + SOSTA + 500 * (N - 1));
     }
-    function esci() { if (aperto >= 0) return; metti(-tr.scrollWidth - 30, true); setTimeout(entra, fermo ? 0 : 2300); }
-    function apri(i) {
-      aperto = i; clearTimeout(uscita);
-      tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-i") === i); });
-      stato.textContent = "Treno fermo finché la scheda è aperta";
-      var t = gruppo[i], c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null, f = fattiTitolo(t, CONT);
-      sk.innerHTML = '<article class="rg-sk"><div class="rg-sk-testa"><span class="rg-targa"><i>M6</i>Vagone ' + (i + 1) + '</span><span class="rg-meta">' + esc(t.testata) + " · " + esc(giornoRoma(t.data)) + ", ore " + esc(oraRoma(t.data)) + "</span></div>" +
-        '<h3 class="rg-sk-titolo">' + esc(t.titolo) + "</h3><div>" + pillTemi(t, nomeTema) + "</div>" +
+    function parti() { if (aperto) return; T.forEach(function (t, k) { dopo(function () { metti(t, fuori(t, true), true); }, k * 300); }); dopo(arriva, fermo ? 0 : VIAGGIO + 300 * N); }
+    function apri(t, i) {
+      chiudi(true);
+      aperto = { t: t, i: i }; box._timer.forEach(clearTimeout); box._timer = [];
+      box.classList.add("rg-aperto"); t.b.classList.add("rg-scelto");
+      t.tr.querySelectorAll(".rg-vagone").forEach(function (b) { var j = +b.getAttribute("data-i"); b.classList.toggle("on", j === i); b.style.setProperty("--sposta", j < i ? "-18px" : j > i ? "18px" : "0px"); });
+      stato.textContent = "Treni fermi finché la scheda è aperta";
+      var x = t.gruppo[i], c = x.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null, f = fattiTitolo(x, CONT);
+      var sk = document.createElement("div"); sk.className = "rg-scheda";
+      sk.innerHTML = '<article class="rg-sk"><div class="rg-sk-testa"><span class="rg-targa"><i>M6</i>Binario ' + ["I", "II", "III"][T.indexOf(t)] + " · vagone " + (i + 1) + '</span><span class="rg-meta">' + esc(x.testata) + " · " + esc(giornoRoma(x.data)) + ", ore " + esc(oraRoma(x.data)) + "</span></div>" +
+        '<h3 class="rg-sk-titolo">' + esc(x.titolo) + "</h3><div>" + pillTemi(x, nomeTema) + "</div>" +
         (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") +
-        (f.length ? '<div class="rg-dati"><b>I dati ufficiali su questo tema</b>' + (t.altro_paese ? '<p class="tipo">La notizia riguarda un altro paese: questi sono i dati dell\'Italia, per confronto.</p>' : "") + "<ul>" + f.slice(0, 3).map(fattoContesto).join("") + "</ul></div>" : "") +
-        '<div class="rg-sk-testa"><a class="rg-vai" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">Leggi l\'articolo su ' + esc(t.testata) + ' ↗</a><button type="button" class="rg-chiudi">Chiudi e fai ripartire</button></div></article>';
-      sk.querySelector(".rg-chiudi").addEventListener("click", function () { chiudi(); esci(); });
+        (f.length ? '<div class="rg-dati"><b>I dati ufficiali su questo tema</b>' + (x.altro_paese ? '<p class="tipo">La notizia riguarda un altro paese: questi sono i dati dell\'Italia, per confronto.</p>' : "") + "<ul>" + f.slice(0, 3).map(fattoContesto).join("") + "</ul></div>" : "") +
+        '<div class="rg-sk-testa"><a class="rg-vai" href="' + esc(x.link) + '" target="_blank" rel="noopener nofollow">Leggi l\'articolo su ' + esc(x.testata) + ' ↗</a><button type="button" class="rg-chiudi">Chiudi e fai ripartire</button></div></article>';
+      t.b.insertAdjacentElement("afterend", sk);
+      void sk.offsetWidth; sk.classList.add("su");
+      sk.querySelector(".rg-chiudi").addEventListener("click", function () { chiudi(); });
     }
-    function chiudi() { aperto = -1; sk.innerHTML = vuota; tr.querySelectorAll(".rg-vagone").forEach(function (b) { b.classList.remove("on"); }); }
-    box.querySelector(".rg-avanti").addEventListener("click", function () { chiudi(); esci(); });
-    if (lista.length <= 5) box.querySelector(".rg-avanti").hidden = true;
-    entra();
+    function chiudi(senzaRipartire) {
+      var sk = box.querySelector(".rg-scheda"); if (sk) sk.remove();
+      box.classList.remove("rg-aperto"); bin.forEach(function (b) { b.classList.remove("rg-scelto"); });
+      box.querySelectorAll(".rg-vagone").forEach(function (b) { b.classList.remove("on"); b.style.removeProperty("--sposta"); });
+      var era = aperto; aperto = null;
+      if (era && !senzaRipartire) { if (lista.length > 5 * N) parti(); else stato.textContent = "Tocca un vagone per aprire la notizia"; }
+    }
+    arriva();
   }
   // elenco dei titoli (Bologna, Italia e mondo) con filtri, raggruppati per giorno
   function elencoRadar(box, titoli, CONT, nomeTema, temi) {
@@ -1943,8 +1960,8 @@
       var gen = new Date(R.generato || Date.now()).getTime();
       var sett = (R.titoli || []).filter(function (t) { return new Date(t.data).getTime() >= gen - 7 * 864e5; })
         .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
-      var oggi = sett.filter(function (t) { return new Date(t.data).getTime() >= gen - 864e5; }).slice(0, 15);
-      if (!document.getElementById("in-evidenza").hidden) trenoRadar(ev, oggi, CONT, nomeTema);
+      var oggi = sett.filter(function (t) { return new Date(t.data).getTime() >= gen - 864e5; }).slice(0, 30);
+      if (!document.getElementById("in-evidenza").hidden) trenoRadar(ev, oggi, CONT, nomeTema, 2);
       elencoRadar(document.getElementById("rg-bologna"), sett.filter(suBologna), CONT, nomeTema, temi);
       var it = document.getElementById("rg-italia");
       elencoRadar(it, sett.filter(function (t) { return !suBologna(t); }), CONT, nomeTema, temi);

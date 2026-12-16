@@ -1923,3 +1923,13 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .m3-fine { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid #2B2218; font: 800 16px "Work Sans", sans-serif; color: #0F7A5F; text-align: right; }
 @media (max-width: 600px) { .m3-tit { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .m3-giornale.apri { animation: none !important; } }
+/* M6 Stampa: più treni, uno per binario (consegna 84) */
+.rg-stazione { display: flex; flex-direction: column; gap: 10px; }
+.rg-stazione .rg-binario { height: 170px; transition: opacity .4s, filter .4s; }
+.rg-aperto .rg-binario:not(.rg-scelto) { opacity: .35; filter: grayscale(.8); }
+.rg-vagone { transform: translateX(var(--sposta, 0px)); transition: transform .45s cubic-bezier(.3,.7,.2,1), box-shadow .3s; }
+.rg-vagone.on { transform: translateX(0) translateY(-8px); }
+.rg-scheda { overflow: hidden; max-height: 0; transition: max-height .6s ease; }
+.rg-scheda.su { max-height: 1200px; }
+.rg-scheda .rg-sk { margin-top: 0; animation: none; }
+@media (prefers-reduced-motion: reduce) { .rg-vagone, .rg-scheda, .rg-stazione .rg-binario { transition: none; } }
