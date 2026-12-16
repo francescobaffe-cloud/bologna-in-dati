@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T19:16:02.175738+00:00",
+ "generato": "2026-12-16T19:46:07.661724+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 53,
+   "titoli": 30,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -208,7 +208,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -223,7 +226,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -248,7 +254,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Messaggero",
@@ -422,6 +431,9 @@
    "dichiarazione": false,
    "citta": [
     "scuole"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -619,6 +631,9 @@
    "dichiarazione": false,
    "citta": [
     "treni"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -1021,6 +1036,9 @@
    "dichiarazione": false,
    "citta": [
     "sicurezza"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
