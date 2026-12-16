@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-15T13:15:31.704620+00:00",
+ "generato": "2026-12-16T04:55:35.323466+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 142,
+   "titoli": 152,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 63,
+   "titoli": 73,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -89,17 +89,10 @@
  },
  "temi": [
   {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 18,
-   "precedenti_7": 9
-  },
-  {
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 18,
+   "ultimi_7": 20,
    "precedenti_7": 13
   },
   {
@@ -107,14 +100,21 @@
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 17,
-   "precedenti_7": 7
+   "precedenti_7": 8
+  },
+  {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 17,
+   "precedenti_7": 10
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 15,
-   "precedenti_7": 5
+   "precedenti_7": 6
   },
   {
    "id": "inflazione",
@@ -124,6 +124,13 @@
    "precedenti_7": 7
   },
   {
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 12,
+   "precedenti_7": 6
+  },
+  {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
@@ -131,32 +138,25 @@
    "precedenti_7": 4
   },
   {
-   "id": "poverta",
-   "nome": "Povertà",
-   "pagina": "italia.html#societa",
-   "ultimi_7": 9,
-   "precedenti_7": 3
-  },
-  {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
    "ultimi_7": 8,
-   "precedenti_7": 6
+   "precedenti_7": 1
   },
   {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 7,
+   "ultimi_7": 8,
    "precedenti_7": 1
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 7,
-   "precedenti_7": 1
+   "id": "poverta",
+   "nome": "Povertà",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 8,
+   "precedenti_7": 4
   },
   {
    "id": "pil",
@@ -176,7 +176,7 @@
    "id": "debito",
    "nome": "Debito pubblico",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 2,
+   "ultimi_7": 3,
    "precedenti_7": 0
   },
   {
@@ -185,9 +185,220 @@
    "pagina": "italia.html#lavoro",
    "ultimi_7": 2,
    "precedenti_7": 0
+  },
+  {
+   "id": "deficit",
+   "nome": "Deficit",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 1,
+   "precedenti_7": 0
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Giovanbattista Fazzolari: «Abisso tra Meloni e opposizioni. Salari cresciuti e tasse ridotte»",
+   "link": "https://www.ilmessaggero.it/politica/fazzolari_meloni_opposizioni_aiuti_ucraina_tasse_vannacci-9953569.html",
+   "data": "2026-12-16T04:55:35.323466+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Giovanbattista Fazzolari",
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Debito pubblico, crescono i detentori esteri. Reggono le entrate fiscali: +2,5% in 10 mesi",
+   "link": "https://www.ilmessaggero.it/economia/news/debito_pubblico_detentori_esteri_entrate_fiscali-9953541.html",
+   "data": "2026-12-16T04:55:35.323466+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "debito"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 2.5,
+    "dove": "titolo",
+    "indicatore": "debito",
+    "nome": "Debito pubblico / PIL",
+    "unita": "% del PIL",
+    "ultimo": 136.7,
+    "periodo": "2025",
+    "nota": "il sito usa il dato annuale definitivo; i titoli possono citare stime o dati trimestrali",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Blitz dei carabinieri: un arresto e sei denunce",
+   "link": "https://www.ilrestodelcarlino.it/cesena/cronaca/blitz-dei-carabinieri-un-arresto-f02107b6",
+   "data": "2026-12-16T04:49:02+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Blitz",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Compravendite in riviera: \"Controlli in Comune prima di vendere l’immobile\"",
+   "link": "https://www.ilrestodelcarlino.it/cesena/cronaca/compravendite-in-riviera-controlli-in-331b2ed3",
+   "data": "2026-12-16T04:40:48+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Compravendite",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Paola Villani, scenografa al terzo Ubu: \"Il teatro non è uno spazio neutro. L’occupazione femminile è al 35%\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/paola-villani-scenografa-al-terzo-bd1d940d",
+   "data": "2026-12-16T04:27:02+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 35.0,
+    "dove": "titolo",
+    "indicatore": "occupazione",
+    "nome": "Tasso di occupazione 20-64 anni",
+    "unita": "%",
+    "ultimo": 68.1,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa il tasso di occupazione 20-64 anni (Eurostat); Istat pubblica anche quello 15-64",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": "Paola Villani",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il cinema ora si fa sentire. Le protesi diventano cuffie per chi ha deficit uditivi",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-cinema-ora-si-fa-452c71c6",
+   "data": "2026-12-16T04:21:32+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "deficit"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Femminicidi, Istat: il 91,9% delle uccisioni del 2025 sono riconducibili a omicidi di genere",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/15/femminicidi-istat-2025-dati-notizie/8603775/",
+   "data": "2026-12-15T19:05:25+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Femminicidi",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Cortei pacifici nel 96,5% dei casi, furti e rapine in calo: i dati del Viminale smentiscono la narrazione del governo",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/15/cortei-pacifici-nel-965-dei-casi-furti-e-rapine-in-calo-i-dati-del-viminale-smentiscono-la-narrazione-del-governo/8603701/",
+   "data": "2026-12-15T18:02:27+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Cortei",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Addio Giulio Vasaturo, avvocato in prima linea contro la criminalità e per la libertà di stampa: “Ha dato voce a chi chiedeva verità e giustizia”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/15/giulio-vasaturo-morte-liberta-stampa-notizie/8603685/",
+   "data": "2026-12-15T17:56:46+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas sale a 71,25 euro al megawattora",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/15/il-prezzo-del-gas-sale-a-7125-euro-al-megawattora_01e380b9-63a0-43ac-b2b1-910d28887404.html",
+   "data": "2026-12-15T17:31:57+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund chiude in calo a 101 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/15/lo-spread-tra-btp-e-bund-chiude-in-calo-a-101-punti_4f87f17a-b370-4e2d-bfb8-4e49c215ead6.html",
+   "data": "2026-12-15T17:15:03+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 101.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "il Resto del Carlino",
    "titolo": "Santori e la sua assunzione nello staff di Lepore: “Favia parla di me perché non ha altri argomenti”",
@@ -219,7 +430,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -234,7 +448,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -259,6 +476,24 @@
    },
    "altro_paese": false,
    "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Valle d’Aosta, via libera al bonus bollette. Ecco chi ne ha diritto",
+   "link": "https://www.lastampa.it/aosta/2026/12/15/news/sconti_bolletta_paga_cva-15828078/",
+   "data": "2026-12-15T07:13:00+00:00",
+   "visto": "2026-12-16T04:55:35.323466+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
    "dichiarazione": false
   },
   {
@@ -274,7 +509,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
