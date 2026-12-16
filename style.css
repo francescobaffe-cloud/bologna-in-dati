@@ -1981,3 +1981,49 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .mc-ramo .ff-sub .mc-fe { padding: 4px 0; font-size: 13.5px; }
 .mc-ramo .ff-sub .mc-fe::before { width: 12px; height: 12px; border-width: 3px; }
 .mc-rami.aperti .mc-ramo:has(.ff.gruppi) { z-index: 3; }
+
+/* M6 Stampa · Bologna: ogni sotto fermata è una prima pagina; articoli che si girano + telescrivente per gli altri titoli */
+.pp { background: #fffdf7; border: 1px solid #ddd3bd; padding: 24px 28px 26px; box-shadow: 0 8px 24px rgba(0,0,0,.1); margin: 14px 0 10px; }
+.pp-test { text-align: center; border-bottom: 4px double #1b1b1b; padding-bottom: 8px; }
+.pp-riga { display: flex; justify-content: space-between; gap: 10px; font: 600 11px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .12em; color: #7a7264; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-bottom: 6px; }
+.pp-test h4 { margin: 0; font: 900 46px/1.1 "Playfair Display", var(--font-titolo), serif; letter-spacing: -.01em; color: #1b1b1b; }
+.pp-test p { margin: 4px 0 0; font: 600 12px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .2em; color: #0F7A5F; }
+.pp-test p.pp-ruolo { letter-spacing: 0; font: italic 15px Lora, serif; color: #7a7264; }
+.pp-vuoto { text-align: center; font: italic 16px Lora, serif; color: #7a7264; margin: 26px 0 6px; }
+.pp-k { position: relative; perspective: 1200px; cursor: pointer; outline: none; }
+.pp-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+.pp-k:hover .pp-in, .pp-k:focus-within .pp-in, .pp-k.girata .pp-in { transform: rotateY(180deg); }
+.pp-fa, .pp-re { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 16px 18px; overflow: hidden; }
+.pp-fa { background: #fffdf7; }
+.pp-re { background: #0F7A5F; color: #fff; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 8px; border-radius: 4px; }
+.pp-tes { font: 800 12px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #bfeedd; }
+.pp-ora { font: 900 22px Doto, monospace; color: #FFC21A; }
+.pp-g { font: italic 15px Lora, serif; opacity: .9; }
+.pp-re a { align-self: flex-start; background: #fff; color: #0F7A5F !important; font: 700 13px "Work Sans", var(--font-ui), sans-serif; border-radius: 999px; padding: 6px 14px; text-decoration: none; }
+.pp-re a:hover, .pp-re a:focus-visible { background: #FFC21A; color: #111 !important; }
+.pp-m { font: 700 11px "Work Sans", var(--font-ui), sans-serif; color: #7a7264; text-transform: uppercase; letter-spacing: .08em; }
+.pp-giro { position: absolute; right: 10px; bottom: 8px; font: 700 11px "Work Sans", var(--font-ui), sans-serif; color: #0F7A5F; opacity: .7; }
+.pp-ap { height: 230px; margin-top: 16px; border-bottom: 1px solid #ccc; }
+.pp-ap h5 { font: 900 34px/1.12 "Playfair Display", var(--font-titolo), serif; margin: 8px 0; color: #1b1b1b; }
+.pp-occ { font: 700 12px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .14em; color: #fff; background: #0F7A5F; padding: 2px 8px; display: inline-block; }
+.pp-cols { display: grid; grid-template-columns: repeat(2, 1fr); }
+.pp-cols .pp-k { height: 190px; border-right: 1px solid #ccc; border-bottom: 1px solid #ccc; }
+.pp-cols .pp-k:nth-child(2n) { border-right: 0; }
+.pp-cols h5 { font: 700 19px/1.3 Lora, serif; margin: 8px 0 0; color: #1b1b1b; }
+.pp-cols .pp-k:first-child .pp-in { animation: pp-accenno 1.6s 1s both; }
+@keyframes pp-accenno { 0%, 100% { transform: none; } 40% { transform: rotateY(28deg); } }
+.pp-aiuto { text-align: center; font: italic 13px Lora, serif; color: #7a7264; margin: 12px 0 0; }
+.pp-tel { display: grid; grid-template-columns: 160px 1fr; margin: 18px 0 0; background: #0c1410; border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 30px rgba(0,0,0,.6); }
+.pp-et { background: #0F7A5F; color: #fff; font: 800 12px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .12em; display: flex; flex-direction: column; justify-content: center; padding: 10px 12px; gap: 4px; }
+.pp-et i { width: 9px; height: 9px; border-radius: 50%; background: #ff5a4f; display: inline-block; margin-right: 6px; animation: pp-lamp 1s steps(1) infinite; }
+.pp-et small { font: 500 10px "IBM Plex Mono", monospace; letter-spacing: 0; opacity: .85; }
+.pp-sc { padding: 12px 16px; font: 500 15px "IBM Plex Mono", monospace; color: #7FE3B1; min-height: 68px; }
+.pp-sc .h { color: #FFC21A; } .pp-sc a { color: #fff !important; }
+.pp-cur { display: inline-block; width: 9px; height: 16px; background: #7FE3B1; vertical-align: -3px; animation: pp-lamp 1s steps(1) infinite; }
+@keyframes pp-lamp { 50% { opacity: 0; } }
+@media (max-width: 700px) {
+  .pp { padding: 16px; } .pp-test h4 { font-size: 32px; } .pp-riga span:nth-child(3) { display: none; }
+  .pp-cols { grid-template-columns: 1fr; } .pp-cols .pp-k { border-right: 0; } .pp-ap { height: 280px; } .pp-ap h5 { font-size: 26px; }
+  .pp-tel { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-in, .pp-cols .pp-k:first-child .pp-in, .pp-et i, .pp-cur { animation: none; transition: none; } }

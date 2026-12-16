@@ -772,7 +772,7 @@
     return ICONE[nome] ? '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONE[nome] + "</svg>" : "";
   }
   function intestazione(titolo, testo, ic) {
-    return '<div class="sezione-testa">' + icona(ic) + "<div><h2>" + esc(titolo) + "</h2><p>" + esc(testo) + "</p></div></div>";
+    return '<div class="sezione-testa">' + icona(ic) + "<div><h2>" + esc(titolo) + "</h2>" + (testo ? "<p>" + esc(testo) + "</p>" : "") + "</div></div>";
   }
   function inBreve(perId) {
     var voci = [
@@ -1813,9 +1813,9 @@
   function paginaVerifica() {
     return '<h1 class="titolo-pagina">Stampa</h1>' +
       '<section class="sezione" id="in-evidenza">' + intestazione("In evidenza oggi", "I titoli delle ultime 24 ore, un vagone per titolo.", "orologio") + '<div id="rg-msg"></div><div id="rg-evidenza"><p class="caricamento">Caricamento…</p></div></section>' +
-      '<section class="sezione" id="bologna">' + intestazione("Bologna · per argomento", "I titoli su Bologna degli ultimi 7 giorni, divisi come le fermate della linea M2.", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
-      '<section class="sezione" id="bologna-chi-parla">' + intestazione("Bologna · chi parla", "I titoli che nominano i candidati sindaco 2027, negli ultimi 7 giorni.", "voto") + '<div id="rg-bologna-chi"><p class="caricamento">Caricamento…</p></div></section>' +
-      '<section class="sezione" id="bologna-temi-caldi">' + intestazione("Bologna · temi caldi", "Tram, traffico, cantieri e gli altri temi della città, solo quando il titolo li nomina.", "bus") + '<div id="rg-bologna-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna">' + intestazione("Bologna · per argomento", "", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna-chi-parla">' + intestazione("Bologna · chi parla", "", "voto") + '<div id="rg-bologna-chi"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="bologna-temi-caldi">' + intestazione("Bologna · temi caldi", "", "bus") + '<div id="rg-bologna-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="italia-e-mondo">' + intestazione("Italia e mondo", "Tutti gli altri titoli degli ultimi 7 giorni, dal più recente.", "mondo") + '<div id="rg-italia"><p class="caricamento">Caricamento…</p></div></section>';
   }
 
@@ -2003,28 +2003,47 @@
     var usati = {}; gruppi.forEach(function (g) { g[1].forEach(function (t) { usati[t.link] = 1; }); });
     var altri = lista.filter(function (t) { return !usati[t.link]; });
     if (stile !== 3) gruppi.push(["Altri titoli", altri, ""]);
-    var html = "";
-    if (stile === 2) {
-      html += '<p class="bo-nota">Un titolo compare sotto un nome solo se il nome è scritto nel titolo. Contare i titoli non dice chi ha ragione: dice di chi scrivono i giornali questa settimana.</p><div class="bo-cand">' +
-        gruppi.map(function (g, i) {
-          return '<section class="bo-c" id="' + pre + slug(g[0]) + '"><div class="bo-c-testa"><span class="bo-led">' + esc(g[0].toUpperCase()) + '</span><span class="bo-n">' + g[1].length + '</span></div>' + (g[2] ? '<p class="bo-ruolo">' + esc(g[2]) + "</p>" : "") +
-            (g[1].length ? g[1].slice(0, 6).map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + (g[1].length > 6 ? '<p class="bo-ruolo">+ altri ' + (g[1].length - 6) + "</p>" : "") : '<p class="bo-vuoto">Nessun titolo questa settimana.</p>') + "</section>";
-        }).join("") + "</div>";
-    } else if (stile === 3) {
-      html += '<div class="bo-tab"><div class="bo-tab-testa"><span>TEMA</span><span>TITOLI</span><span>ULTIMO TITOLO</span></div>' + gruppi.map(function (g, i) {
-        var u = g[1][0];
-        return '<div class="bo-riga' + (g[1].length ? "" : " vuota") + '" id="' + pre + slug(g[0]) + '"><button type="button" class="bo-r" data-i="' + i + '"' + (g[1].length ? "" : " disabled") + '><span class="bo-tema">' + iconaMenu(g[2]) + esc(g[0]) + '</span><span class="bo-n">' + g[1].length + '</span><span class="bo-ult"><span>' + (u ? esc(u.titolo) : "nessun titolo questa settimana") + "</span></span></button>" +
-          '<div class="bo-apri" hidden>' + g[1].map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + "</div></div>";
-      }).join("") + '</div><p class="bo-nota">Un titolo entra in un tema solo se lo nomina. Parole cercate: ' + BO_CALDI.map(function (c) { return "<b>" + esc(c[0]) + "</b> " + esc(String(c[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ")); }).join(" · ") + ".</p>";
-      if (altri.length) html += '<details class="bo-altri"><summary>Gli altri ' + altri.length + " titoli su Bologna</summary>" + altri.map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + "</details>";
-    } else {
-      html += gruppi.map(function (g, i) {
-        return '<section class="bo-g" id="' + pre + slug(g[0]) + '"><h3 class="bo-g-tit"><span class="bo-pal">M6</span>' + esc(g[0]) + " <small>" + g[1].length + (g[1].length === 1 ? " titolo" : " titoli") + "</small></h3>" +
-          (g[1].length ? g[1].slice(0, 5).map(function (t) { return voceBreve(t, nomeTema, CONT); }).join("") + (g[1].length > 5 ? '<p class="bo-ruolo">+ altri ' + (g[1].length - 5) + "</p>" : "") : '<p class="bo-vuoto">Nessun titolo questa settimana.</p>') + "</section>";
-      }).join("") + '<p class="bo-nota">Un titolo può stare in più fermate. Entra in una fermata se ne nomina il tema o se il sito l\'ha già collegato a un dato di quel gruppo.</p>';
-    }
+    var html = gruppi.map(function (g) { return primaPaginaBo(g, pre, stile); }).join("");
     box.innerHTML = html;
-    box.querySelectorAll(".bo-r").forEach(function (b) { b.addEventListener("click", function () { var a = b.parentNode.querySelector(".bo-apri"); a.hidden = !a.hidden; b.parentNode.classList.toggle("aperta", !a.hidden); }); });
+    box.querySelectorAll(".pp-k").forEach(function (k) { k.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; k.classList.toggle("girata"); }); });
+  }
+  // M6 · Bologna: una sotto fermata = la prima pagina di un giornale. I 5 titoli più recenti sono articoli che si girano
+  // (sul retro testata, ora e link); gli altri li batte la telescrivente in fondo, così nessun titolo compare due volte.
+  function primaPaginaBo(g, pre, stile) {
+    var L = g[1], P = L.slice(0, 5), R = L.slice(5);
+    var retro = function (t) { return '<div class="pp-re"><span class="pp-tes">' + esc(t.testata) + '</span><span class="pp-ora">' + esc(oraRoma(t.data)) + '</span><span class="pp-g">' + esc(giornoRoma(t.data)) + '</span><a href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">Leggi l\'articolo →</a></div>'; };
+    var carta = function (t, cls, fronte) { return '<div class="pp-k ' + cls + '" tabindex="0"><div class="pp-in"><div class="pp-fa">' + fronte + '<span class="pp-giro" aria-hidden="true">↻ gira</span></div>' + retro(t) + "</div></div>"; };
+    var nota = stile === 2 ? "Un titolo compare sotto un nome solo se il nome è scritto nel titolo. Contare i titoli non dice chi ha ragione: dice di chi scrivono i giornali questa settimana." :
+      stile === 3 ? "Un titolo entra in questo tema solo se lo nomina. Parole cercate: " + String((BO_CALDI.filter(function (c) { return c[0] === g[0]; })[0] || [0, ""])[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ") + "." :
+      "Un titolo può stare in più fermate. Entra in una fermata se ne nomina il tema o se il sito l'ha già collegato a un dato di quel gruppo.";
+    var h = '<section class="bo-g" id="' + pre + slug(g[0]) + '"><h3 class="bo-g-tit"><span class="bo-pal">M6</span>' + esc(g[0]) + " <small>" + L.length + (L.length === 1 ? " titolo" : " titoli") + "</small></h3>" +
+      '<div class="pp"><div class="pp-test"><div class="pp-riga"><span>Linea M6 · Stampa</span><span>' + (L[0] ? esc(giornoRoma(L[0].data)) : "") + '</span><span>Ultimi 7 giorni</span></div><h4>Bologna · ' + esc(g[0]) + "</h4>" + (g[2] && stile === 2 ? '<p class="pp-ruolo">' + esc(g[2]) + "</p>" : "") + "<p>LA RASSEGNA DEI TITOLI</p></div>";
+    if (!L.length) h += '<p class="pp-vuoto">Nessun titolo questa settimana.</p>';
+    else {
+      h += carta(P[0], "pp-ap", '<span class="pp-occ">APERTURA</span><div class="pp-m">' + esc(P[0].testata) + " · " + esc(giornoRoma(P[0].data)) + ", " + esc(oraRoma(P[0].data)) + "</div><h5>" + esc(P[0].titolo) + "</h5>");
+      if (P.length > 1) h += '<div class="pp-cols">' + P.slice(1).map(function (t) { return carta(t, "", '<div class="pp-m">' + esc(t.testata) + "</div><h5>" + esc(t.titolo) + "</h5>"); }).join("") + "</div>";
+      h += '<p class="pp-aiuto">Passa sopra a un articolo (o toccalo) per girarlo e leggerlo sul giornale.</p>';
+      if (R.length) h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo, t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE</span><small>gli altri ' + R.length + (R.length === 1 ? " titolo" : " titoli") + '</small></div><div class="pp-sc" aria-live="off"></div></div>';
+    }
+    return h + '</div><p class="bo-nota">' + esc(nota) + "</p></section>";
+  }
+  var TIMER_TEL = [];
+  function avviaTelescriventi() {
+    TIMER_TEL.forEach(clearTimeout); TIMER_TEL = [];
+    var ridotto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".pp-tel").forEach(function (el) {
+      if (!el.offsetParent && el.closest(".bo-g") && el.closest(".bo-g").style.display === "none") return;
+      var R = []; try { R = JSON.parse(el.getAttribute("data-tel")); } catch (e) { return; }
+      var sc = el.querySelector(".pp-sc"), k = 0, p = 0, cur = '<span class="pp-cur"></span>';
+      var finito = function (r) { return '<span class="h">» ' + esc(r[0]) + " — </span>" + esc(r[1]) + ' <a href="' + esc(r[2]) + '" target="_blank" rel="noopener nofollow">[leggi]</a>'; };
+      if (ridotto) { sc.innerHTML = R.map(function (r) { return "<div>" + finito(r) + "</div>"; }).join(""); return; }
+      (function scrivi() {
+        var r = R[k % R.length], r0 = "» " + r[0] + " — ", testo = r0 + r[1]; p++;
+        if (p >= testo.length) { sc.innerHTML = finito(r); k++; p = 0; TIMER_TEL.push(setTimeout(scrivi, 3200)); return; }
+        sc.innerHTML = '<span class="h">' + esc(testo.slice(0, Math.min(p, r0.length))) + "</span>" + esc(testo.slice(r0.length, Math.max(p, r0.length))) + cur;
+        TIMER_TEL.push(setTimeout(scrivi, 28));
+      })();
+    });
   }
   function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\/|bologna\.repubblica\.it|corrieredibologna/.test(t.link || ""); }
   function avviaVerifica() {
@@ -2055,6 +2074,7 @@
         [].forEach.call(bx.querySelectorAll(".bo-altri"), function (e) { e.style.display = "none"; });
         if (scelto && !document.getElementById(hGr)) { var r0 = scelto.querySelector(".bo-r"); if (r0 && !r0.disabled) r0.click(); }
       });
+      avviaTelescriventi();
       var gr = padre !== "in-evidenza" && document.getElementById(hGr);
       if (gr) { var r = gr.querySelector(".bo-r"); if (r && !r.disabled) r.click(); setTimeout(function () { gr.scrollIntoView({ block: "start" }); }, 50); }
       var it = document.getElementById("rg-italia");
