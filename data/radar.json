@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T12:35:29.719395+00:00",
+ "generato": "2026-12-16T16:56:50.681165+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 147,
+   "titoli": 151,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 62,
+   "titoli": 60,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,36 +92,36 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 18,
-   "precedenti_7": 15
+   "ultimi_7": 19,
+   "precedenti_7": 16
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 16,
+   "precedenti_7": 11
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 17,
-   "precedenti_7": 8
+   "ultimi_7": 16,
+   "precedenti_7": 9
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
    "ultimi_7": 15,
-   "precedenti_7": 13
-  },
-  {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 15,
-   "precedenti_7": 11
+   "precedenti_7": 14
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 15,
-   "precedenti_7": 7
+   "ultimi_7": 14,
+   "precedenti_7": 8
   },
   {
    "id": "sicurezza",
@@ -129,6 +129,13 @@
    "pagina": "italia.html#sicurezza",
    "ultimi_7": 12,
    "precedenti_7": 6
+  },
+  {
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 9,
+   "precedenti_7": 2
   },
   {
    "id": "affitti",
@@ -141,15 +148,8 @@
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
-   "ultimi_7": 8,
-   "precedenti_7": 6
-  },
-  {
-   "id": "occupazione",
-   "nome": "Occupazione",
-   "pagina": "italia.html#lavoro",
-   "ultimi_7": 8,
-   "precedenti_7": 2
+   "ultimi_7": 7,
+   "precedenti_7": 7
   },
   {
    "id": "case",
@@ -197,6 +197,94 @@
  "titoli": [
   {
    "testata": "Il Messaggero",
+   "titolo": "Caro energia: i consigli di A.R.T.E. per gestire i consumi e contenere i costi",
+   "link": "https://www.ilmessaggero.it/economia/risparmio/caro_energie_bollette_inverno-9955168.html",
+   "data": "2026-12-16T16:56:50.681165+00:00",
+   "visto": "2026-12-16T16:56:50.681165+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Caro",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Polemica sul mercatino natalizio, il sindaco Lepore difende Ant: “La solidarietà non è commercio”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/polemica-mercatino-lepore-ant-confesercenti-n0t2wgw2",
+   "data": "2026-12-16T16:11:31+00:00",
+   "visto": "2026-12-16T16:56:50.681165+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Polemica",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Urso, piano Arvedi da 2,8 miliardi di investimenti e oltre 5 mila occupati",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/urso-piano-arvedi-da-28-miliardi-di-investimenti-e-oltre-5-mila-occupati_d3b70fcc-6448-4085-afde-548038b7ff37.html",
+   "data": "2026-12-16T15:46:08+00:00",
+   "visto": "2026-12-16T16:56:50.681165+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Energia: bolletta a 68,3 miliardi (+31%) ma l’Italia tiene grazie a diversificazione e raffinerie",
+   "link": "https://www.ilsole24ore.com/art/energia-bolletta-683-miliardi-31percento-ma-l-italia-tiene-grazie-diversificazione-e-raffinerie-AJN1i6mC",
+   "data": "2026-12-16T14:33:00+00:00",
+   "visto": "2026-12-16T16:56:50.681165+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 31.0,
+    "dove": "titolo",
+    "indicatore": "inflazione_energia",
+    "nome": "Prezzi dell'energia",
+    "unita": "%",
+    "ultimo": 32.4,
+    "periodo": "2026-11",
+    "nota": "il sito usa la variazione annua dei prezzi dell'energia nell'indice armonizzato; i titoli parlano spesso di bollette o tariffe, che sono un'altra misura",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": "Energia",
+   "dichiarazione": true
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Confprofessioni: \"Retribuzioni, gender gap ancora troppo ampio\"",
+   "link": "https://www.lastampa.it/economia/speciali/professioni/2026/12/16/video/confprofessioni_retribuzioni_gender_gap_ancora_troppo_ampio-15829477/",
+   "data": "2026-12-16T13:33:00+00:00",
+   "visto": "2026-12-16T16:56:50.681165+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Confprofessioni",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Messaggero",
    "titolo": "Inflazione, frena il carrello della spesa a novembre (+2,2%)",
    "link": "https://www.ilmessaggero.it/economia/news/istat_carrello_della_spesa_novembre_2026_dati-9954918.html",
    "data": "2026-12-16T12:35:29.719395+00:00",
@@ -218,7 +306,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "ANSA",
@@ -233,7 +324,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Lepore",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
@@ -274,7 +368,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
@@ -305,7 +402,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Salari",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "ANSA",
@@ -320,7 +420,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -346,7 +449,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -361,7 +467,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "ANSA",
@@ -386,7 +495,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -401,7 +513,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "L’Emilia Romagna",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "Il Messaggero",
