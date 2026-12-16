@@ -1030,7 +1030,10 @@
   function reteHome() {
     return LINEE.map(function (l, i) {
       var v = MENU.filter(function (m) { return m.nome === l[1]; })[0] || {};
-      var gr = (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche"; });
+      var gr = (v.gruppi || []).filter(function (g) { return g[0] !== "Vedi anche"; }).map(function (g) {
+        // gruppi con capi (Stampa · Bologna): sulla mappa solo i capi, non tutti gli argomenti
+        return g[1].some(function (f) { return f[2] === "capo"; }) ? [g[0], g[1].filter(function (f) { return f[2] === "capo"; })] : g;
+      });
       if (!gr.length) gr = [["Notizie", fermateLinea(l[1])]];
       return { i: i, s: l[0], n: NOMI_LINEA[l[1]] || l[1], c: l[2], u: v.url, g: gr };
     });
@@ -2043,6 +2046,15 @@
       bolognaStampa(document.getElementById("rg-bologna"), boLista, CONT, nomeTema, temi, 1);
       bolognaStampa(document.getElementById("rg-bologna-chi"), boLista, CONT, nomeTema, temi, 2);
       bolognaStampa(document.getElementById("rg-bologna-caldi"), boLista, CONT, nomeTema, temi, 3);
+      // una fermata alla volta: nella sezione si vede solo l'argomento scelto (se si arriva dalla macro fermata, il primo)
+      [["rg-bologna", "bo-arg-"], ["rg-bologna-chi", "bo-chi-"], ["rg-bologna-caldi", "bo-caldi-"]].forEach(function (p) {
+        var bx = document.getElementById(p[0]); if (!bx) return;
+        var tutti = [].filter.call(bx.querySelectorAll("[id]"), function (e) { return e.id.indexOf(p[1]) === 0; });
+        var scelto = tutti.filter(function (e) { return e.id === hGr; })[0] || tutti[0];
+        tutti.forEach(function (e) { e.style.display = e === scelto ? "" : "none"; });
+        [].forEach.call(bx.querySelectorAll(".bo-altri"), function (e) { e.style.display = "none"; });
+        if (scelto && !document.getElementById(hGr)) { var r0 = scelto.querySelector(".bo-r"); if (r0 && !r0.disabled) r0.click(); }
+      });
       var gr = padre !== "in-evidenza" && document.getElementById(hGr);
       if (gr) { var r = gr.querySelector(".bo-r"); if (r && !r.disabled) r.click(); setTimeout(function () { gr.scrollIntoView({ block: "start" }); }, 50); }
       var it = document.getElementById("rg-italia");
