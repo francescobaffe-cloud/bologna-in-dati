@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T04:55:35.323466+00:00",
+ "generato": "2026-12-16T12:35:29.719395+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 152,
+   "titoli": 147,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 73,
+   "titoli": 62,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,13 +92,13 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 20,
-   "precedenti_7": 13
+   "ultimi_7": 18,
+   "precedenti_7": 15
   },
   {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
    "ultimi_7": 17,
    "precedenti_7": 8
   },
@@ -106,20 +106,20 @@
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 17,
-   "precedenti_7": 10
+   "ultimi_7": 15,
+   "precedenti_7": 13
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 15,
+   "precedenti_7": 11
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 15,
-   "precedenti_7": 6
-  },
-  {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
    "ultimi_7": 15,
    "precedenti_7": 7
   },
@@ -134,43 +134,43 @@
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 11,
-   "precedenti_7": 4
-  },
-  {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 8,
-   "precedenti_7": 1
-  },
-  {
-   "id": "occupazione",
-   "nome": "Occupazione",
-   "pagina": "italia.html#lavoro",
-   "ultimi_7": 8,
-   "precedenti_7": 1
+   "ultimi_7": 9,
+   "precedenti_7": 6
   },
   {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
    "ultimi_7": 8,
-   "precedenti_7": 4
+   "precedenti_7": 6
+  },
+  {
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 8,
+   "precedenti_7": 2
+  },
+  {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 7,
+   "precedenti_7": 2
   },
   {
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
-   "ultimi_7": 5,
-   "precedenti_7": 1
+   "ultimi_7": 6,
+   "precedenti_7": 2
   },
   {
    "id": "natalita",
    "nome": "Nascite",
    "pagina": "italia.html#societa",
    "ultimi_7": 4,
-   "precedenti_7": 0
+   "precedenti_7": 1
   },
   {
    "id": "debito",
@@ -195,6 +195,214 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Inflazione, frena il carrello della spesa a novembre (+2,2%)",
+   "link": "https://www.ilmessaggero.it/economia/news/istat_carrello_della_spesa_novembre_2026_dati-9954918.html",
+   "data": "2026-12-16T12:35:29.719395+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 2.2,
+    "dove": "titolo",
+    "indicatore": "inflazione",
+    "nome": "Inflazione",
+    "unita": "%",
+    "ultimo": 5.6,
+    "periodo": "2026-11",
+    "nota": "il sito usa l'indice armonizzato europeo (IPCA, Eurostat); molti titoli citano l'indice nazionale Istat (NIC), che può differire di qualche decimale",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lepore: 'Test positivi per il tram a Bologna, in servizio in primavera'",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/16/lepore-test-positivi-per-il-tram-a-bologna-in-servizio-in-primavera_b99ba182-516f-4c2b-abc6-01fbfc099f9b.html",
+   "data": "2026-12-16T12:30:48+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Lepore",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Crosetto: “Alcuni degli aiuti italiani a Kiev bloccati anche da due anni. Obiettivo portare spesa per la difesa al 3,5% del Pil”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/16/crosetto-aiuti-ucraina-difesa-notizie/8604281/",
+   "data": "2026-12-16T11:24:48+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 3.5,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "non_confrontabile",
+    "motivo": "sembra una previsione o un obiettivo, non un dato già misurato"
+   },
+   "altro_paese": false,
+   "chi": "Crosetto",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Qualità della vita, i contrasti delle province più piccole tra aria pulita e denatalità",
+   "link": "https://www.ilsole24ore.com/art/qualita-vita-contrasti-province-piu-piccole-aria-pulita-e-denatalita-AJJIFmnC",
+   "data": "2026-12-16T11:06:29+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "L’Italia in recessione tra bonus, povertà e politica che non ascolta",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/16/poverta-recessione-italia-politica-commento/8604311/",
+   "data": "2026-12-16T11:00:50+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "pil",
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Salari e rappresentanza: cosa prevede l’Accordo quadro tra imprese e sindacati",
+   "link": "https://www.ilsole24ore.com/art/salari-e-rappresentanza-cosa-prevede-l-accordo-quadro-imprese-e-sindacati-AJsU4GnC",
+   "data": "2026-12-16T10:30:00+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Salari",
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Istat: Inflazione novembre a +5,4%, stime riviste al ribasso, decelera il carrello della spesa (+2,2% su anno)",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/istat-inflazione-novembre-a-54-stime-riviste-al-ribasso_9354568d-7daa-420a-b1d2-1734f818dde3.html",
+   "data": "2026-12-16T09:33:51+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Inflazione, Istat rivede al ribasso la stima di novembre: 5,4%",
+   "link": "https://www.ilsole24ore.com/art/inflazione-istat-rivede-ribasso-stima-novembre-54percento-AJl2DknC",
+   "data": "2026-12-16T09:04:00+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 5.4,
+    "dove": "titolo",
+    "indicatore": "inflazione",
+    "nome": "Inflazione",
+    "unita": "%",
+    "ultimo": 5.6,
+    "periodo": "2026-11",
+    "nota": "il sito usa l'indice armonizzato europeo (IPCA, Eurostat); molti titoli citano l'indice nazionale Istat (NIC), che può differire di qualche decimale",
+    "esito": "non_confrontabile",
+    "motivo": "sembra una previsione o un obiettivo, non un dato già misurato"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "A Milano cambia l’occupazione: più contratti brevi e meno dirigenti",
+   "link": "https://www.ilsole24ore.com/art/a-milano-cambia-l-occupazione-piu-contratti-brevi-e-meno-dirigenti-AJPg3JnC",
+   "data": "2026-12-16T09:00:00+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "occupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund apre stabile a 101 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/16/lo-spread-tra-btp-e-bund-apre-stabile-a-101-punti-base_93c93ec8-1e8a-4fc0-a875-25cb3041f4e6.html",
+   "data": "2026-12-16T07:39:52+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 101.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "L’Emilia Romagna e l’Agenda Onu 2030: bene per rifiuti, istruzione, energia. Bocciati su povertà e agricoltura",
+   "link": "https://www.ilrestodelcarlino.it/emilia-romagna/economia/agenda-onu-2030-6eda8fc3",
+   "data": "2026-12-16T07:21:50+00:00",
+   "visto": "2026-12-16T12:35:29.719395+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "L’Emilia Romagna",
+   "dichiarazione": true
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Giovanbattista Fazzolari: «Abisso tra Meloni e opposizioni. Salari cresciuti e tasse ridotte»",
@@ -236,7 +444,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -372,7 +583,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -397,7 +611,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
