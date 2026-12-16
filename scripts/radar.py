@@ -4,6 +4,8 @@ Radar delle testate: titoli di giornale che parlano di cose che il sito misura.
 Ogni notte:
 1. legge i feed RSS delle testate scelte (solo titolo, link e data: mai il testo degli articoli);
 2. tiene i titoli che parlano di un tema che il sito misura (parole chiave);
+   in più tiene i titoli della cronaca di Bologna che nominano un «tema caldo» della città
+   (tram, traffico, cantieri, bus, ...: elenco CITTA), per la fermata Bologna della pagina Stampa;
 3. se il titolo contiene UN numero su un indicatore che abbiamo, lo mette accanto al dato
    ufficiale e dice se coincide, se coincide con un dato precedente o se è diverso.
    NON dà verdetti: un numero diverso può riferirsi a un'altra misura, a un altro periodo,
@@ -83,6 +85,22 @@ TEMI = [
     ("comunali_bo", "Comunali di Bologna 2027", r"lepore|gualmini|favia|\bzanni\b|ugolini|comunali.{0,30}bologna|bologna.{0,30}comunali|palazzo d accursio", None, "elezioni.html"),
 ]
 TEMA_BOLOGNA = re.compile(r"\bbologna\b|\bbolognes")
+# Pagina Stampa, fermata Bologna: «temi caldi» della città. Un titolo di Bologna (cronaca locale) entra anche se non
+# tocca un tema dei dati, ma SOLO se nel titolo compare una di queste parole (scelta di Francesco, 16/12/2026).
+CITTA = [
+    ("tram", r"\btram\b|tranvi"), ("traffico", r"traffic|ingorg|tangenziale|citta 30|autovelox"),
+    ("cantieri", r"cantier|lavori in corso|deviazion"), ("bus", r"\bbus\b|autobus|\btper\b|filobus|navett"),
+    ("parcheggi", r"parchegg|strisce blu"), ("bici", r"\bbici|ciclabil|monopattin|pedon"),
+    ("treni", r"stazione|\btren[io]\b|passante|aeroporto|people mover"),
+    ("sicurezza", r"sicurezza|criminalit|rapin|\bfurt[oi]\b|spaccio|aggre|accoltell"),
+    ("casa", r"affitt|case popolari|\bcasa\b|alloggi|studentat|sfratt"), ("rifiuti", r"rifiut|raccolta differenziata|\bhera\b|degrado"),
+    ("aria", r"smog|\baria\b|pm10|alluvion|maltempo|allerta"), ("scuole", r"scuol|\bnid[io]\b|asil|refezione")]
+CRONACA_BOLOGNA = re.compile(r"/bologna/|bologna\.repubblica\.it|corrieredibologna")
+
+
+def temi_citta(titolo):
+    n = " " + norm(titolo) + " "
+    return [k for k, rx in CITTA if re.search(rx, n)]
 # Se il titolo è su questi, il numero non è confrontabile con il dato nazionale
 ALTRO_TERRITORIO = re.compile(r"\b(bologna|emilia|romagna|lombardia|milano|roma\b|lazio|veneto|piemonte|toscana|campania|sicilia|puglia|"
                               r"sud\b|mezzogiorno|nord\b|regione|regioni|provinc|comune)\b")
@@ -406,8 +424,12 @@ def aggiorna_radar(dati, precedente, adesso=None, raccogli_fn=raccogli):
     limite = adesso - timedelta(days=GIORNI)
     for t in nuovi:
         temi, bologna, conf, extra = classifica(t["titolo"], uff, t.get("sommario", ""))
-        if not temi:
+        citta = temi_citta(t["titolo"]) if (bologna or CRONACA_BOLOGNA.search(t["link"])) else []
+        if not temi and not citta:
             continue
+        if citta:
+            extra["citta"] = citta
+            bologna = True
         link = t["link"].split("?utm")[0]
         if link in vecchi:
             vecchi[link]["testate"] = sorted(set(vecchi[link].get("testate", [vecchi[link]["testata"]]) + [t["testata"]]))
