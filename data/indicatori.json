@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T11:04:21Z",
+ "generato": "2026-12-17T11:09:50Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -11778,7 +11778,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -14938,7 +14938,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -18157,7 +18157,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -19269,7 +19269,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20394,7 +20394,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20707,7 +20707,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38430,
@@ -23983,7 +23983,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -27261,7 +27261,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -28031,7 +28031,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 23265000,
@@ -28348,7 +28348,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -28663,7 +28663,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -33242,7 +33242,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -33613,7 +33613,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -33961,7 +33961,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -34320,7 +34320,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -34638,7 +34638,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -34790,7 +34790,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -34926,7 +34926,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -35197,7 +35197,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -35437,7 +35437,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -35857,7 +35857,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -36275,7 +36275,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -37039,7 +37039,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -40258,7 +40258,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -43477,7 +43477,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -44584,7 +44584,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -47851,7 +47851,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -48117,7 +48117,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -48347,7 +48347,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -49573,7 +49573,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -49833,7 +49833,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -50093,7 +50093,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -50393,7 +50393,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -50795,7 +50795,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -51083,7 +51083,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -51423,7 +51423,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -51641,7 +51641,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   },
   {
@@ -53534,7 +53534,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-17T11:04:21Z",
+   "scaricato": "2026-12-17T11:09:50Z",
    "stato": "ok"
   }
  ],
@@ -57240,7 +57240,30 @@
      "nomi": [
       {
        "nome": "Elena Ugolini",
-       "nota": "nome indicato da Forza Italia (Castaldini), nessuna candidatura annunciata"
+       "nota": "nome indicato da Forza Italia (Castaldini), nessuna candidatura annunciata",
+       "chi": "Consigliera regionale dell'Emilia-Romagna con Rete Civica. Nel 2024 è stata la candidata del centrodestra alla presidenza della Regione.",
+       "stato": "nome in discussione",
+       "dettaglio": "Il 3 dicembre Valentina Castaldini (Forza Italia) ha fatto il suo nome; il 5 dicembre due esponenti di Forza Italia hanno criticato il modo in cui è stato proposto. La coalizione di centrodestra (FdI, Lega, FI, Noi Moderati) non ha ancora deciso: il vertice sul candidato è previsto per il 21 dicembre.",
+       "fonti": [
+        {
+         "testata": "BolognaToday",
+         "data": "2026-12-03",
+         "titolo": "Castaldini, passo indietro. Per le elezioni il nome è quello di Elena Ugolini",
+         "url": "https://www.bolognatoday.it/politica/elezioni-comunali-2027/candidato-sindaco-centro-destra-bologna-castaldini-ugolini.html"
+        },
+        {
+         "testata": "il Resto del Carlino",
+         "data": "2026-12-03",
+         "titolo": "Elezioni comunali 2027, Valentina Castaldini fa un passo indietro",
+         "url": "https://www.ilrestodelcarlino.it/bologna/politica/elezioni-comunali-valentina-castaldini-padi677z"
+        },
+        {
+         "testata": "il Resto del Carlino",
+         "data": "2026-12-05",
+         "titolo": "Ugolini, il nome divide Forza Italia",
+         "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/ugolini-il-nome-divide-forza-6677e4b2"
+        }
+       ]
       }
      ],
      "fonti": [
