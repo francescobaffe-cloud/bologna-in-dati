@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T12:22:00.353828+00:00",
+ "generato": "2026-12-17T12:27:09.124571+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 143,
+   "titoli": 145,
    "errori": []
   },
   "Corriere della Sera": {
