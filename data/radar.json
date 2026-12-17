@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T12:43:40.909072+00:00",
+ "generato": "2026-12-17T13:39:17.371283+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 147,
+   "titoli": 145,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 58,
+   "titoli": 61,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -103,6 +103,13 @@
    "precedenti_7": 13
   },
   {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 15,
+   "precedenti_7": 13
+  },
+  {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
@@ -115,13 +122,6 @@
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 14,
    "precedenti_7": 10
-  },
-  {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 13,
-   "precedenti_7": 13
   },
   {
    "id": "sicurezza",
@@ -138,18 +138,18 @@
    "precedenti_7": 7
   },
   {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 9,
+   "precedenti_7": 3
+  },
+  {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
    "ultimi_7": 9,
    "precedenti_7": 2
-  },
-  {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 8,
-   "precedenti_7": 3
   },
   {
    "id": "poverta",
@@ -162,7 +162,7 @@
    "id": "pil",
    "nome": "Crescita (PIL)",
    "pagina": "italia.html#crescita",
-   "ultimi_7": 6,
+   "ultimi_7": 7,
    "precedenti_7": 3
   },
   {
@@ -196,6 +196,182 @@
  ],
  "titoli": [
   {
+   "testata": "Il Messaggero",
+   "titolo": "La Bce alza i tassi di un quarto di punto al 2,75%: le nuove condizioni entreranno in vigore il 23 dicembre",
+   "link": "https://www.ilmessaggero.it/economia/news/bce_alza_tassi_cosa_cambia-9957520.html",
+   "data": "2026-12-17T13:39:17.371283+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Il M5S respinge la proposta di Avs. Conte: «Noi contro le armi all'Ucraina. È chiaro, no?»",
+   "link": "https://www.ilmessaggero.it/politica/conte_respinge_proposta_avs_ucraina_cosa_ha_detto_cosa_succede_ora_campo_largo-9957483.html",
+   "data": "2026-12-17T13:39:17.371283+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Conte",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "La Bce alza i tassi di 25 punti base, come la Fed. Timori per nuova inflazione e meno crescita",
+   "link": "https://www.repubblica.it/economia/2026/12/17/news/bce_alza_tassi_mutuo_fed_inflazione_pil-425803497/?rss",
+   "data": "2026-12-17T13:33:41+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "prezzi",
+    "bce"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: l'Europa prosegue brillante dopo la Bce sui tassi, Milano +1,8%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/borsa-leuropa-prosegue-brillante-dopo-la-bce-sui-tassi-milano-18_5221f737-bb44-4e0a-9dfb-f34083d833d8.html",
+   "data": "2026-12-17T13:28:57+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "La Bce alza i tassi di un quarto di punto al 2,75%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/la-bce-alza-i-tassi-di-un-quarto-di-punto-al-275_524ab908-9b2e-42d2-abe3-474f757968fb.html",
+   "data": "2026-12-17T13:26:24+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ],
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "++ La Bce alza il Pil dell'area euro all'1,1% per il 2026, inflazione al 3,1% ++",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/la-bce-alza-il-pil-dellarea-euro-all11-per-il-2026-inflazione-al-31_4367fe92-15e6-415d-85f5-7ec753791de2.html",
+   "data": "2026-12-17T13:24:53+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [
+    "inflazione",
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "prezzi",
+    "bce"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "L’uomo al timone, il resto all’IA: la rivoluzione delle navi militari",
+   "link": "https://www.repubblica.it/esteri/rubriche/la-sottile-linea-rossa/2026/12/17/news/l_uomo_al_timone_il_resto_all_ia_la_rivoluzione_delle_navi_militari-425803459/",
+   "data": "2026-12-17T13:23:24+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "L’uomo",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Neonato trasferito d'urgenza nella notte da un ospedale del Ferrarese a Genova",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/17/neonato-trasferito-durgenza-nella-notte-da-un-ospedale-del-ferrarese-a-genova_cbaf2eb9-cde8-4ae3-ac35-9a2e63deeffc.html",
+   "data": "2026-12-17T13:15:27+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Crosetto: “Sabotaggio a un traliccio a Tolmezzo? L’attribuzione ai russi non la può fare un funzionario sconosciuto della Nato. Noi siamo uno Stato democratico e me la fa la magistratura”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/crosetto-guerra-ibrida-russia-cyberattacchi-notizie/8605748/",
+   "data": "2026-12-17T13:14:55+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Crosetto",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Nucleare, la legge delega lascia aperti temi decisivi. E ignora i risultati di due referendum",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/nucleare-italia-legge-smr-referendum-commento/8604359/",
+   "data": "2026-12-17T13:01:04+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
    "testata": "Il Fatto Quotidiano",
    "titolo": "Ibrahimovic e il trattamento con aghi e impulsi elettrici sui glutei: il video è virale. Che cos’è l’elettroagopuntura e a cosa serve",
    "link": "https://www.ilfattoquotidiano.it/2026/12/17/ibrahimovic-elettroagopuntura-video-virale-glutei-cose-a-cosa-serve/8605826/",
@@ -209,6 +385,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -225,6 +404,25 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "L’Ucraina sempre più vicina all’Ue, von der Leyen: “Per Kiev altri 3 miliardi”",
+   "link": "https://www.repubblica.it/esteri/2026/12/17/news/zelensy_von_der_leyen_adesione_ucraina_ue_tre_miliardi-425803274/",
+   "data": "2026-12-17T12:33:53+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "L’Ucraina",
+   "dichiarazione": true,
+   "caldi": [
+    "ue"
    ]
   },
   {
@@ -648,6 +846,41 @@
    ]
   },
   {
+   "testata": "La Stampa",
+   "titolo": "Bce, l’ultima stretta di Lagarde: tassi d’interesse a quota 2,75% prima della staffetta con De Cos",
+   "link": "https://www.lastampa.it/economia/2026/12/17/news/bce_stretta_tassi_lagarde_inflazione_euro-15830415/",
+   "data": "2026-12-17T12:15:00+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Bce, aumentano i tassi: dai mutui ai prestiti per l’auto, quanto ci costeranno i rincari nel 2027",
+   "link": "https://www.lastampa.it/economia/2026/12/17/news/bce_rialzo_tassi_mutui_2027_aumento_rate-15830385/",
+   "data": "2026-12-17T12:15:00+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "prezzi",
+    "bce"
+   ]
+  },
+  {
    "testata": "ANSA",
    "titolo": "Borsa: l'Europa positiva attende Bce e Wall Street, Milano +1,6%",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/borsa-leuropa-positiva-attende-bce-e-wall-street-milano-16_9496c2ad-4ef1-4d8e-b976-3e2c3c157974.html",
@@ -874,6 +1107,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1231,6 +1467,22 @@
    ]
   },
   {
+   "testata": "La Stampa",
+   "titolo": "La prossima rivoluzione informatica: con Skydive l’AI manda in pensione file, cartelle e scrivania",
+   "link": "https://www.lastampa.it/tech/2026/12/17/news/skydive_quando_dici_al_mac_cosa_fare_e_l_ai_comincia_prima_che_tu_abbia_finito-15830294/",
+   "data": "2026-12-17T09:29:00+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "pensioni"
+   ]
+  },
+  {
    "testata": "la Repubblica",
    "titolo": "Comunali Bologna, liste e candidature: la corsa dei civici Luca Prodi e Davide Celli contro Lepore",
    "link": "https://bologna.repubblica.it/cronaca/2026/12/17/news/comunali_bologna_luca_prodi_davide_celli_civici_lepore-425802497/?rss",
@@ -1280,6 +1532,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1744,6 +1999,23 @@
    ],
    "testate": [
     "la Repubblica"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Ucraina, l’Ue eroga quasi 3 miliardi di aiuti e firma un memorandum sulla difesa",
+   "link": "https://www.lastampa.it/esteri/2026/12/17/diretta/guerra_russia_ucraina_news_oggi-15830063/",
+   "data": "2026-12-16T22:00:00+00:00",
+   "visto": "2026-12-17T13:39:17.371283+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi",
+    "ue"
    ]
   },
   {
