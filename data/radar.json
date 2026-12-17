@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T04:58:12.482996+00:00",
+ "generato": "2026-12-17T09:56:22.727571+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 153,
+   "titoli": 151,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 33,
+   "titoli": 31,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 65,
+   "titoli": 57,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -93,48 +93,48 @@
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
    "ultimi_7": 20,
-   "precedenti_7": 17
+   "precedenti_7": 18
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 15,
+   "ultimi_7": 16,
    "precedenti_7": 13
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 15,
-   "precedenti_7": 14
+   "ultimi_7": 14,
+   "precedenti_7": 16
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 15,
-   "precedenti_7": 10
+   "ultimi_7": 14,
+   "precedenti_7": 12
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 14,
-   "precedenti_7": 9
+   "precedenti_7": 10
   },
   {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
    "ultimi_7": 12,
-   "precedenti_7": 6
+   "precedenti_7": 7
   },
   {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 9,
+   "ultimi_7": 11,
    "precedenti_7": 7
   },
   {
@@ -145,6 +145,13 @@
    "precedenti_7": 2
   },
   {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 8,
+   "precedenti_7": 2
+  },
+  {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
@@ -152,11 +159,11 @@
    "precedenti_7": 7
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 7,
-   "precedenti_7": 2
+   "id": "natalita",
+   "nome": "Nascite",
+   "pagina": "italia.html#societa",
+   "ultimi_7": 6,
+   "precedenti_7": 1
   },
   {
    "id": "pil",
@@ -166,24 +173,17 @@
    "precedenti_7": 2
   },
   {
-   "id": "natalita",
-   "nome": "Nascite",
-   "pagina": "italia.html#societa",
-   "ultimi_7": 5,
-   "precedenti_7": 1
+   "id": "disoccupazione",
+   "nome": "Disoccupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 3,
+   "precedenti_7": 0
   },
   {
    "id": "debito",
    "nome": "Debito pubblico",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 3,
-   "precedenti_7": 0
-  },
-  {
-   "id": "disoccupazione",
-   "nome": "Disoccupazione",
-   "pagina": "italia.html#lavoro",
-   "ultimi_7": 2,
    "precedenti_7": 0
   },
   {
@@ -197,6 +197,217 @@
  "titoli": [
   {
    "testata": "Il Messaggero",
+   "titolo": "Russia, quanto guadagnano Putin e i suoi ministri? Gli stipendi ?schermati? da Poseidon e i bonus record per i deputati",
+   "link": "https://www.ilmessaggero.it/mondo/russia_stipendi_putin_ministri_quando_guadagnano_bonus_deputati-9957141.html",
+   "data": "2026-12-17T09:56:22.727571+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Comunali Bologna, liste e candidature: la corsa dei civici Luca Prodi e Davide Celli contro Lepore",
+   "link": "https://bologna.repubblica.it/cronaca/2026/12/17/news/comunali_bologna_luca_prodi_davide_celli_civici_lepore-425802497/?rss",
+   "data": "2026-12-17T09:18:12+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Comunali Bologna",
+   "dichiarazione": true
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Inflazione e fine Pnrr: l’Italia frena. Nelle imprese un tesoretto da smuovere che vale 140 miliardi",
+   "link": "https://www.repubblica.it/economia/2026/12/17/news/inflazione_e_fine_pnrr_l_italia_frena_nelle_imprese_un_tesoretto_da_smuovere_che_vale_140_miliardi-425802371/?rss",
+   "data": "2026-12-17T09:00:00+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Inflazione",
+   "dichiarazione": true
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund apre in lieve calo a 102 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/lo-spread-tra-btp-e-bund-apre-in-lieve-calo-a-102-punti_d1dc13bb-df6b-4335-a83c-6d9dadb54919.html",
+   "data": "2026-12-17T07:35:55+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 102.0,
+    "dove": "titolo",
+    "indicatore": "spread",
+    "nome": "Spread BTP-Bund (media mensile)",
+    "unita": "punti base",
+    "ultimo": 120,
+    "periodo": "2026-11",
+    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il prezzo del gas in rialzo a 68,22 euro al megawattora",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/il-prezzo-del-gas-in-rialzo-a-6822-euro-al-megawattora_89fd5f5b-c05b-46a3-af36-0cf482199dd3.html",
+   "data": "2026-12-17T07:24:52+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "ALLERTA BOLOGNA. Orsolini, una botta durissima. Paura passata: ma deve fermarsi. E a Firenze scatta l’emergenza",
+   "link": "https://www.ilrestodelcarlino.it/bologna/sport/bfc/allerta-bologna-orsolini-una-botta-a485d6ed",
+   "data": "2026-12-17T07:02:42+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "aria"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Manovra, cedolare secca più semplice per chi affitta. Parte il rush finale alla Camera",
+   "link": "https://www.ilsole24ore.com/art/manovra-cedolare-secca-piu-semplice-chi-affitta-parte-rush-finale-camera-AJLseOoC",
+   "data": "2026-12-17T06:15:00+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Pesaro, tutto in affitto. Il fenomeno corre: +6,7%. Prezzi: 2.625 euro al mq",
+   "link": "https://www.ilrestodelcarlino.it/pesaro/cronaca/pesaro-tutto-in-affitto-il-42937c1c",
+   "data": "2026-12-17T06:11:23+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 6.7,
+    "dove": "titolo",
+    "indicatore": "affitti",
+    "nome": "Affitti",
+    "unita": "%",
+    "ultimo": 3.4,
+    "periodo": "2026-10",
+    "nota": "il sito usa la variazione annua dell'indice degli affitti pagati, non i prezzi dei nuovi contratti",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Commissione sulla criminalità nei cantieri",
+   "link": "https://www.ilrestodelcarlino.it/macerata/cronaca/commissione-sulla-criminalita-nei-cantieri-efce6d72",
+   "data": "2026-12-17T06:10:23+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "sicurezza"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Alloggi Acer sotto la lente. La polizia arresta tre uomini. Erano inquilini irregolari",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/alloggi-acer-sotto-la-lente-672e34ca",
+   "data": "2026-12-17T05:54:43+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "casa"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Petitti: \"Ci sono 40mila donne senza lavoro nel nostro territorio\"",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/petitti-ci-sono-40mila-donne-3ffe3984",
+   "data": "2026-12-17T05:54:03+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "disoccupazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Petitti",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Ecco in Regione la legge su natalità e genitorialità: \"Aiutiamo le famiglie\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/ecco-in-regione-la-legge-3fcef7f1",
+   "data": "2026-12-17T05:21:33+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
    "titolo": "Manfredi: «Salute, caro-energia, stipendio bisogna portare nei gazebo l'alternativa del centro sinistra»",
    "link": "https://www.ilmessaggero.it/politica/manfredi_primarie_centrosinistra_sanita_bollette_salari-9955829.html",
    "data": "2026-12-17T04:58:12.482996+00:00",
@@ -208,7 +419,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Manfredi",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Messaggero"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -218,6 +432,21 @@
    "visto": "2026-12-17T04:58:12.482996+00:00",
    "temi": [
     "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Bce verso un nuovo aumento dei tassi, cosa cambia per chi ha un mutuo",
+   "link": "https://www.repubblica.it/economia/2026/12/17/news/bce_aumento_tassi_interesse_mutui_euro_inflazione-425800918/?rss",
+   "data": "2026-12-17T04:00:00+00:00",
+   "visto": "2026-12-17T09:56:22.727571+00:00",
+   "temi": [
+    "case"
    ],
    "bologna": false,
    "confronto": null,
@@ -238,7 +467,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "La Stampa"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -253,7 +485,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
