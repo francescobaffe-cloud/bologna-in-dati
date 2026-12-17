@@ -762,6 +762,8 @@
   // M6 Stampa: icone scelte da Francesco il 14/12 (orologio di stazione, Due Torri storte, mappamondo, giornale)
   ICONE.orologio = '<circle cx="12" cy="12" r="9"/><path d="M12 4.6v1.4M12 18v1.4M4.6 12H6M18 12h1.4"/><path d="M12 7.5V12l3.2 2"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>';
   ICONE.torri = '<path d="M12 21.5s-6.5-5.7-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.8-6.5 11.5-6.5 11.5z"/><path d="M10 13.6 10.6 5.4h1.5l-.4 8.2"/><path d="M12.9 13.6l1.5-5.1 1.4.4-1.2 4.7"/><path d="M9 13.6h7"/>';
+  // Italia ed Europa: cerchio di stelle europee con IT/EU
+  ICONE.italiaeuropa = '<circle cx="12.00" cy="2.00" r=".75" fill="currentColor" stroke="none"/><circle cx="17.00" cy="3.34" r=".75" fill="currentColor" stroke="none"/><circle cx="20.66" cy="7.00" r=".75" fill="currentColor" stroke="none"/><circle cx="22.00" cy="12.00" r=".75" fill="currentColor" stroke="none"/><circle cx="20.66" cy="17.00" r=".75" fill="currentColor" stroke="none"/><circle cx="17.00" cy="20.66" r=".75" fill="currentColor" stroke="none"/><circle cx="12.00" cy="22.00" r=".75" fill="currentColor" stroke="none"/><circle cx="7.00" cy="20.66" r=".75" fill="currentColor" stroke="none"/><circle cx="3.34" cy="17.00" r=".75" fill="currentColor" stroke="none"/><circle cx="2.00" cy="12.00" r=".75" fill="currentColor" stroke="none"/><circle cx="3.34" cy="7.00" r=".75" fill="currentColor" stroke="none"/><circle cx="7.00" cy="3.34" r=".75" fill="currentColor" stroke="none"/><g class="iteu" fill="currentColor" stroke="none" font-family="Work Sans, Arial, sans-serif" font-weight="800" text-anchor="middle"><text x="12" y="11.4" font-size="6.4">IT</text><text x="12" y="18" font-size="6.4">EU</text></g>';
   ICONE.mondo = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18"/>';
   ICONE.giornale = '<path d="M4 4h12v14.5a2.5 2.5 0 0 0 2.5 2.5H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M16 8h4v10.5a2.5 2.5 0 0 1-2.5 2.5"/><path d="M7 7.5h6M7 11h6M7 14h6M7 17h4"/>';
   ICONE.moneta = '<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.6 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5"/><path d="M12 6v12"/>';
@@ -878,10 +880,11 @@
     { nome: "Stampa", url: "verifica.html", icona: "giornale", pagine: ["verifica"], gruppi: [
       ["In evidenza oggi", [["Il treno dei titoli", "verifica.html#in-evidenza"]]],
       ["Bologna", [["Per argomento", "verifica.html#bologna", "capo"], ["Società", "verifica.html#bo-arg-societa"], ["Economia e casa", "verifica.html#bo-arg-economia-e-casa"], ["Trasporti", "verifica.html#bo-arg-trasporti"], ["Ambiente", "verifica.html#bo-arg-ambiente"], ["Comunali 2027", "verifica.html#bo-arg-comunali-2027"], ["Chi parla", "verifica.html#bologna-chi-parla", "capo"], ["Matteo Lepore", "verifica.html#bo-chi-matteo-lepore"], ["Elisabetta Gualmini", "verifica.html#bo-chi-elisabetta-gualmini"], ["Giovanni Favia", "verifica.html#bo-chi-giovanni-favia"], ["Alberto Zanni", "verifica.html#bo-chi-alberto-zanni"], ["Elena Ugolini", "verifica.html#bo-chi-elena-ugolini"], ["Temi caldi", "verifica.html#bologna-temi-caldi", "capo"], ["Tram", "verifica.html#bo-caldi-tram"], ["Traffico", "verifica.html#bo-caldi-traffico"], ["Cantieri", "verifica.html#bo-caldi-cantieri"], ["Bus e Tper", "verifica.html#bo-caldi-bus-e-tper"], ["Parcheggi", "verifica.html#bo-caldi-parcheggi"], ["Bici e pedoni", "verifica.html#bo-caldi-bici-e-pedoni"], ["Treni e stazione", "verifica.html#bo-caldi-treni-e-stazione"], ["Sicurezza", "verifica.html#bo-caldi-sicurezza"], ["Casa e affitti", "verifica.html#bo-caldi-casa-e-affitti"], ["Rifiuti e pulizia", "verifica.html#bo-caldi-rifiuti-e-pulizia"], ["Aria e clima", "verifica.html#bo-caldi-aria-e-clima"], ["Scuole e nidi", "verifica.html#bo-caldi-scuole-e-nidi"]]],
-      ["Italia e mondo", [["Titoli su Italia e mondo", "verifica.html#italia-e-mondo"]]]] }
+      ["Italia ed Europa", [["Italia", "verifica.html#italia-argomento", "capo"], ["Per argomento", "verifica.html#italia-argomento", "capo2"], ["Società", "verifica.html#it-arg-societa"], ["Economia e casa", "verifica.html#it-arg-economia-e-casa"], ["Trasporti", "verifica.html#it-arg-trasporti"], ["Ambiente", "verifica.html#it-arg-ambiente"], ["Elezioni Gov. 2027", "verifica.html#it-arg-elezioni-gov-2027"], ["Temi caldi", "verifica.html#italia-temi-caldi", "capo2"], ["Armi e difesa", "verifica.html#it-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#it-caldi-energia-e-bollette"], ["Manovra e tasse", "verifica.html#it-caldi-manovra-e-tasse"], ["Prezzi e carrello", "verifica.html#it-caldi-prezzi-e-carrello"], ["Lavoro e salari", "verifica.html#it-caldi-lavoro-e-salari"], ["Pensioni", "verifica.html#it-caldi-pensioni"], ["Sanità", "verifica.html#it-caldi-sanita"], ["Migranti", "verifica.html#it-caldi-migranti"], ["Tassi e BCE", "verifica.html#it-caldi-tassi-e-bce"], ["Europa", "verifica.html#europa-argomento", "capo"], ["Per argomento", "verifica.html#europa-argomento", "capo2"], ["Società", "verifica.html#eu-arg-societa"], ["Economia e casa", "verifica.html#eu-arg-economia-e-casa"], ["Trasporti", "verifica.html#eu-arg-trasporti"], ["Ambiente", "verifica.html#eu-arg-ambiente"], ["Temi caldi", "verifica.html#europa-temi-caldi", "capo2"], ["Bruxelles e Strasburgo", "verifica.html#eu-caldi-bruxelles-e-strasburgo"], ["Armi e difesa", "verifica.html#eu-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#eu-caldi-energia-e-bollette"], ["Migranti", "verifica.html#eu-caldi-migranti"], ["Tassi e BCE", "verifica.html#eu-caldi-tassi-e-bce"], ["Prezzi e carrello", "verifica.html#eu-caldi-prezzi-e-carrello"]]],
+      ["Mondo", [["Per argomento", "verifica.html#mondo", "capo"], ["Società", "verifica.html#mo-arg-societa"], ["Economia e casa", "verifica.html#mo-arg-economia-e-casa"], ["Trasporti", "verifica.html#mo-arg-trasporti"], ["Ambiente", "verifica.html#mo-arg-ambiente"], ["Temi caldi", null, "capo"]]]] }
   ];
   var ICONA_GRUPPO = { "Moneta": "moneta", "Economia": "crescita", "Società": "societa", "Vedi anche": "freccia", "La città": "citta", "Sicurezza": "sicurezza",
-    "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Società": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "In evidenza oggi": "orologio", "Bologna": "torri", "Italia e mondo": "mondo", "Chi decide cosa": "bilancia" };
+    "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Società": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "In evidenza oggi": "orologio", "Bologna": "torri", "Italia e mondo": "mondo", "Italia ed Europa": "italiaeuropa", "Mondo": "mondo", "Chi decide cosa": "bilancia" };
   function testata() {
     var nav = MENU.map(function (v, i) {
       var attiva = v.pagine.indexOf(PAGINA) >= 0;
@@ -1096,18 +1099,21 @@
   // le loro fermate scendono sotto il capo solo passandoci sopra (o col tasto Tab)
   function fermateRamo(lista, fe) {
     if (!lista.some(function (f) { return f[2] === "capo"; })) return '<div class="ff">' + lista.map(fe).join("") + "</div>";
-    var gr = [];
-    lista.forEach(function (f) { if (f[2] === "capo" || !gr.length) gr.push([f, []]); else gr[gr.length - 1][1].push(f); });
-    return '<div class="ff gruppi">' + gr.map(function (g) {
-      return '<div class="ff-gr">' + fe(g[0]) + (g[1].length ? '<div class="ff-sub' + "" + '">' + g[1].map(fe).join("") + "</div>" : "") + "</div>";
-    }).join("") + "</div>";
+    // capi in verticale; sotto un capo le sue fermate, che a loro volta possono avere capi di secondo livello («capo2»)
+    var livello = function (L, chiave, sotto) {
+      if (!L.some(function (f) { return f[2] === chiave; })) return L.map(fe).join("");
+      var gr = [];
+      L.forEach(function (f) { if (f[2] === chiave || !gr.length) gr.push([f, []]); else gr[gr.length - 1][1].push(f); });
+      return gr.map(function (g) { return '<div class="ff-gr">' + fe(g[0]) + (g[1].length ? '<div class="ff-sub">' + (sotto ? livello(g[1], sotto, null) : g[1].map(fe).join("")) + "</div>" : "") + "</div>"; }).join("");
+    };
+    return '<div class="ff gruppi">' + livello(lista, "capo", "capo2") + "</div>";
   }
   function htmlLineaMetro() {
     var l = lineaPagina(); if (!l) return "";
     var g = macroFermate(l), ic = function (n) { return iconaMenu(ICONA_GRUPPO[n] || (n === "Notizie" ? "radar" : "freccia")); };
     // nomi in due parti («Redditi e bollette»): si va a capo dopo la «e», così i rami vicini non si accavallano
-    var nomeRamo = function (t) { return esc(t).replace(" e ", " e<br>"); };
-    var fe = function (f) { return f[1] ? '<a class="mc-fe' + (f[2] === "capo" ? " mc-capo" : "") + '" href="' + f[1] + '"><span>' + nomeRamo(f[0]) + "</span></a>" : '<span class="mc-fe presto"><span>' + nomeRamo(f[0]) + "</span><em>in arrivo</em></span>"; };
+    var nomeRamo = function (t) { return esc(t).replace(" e ", " e <br>"); };
+    var fe = function (f) { return f[1] ? '<a class="mc-fe' + (f[2] === "capo" || f[2] === "capo2" ? " mc-capo" : "") + '" href="' + f[1] + '"><span>' + nomeRamo(f[0]) + "</span></a>" : '<span class="mc-fe presto' + (f[2] === "capo" || f[2] === "capo2" ? " mc-capo" : "") + '"><span>' + nomeRamo(f[0]) + "</span><em>in arrivo</em></span>"; };
     var cambia = '<div class="ln-cambia"><button type="button" aria-expanded="false">⇄ Cambia linea</button><div class="ln-elenco"><div class="ln-tit">Scegli un\'altra linea</div>' +
       reteHome().map(function (m) { return '<a href="' + m.u + '"><b style="background:' + m.c + '">' + m.s + "</b>" + esc(m.n) + (m.s === l.s ? "<i>sei qui</i>" : "") + "</a>"; }).join("") + "</div></div>";
     // M4 Elezioni: linea a due binari (Sindaco sopra, Gov. sotto) disegnata da avviaLineaM4
@@ -1144,13 +1150,16 @@
       var off = bin.getBoundingClientRect().left - box.querySelector(".contenitore").getBoundingClientRect().left;
       st.forEach(function (b, i) {
         var x = n === 1 ? x0 + 40 : x0 + (x1 - x0) * i / (n - 1);
-        b.style.left = x + "px"; rami[i].style.left = (off + x - 7) + "px";
+        b.style.left = x + "px"; rami[i].style.left = (off + x - 8) + "px";
+        // la gamba della tendina scende esattamente dal centro del cerchio della fermata
+        var ci = b.querySelector("i"), gb = rami[i].querySelector(".gamba");
+        if (ci && gb) { var c1 = ci.getBoundingClientRect(), c2 = gb.getBoundingClientRect(); if (c1.width && c2.width) rami[i].style.left = (off + x - 8 + (c1.left + c1.width / 2) - (c2.left + c2.width / 2)) + "px"; }
       });
       // ogni ramo non può essere più largo dello spazio fino al ramo dopo: i nomi lunghi vanno a capo invece di accavallarsi
       var xs = [].map.call(st, function (b) { return parseFloat(b.style.left); });
       rami.forEach(function (m, i) {
         var spazio = i < n - 1 ? xs[i + 1] - xs[i] - 14 : W - xs[i] + 150;
-        m.querySelector(".ff").style.maxWidth = Math.max(70, spazio) + "px";
+        var ffx = m.querySelector(".ff"); ffx.style.maxWidth = ffx.classList.contains("gruppi") ? "none" : Math.max(70, spazio) + "px";
         m.classList.toggle("stretto", spazio < 125);
       });
       if (gq >= 0 && !tr.classList.contains("corre")) { tr.style.left = x0 + (n === 1 ? 40 : (x1 - x0) * gq / (n - 1)) + "px"; tr.classList.add("dentro"); st[gq].classList.add("con-treno"); }
@@ -1161,9 +1170,10 @@
     window.addEventListener("resize", disponi);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(disponi);
     rami.forEach(function (m) {
-      var gr = [].slice.call(m.querySelectorAll(".ff-gr")), t = null;
-      gr.forEach(function (g) {
-        var c = g.querySelector(".mc-capo"), apriGr = function () { gr.forEach(function (x) { x.classList.toggle("aperto", x === g); }); };
+      var t = null;
+      [].forEach.call(m.querySelectorAll(".ff-gr"), function (g) {
+        var c = g.firstElementChild, apriGr = function () { [].forEach.call(g.parentNode.children, function (x) { if (x !== g) { x.classList.remove("aperto"); [].forEach.call(x.querySelectorAll(".ff-gr.aperto"), function (y) { y.classList.remove("aperto"); }); } }); g.classList.add("aperto"); };
+        if (!c) return;
         c.addEventListener("mouseenter", function () { clearTimeout(t); t = setTimeout(apriGr, 120); });
         c.addEventListener("mouseleave", function () { clearTimeout(t); });
         c.addEventListener("focus", apriGr);
@@ -1816,6 +1826,11 @@
       '<section class="sezione" id="bologna">' + intestazione("Bologna · per argomento", "", "torri") + '<div id="rg-bologna"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="bologna-chi-parla">' + intestazione("Bologna · chi parla", "", "voto") + '<div id="rg-bologna-chi"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="bologna-temi-caldi">' + intestazione("Bologna · temi caldi", "", "bus") + '<div id="rg-bologna-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="italia-argomento">' + intestazione("Italia · per argomento", "", "italiaeuropa") + '<div id="rg-it"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="italia-temi-caldi">' + intestazione("Italia · temi caldi", "", "italiaeuropa") + '<div id="rg-it-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="europa-argomento">' + intestazione("Europa · per argomento", "", "italiaeuropa") + '<div id="rg-eu"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="europa-temi-caldi">' + intestazione("Europa · temi caldi", "", "italiaeuropa") + '<div id="rg-eu-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="mondo">' + intestazione("Mondo · per argomento", "", "mondo") + '<div id="rg-mo"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="italia-e-mondo">' + intestazione("Italia e mondo", "Tutti gli altri titoli degli ultimi 7 giorni, dal più recente.", "mondo") + '<div id="rg-italia"><p class="caricamento">Caricamento…</p></div></section>';
   }
 
@@ -1987,37 +2002,59 @@
     ["Trasporti", /\btram\b|\bbus\b|autobus|\btper\b|traffic|parchegg|\bbici|stazione|\btren[io]\b|aeroporto|passante|cantier/i, []],
     ["Ambiente", /rifiut|smog|\baria\b|\bverde\b|alber|alluvion|clima|maltempo/i, []],
     ["Comunali 2027", /lepore|gualmini|favia|zanni|ugolini|comunali|candidat|sindaco|giunta|coalizion/i, ["comunali_bo"]]];
+  // Italia: «Elezioni Gov. 2027» al posto di «Comunali 2027»; Europa e Mondo: senza elezioni
+  var IE_M2 = BO_M2.slice(0, 4).concat([["Elezioni Gov. 2027", /elezioni politiche|politiche 2027|legge elettorale|premierato|campo largo|sondagg|elezioni 2027|voto 2027/i, []]]);
+  // temi caldi di Italia ed Europa: un titolo entra SOLO se nel titolo c'è una di queste parole (stesse regole di scripts/radar.py, NAZIONALI)
+  var IE_CALDI = [
+    ["Armi e difesa", /\barm[ie]\b|riarm|difesa|militar|missil|\bnato\b|esercit|\bdron/i, "sicurezza"],
+    ["Energia e bollette", /energi|bollett|\bgas\b|elettric|petroli|carburant|benzin|nucleare|rinnovabil/i, "fulmine"],
+    ["Bruxelles e Strasburgo", /\bue\b|\bu\.e\.|commissione (europea|ue)|parlamento europeo|eurocamera|bruxelles|strasburgo|von der leyen|consiglio europeo|eurodeputat/i, "europa"],
+    ["Manovra e tasse", /manovra|legge di bilancio|\btass[ae]\b|fisco|fiscal|irpef|\biva\b|cuneo|condono/i, "moneta"],
+    ["Prezzi e carrello", /prezz|inflazion|carrello|rincar|carovita/i, "moneta"],
+    ["Lavoro e salari", /salari|stipend|lavorator|occupazion|disoccup|sciopero|contratt/i, "grafico"],
+    ["Pensioni", /pension/i, "societa"],
+    ["Sanità", /sanit|ospedal|\bmedic|liste d.attesa|pronto soccorso/i, "societa"],
+    ["Migranti", /migrant|sbarc|immigra|rimpatr|\bcpr\b|richiedent/i, "societa"],
+    ["Tassi e BCE", /\bbce\b|tass[io] d.interesse|\btass[io]\b|lagarde|mutu/i, "moneta"]];
+  // Europa: titoli (non su Bologna, non su altri paesi) che nominano l'Unione europea o le sue istituzioni; Italia: tutti gli altri
+  var SU_EUROPA = /\bue\b|\bu\.e\.|europ|bruxelles|strasburgo|von der leyen|\bbce\b|eurozona|lagarde|eurodeputat|eurocamera/i;
+  var IT_CALDI = ["Armi e difesa", "Energia e bollette", "Manovra e tasse", "Prezzi e carrello", "Lavoro e salari", "Pensioni", "Sanità", "Migranti", "Tassi e BCE"];
+  var EU_CALDI = ["Bruxelles e Strasburgo", "Armi e difesa", "Energia e bollette", "Migranti", "Tassi e BCE", "Prezzi e carrello"];
   function voceBreve(t, nomeTema, CONT) {
     var c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null;
     return '<div class="radar-voce"><div class="radar-meta"><b>' + esc(t.testata) + "</b> · " + esc(giornoRoma(t.data)) + ", " + esc(oraRoma(t.data)) + "</div>" +
       '<a class="radar-titolo" href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">' + esc(t.titolo) + "</a>" +
       (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") + "</div>";
   }
-  function bolognaStampa(box, lista, CONT, nomeTema, temi, stile) {
+  function bolognaStampa(box, lista, CONT, nomeTema, temi, stile, area) {
+    area = area || "bo";
     if (!box) return;
-    var pre = ["", "bo-arg-", "bo-chi-", "bo-caldi-"][stile];
+    var pre = ["", area + "-arg-", area + "-chi-", area + "-caldi-"][stile], CALDI = area === "it" ? IE_CALDI.filter(function (c) { return IT_CALDI.indexOf(c[0]) >= 0; }) : area === "eu" ? EU_CALDI.map(function (n) { return IE_CALDI.filter(function (c) { return c[0] === n; })[0]; }) : BO_CALDI,
+      M2 = area === "it" ? IE_M2 : area === "bo" ? BO_M2 : BO_M2.slice(0, 4);
     var gruppi, testa = "";
     if (stile === 2) gruppi = BO_CANDIDATI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
-    else if (stile === 3) gruppi = BO_CALDI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
-    else gruppi = BO_M2.map(function (g) { return [g[0], lista.filter(function (t) { return g[1].test(t.titolo) || (t.temi || []).some(function (k) { return g[2].indexOf(k) >= 0; }); })]; });
+    else if (stile === 3) gruppi = CALDI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
+    else gruppi = M2.map(function (g) { return [g[0], lista.filter(function (t) { return g[1].test(t.titolo) || (t.temi || []).some(function (k) { return g[2].indexOf(k) >= 0; }); })]; });
     var usati = {}; gruppi.forEach(function (g) { g[1].forEach(function (t) { usati[t.link] = 1; }); });
     var altri = lista.filter(function (t) { return !usati[t.link]; });
     if (stile !== 3) gruppi.push(["Altri titoli", altri, ""]);
-    var html = gruppi.map(function (g) { return primaPaginaBo(g, pre, stile); }).join("");
+    var luogo = { bo: "Bologna", it: "Italia", eu: "Europa", mo: "Mondo" }[area];
+    var html = gruppi.map(function (g) { return primaPaginaBo(g, pre, stile, luogo, CALDI); }).join("");
     box.innerHTML = html;
     box.querySelectorAll(".pp-k").forEach(function (k) { k.addEventListener("click", function (ev) { if (ev.target.closest("a")) return; k.classList.toggle("girata"); }); });
   }
   // M6 · Bologna: una sotto fermata = la prima pagina di un giornale. I 5 titoli più recenti sono articoli che si girano
   // (sul retro testata, ora e link); gli altri li batte la telescrivente in fondo, così nessun titolo compare due volte.
-  function primaPaginaBo(g, pre, stile) {
+  function primaPaginaBo(g, pre, stile, luogo, CALDI) {
+    luogo = luogo || "Bologna"; CALDI = CALDI || BO_CALDI;
     var L = g[1], P = L.slice(0, 5), R = L.slice(5);
     var retro = function (t) { return '<div class="pp-re"><span class="pp-tes">' + esc(t.testata) + '</span><span class="pp-ora">' + esc(oraRoma(t.data)) + '</span><span class="pp-g">' + esc(giornoRoma(t.data)) + '</span><a href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">Leggi l\'articolo →</a></div>'; };
     var carta = function (t, cls, fronte) { return '<div class="pp-k ' + cls + '" tabindex="0"><div class="pp-in"><div class="pp-fa">' + fronte + '<span class="pp-giro" aria-hidden="true">↻ gira</span></div>' + retro(t) + "</div></div>"; };
     var nota = stile === 2 ? "Un titolo compare sotto un nome solo se il nome è scritto nel titolo. Contare i titoli non dice chi ha ragione: dice di chi scrivono i giornali questa settimana." :
-      stile === 3 ? "Un titolo entra in questo tema solo se lo nomina. Parole cercate: " + String((BO_CALDI.filter(function (c) { return c[0] === g[0]; })[0] || [0, ""])[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ") + "." :
+      stile === 3 ? "Un titolo entra in questo tema solo se lo nomina. Parole cercate: " + String((CALDI.filter(function (c) { return c[0] === g[0]; })[0] || [0, ""])[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ") + "." :
       "Un titolo può stare in più fermate. Entra in una fermata se ne nomina il tema o se il sito l'ha già collegato a un dato di quel gruppo.";
     var h = '<section class="bo-g" id="' + pre + slug(g[0]) + '"><h3 class="bo-g-tit"><span class="bo-pal">M6</span>' + esc(g[0]) + " <small>" + L.length + (L.length === 1 ? " titolo" : " titoli") + "</small></h3>" +
-      '<div class="pp"><div class="pp-test"><div class="pp-riga"><span>Linea M6 · Stampa</span><span>' + (L[0] ? esc(giornoRoma(L[0].data)) : "") + '</span><span>Ultimi 7 giorni</span></div><h4>Bologna · ' + esc(g[0]) + "</h4>" + (stile === 2 ? presentaCandidato(g[0], g[2]) : "") + '<p class="pp-rass">LA RASSEGNA DEI TITOLI</p></div>';
+      '<div class="pp"><div class="pp-test"><div class="pp-riga"><span>Linea M6 · Stampa</span><span>' + (L[0] ? esc(giornoRoma(L[0].data)) : "") + '</span><span>Ultimi 7 giorni</span></div><h4>' + esc(luogo) + " · " + esc(g[0]) + "</h4>" + (stile === 2 ? presentaCandidato(g[0], g[2]) : "") + '<p class="pp-rass">LA RASSEGNA DEI TITOLI</p></div>';
     if (!L.length) h += '<p class="pp-vuoto">Nessun titolo questa settimana.</p>';
     else {
       h += carta(P[0], "pp-ap", '<span class="pp-occ">APERTURA</span><div class="pp-m">' + esc(P[0].testata) + " · " + esc(giornoRoma(P[0].data)) + ", " + esc(oraRoma(P[0].data)) + "</div><h5>" + esc(P[0].titolo) + "</h5>");
@@ -2068,7 +2105,8 @@
   function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\/|bologna\.repubblica\.it|corrieredibologna/.test(t.link || ""); }
   function avviaVerifica() {
     var hGr = decodeURIComponent((location.hash || window.ANTEPRIMA_HASH || "").slice(1));
-    var padre = /^bo-arg-/.test(hGr) ? "bologna" : /^bo-chi-/.test(hGr) ? "bologna-chi-parla" : /^bo-caldi-/.test(hGr) ? "bologna-temi-caldi" : "in-evidenza";
+    var padre = /^bo-arg-/.test(hGr) ? "bologna" : /^bo-chi-/.test(hGr) ? "bologna-chi-parla" : /^bo-caldi-/.test(hGr) ? "bologna-temi-caldi" :
+      /^it-arg-/.test(hGr) ? "italia-argomento" : /^it-caldi-/.test(hGr) ? "italia-temi-caldi" : /^eu-arg-/.test(hGr) ? "europa-argomento" : /^eu-caldi-/.test(hGr) ? "europa-temi-caldi" : /^mo-arg-/.test(hGr) ? "mondo" : "in-evidenza";
     unaSezione(padre);
     messaggioStampa(document.getElementById("rg-msg"));
     var ev = document.getElementById("rg-evidenza");
@@ -2091,8 +2129,15 @@
       bolognaStampa(document.getElementById("rg-bologna"), boLista, CONT, nomeTema, temi, 1);
       bolognaStampa(document.getElementById("rg-bologna-chi"), boLista, CONT, nomeTema, temi, 2);
       bolognaStampa(document.getElementById("rg-bologna-caldi"), boLista, CONT, nomeTema, temi, 3);
+      var ieLista = sett.filter(function (t) { return !suBologna(t) && !t.altro_paese; }), moLista = sett.filter(function (t) { return !suBologna(t) && t.altro_paese; });
+      var itLista = ieLista.filter(function (t) { return !SU_EUROPA.test(t.titolo); }), euLista = ieLista.filter(function (t) { return SU_EUROPA.test(t.titolo); });
+      bolognaStampa(document.getElementById("rg-it"), itLista, CONT, nomeTema, temi, 1, "it");
+      bolognaStampa(document.getElementById("rg-it-caldi"), itLista, CONT, nomeTema, temi, 3, "it");
+      bolognaStampa(document.getElementById("rg-eu"), euLista, CONT, nomeTema, temi, 1, "eu");
+      bolognaStampa(document.getElementById("rg-eu-caldi"), euLista, CONT, nomeTema, temi, 3, "eu");
+      bolognaStampa(document.getElementById("rg-mo"), moLista, CONT, nomeTema, temi, 1, "mo");
       // una fermata alla volta: nella sezione si vede solo l'argomento scelto (se si arriva dalla macro fermata, il primo)
-      [["rg-bologna", "bo-arg-"], ["rg-bologna-chi", "bo-chi-"], ["rg-bologna-caldi", "bo-caldi-"]].forEach(function (p) {
+      [["rg-bologna", "bo-arg-"], ["rg-bologna-chi", "bo-chi-"], ["rg-bologna-caldi", "bo-caldi-"], ["rg-it", "it-arg-"], ["rg-it-caldi", "it-caldi-"], ["rg-eu", "eu-arg-"], ["rg-eu-caldi", "eu-caldi-"], ["rg-mo", "mo-arg-"]].forEach(function (p) {
         var bx = document.getElementById(p[0]); if (!bx) return;
         var tutti = [].filter.call(bx.querySelectorAll("[id]"), function (e) { return e.id.indexOf(p[1]) === 0; });
         var scelto = tutti.filter(function (e) { return e.id === hGr; })[0] || tutti[0];

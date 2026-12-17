@@ -2058,3 +2058,20 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .pp-r { padding: 6px 0; border-bottom: 1px dashed #1f3a2e; } .pp-r:last-child { border-bottom: 0; }
 .pp-sc a { margin-left: 4px; }
 @media (max-width: 700px) { .pp-test p.pp-som { font-size: 17px; } }
+/* simboli dei partiti tutti in una riga, centrati con lo stato */
+.pp-meta { flex-wrap: wrap; align-items: center; row-gap: 22px; }
+.pp-sost { flex-wrap: nowrap; gap: 10px; }
+.pp-logo { flex-direction: row; position: relative; }
+.pp-logo img + img { margin-left: -8px; }
+.pp-logo small { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; white-space: nowrap; }
+/* tendina a due livelli (Italia ed Europa → Italia / Europa → Per argomento / Temi caldi) */
+.mc-ramo .ff-gr.aperto > .ff-sub { max-height: 1400px; }
+.mc-ramo .ff-sub .ff-gr:not(:last-child)::before { left: 4px; top: 12px; bottom: -12px; }
+.mc-ramo .ff-sub .ff-gr.aperto:last-child::before { left: 4px; top: 12px; height: 14px; }
+.mc-ramo .ff-sub .ff-sub { margin-left: 18px; }
+.mc-st i svg:has(.iteu) { width: 28px; height: 28px; }
+.mc-ramo .gamba { left: 6px; }
+.mc-ramo .ff-gr:not(:last-child)::before, .mc-ramo .ff-gr.aperto:last-child::before { left: 6px; }
+.mc-ramo .ff-sub .ff-gr:not(:last-child)::before, .mc-ramo .ff-sub .ff-gr.aperto:last-child::before { left: 4px; }
+.mc-ramo .ff.gruppi .mc-fe br { display: none; }
+.mc-ramo .ff.gruppi .ff-sub .mc-fe { white-space: nowrap; }
