@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T20:55:48.501626+00:00",
+ "generato": "2026-12-17T04:58:12.482996+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 155,
+   "titoli": 153,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 49,
+   "titoli": 65,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,15 +92,15 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 19,
+   "ultimi_7": 20,
    "precedenti_7": 17
   },
   {
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 16,
-   "precedenti_7": 11
+   "ultimi_7": 15,
+   "precedenti_7": 13
   },
   {
    "id": "comunali_bo",
@@ -131,18 +131,18 @@
    "precedenti_7": 6
   },
   {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 9,
+   "precedenti_7": 7
+  },
+  {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
    "ultimi_7": 9,
    "precedenti_7": 2
-  },
-  {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 9,
-   "precedenti_7": 6
   },
   {
    "id": "poverta",
@@ -169,7 +169,7 @@
    "id": "natalita",
    "nome": "Nascite",
    "pagina": "italia.html#societa",
-   "ultimi_7": 4,
+   "ultimi_7": 5,
    "precedenti_7": 1
   },
   {
@@ -195,6 +195,66 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Manfredi: «Salute, caro-energia, stipendio bisogna portare nei gazebo l'alternativa del centro sinistra»",
+   "link": "https://www.ilmessaggero.it/politica/manfredi_primarie_centrosinistra_sanita_bollette_salari-9955829.html",
+   "data": "2026-12-17T04:58:12.482996+00:00",
+   "visto": "2026-12-17T04:58:12.482996+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Manfredi",
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Due cesenati nel caledario. Miss Mamma Gold",
+   "link": "https://www.ilrestodelcarlino.it/cesena/cronaca/due-cesenati-nel-caledario-miss-3ba05240",
+   "data": "2026-12-17T04:29:31+00:00",
+   "visto": "2026-12-17T04:58:12.482996+00:00",
+   "temi": [
+    "natalita"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Manovra: condono, affitti e bonus ristrutturazioni, ecco tutte le novità sulla casa",
+   "link": "https://www.lastampa.it/economia/2026/12/17/news/manovra_condono_affitti_e_bonus_ristrutturazioni_ecco_tutte_le_novita_sulla_casa-15829887/",
+   "data": "2026-12-17T03:00:00+00:00",
+   "visto": "2026-12-17T04:58:12.482996+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Sertori (Lombardia): “Dighe, Roma colpisce i Comuni per tagliare un euro in bolletta”",
+   "link": "https://www.repubblica.it/economia/2026/12/17/news/massimo_sertori_intervista_lombardia_idroelettrico_bolletta-425801433/",
+   "data": "2026-12-17T00:00:00+00:00",
+   "visto": "2026-12-17T04:58:12.482996+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
   {
    "testata": "ANSA",
    "titolo": "Oipe, in calo a 2,2 milioni le famiglie in povertà energetica nel 2025",
