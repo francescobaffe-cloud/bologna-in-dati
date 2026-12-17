@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T14:38:00.288400+00:00",
+ "generato": "2026-12-17T16:05:27.442229+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 155,
+   "titoli": 154,
    "errori": []
   },
   "Corriere della Sera": {
@@ -103,13 +103,6 @@
    "precedenti_7": 13
   },
   {
-   "id": "comunali_bo",
-   "nome": "Comunali di Bologna 2027",
-   "pagina": "elezioni.html",
-   "ultimi_7": 14,
-   "precedenti_7": 16
-  },
-  {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
@@ -124,6 +117,20 @@
    "precedenti_7": 15
   },
   {
+   "id": "comunali_bo",
+   "nome": "Comunali di Bologna 2027",
+   "pagina": "elezioni.html",
+   "ultimi_7": 13,
+   "precedenti_7": 17
+  },
+  {
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 12,
+   "precedenti_7": 3
+  },
+  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
@@ -131,25 +138,18 @@
    "precedenti_7": 7
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 11,
-   "precedenti_7": 3
-  },
-  {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 10,
-   "precedenti_7": 8
-  },
-  {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
    "ultimi_7": 9,
    "precedenti_7": 2
+  },
+  {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 8,
+   "precedenti_7": 10
   },
   {
    "id": "poverta",
@@ -195,6 +195,197 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Mara Callegher, morta dopo il parto nel Trevigiano. Indagati cinque medici per omicidio colposo",
+   "link": "https://www.ilmessaggero.it/italia/mara_callegher_morta_parto_treviso_medici_indagati-9957609.html",
+   "data": "2026-12-17T16:05:27.442229+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Ex Ilva, per Urso contratto con Arvedi da definire entro il 29 gennaio",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/ex-ilva-per-urso-contratto-con-arvedi-da-definire-entro-il-29-gennaio_8240baee-edda-4ff9-bfcb-6ff39757302f.html",
+   "data": "2026-12-17T15:58:57+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Report Ue, 'da import Mercosur nessun segnale di danni gravi agli agricoltori europei'",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/report-ue-da-import-mercosur-nessun-segnale-di-danni-gravi-agli-agricoltori-europei_0fbde529-34ab-43ca-8c2b-eb9d1f062a25.html",
+   "data": "2026-12-17T15:54:38+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "ue"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Campo largo, ecco il testo integrale della bozza di mediazione sull’Ucraina respinta da M5S",
+   "link": "https://www.repubblica.it/politica/2026/12/17/news/proposta_avs_testo_integrale_respinta_m5s-425803844/?rss",
+   "data": "2026-12-17T15:30:46+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Il caro carburanti non frena l’uso dell’auto: il trasporto pubblico cala ancora",
+   "link": "https://www.ilsole24ore.com/art/il-caro-carburanti-non-frena-l-uso-dell-auto-trasporto-pubblico-cala-ancora-AJUXY3oC",
+   "data": "2026-12-17T15:28:24+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Mezzo secolo tra salami e prosciutti: Angelo lascia il Mercato Albinelli e va in pensione. “Qui ho servito 4 generazioni”",
+   "link": "https://www.ilrestodelcarlino.it/modena/economia/angelo-facchini-pensione-mercato-albinelli-wyjyc99a",
+   "data": "2026-12-17T15:24:13+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Mezzo",
+   "dichiarazione": true,
+   "caldi": [
+    "pensioni"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Fontana, Kiev non aspetta le armi italiane, valutiamo nostri interessi strategici",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/17/fontana-kiev-non-aspetta-le-armi-italiane-valutiamo-nostri-interessi-strategici_3fbc1185-36be-41f6-877a-362bd3aa328e.html",
+   "data": "2026-12-17T15:17:30+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Fontana: 'Attendere la Consulta sulla legge elettorale, election day è da valutare'",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/17/fontana-attendere-consulta-sulla-legge-elettorale-election-day-e-da-valutare_8f0bd43a-b0c9-4349-aea5-8feb22d9a8f8.html",
+   "data": "2026-12-17T15:11:56+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Fontana",
+   "dichiarazione": true,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Fisco, dalle dichiarazioni alle liti: per il Codice tributario è l’ora della consultazione",
+   "link": "https://www.ilsole24ore.com/art/fisco-dichiarazioni-liti-il-codice-tributario-e-l-ora-consultazione-AJ7EJwoC",
+   "data": "2026-12-17T15:07:00+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Fisco",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Chi paga il conto del rialzo dei tassi: mutui più cari e meno soldi per comprare casa a parità di rata. Per il credito al consumo Taeg già al 10,8%",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/rialzo-tassi-bce-mutui-credito-consumo-notizie/8605963/",
+   "data": "2026-12-17T14:46:45+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 10.8,
+    "dove": "titolo",
+    "indicatore": "prezzi_case",
+    "nome": "Prezzi delle case",
+    "unita": "%",
+    "ultimo": 4.0,
+    "periodo": "2026-Q2",
+    "nota": "il sito usa la variazione annua dell'indice dei prezzi delle abitazioni",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "C’è una sorpresa per tutti i bolognesi: il tram arriva in centro per Natale",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/tram-centro-natale-y6o8t1s6",
+   "data": "2026-12-17T14:42:54+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "tram"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Mutui e prestiti più cari, ma conti depositi più remunerativi: cosa cambia con il rialzo della Bce",
@@ -249,6 +440,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -265,6 +459,9 @@
    "dichiarazione": false,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -281,6 +478,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -297,6 +497,9 @@
    "dichiarazione": false,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -313,6 +516,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -329,6 +535,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -347,6 +556,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -363,6 +575,9 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -380,6 +595,9 @@
    "caldi": [
     "armi",
     "ue"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -396,6 +614,25 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "la Repubblica"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "TikTok, la multa Ue di 1,9 miliardi è la conferma che siamo dentro un'emergenza cognitiva",
+   "link": "https://www.lastampa.it/rubriche/il-capitale/2026/12/17/news/l_intelligenza_perduta-15830563/",
+   "data": "2026-12-17T14:16:00+00:00",
+   "visto": "2026-12-17T16:05:27.442229+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "ue"
    ]
   },
   {
@@ -431,6 +668,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -507,6 +747,9 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
