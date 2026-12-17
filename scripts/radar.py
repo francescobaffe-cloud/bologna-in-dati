@@ -6,6 +6,8 @@ Ogni notte:
 2. tiene i titoli che parlano di un tema che il sito misura (parole chiave);
    in più tiene i titoli della cronaca di Bologna che nominano un «tema caldo» della città
    (tram, traffico, cantieri, bus, ...: elenco CITTA), per la fermata Bologna della pagina Stampa;
+   e i titoli non su Bologna che nominano un «tema caldo» nazionale o europeo (armi, energia, UE, ...:
+   elenco NAZIONALI), per le fermate Italia ed Europa e Mondo;
 3. se il titolo contiene UN numero su un indicatore che abbiamo, lo mette accanto al dato
    ufficiale e dice se coincide, se coincide con un dato precedente o se è diverso.
    NON dà verdetti: un numero diverso può riferirsi a un'altra misura, a un altro periodo,
@@ -96,6 +98,24 @@ CITTA = [
     ("casa", r"affitt|case popolari|\bcasa\b|alloggi|studentat|sfratt"), ("rifiuti", r"rifiut|raccolta differenziata|\bhera\b|degrado"),
     ("aria", r"smog|\baria\b|pm10|alluvion|maltempo|allerta"), ("scuole", r"scuol|\bnid[io]\b|asil|refezione")]
 CRONACA_BOLOGNA = re.compile(r"/bologna/|bologna\.repubblica\.it|corrieredibologna")
+# Pagina Stampa, fermate Italia ed Europa e Mondo: «temi caldi» nazionali ed europei. Un titolo che non è su Bologna
+# entra anche se non tocca un tema dei dati, ma SOLO se nel titolo compare una di queste parole (stesse parole di IE_CALDI in app.js).
+NAZIONALI = [
+    ("armi", r"\barm[ie]\b|riarm|difesa|militar|missil|\bnato\b|esercit|\bdron"),
+    ("energia", r"energi|bollett|\bgas\b|elettric|petroli|carburant|benzin|nucleare|rinnovabil"),
+    ("ue", r"\bue\b|\bu e\b|commissione (europea|ue)|parlamento europeo|eurocamera|bruxelles|strasburgo|von der leyen|consiglio europeo|eurodeputat"),
+    ("manovra", r"manovra|legge di bilancio|\btass[ae]\b|fisco|fiscal|irpef|\biva\b|cuneo|condono"),
+    ("prezzi", r"prezz|inflazion|carrello|rincar|carovita"),
+    ("lavoro", r"salari|stipend|lavorator|occupazion|disoccup|sciopero|contratt"),
+    ("pensioni", r"pension"), ("sanita", r"sanit|ospedal|\bmedic|liste d attesa|pronto soccorso"),
+    ("migranti", r"migrant|sbarc|immigra|rimpatr|\bcpr\b|richiedent"),
+    ("bce", r"\bbce\b|tass[io] d interesse|\btass[io]\b|lagarde|mutu"),
+    ("elezioni_gov", r"elezioni politiche|politiche 2027|legge elettorale|premierato|campo largo|sondagg|elezioni 2027|voto 2027")]
+
+
+def temi_nazionali(titolo):
+    n = " " + norm(titolo) + " "
+    return [k for k, rx in NAZIONALI if re.search(rx, n)]
 
 
 def temi_citta(titolo):
@@ -425,11 +445,14 @@ def aggiorna_radar(dati, precedente, adesso=None, raccogli_fn=raccogli):
     for t in nuovi:
         temi, bologna, conf, extra = classifica(t["titolo"], uff, t.get("sommario", ""))
         citta = temi_citta(t["titolo"]) if (bologna or CRONACA_BOLOGNA.search(t["link"])) else []
-        if not temi and not citta:
+        caldi = temi_nazionali(t["titolo"]) if not (bologna or CRONACA_BOLOGNA.search(t["link"])) else []
+        if not temi and not citta and not caldi:
             continue
         if citta:
             extra["citta"] = citta
             bologna = True
+        if caldi:
+            extra["caldi"] = caldi
         link = t["link"].split("?utm")[0]
         if link in vecchi:
             vecchi[link]["testate"] = sorted(set(vecchi[link].get("testate", [vecchi[link]["testata"]]) + [t["testata"]]))
