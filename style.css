@@ -2032,3 +2032,29 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .pp-attesa i:nth-child(2) { animation-delay: .2s; } .pp-attesa i:nth-child(3) { animation-delay: .4s; }
 @keyframes pp-punti { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .pp-attesa i { animation: none; opacity: .7; } }
+/* Chi parla: presentazione del candidato sotto il titolone */
+.pp-pres { max-width: 820px; margin: 10px auto 4px; }
+.pp-test p.pp-som { margin: 10px 0 0; font: italic 19px/1.5 Lora, serif; letter-spacing: 0; color: #333; }
+.pp-meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-top: 10px; }
+.pp-stato { display: inline-flex; align-items: center; gap: 8px; font: 800 11px "Work Sans", var(--font-ui), sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3f2ec; color: #0F7A5F; }
+.pp-stato i { width: 9px; height: 9px; border-radius: 50%; background: #1fb57f; box-shadow: 0 0 0 3px rgba(31,181,127,.25); }
+.pp-stato.att { background: #fbf0d2; color: #8a6200; } .pp-stato.att i { background: #FFC21A; box-shadow: 0 0 0 3px rgba(255,194,26,.3); animation: pp-lamp 1.2s steps(1) infinite; }
+.pp-sost { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pp-logo { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.pp-logo img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #0F7A5F; background: #fff; object-fit: cover; }
+.pp-logo img + img { margin-left: -10px; }
+.pp-logo b { font: 600 12px "Work Sans", var(--font-ui), sans-serif; border: 1px solid #cfc6ae; border-radius: 999px; padding: 3px 10px; background: #fff; }
+.pp-logo.dubbio img { border-style: dashed; opacity: .75; }
+.pp-logo small { font: 600 9.5px "Work Sans", var(--font-ui), sans-serif; color: #7a7264; text-transform: uppercase; letter-spacing: .06em; }
+.pp-test p.pp-nota { margin: 8px 0 0; font: 14px/1.5 Lora, serif; letter-spacing: 0; color: #7a7264; }
+.pp-test p.pp-fonti { margin: 8px 0 0; font: 12px "Work Sans", var(--font-ui), sans-serif; letter-spacing: 0; color: #7a7264; }
+.pp-fonti a { color: #0F7A5F; } .pp-fonti span { font-style: italic; }
+.pp-test p.pp-rass { margin-top: 10px; }
+/* telescrivente: barra in alto, righe che restano */
+.pp-tel { display: block; border-radius: 8px; }
+.pp-et { flex-direction: row; justify-content: space-between; align-items: center; padding: 8px 14px; }
+.pp-et small { font-size: 11px; }
+.pp-sc { font-size: 14.5px; line-height: 1.5; min-height: 0; }
+.pp-r { padding: 6px 0; border-bottom: 1px dashed #1f3a2e; } .pp-r:last-child { border-bottom: 0; }
+.pp-sc a { margin-left: 4px; }
+@media (max-width: 700px) { .pp-test p.pp-som { font-size: 17px; } }

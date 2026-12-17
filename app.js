@@ -2017,33 +2017,52 @@
       stile === 3 ? "Un titolo entra in questo tema solo se lo nomina. Parole cercate: " + String((BO_CALDI.filter(function (c) { return c[0] === g[0]; })[0] || [0, ""])[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ") + "." :
       "Un titolo può stare in più fermate. Entra in una fermata se ne nomina il tema o se il sito l'ha già collegato a un dato di quel gruppo.";
     var h = '<section class="bo-g" id="' + pre + slug(g[0]) + '"><h3 class="bo-g-tit"><span class="bo-pal">M6</span>' + esc(g[0]) + " <small>" + L.length + (L.length === 1 ? " titolo" : " titoli") + "</small></h3>" +
-      '<div class="pp"><div class="pp-test"><div class="pp-riga"><span>Linea M6 · Stampa</span><span>' + (L[0] ? esc(giornoRoma(L[0].data)) : "") + '</span><span>Ultimi 7 giorni</span></div><h4>Bologna · ' + esc(g[0]) + "</h4>" + (g[2] && stile === 2 ? '<p class="pp-ruolo">' + esc(g[2]) + "</p>" : "") + "<p>LA RASSEGNA DEI TITOLI</p></div>";
+      '<div class="pp"><div class="pp-test"><div class="pp-riga"><span>Linea M6 · Stampa</span><span>' + (L[0] ? esc(giornoRoma(L[0].data)) : "") + '</span><span>Ultimi 7 giorni</span></div><h4>Bologna · ' + esc(g[0]) + "</h4>" + (stile === 2 ? presentaCandidato(g[0], g[2]) : "") + '<p class="pp-rass">LA RASSEGNA DEI TITOLI</p></div>';
     if (!L.length) h += '<p class="pp-vuoto">Nessun titolo questa settimana.</p>';
     else {
       h += carta(P[0], "pp-ap", '<span class="pp-occ">APERTURA</span><div class="pp-m">' + esc(P[0].testata) + " · " + esc(giornoRoma(P[0].data)) + ", " + esc(oraRoma(P[0].data)) + "</div><h5>" + esc(P[0].titolo) + "</h5>");
       if (P.length > 1) h += '<div class="pp-cols">' + P.slice(1).map(function (t) { return carta(t, "", '<div class="pp-m">' + esc(t.testata) + "</div><h5>" + esc(t.titolo) + "</h5>"); }).join("") + "</div>";
       h += '<p class="pp-aiuto">Passa sopra a un articolo (o toccalo) per girarlo e leggerlo sul giornale.</p>';
     }
-    // la telescrivente c'è sempre: batte i titoli oltre i primi 5; se non ce ne sono, tre puntini in attesa
-    h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo, t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE</span><small>' + (R.length ? "gli altri " + R.length + (R.length === 1 ? " titolo" : " titoli") : "in attesa di altri titoli") + '</small></div><div class="pp-sc" aria-live="off">' + (R.length ? "" : '<span class="pp-attesa" aria-label="in attesa"><i></i><i></i><i></i></span>') + "</div></div>";
+    // la telescrivente c'è sempre: scrive, una sotto l'altra, i titoli oltre i primi 5 (restano tutti); se non ce ne sono, tre puntini in attesa
+    h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo, t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE · GLI ALTRI TITOLI</span><small>' + (R.length ? R.length + (R.length === 1 ? " titolo" : " titoli") : "in attesa di altri titoli") + '</small></div><div class="pp-sc">' + (R.length ? R.map(function () { return '<div class="pp-r" hidden></div>'; }).join("") : '<span class="pp-attesa" aria-label="in attesa"><i></i><i></i><i></i></span>') + "</div></div>";
     return h + '</div><p class="bo-nota">' + esc(nota) + "</p></section>";
   }
-  var TIMER_TEL = [];
+  var TIMER_TEL = [], CAND_INFO = {};
+  function presentaCandidato(nome, ruolo) {
+    var c = CAND_INFO[nome];
+    if (!c) return ruolo ? '<p class="pp-ruolo">' + esc(ruolo) + "</p>" : "";
+    var loghi = c.sost.map(function (s) {
+      var f = SIMBOLI_PARTITI[s.nome], dubbio = s.stato === "probabile", tit = s.nome + (dubbio ? " (probabile: non ancora formalizzato)" : "");
+      return '<span class="pp-logo' + (dubbio ? " dubbio" : "") + '" title="' + esc(tit) + '">' + (f ? [].concat(f).map(function (x) { return '<img src="' + esc(x) + '" alt="' + esc(s.nome) + '" loading="lazy">'; }).join("") : "<b>" + esc(s.nome) + "</b>") + (dubbio ? "<small>probabile</small>" : "") + "</span>";
+    }).join("");
+    var agg = CAND_INFO._agg ? new Date(CAND_INFO._agg).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "";
+    return '<div class="pp-pres"><p class="pp-som">' + esc(c.chi) + '</p><div class="pp-meta"><span class="pp-stato' + (c.att ? " att" : "") + '"><i></i>' + esc(c.stato) + "</span>" + (loghi ? '<span class="pp-sost">' + loghi + "</span>" : "") + "</div>" +
+      (c.nota ? '<p class="pp-nota">' + esc(c.nota) + "</p>" : "") +
+      (c.fonti.length ? '<p class="pp-fonti">Fonti: ' + c.fonti.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener nofollow">' + esc(f.testata) + "</a>"; }).join(" · ") + (agg ? " <span>· aggiornato al " + esc(agg) + "</span>" : "") + "</p>" : "") + "</div>";
+  }
   function avviaTelescriventi() {
     TIMER_TEL.forEach(clearTimeout); TIMER_TEL = [];
     var ridotto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelectorAll(".pp-tel").forEach(function (el) {
-      if (!el.offsetParent && el.closest(".bo-g") && el.closest(".bo-g").style.display === "none") return;
-      var R = []; try { R = JSON.parse(el.getAttribute("data-tel")); } catch (e) { return; } if (!R.length) return;
-      var sc = el.querySelector(".pp-sc"), k = 0, p = 0, cur = '<span class="pp-cur"></span>';
-      var finito = function (r) { return '<span class="h">» ' + esc(r[0]) + " — </span>" + esc(r[1]) + ' <a href="' + esc(r[2]) + '" target="_blank" rel="noopener nofollow">[leggi]</a>'; };
-      if (ridotto) { sc.innerHTML = R.map(function (r) { return "<div>" + finito(r) + "</div>"; }).join(""); return; }
-      (function scrivi() {
-        var r = R[k % R.length], r0 = "» " + r[0] + " — ", testo = r0 + r[1]; p++;
-        if (p >= testo.length) { sc.innerHTML = finito(r); k++; p = 0; TIMER_TEL.push(setTimeout(scrivi, 3200)); return; }
-        sc.innerHTML = '<span class="h">' + esc(testo.slice(0, Math.min(p, r0.length))) + "</span>" + esc(testo.slice(r0.length, Math.max(p, r0.length))) + cur;
-        TIMER_TEL.push(setTimeout(scrivi, 28));
-      })();
+      var g = el.closest(".bo-g"), s = el.closest(".sezione");
+      if ((g && g.style.display === "none") || (s && s.hidden)) return;
+      var R = []; try { R = JSON.parse(el.getAttribute("data-tel")); } catch (e) { return; }
+      var righe = el.querySelectorAll(".pp-r"), k = 0;
+      var fatta = function (r) { return '<span class="h">» ' + esc(r[0]) + " — </span>" + esc(r[1]) + ' <a href="' + esc(r[2]) + '" target="_blank" rel="noopener nofollow">[leggi]</a>'; };
+      if (ridotto) { R.forEach(function (r, i) { righe[i].hidden = false; righe[i].innerHTML = fatta(r); }); return; }
+      var una = function () {
+        if (k >= R.length) return;
+        var r = R[k], el2 = righe[k], pre = '<span class="h">» ' + esc(r[0]) + " — </span>", p = 0;
+        el2.hidden = false;
+        (function batti() {
+          p += 2;
+          if (p >= r[1].length) { el2.innerHTML = fatta(r); k++; TIMER_TEL.push(setTimeout(una, 450)); return; }
+          el2.innerHTML = pre + esc(r[1].slice(0, p)) + '<span class="pp-cur"></span>';
+          TIMER_TEL.push(setTimeout(batti, 30));
+        })();
+      };
+      TIMER_TEL.push(setTimeout(una, 900));
     });
   }
   function suBologna(t) { return !!t.bologna || (t.temi || []).indexOf("comunali_bo") >= 0 || /\/bologna\/|bologna\.repubblica\.it|corrieredibologna/.test(t.link || ""); }
@@ -2054,7 +2073,13 @@
     messaggioStampa(document.getElementById("rg-msg"));
     var ev = document.getElementById("rg-evidenza");
     if (!ev) return;
-    fetch("data/radar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
+    fetch("data/manuale.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (M) {
+      // presentazioni dei candidati (Chi parla): schede di data/manuale.json, con le loro fonti
+      var e27 = (M && M.elezioni_2027) || {}; CAND_INFO = {}; CAND_INFO._agg = e27.aggiornato || "";
+      (e27.candidati || []).forEach(function (c) { CAND_INFO[c.nome] = { chi: c.chi, stato: "Candidato dichiarato" + (c.dal ? " dal " + c.dal : ""), att: false, nota: c.nota || "", sost: c.sostegni || [], fonti: c.fonti || [] }; });
+      (e27.in_discussione || []).forEach(function (g) { (g.nomi || []).forEach(function (n) { if (n.chi) CAND_INFO[n.nome] = { chi: n.chi, stato: "Nome in discussione: nessuna candidatura annunciata", att: true, nota: n.dettaglio || "", sost: [], fonti: n.fonti || [] }; }); });
+      return fetch("data/radar.json", { cache: "no-cache" });
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
       var temi = R.temi || [], CONT = R.contesto || {}, nomeTema = {};
       temi.forEach(function (t) { nomeTema[t.id] = t.nome; });
       var gen = new Date(R.generato || Date.now()).getTime();
