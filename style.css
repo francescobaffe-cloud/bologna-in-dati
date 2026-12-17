@@ -2090,7 +2090,7 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .bv-fondo{position:absolute;inset:0;border-top:10px solid var(--c);background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.05) 46px 47px)}
 .bv-man h3{position:relative;z-index:2;margin:8px -36px 0;padding:10px 36px;background:#ece5d6;border-bottom:5px solid var(--c);font:400 54px/1 Righteous,"Work Sans",sans-serif;color:var(--c);animation:bv-entra .8s 2.6s cubic-bezier(.2,.9,.3,1) both}
 .bv-linea{position:relative;z-index:2;display:inline-block;margin:16px 0 12px;background:#111;color:#FFC21A;font:900 20px Doto,monospace;letter-spacing:.14em;padding:6px 14px;transform:skewX(-10deg)}
-.bv-man p{position:relative;z-index:2;max-width:calc(100% - 290px);margin:0;font:400 17px/1.6 "Nunito Sans","Work Sans",sans-serif;animation:bv-su .8s 3s both}
+.bv-man p{position:relative;z-index:2;max-width:calc(100% - 290px);margin:0;font:500 20px/1.55 "Cormorant Garamond",Georgia,serif;animation:bv-su .8s 3s both}
 .bv-sil{position:absolute;z-index:1;right:-40px;bottom:24px;width:280px;height:90px;background:#d8d3c8;border-radius:90px 10px 10px 10px;transform:skewX(-10deg);opacity:.9;animation:bv-treno 1.2s 2.7s cubic-bezier(.2,.9,.3,1) both}
 .bv-sil::before{content:"";position:absolute;left:50px;right:30px;top:20px;height:20px;background:repeating-linear-gradient(90deg,#222 0 40px,transparent 40px 52px)}
 .bv-sil::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:8px;background:var(--c)}
