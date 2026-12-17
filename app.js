@@ -863,7 +863,7 @@
       ["Trasporti", [["Trasporto pubblico", "bologna.html#trasporto-pubblico"], ["Auto e strade", "bologna.html#auto-e-strade"]]],
       ["Ambiente", [["Rifiuti", "bologna.html#rifiuti"], ["Clima", "bologna.html#clima"]]],
       ["Mappa", [["Mappa dei quartieri", "bologna.html#quartieri"]]],
-      ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Stampa)", "verifica.html#bologna"]]]] },
+      ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html#candidati"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Stampa)", "verifica.html#bologna"]]]] },
     { nome: "Europa", url: "europa.html", bandiera: "europa", pagine: ["europa"], gruppi: [
       ["Moneta", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
       ["Economia", [["Crescita", "europa.html#crescita"], ["Lavoro", "europa.html#lavoro"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza"]]],
@@ -1239,7 +1239,7 @@
   function avviaLineaM4(box) {
     var E = (DATI && DATI.manuale && DATI.manuale.elezioni_2027) || {};
     var R = [
-      { k: "S", nome: "Sindaco Bo. 2027", url: "elezioni.html", icona: "voto", f: [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Voto 2021", "elezioni.html#dati-2021"],
+      { k: "S", nome: "Sindaco Bo. 2027", url: "elezioni.html#candidati", icona: "voto", f: [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Voto 2021", "elezioni.html#dati-2021"],
         ["Programmi", "elezioni.html#programmi", !(E.programmi || []).length], ["Confronto dei programmi", "elezioni.html#confronto", !(E.proposte || []).length]] },
       { k: "G", nome: "Elezioni Gov. 2027", url: "governo.html", icona: "palazzo", f: [["Candidati premier", "governo.html#candidati-premier", true], ["Coalizioni e partiti", "governo.html#coalizioni", true],
         ["Voto 2022", "governo.html#voto-2022"], ["Programmi", "governo.html#programmi", true], ["Confronto dei programmi", "governo.html#confronto", true]] }];
@@ -1579,7 +1579,7 @@
     "Casa": [["bologna.html#abitazioni", "Abitazioni per quartiere a Bologna", "citta", "quante case e quanti residenti per casa"], ["calcolatrice.html", "Calcolatrice", "calcolatrice", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", ""]],
     "Redditi e bollette": [["calcolatrice.html", "Calcolatrice", "calcolatrice", "il tuo stipendio contro l'inflazione"], ["europa.html", "Europa", "europa", "redditi e bollette negli altri paesi"]],
     "Lavoro": [["verifica.html", "Stampa", "giornale", "cosa scrivono i giornali sul lavoro"], ["chi-decide.html", "Chi decide cosa", "bilancia", "lavoro: Stato e Regione"]],
-    "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html", "Sindaco Bo. 2027", "voto", "le promesse hanno un costo"]],
+    "Conti pubblici e finanza": [["chi-decide.html", "Chi decide cosa", "bilancia", "chi decide tasse e spesa"], ["elezioni.html#candidati", "Sindaco Bo. 2027", "voto", "le promesse hanno un costo"]],
     "Società": [["bologna.html", "Bologna", "citta", "residenti e quartieri"], ["chi-decide.html", "Chi decide cosa", "bilancia", "sanità e servizi sociali"]],
     "Sicurezza": [["bologna.html#auto-e-strade", "Incidenti a Bologna", "citta", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "chi comanda polizia e carabinieri"]]
   };
@@ -1959,7 +1959,7 @@
           (c ? '<div class="radar-confronto esito-' + e[0] + '"><span class="pill ' + e[0] + '">' + esc(e[1]) + "</span> " + testoConfronto(c) + "</div>" : "") +
           (f.length ? '<details class="radar-dati"><summary>' + (t.dichiarazione ? "Cosa dicono i dati ufficiali su questa affermazione" : "I dati ufficiali su questo tema") + "</summary>" +
             (t.altro_paese ? '<p class="tipo">La notizia riguarda un altro paese: questi sono i dati dell\'Italia, per confronto.</p>' : "") + "<ul>" + f.slice(0, 3).map(fattoContesto).join("") + "</ul></details>" :
-            (t.temi || []).indexOf("comunali_bo") >= 0 ? '<p class="radar-link"><a href="elezioni.html">Candidati, partiti e dati del 2021 nella pagina Sindaco Bo. 2027 →</a></p>' : "") + "</div>";
+            (t.temi || []).indexOf("comunali_bo") >= 0 ? '<p class="radar-link"><a href="elezioni.html#candidati">Candidati, partiti e dati del 2021 nella pagina Sindaco Bo. 2027 →</a></p>' : "") + "</div>";
       });
       if (!scelti.length) out = '<p class="avviso">Nessun titolo per questo filtro negli ultimi 7 giorni.</p>';
       if (scelti.length > quanti) out += '<button class="radar-altri">Mostra altri ' + Math.min(40, scelti.length - quanti) + " titoli (" + (scelti.length - quanti) + " in tutto)</button>";
@@ -2187,7 +2187,7 @@
       '<div class="esempi"><div><b>«Abbasseremo le bollette»</b> detto da un candidato sindaco: i prezzi dell\'energia dipendono dai mercati e dalle tasse nazionali. Il Comune può aiutare le famiglie in difficoltà con i servizi sociali, non abbassare le bollette di tutti.</div>' +
       '<div><b>«Più sicurezza: più agenti in strada»</b>: polizia e carabinieri dipendono dal Ministero dell\'Interno. Il sindaco può chiederli al Governo e potenziare la Polizia locale, che però ha compiti diversi.</div>' +
       '<div><b>«Più nidi e meno liste d\'attesa»</b>: qui il Comune ha la leva vera. La domanda giusta diventa: quanto costa e con quali fondi?</div></div></section>';
-    html += collegati([["elezioni.html", "Sindaco Bo. 2027", "voto", "le promesse a confronto"], ["italia.html", "Italia", "italia", ""]]);
+    html += collegati([["elezioni.html#candidati", "Sindaco Bo. 2027", "voto", "le promesse a confronto"], ["italia.html", "Italia", "italia", ""]]);
     return html;
   }
 
@@ -2435,7 +2435,7 @@
     }
       if (!man.length) html += '<p class="avviso">Nessun dato disponibile.</p>';
     }
-    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#bologna", "Stampa", "torri", "le notizie su Bologna"], ["elezioni.html", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
+    html += collegati([["italia.html#casa", "Casa", "casa", ""], ["verifica.html#bologna", "Stampa", "torri", "le notizie su Bologna"], ["elezioni.html#candidati", "Sindaco Bo. 2027", "voto", ""], ["chi-decide.html", "Chi decide cosa", "bilancia", "cosa può fare il Comune"]]);
     return testaPagina + html;
   }
 
@@ -3358,8 +3358,16 @@
   };
   var DOPO = { italia: function () { avviaMappaRegioni(); riempiRadarMini(); }, home: avviaHome, bologna: avviaMappaBologna, europa: avviaEuropa, analisi: avviaAnalisi, elezioni: avviaElezioni, governo: avviaGoverno, verifica: avviaVerifica, calcolatrice: avviaCalcolatrice };
 
+  // pagina di benvenuto: si apre cliccando la linea (pagina senza #); banchina in vetro che si apre sul manifesto
+  var BENVENUTO = {"italia": ["M1", "Italia", "#00703C", "Benvenuti alla fermata Italia! Qui trovi una diramazione fitta di sotto-fermate che rispondono con dati e analisi a domande, dubbi o semplici curiosità sul nostro Bel Paese: dalla moneta all'economia, dalla società all'energia e all'ambiente. Cosa aspetti? Corri a prendere la metro!"], "bologna": ["M2", "Bologna", "#C8102E", "Benvenuti alla fermata Bologna! Questa linea attraversa la città sotto le Due Torri: quanti siamo e come cambiamo, quanto si guadagna e quanto costa la casa, come ci si muove e che aria si respira, fino alla mappa dei quartieri. Tutto con i dati del Comune e di Eurostat. Pronti? Si parte!"], "europa": ["M3", "Europa", "#2346A8", "Benvenuti alla fermata Europa! Qui l'Italia si mette a confronto con gli altri 26 paesi dell'Unione: prezzi, crescita, lavoro, salute, sicurezza, energia e ambiente, sempre con i dati ufficiali di Eurostat. Siamo sopra o sotto la media? Sali a bordo e scoprilo!"], "elezioni": ["M4", "Elezioni 2027", "#534AB7", "Benvenuti alla fermata Elezioni 2027! Il 2027 sarà un anno di voto: a Bologna si sceglie il nuovo sindaco e in Italia si rinnova il Parlamento. Qui trovi i candidati, i partiti, i risultati delle ultime elezioni e, quando usciranno, i programmi a confronto. Niente tifo: solo fatti e fonti. Prossima fermata: le urne!"]};
+  function benvenuto(b) {
+    var man = '<div class="bv-man"><div class="bv-fondo"></div><div class="bv-sil"></div><h3>' + esc(b[1]) + '</h3><span class="bv-linea">LINEA ' + b[0] + '</span><p>' + esc(b[3]) + '</p></div>';
+    return '<section class="sezione bv" id="benvenuto" style="--c:' + b[2] + '"><div class="bv-banchina"><div class="bv-tetto"><span>BANCHINA · DIREZIONE ' + esc(b[1].toUpperCase()) + '</span><b>' + b[0] + ' · IN ARRIVO</b></div>' +
+      '<div class="bv-treno"></div><div class="bv-vetro sx"></div><div class="bv-vetro dx"></div><div class="bv-dietro">' + man + '</div></div></section>';
+  }
   function mostra() {
     var main = document.getElementById("contenuto");
+    if (!location.hash && BENVENUTO[PAGINA]) { main.innerHTML = benvenuto(BENVENUTO[PAGINA]); avviaLineaMetro(); return; }
     main.innerHTML = RENDER[PAGINA]();
     var h1 = main.querySelector(".titolo-pagina");
     if (h1 && BANDIERA_PAGINA[PAGINA] && PAGINA !== "governo") h1.insertAdjacentHTML("afterbegin", bandierina(BANDIERA_PAGINA[PAGINA]));
