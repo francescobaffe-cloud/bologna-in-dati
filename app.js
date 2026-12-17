@@ -1152,7 +1152,7 @@
         var x = n === 1 ? x0 + 40 : x0 + (x1 - x0) * i / (n - 1);
         b.style.left = x + "px"; rami[i].style.left = (off + x - 8) + "px";
         // la gamba della tendina scende esattamente dal centro del cerchio della fermata
-        var ci = b.querySelector("i"), gb = rami[i].querySelector(".gamba");
+        var ci = b, gb = rami[i].querySelector(".gamba");
         if (ci && gb) { var c1 = ci.getBoundingClientRect(), c2 = gb.getBoundingClientRect(); if (c1.width && c2.width) rami[i].style.left = (off + x - 8 + (c1.left + c1.width / 2) - (c2.left + c2.width / 2)) + "px"; }
       });
       // ogni ramo non può essere più largo dello spazio fino al ramo dopo: i nomi lunghi vanno a capo invece di accavallarsi
@@ -1169,6 +1169,8 @@
     disponi();
     window.addEventListener("resize", disponi);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(disponi);
+    // la testata compatta (dopo lo scroll) cambia la larghezza delle fermate: si ricentrano le gambe delle tendine
+    if (window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(disponi); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     rami.forEach(function (m) {
       var t = null;
       [].forEach.call(m.querySelectorAll(".ff-gr"), function (g) {
