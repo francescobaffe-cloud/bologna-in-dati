@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T13:39:17.371283+00:00",
+ "generato": "2026-12-17T14:38:00.288400+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 145,
+   "titoli": 155,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 61,
+   "titoli": 64,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -103,13 +103,6 @@
    "precedenti_7": 13
   },
   {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 15,
-   "precedenti_7": 13
-  },
-  {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
@@ -124,6 +117,13 @@
    "precedenti_7": 10
   },
   {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 13,
+   "precedenti_7": 15
+  },
+  {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
@@ -131,18 +131,18 @@
    "precedenti_7": 7
   },
   {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 11,
-   "precedenti_7": 7
-  },
-  {
    "id": "case",
    "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
-   "ultimi_7": 9,
+   "ultimi_7": 11,
    "precedenti_7": 3
+  },
+  {
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
+   "ultimi_7": 10,
+   "precedenti_7": 8
   },
   {
    "id": "occupazione",
@@ -195,6 +195,244 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Mutui e prestiti più cari, ma conti depositi più remunerativi: cosa cambia con il rialzo della Bce",
+   "link": "https://www.ilmessaggero.it/economia/schede/mutui_tassi_interesse_piu_alti_cosa_cambia_bce_fisso_variabile-9957532.html",
+   "data": "2026-12-17T14:38:00.288400+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Campo largo, dall'apertura del Pd al muro del M5S: le posizioni sul sostegno a Kiev (che continua a dividere)",
+   "link": "https://www.ilmessaggero.it/politica/campo_largo_armi_kiev_conte_schlein_avs_bonelli_cosa_succede-9957570.html",
+   "data": "2026-12-17T14:38:00.288400+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "elezioni_gov"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lagarde, crescita euro area prosegue, spinta dall'Ai",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/lagarde-crescita-euro-area-prosegue-spinta-dallai_9b9dd83f-42da-4420-a5c2-052425d86d4f.html",
+   "data": "2026-12-17T14:34:44+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Partecipazione lavoratori nell’impresa, in Sicilia bollino alle aziende che la prevedono",
+   "link": "https://www.ilsole24ore.com/art/partecipazione-lavoratori-scelte-d-impresa-sicilia-bollino-aziende-che-prevedono-AJLcO6oC",
+   "data": "2026-12-17T14:34:00+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il petrolio in rialzo è a New York a 80,96 dollari",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/il-petrolio-in-rialzo-e-a-new-york-a-8096-dollari_a2d60b49-04bd-4081-b24c-c2e4c389aa9a.html",
+   "data": "2026-12-17T14:30:35+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Sondaggi politici, il M5S perde quota. Il centrodestra recupera un punto",
+   "link": "https://www.repubblica.it/politica/2026/12/17/news/sondaggi_politici_fdi_forza_italia_lega_pd_m5s_supermedia-425803712/?rss",
+   "data": "2026-12-17T14:29:55+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "La Bce alza ancora i tassi di 25 punti base. Nuova stangata sui prestiti causa guerra in Medio Oriente scatenata da Usa e Israele",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/bce-rialzo-tassi-inflazione-prestiti-notizie/8605938/",
+   "data": "2026-12-17T14:29:22+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Morta dopo il parto nel Trevigiano, cinque medici indagati",
+   "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/17/morta-dopo-il-parto-nel-trevigiano-cinque-medici-indagati_ccc2a594-6bb7-482d-bf90-40a30947367a.html",
+   "data": "2026-12-17T14:28:23+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Mutui e prestiti più cari, ma conti di deposito più remunerativi",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/mutui-e-prestiti-piu-cari-ma-conti-di-deposito-piu-remunerativi_eb598a94-5e2e-4801-954c-735ae82a320f.html",
+   "data": "2026-12-17T14:24:10+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Urlo di dolore ogni singolo giorno, solo per alzarmi dal letto e cercare di camminare. I medici minimizzano”: così Christina Applegate sulla sua misteriosa malattia",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/urlo-di-dolore-ogni-singolo-giorno-solo-per-alzarmi-dal-letto-e-cercare-di-camminare-i-medici-minimizzano-cosi-christina-applegate-sulla-sua-misteriosa-malattia/8605971/",
+   "data": "2026-12-17T14:23:34+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Dopo gli attacchi di Trump, Zelensky torna dall’alleata Ue: altri 3 miliardi di aiuti, un programma missilistico e gli ultimi step per l’adesione",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/zelensky-bruxelles-aiuti-ue-notizie/8605696/",
+   "data": "2026-12-17T14:17:06+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi",
+    "ue"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Crosetto: “Ora il decreto, autorizza nuove armi a Kiev in futuro. Salvini? Posizione elettorale”",
+   "link": "https://www.repubblica.it/politica/2026/12/17/news/guido_crosetto_ucraina_armi_governo_meloni_g20-425803563/?rss",
+   "data": "2026-12-17T14:16:41+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Crosetto",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "La conferenza stampa di Christine Lagarde",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/la-conferenza-stampa-di-christine-lagarde_bf3dc4d1-318f-4e3a-a1de-98d13de0a49c.html",
+   "data": "2026-12-17T13:55:56+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ],
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il gas naturale sale supera i 69 euro sulla piazza Ttf di Amsterdam",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/il-gas-naturale-sale-supera-i-69-euro-sulla-piazza-ttf-di-amsterdam_be6890f2-7bc6-4e11-8180-47f7a489db96.html",
+   "data": "2026-12-17T13:53:29+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "La Bce alza i tassi di un quarto di punto al 2,75%: le nuove condizioni entreranno in vigore il 23 dicembre",
@@ -250,6 +488,25 @@
    "caldi": [
     "prezzi",
     "bce"
+   ],
+   "testate": [
+    "la Repubblica"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Morta dopo il parto nel Trevigiano: cinque medici indagati",
+   "link": "https://www.lastampa.it/cronaca/2026/12/17/news/conegliano_morta_dopo_il_parto_cinque_medici_indagati-15830490/",
+   "data": "2026-12-17T13:30:00+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Morta",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
    ]
   },
   {
@@ -266,6 +523,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -305,6 +565,9 @@
    "caldi": [
     "prezzi",
     "bce"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -321,6 +584,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -337,6 +603,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -353,6 +622,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -369,6 +641,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -423,6 +698,9 @@
    "dichiarazione": true,
    "caldi": [
     "ue"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -859,6 +1137,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -878,6 +1159,9 @@
    "caldi": [
     "prezzi",
     "bce"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1480,6 +1764,9 @@
    "dichiarazione": false,
    "caldi": [
     "pensioni"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1535,6 +1822,22 @@
    ],
    "testate": [
     "La Stampa"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Spagna, perquisizione nella sede di Vox a Madrid per sospetta frode sui fondi Ue",
+   "link": "https://www.repubblica.it/esteri/2026/12/17/news/spagna_perquisizione_sede_vox_a_madrid_sospetta_frode_fondi_ue-425802364/",
+   "data": "2026-12-17T08:54:16+00:00",
+   "visto": "2026-12-17T14:38:00.288400+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "ue"
    ]
   },
   {
@@ -2016,6 +2319,9 @@
    "caldi": [
     "armi",
     "ue"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
