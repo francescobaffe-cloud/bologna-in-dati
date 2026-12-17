@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T11:14:23.326942+00:00",
+ "generato": "2026-12-17T12:22:00.353828+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 149,
+   "titoli": 143,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 57,
+   "titoli": 58,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -99,7 +99,7 @@
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 16,
+   "ultimi_7": 17,
    "precedenti_7": 13
   },
   {
@@ -110,18 +110,18 @@
    "precedenti_7": 16
   },
   {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 14,
-   "precedenti_7": 12
-  },
-  {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 14,
    "precedenti_7": 10
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 13,
+   "precedenti_7": 13
   },
   {
    "id": "sicurezza",
@@ -196,6 +196,43 @@
  ],
  "titoli": [
   {
+   "testata": "Il Messaggero",
+   "titolo": "Stipendi, come cambia la busta paga con le festività e perché il netto può essere più basso: le regole",
+   "link": "https://www.ilmessaggero.it/economia/schede/stipendi_cosa_cambia_feste_busta_paga_netto_piu_basso_regole-9957417.html",
+   "data": "2026-12-17T12:22:00.353828+00:00",
+   "visto": "2026-12-17T12:22:00.353828+00:00",
+   "temi": [
+    "stipendi"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il trapper Medy Cartier e la violenza sessuale sulla 15enne portata a casa sua mentre era ai domiciliari: condannato a 7 anni",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/medy-cartier-violenza-sessuale-15enne-condannato-m1eodopm",
+   "data": "2026-12-17T11:56:56+00:00",
+   "visto": "2026-12-17T12:22:00.353828+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "casa"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
    "testata": "ANSA",
    "titolo": "I prezzi delle case nel terzo trimestre salgono del 4% annuo",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/istat-i-prezzi-delle-case-nel-terzo-trimestre-salgono-del-4-annuo_2787e150-59f1-423b-bc63-0bb7eaa0bcee.html",
@@ -218,7 +255,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Fatto Quotidiano",
@@ -260,7 +300,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Messaggero",
