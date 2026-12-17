@@ -2023,8 +2023,9 @@
       h += carta(P[0], "pp-ap", '<span class="pp-occ">APERTURA</span><div class="pp-m">' + esc(P[0].testata) + " · " + esc(giornoRoma(P[0].data)) + ", " + esc(oraRoma(P[0].data)) + "</div><h5>" + esc(P[0].titolo) + "</h5>");
       if (P.length > 1) h += '<div class="pp-cols">' + P.slice(1).map(function (t) { return carta(t, "", '<div class="pp-m">' + esc(t.testata) + "</div><h5>" + esc(t.titolo) + "</h5>"); }).join("") + "</div>";
       h += '<p class="pp-aiuto">Passa sopra a un articolo (o toccalo) per girarlo e leggerlo sul giornale.</p>';
-      if (R.length) h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo, t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE</span><small>gli altri ' + R.length + (R.length === 1 ? " titolo" : " titoli") + '</small></div><div class="pp-sc" aria-live="off"></div></div>';
     }
+    // la telescrivente c'è sempre: batte i titoli oltre i primi 5; se non ce ne sono, tre puntini in attesa
+    h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo, t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE</span><small>' + (R.length ? "gli altri " + R.length + (R.length === 1 ? " titolo" : " titoli") : "in attesa di altri titoli") + '</small></div><div class="pp-sc" aria-live="off">' + (R.length ? "" : '<span class="pp-attesa" aria-label="in attesa"><i></i><i></i><i></i></span>') + "</div></div>";
     return h + '</div><p class="bo-nota">' + esc(nota) + "</p></section>";
   }
   var TIMER_TEL = [];
@@ -2033,7 +2034,7 @@
     var ridotto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelectorAll(".pp-tel").forEach(function (el) {
       if (!el.offsetParent && el.closest(".bo-g") && el.closest(".bo-g").style.display === "none") return;
-      var R = []; try { R = JSON.parse(el.getAttribute("data-tel")); } catch (e) { return; }
+      var R = []; try { R = JSON.parse(el.getAttribute("data-tel")); } catch (e) { return; } if (!R.length) return;
       var sc = el.querySelector(".pp-sc"), k = 0, p = 0, cur = '<span class="pp-cur"></span>';
       var finito = function (r) { return '<span class="h">» ' + esc(r[0]) + " — </span>" + esc(r[1]) + ' <a href="' + esc(r[2]) + '" target="_blank" rel="noopener nofollow">[leggi]</a>'; };
       if (ridotto) { sc.innerHTML = R.map(function (r) { return "<div>" + finito(r) + "</div>"; }).join(""); return; }
