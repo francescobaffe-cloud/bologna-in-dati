@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T09:56:22.727571+00:00",
+ "generato": "2026-12-17T11:09:00.226240+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 151,
+   "titoli": 149,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 31,
+   "titoli": 30,
    "errori": []
   },
   "La Stampa": {
@@ -92,8 +92,8 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 20,
-   "precedenti_7": 18
+   "ultimi_7": 19,
+   "precedenti_7": 19
   },
   {
    "id": "stipendi",
@@ -138,17 +138,17 @@
    "precedenti_7": 7
   },
   {
-   "id": "occupazione",
-   "nome": "Occupazione",
-   "pagina": "italia.html#lavoro",
+   "id": "case",
+   "nome": "Prezzi delle case",
+   "pagina": "italia.html#casa",
    "ultimi_7": 9,
    "precedenti_7": 2
   },
   {
-   "id": "case",
-   "nome": "Prezzi delle case",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 8,
+   "id": "occupazione",
+   "nome": "Occupazione",
+   "pagina": "italia.html#lavoro",
+   "ultimi_7": 9,
    "precedenti_7": 2
   },
   {
@@ -159,18 +159,18 @@
    "precedenti_7": 7
   },
   {
+   "id": "pil",
+   "nome": "Crescita (PIL)",
+   "pagina": "italia.html#crescita",
+   "ultimi_7": 6,
+   "precedenti_7": 3
+  },
+  {
    "id": "natalita",
    "nome": "Nascite",
    "pagina": "italia.html#societa",
    "ultimi_7": 6,
    "precedenti_7": 1
-  },
-  {
-   "id": "pil",
-   "nome": "Crescita (PIL)",
-   "pagina": "italia.html#crescita",
-   "ultimi_7": 6,
-   "precedenti_7": 2
   },
   {
    "id": "disoccupazione",
@@ -195,6 +195,73 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "ANSA",
+   "titolo": "I prezzi delle case nel terzo trimestre salgono del 4% annuo",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/istat-i-prezzi-delle-case-nel-terzo-trimestre-salgono-del-4-annuo_2787e150-59f1-423b-bc63-0bb7eaa0bcee.html",
+   "data": "2026-12-17T10:35:21+00:00",
+   "visto": "2026-12-17T11:09:00.226240+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 4.0,
+    "dove": "titolo",
+    "indicatore": "prezzi_case",
+    "nome": "Prezzi delle case",
+    "unita": "%",
+    "ultimo": 4.0,
+    "periodo": "2026-Q2",
+    "nota": "il sito usa la variazione annua dell'indice dei prezzi delle abitazioni",
+    "esito": "coincide"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Bimba nasce tra felpe e giacconi davanti a un asilo di Bologna. Mamma aiutata da una collaboratrice scolastica",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/17/parto-strada-scuola-bologna-notizie/8605524/",
+   "data": "2026-12-17T10:14:27+00:00",
+   "visto": "2026-12-17T11:09:00.226240+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "scuole"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "EY, l'economia italiana in crescita, Pil atteso a +0,9% nel 2026",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/17/ey-leconomia-italiana-in-crescita-pil-atteso-a-09-nel-2026_17b7ed51-e823-4e0a-a8f1-b64d576ee957.html",
+   "data": "2026-12-17T10:07:48+00:00",
+   "visto": "2026-12-17T11:09:00.226240+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 0.9,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "non_confrontabile",
+    "motivo": "sembra una previsione o un obiettivo, non un dato già misurato"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Russia, quanto guadagnano Putin e i suoi ministri? Gli stipendi ?schermati? da Poseidon e i bonus record per i deputati",
@@ -223,7 +290,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Comunali Bologna",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -238,7 +308,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Inflazione",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "ANSA",
@@ -263,7 +336,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -278,7 +354,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -312,7 +391,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "Il Sole 24 Ore"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -337,7 +419,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -352,7 +437,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -386,7 +474,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Petitti",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
   },
   {
    "testata": "il Resto del Carlino",
@@ -452,7 +543,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "La Stampa",
@@ -5082,7 +5176,7 @@
     "decimali": 1,
     "prima": 1.1,
     "periodo_prima": "2025-11",
-    "ue": null,
+    "ue": 3.7,
     "fonte": "Eurostat, prc_hicp_minr"
    },
    {
@@ -5093,20 +5187,20 @@
     "decimali": 1,
     "prima": 1.8,
     "periodo_prima": "2025-11",
-    "ue": null,
+    "ue": 2.6,
     "fonte": "Eurostat, prc_hicp_minr"
    }
   ],
   "inflazione_energia": [
    {
     "nome": "Prezzi dell'energia (variazione annua)",
-    "valore": 32.4,
+    "valore": 32.7,
     "periodo": "2026-11",
     "unita": "%",
     "decimali": 1,
     "prima": -4.1,
     "periodo_prima": "2025-11",
-    "ue": null,
+    "ue": 16.3,
     "fonte": "Eurostat, prc_hicp_minr"
    },
    {
@@ -5291,20 +5385,20 @@
     "decimali": 1,
     "prima": 1.1,
     "periodo_prima": "2025-11",
-    "ue": null,
+    "ue": 3.7,
     "fonte": "Eurostat, prc_hicp_minr"
    }
   ],
   "affitti": [
    {
     "nome": "Affitti pagati (variazione annua)",
-    "valore": 3.4,
-    "periodo": "2026-10",
+    "valore": 3.1,
+    "periodo": "2026-11",
     "unita": "%",
     "decimali": 1,
-    "prima": 4.0,
-    "periodo_prima": "2025-10",
-    "ue": 2.9,
+    "prima": 4.1,
+    "periodo_prima": "2025-11",
+    "ue": 2.8,
     "fonte": "Eurostat, prc_hicp_minr"
    },
    {
@@ -5315,7 +5409,7 @@
     "decimali": 1,
     "prima": 1.1,
     "periodo_prima": "2025-11",
-    "ue": null,
+    "ue": 3.7,
     "fonte": "Eurostat, prc_hicp_minr"
    }
   ],
