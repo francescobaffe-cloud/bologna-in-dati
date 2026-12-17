@@ -3371,6 +3371,9 @@
     main.innerHTML = RENDER[PAGINA]();
     var h1 = main.querySelector(".titolo-pagina");
     if (h1 && BANDIERA_PAGINA[PAGINA] && PAGINA !== "governo") h1.insertAdjacentHTML("afterbegin", bandierina(BANDIERA_PAGINA[PAGINA]));
+    // titolo a cartellone di stazione (come nel benvenuto) in tutte le pagine delle linee M1–M4
+    var LP = { italia: "italia", casa: "italia", bologna: "bologna", mappa: "bologna", europa: "europa", elezioni: "elezioni", governo: "elezioni" }[PAGINA];
+    if (h1 && LP) { var bl = BENVENUTO[LP]; h1.classList.add("cartellone"); h1.style.setProperty("--c", bl[2]); h1.innerHTML = '<span class="cp-fascia">' + h1.innerHTML + '</span><span class="bv-linea">LINEA ' + bl[0] + "</span>"; }
     if (DOPO[PAGINA]) DOPO[PAGINA]();
     avviaLineaMetro();
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el && PAGINA !== "italia" && PAGINA !== "bologna") el.scrollIntoView(); }

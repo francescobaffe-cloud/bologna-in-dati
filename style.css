@@ -2078,7 +2078,7 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 
 /* ===== Pagina di benvenuto delle linee M1–M4 (banchina in vetro + manifesto «cartellone di stazione») ===== */
 .bv{margin:18px 0 40px}
-.bv-banchina{position:relative;border-radius:18px;overflow:hidden;background:#eef3f3;border:1px solid #cfd8d8;padding:58px 22px 22px}
+.bv-banchina{position:relative;border-radius:18px;overflow:hidden;background:#eef3f3;border:1px solid #cfd8d8;padding:56px 16px 16px}
 .bv-tetto{position:absolute;top:0;left:0;right:0;height:46px;z-index:5;background:#2b2b2b;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;font:700 12px "Work Sans",sans-serif;letter-spacing:.12em}
 .bv-tetto b{font:900 15px Doto,monospace;color:#FFC21A;animation:bv-lamp .6s steps(1) 4}
 .bv-treno{position:absolute;top:56px;bottom:12px;left:100%;width:140%;z-index:3;background:var(--c);border-radius:40px 0 0 40px;animation:bv-arriva 1.6s .5s cubic-bezier(.2,.8,.3,1) forwards,bv-via 0s 2.3s forwards}
@@ -2086,13 +2086,13 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .bv-vetro{position:absolute;top:46px;bottom:0;width:50%;z-index:4;background:rgba(210,232,236,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:3px solid var(--c);animation:bv-sx 1s 2.4s ease-in-out forwards}
 .bv-vetro.sx{left:0}.bv-vetro.dx{right:0;animation-name:bv-dx}
 .bv-vetro::after{content:"";position:absolute;left:12%;right:12%;top:20%;height:2px;background:rgba(255,255,255,.9);box-shadow:0 14px 0 rgba(255,255,255,.6)}
-.bv-man{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.2);background:#121821;color:#e9e4da;padding:40px 44px 190px;text-align:left}
+.bv-man{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.2);background:#121821;color:#e9e4da;padding:22px 36px 28px;text-align:left}
 .bv-fondo{position:absolute;inset:0;border-top:10px solid var(--c);background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.05) 46px 47px)}
-.bv-man h3{position:relative;z-index:2;margin:14px -44px 0;padding:20px 44px;background:#ece5d6;border-bottom:6px solid var(--c);font:400 82px/1 Righteous,"Work Sans",sans-serif;color:var(--c);animation:bv-entra .8s 2.6s cubic-bezier(.2,.9,.3,1) both}
-.bv-linea{position:relative;z-index:2;display:inline-block;margin:26px 0 16px;background:#111;color:#FFC21A;font:900 20px Doto,monospace;letter-spacing:.14em;padding:6px 14px;transform:skewX(-10deg)}
-.bv-man p{position:relative;z-index:2;max-width:640px;margin:0;font:400 18px/1.7 "Nunito Sans","Work Sans",sans-serif;animation:bv-su .8s 3s both}
-.bv-sil{position:absolute;z-index:1;right:-40px;bottom:30px;width:360px;height:120px;background:#d8d3c8;border-radius:90px 10px 10px 10px;transform:skewX(-10deg);opacity:.9;animation:bv-treno 1.2s 2.7s cubic-bezier(.2,.9,.3,1) both}
-.bv-sil::before{content:"";position:absolute;left:60px;right:30px;top:26px;height:26px;background:repeating-linear-gradient(90deg,#222 0 40px,transparent 40px 52px)}
+.bv-man h3{position:relative;z-index:2;margin:8px -36px 0;padding:10px 36px;background:#ece5d6;border-bottom:5px solid var(--c);font:400 54px/1 Righteous,"Work Sans",sans-serif;color:var(--c);animation:bv-entra .8s 2.6s cubic-bezier(.2,.9,.3,1) both}
+.bv-linea{position:relative;z-index:2;display:inline-block;margin:16px 0 12px;background:#111;color:#FFC21A;font:900 20px Doto,monospace;letter-spacing:.14em;padding:6px 14px;transform:skewX(-10deg)}
+.bv-man p{position:relative;z-index:2;max-width:calc(100% - 290px);margin:0;font:400 17px/1.6 "Nunito Sans","Work Sans",sans-serif;animation:bv-su .8s 3s both}
+.bv-sil{position:absolute;z-index:1;right:-40px;bottom:24px;width:280px;height:90px;background:#d8d3c8;border-radius:90px 10px 10px 10px;transform:skewX(-10deg);opacity:.9;animation:bv-treno 1.2s 2.7s cubic-bezier(.2,.9,.3,1) both}
+.bv-sil::before{content:"";position:absolute;left:50px;right:30px;top:20px;height:20px;background:repeating-linear-gradient(90deg,#222 0 40px,transparent 40px 52px)}
 .bv-sil::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:8px;background:var(--c)}
 @keyframes bv-arriva{to{left:-20%}}@keyframes bv-via{to{opacity:0}}
 @keyframes bv-sx{to{transform:translateX(-100%)}}@keyframes bv-dx{to{transform:translateX(100%)}}
@@ -2100,5 +2100,13 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 @keyframes bv-entra{from{transform:translateX(-110%)}}
 @keyframes bv-su{from{transform:translateY(24px);opacity:0}}
 @keyframes bv-treno{from{transform:skewX(-10deg) translateX(120%)}}
-@media (max-width:700px){.bv-man{padding:30px 22px 40px}.bv-man h3{font-size:44px;margin:10px -22px 0;padding:14px 22px}.bv-sil{display:none}.bv-tetto span{font-size:10px}}
+@media (max-width:700px){.bv-man{padding:20px 20px 24px}.bv-man p{max-width:none}.bv-man h3{font-size:40px;margin:6px -20px 0;padding:10px 20px}.bv-sil{display:none}.bv-tetto span{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.bv *{animation:none!important}.bv-vetro,.bv-treno{display:none}}
+
+/* titolo delle pagine M1–M4 a cartellone di stazione (stesso stile del benvenuto, più basso) */
+.titolo-pagina.cartellone{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0 18px;padding:14px 22px 14px 0;border:0;border-top:7px solid var(--c);border-radius:4px;background:#121821 repeating-linear-gradient(0deg,transparent 0 30px,rgba(255,255,255,.05) 30px 31px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.titolo-pagina.cartellone .cp-fascia{display:flex;align-items:center;flex:1 1 auto;background:#ece5d6;border-bottom:4px solid var(--c);padding:6px 22px;font:400 40px/1.1 Righteous,"Work Sans",sans-serif;color:var(--c);letter-spacing:0}
+.titolo-pagina.cartellone .bandierina{margin-right:16px;vertical-align:0;display:inline-flex}
+.titolo-pagina.cartellone .bandierina svg{height:24px}
+.titolo-pagina.cartellone .bv-linea{margin:0;font-size:17px}
+@media (max-width:700px){.titolo-pagina.cartellone{padding-right:12px}.titolo-pagina.cartellone .cp-fascia{font-size:28px;padding:6px 14px}.titolo-pagina.cartellone .bv-linea{margin-left:14px}}
