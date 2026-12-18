@@ -8,7 +8,7 @@
   var NOMI_PAESI = { IT: "Italia", EU27_2020: "Media UE", DE: "Germania", BO: "Bologna" };
   var COLORI = { IT: "var(--verde)", EU27_2020: "var(--ue-blu)", DE: "var(--grigio)", BO: "var(--rosso)" };
   var STATI = { p: "provvisorio", e: "stimato", b: "discontinuità nella serie", d: "definizione diversa", u: "bassa affidabilità", c: "riservato" };
-  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Casa", "Crescita", "Lavoro", "Conti pubblici e finanza", "Società", "Sicurezza", "Energia", "Ambiente"];
+  var ORDINE_SEZIONI = ["Prezzi", "Redditi e bollette", "Casa", "Tassi e BCE", "Crescita", "Lavoro", "Conti pubblici e finanza", "Armi e difesa", "Manovra e tasse", "Pensioni", "Sanità", "Società", "Sicurezza", "Trasporti", "Energia", "Ambiente"];
 
   function statoTesto(f) { return String(f).split("").map(function (c) { return STATI[c] || c; }).join(", "); }
   // Frase che dice per quali territori il dato è stimato, provvisorio o poco affidabile (segni della fonte)
@@ -740,7 +740,8 @@
     lente: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     citta: '<path d="M3 21V10l5-3v14M8 21V5l7-2v18M15 21V9l6 3v9M3 21h18"/>'
   };
-  var ICONE_SEZIONI = { "Casa": "casa", "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza", "Energia": "fulmine", "Ambiente": "foglia" };
+  var ICONE_SEZIONI = { "Casa": "casa", "Redditi e bollette": "calcolatrice", "Prezzi": "prezzi", "Crescita": "crescita", "Lavoro": "lavoro", "Conti pubblici e finanza": "conti", "Società": "societa", "Sicurezza": "sicurezza", "Energia": "fulmine", "Ambiente": "foglia",
+    "Tassi e BCE": "conti", "Armi e difesa": "sicurezza", "Manovra e tasse": "conti", "Pensioni": "societa", "Sanità": "societa", "Trasporti": "bus" };
   var DESCRIZIONI = {
     "Prezzi": "Quanto aumenta il costo della vita, e da dove viene l'aumento. Italia e media UE.",
     "Crescita": "Quanto produce l'economia e come si confronta con il resto d'Europa.",
@@ -751,7 +752,13 @@
     "Società": "Nascite, salute, giovani, povertà e disuguaglianze: i cambiamenti lenti che contano di più.",
     "Sicurezza": "I dati sui reati più confrontabili tra paesi.",
     "Energia": "Da dove arriva l'energia, quanta se ne produce in casa e quanta se ne compra all'estero.",
-    "Ambiente": "Rifiuti, riciclo ed emissioni di gas serra: come cambiano negli anni."
+    "Ambiente": "Rifiuti, riciclo ed emissioni di gas serra: come cambiano negli anni.",
+    "Tassi e BCE": "Il tasso deciso dalla BCE e quanto costa un mutuo per la casa: dati della Banca centrale europea.",
+    "Armi e difesa": "Quanto spende lo Stato per la difesa, in rapporto al PIL. Italia e media UE.",
+    "Manovra e tasse": "Quanto pesano tasse e contributi e quanto costano gli interessi sul debito: i due vincoli di ogni legge di bilancio.",
+    "Pensioni": "Quanto spende lo Stato per le pensioni di vecchiaia, in rapporto al PIL.",
+    "Sanità": "Quanto spende lo Stato per la sanità e quanti posti letto hanno gli ospedali.",
+    "Trasporti": "Come ci si muove: quanto si usa il treno, e quanto sono sicure le strade."
   };
   ICONE.fulmine = '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>';
   ICONE.foglia = '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>';
@@ -854,7 +861,8 @@
     { nome: "Home", url: "index.html", icona: "home", pagine: ["home"] },
     { nome: "Italia", url: "italia.html", bandiera: "italia", pagine: ["italia", "casa"], gruppi: [
       ["Moneta", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"]]],
-      ["Economia", [["Crescita", "italia.html#crescita"], ["Lavoro", "italia.html#lavoro"], ["Conti pubblici e finanza", "italia.html#conti-pubblici-e-finanza"]]],
+      ["Economia", [["Crescita", "italia.html#crescita", "capo"], ["Lavoro", "italia.html#lavoro", "capo"], ["Conti pubblici e finanza", "italia.html#conti-pubblici-e-finanza", "capo"],
+        ["Armi e difesa", "italia.html#armi-e-difesa"], ["Manovra e tasse", "italia.html#manovra-e-tasse"], ["Pensioni", "italia.html#pensioni"], ["Sanità", "italia.html#sanita"]]],
       ["Società", [["Popolazione e salute", "italia.html#societa"], ["Sicurezza", "italia.html#sicurezza"]]],
       ["Energia e ambiente", [["Energia", "italia.html#energia"], ["Ambiente", "italia.html#ambiente"]]],
       ["Mappa", [["Mappa delle regioni", "italia.html#mappa-delle-regioni"]]],
@@ -868,7 +876,8 @@
       ["Vedi anche", [["Sindaco Bo. 2027", "elezioni.html#candidati"], ["Chi decide cosa", "chi-decide.html"], ["Notizie su Bologna (Stampa)", "verifica.html#bologna"]]]] },
     { nome: "Europa", url: "europa.html", bandiera: "europa", pagine: ["europa"], gruppi: [
       ["Moneta", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
-      ["Economia", [["Crescita", "europa.html#crescita"], ["Lavoro", "europa.html#lavoro"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza"]]],
+      ["Economia", [["Crescita", "europa.html#crescita", "capo"], ["Lavoro", "europa.html#lavoro", "capo"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza", "capo"],
+        ["Armi e difesa", "europa.html#armi-e-difesa"], ["Manovra e tasse", "europa.html#manovra-e-tasse"], ["Pensioni", "europa.html#pensioni"], ["Sanità", "europa.html#sanita"]]],
       ["Società", [["Popolazione e salute", "europa.html#societa"], ["Sicurezza", "europa.html#sicurezza"]]],
       ["Energia e ambiente", [["Energia", "europa.html#energia"], ["Ambiente", "europa.html#ambiente"]]],
       ["Mappa", [["Mappa dei 27 paesi", "europa.html#mappa-ue"]]]] },
@@ -1990,7 +1999,7 @@
   var ELENCO_TESTATE = [
     ["Italia", [["ANSA", "https://www.ansa.it/"], ["Corriere della Sera", "https://www.corriere.it/"], ["la Repubblica", "https://www.repubblica.it/"], ["Il Sole 24 Ore", "https://www.ilsole24ore.com/"],
       ["La Stampa", "https://www.lastampa.it/"], ["Il Messaggero", "https://www.ilmessaggero.it/"], ["Il Fatto Quotidiano", "https://www.ilfattoquotidiano.it/"], ["il Resto del Carlino", "https://www.ilrestodelcarlino.it/"]]],
-    ["Europa", [["Euronews (italiano)", "https://it.euronews.com/"], ["Eunews", "https://www.eunews.it/"], ["The Brussels Times", "https://www.brusselstimes.com/"], ["Politico Europe", "https://www.politico.eu/"],
+    ["Europa", [["Euronews (italiano)", "https://it.euronews.com/"], ["Eunews", "https://www.eunews.it/"], ["RFI (English)", "https://www.rfi.fr/en/"], ["Politico Europe", "https://www.politico.eu/"],
       ["Euractiv", "https://www.euractiv.com/"], ["DW", "https://www.dw.com/en/"], ["France 24", "https://www.france24.com/en/"], ["Le Monde (English)", "https://www.lemonde.fr/en/"],
       ["El País (English)", "https://english.elpais.com/"], ["The Guardian (Europa)", "https://www.theguardian.com/world/europe-news"]]],
     ["Mondo", [["BBC World", "https://www.bbc.com/news/world"], ["Sky News", "https://news.sky.com/world"], ["CNN International", "https://edition.cnn.com/world"], ["Al Jazeera English", "https://www.aljazeera.com/"],
@@ -3442,7 +3451,7 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       // indicatori nuovi in prova (18/12/2026): scaricati ogni notte ma non ancora mostrati, finché la loro pagina non è pronta
-      var IN_PROVA = window.ANTEPRIMA_DATI_NUOVI ? [] : ["Armi e difesa", "Manovra e tasse", "Pensioni", "Sanità", "Trasporti"];
+      var IN_PROVA = window.ANTEPRIMA_DATI_NUOVI ? [] : ["Trasporti", "Tassi e BCE"];
       d.indicatori = (d.indicatori || []).filter(function (i) { return IN_PROVA.indexOf(i.sezione) < 0; });
       Object.keys(d.europa || {}).forEach(function (k) { if (IN_PROVA.indexOf(d.europa[k].sezione) >= 0) delete d.europa[k]; });
       DATI = d;
