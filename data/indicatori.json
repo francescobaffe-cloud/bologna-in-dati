@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T12:18:17Z",
+ "generato": "2026-12-18T12:24:01Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -7845,6 +7845,1121 @@
    },
    "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
   },
+  "spesa_difesa": {
+   "titolo": "Spesa pubblica per la difesa / PIL",
+   "sezione": "Armi e difesa",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "spesa delle amministrazioni pubbliche per la difesa in rapporto al PIL",
+   "come_leggerlo": "È la spesa per la funzione «difesa» nei conti pubblici europei. La NATO usa una definizione più larga (pensioni dei militari, alcune infrastrutture): per questo i suoi numeri sono più alti.",
+   "valori": {
+    "AT": [
+     "2024",
+     0.7,
+     null,
+     0.6
+    ],
+    "BE": [
+     "2024",
+     1.3,
+     "p",
+     0.9
+    ],
+    "BG": [
+     "2024",
+     1.3,
+     null,
+     1.5
+    ],
+    "CY": [
+     "2024",
+     1.8,
+     null,
+     1.8
+    ],
+    "CZ": [
+     "2024",
+     1.3,
+     null,
+     1.2
+    ],
+    "DE": [
+     "2024",
+     1.4,
+     "p",
+     1.2
+    ],
+    "DK": [
+     "2024",
+     1.8,
+     null,
+     1.8
+    ],
+    "EE": [
+     "2024",
+     3.7,
+     null,
+     3.1
+    ],
+    "EL": [
+     "2024",
+     2.2,
+     null,
+     2.2
+    ],
+    "ES": [
+     "2024",
+     0.9,
+     "p",
+     0.9
+    ],
+    "EU27_2020": [
+     "2024",
+     1.5,
+     null,
+     1.3
+    ],
+    "FI": [
+     "2024",
+     1.6,
+     null,
+     1.4
+    ],
+    "FR": [
+     "2024",
+     1.9,
+     "p",
+     1.8
+    ],
+    "HR": [
+     "2024",
+     1.5,
+     null,
+     1.3
+    ],
+    "HU": [
+     "2024",
+     2.0,
+     null,
+     1.8
+    ],
+    "IE": [
+     "2024",
+     0.1,
+     null,
+     0.2
+    ],
+    "IT": [
+     "2024",
+     1.3,
+     null,
+     1.2
+    ],
+    "LT": [
+     "2024",
+     2.6,
+     null,
+     2.3
+    ],
+    "LU": [
+     "2025",
+     1.0,
+     null,
+     0.7
+    ],
+    "LV": [
+     "2024",
+     2.7,
+     null,
+     2.6
+    ],
+    "MT": [
+     "2024",
+     0.5,
+     null,
+     0.4
+    ],
+    "NL": [
+     "2024",
+     1.6,
+     null,
+     1.4
+    ],
+    "PL": [
+     "2024",
+     2.9,
+     null,
+     2.2
+    ],
+    "PT": [
+     "2024",
+     0.9,
+     "p",
+     0.8
+    ],
+    "RO": [
+     "2024",
+     1.6,
+     null,
+     1.2
+    ],
+    "SE": [
+     "2024",
+     1.9,
+     null,
+     1.8
+    ],
+    "SI": [
+     "2024",
+     1.4,
+     null,
+     1.3
+    ],
+    "SK": [
+     "2024",
+     1.4,
+     "p",
+     1.1
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "gov_10a_exp",
+   "filtri": {
+    "cofog99": "GF02",
+    "na_item": "TE",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
+  },
+  "pressione_fiscale": {
+   "titolo": "Pressione fiscale",
+   "sezione": "Manovra e tasse",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "tasse e contributi sociali incassati in rapporto al PIL",
+   "come_leggerlo": "Dice quanta parte della ricchezza prodotta passa per le casse pubbliche. Non dice chi paga: a parità di pressione, il peso può cadere più sul lavoro o più sui consumi.",
+   "valori": {
+    "AT": [
+     "2025",
+     43.9,
+     null,
+     43.3
+    ],
+    "BE": [
+     "2025",
+     44.7,
+     "p",
+     45.2
+    ],
+    "BG": [
+     "2025",
+     30.6,
+     null,
+     30.3
+    ],
+    "CY": [
+     "2025",
+     36.3,
+     null,
+     36.0
+    ],
+    "CZ": [
+     "2025",
+     35.2,
+     null,
+     35.3
+    ],
+    "DE": [
+     "2025",
+     41.4,
+     "p",
+     40.3
+    ],
+    "DK": [
+     "2025",
+     44.3,
+     null,
+     44.6
+    ],
+    "EE": [
+     "2025",
+     36.6,
+     null,
+     36.1
+    ],
+    "EL": [
+     "2025",
+     41.3,
+     null,
+     41.6
+    ],
+    "ES": [
+     "2025",
+     38.1,
+     null,
+     37.2
+    ],
+    "EU27_2020": [
+     "2025",
+     40.7,
+     null,
+     40.2
+    ],
+    "FI": [
+     "2025",
+     42.5,
+     null,
+     42.3
+    ],
+    "FR": [
+     "2025",
+     46.0,
+     null,
+     45.1
+    ],
+    "HR": [
+     "2025",
+     38.9,
+     null,
+     38.0
+    ],
+    "HU": [
+     "2025",
+     35.4,
+     null,
+     35.3
+    ],
+    "IE": [
+     "2025",
+     22.7,
+     null,
+     22.6
+    ],
+    "IT": [
+     "2025",
+     43.0,
+     null,
+     42.3
+    ],
+    "LT": [
+     "2025",
+     33.8,
+     null,
+     33.0
+    ],
+    "LU": [
+     "2025",
+     42.2,
+     null,
+     42.5
+    ],
+    "LV": [
+     "2025",
+     34.2,
+     null,
+     34.9
+    ],
+    "MT": [
+     "2025",
+     30.3,
+     null,
+     29.3
+    ],
+    "NL": [
+     "2025",
+     39.6,
+     null,
+     39.7
+    ],
+    "PL": [
+     "2025",
+     37.6,
+     null,
+     37.4
+    ],
+    "PT": [
+     "2025",
+     37.1,
+     null,
+     36.9
+    ],
+    "RO": [
+     "2025",
+     29.3,
+     null,
+     28.7
+    ],
+    "SE": [
+     "2025",
+     41.2,
+     null,
+     41.8
+    ],
+    "SI": [
+     "2025",
+     39.1,
+     null,
+     38.8
+    ],
+    "SK": [
+     "2025",
+     36.1,
+     null,
+     35.5
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "gov_10a_taxag",
+   "filtri": {
+    "na_item": "D2_D5_D91_D61_M_D995",
+    "sector": "S13_S212",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=it"
+  },
+  "spesa_interessi": {
+   "titolo": "Spesa per interessi sul debito / PIL",
+   "sezione": "Manovra e tasse",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "interessi pagati dallo Stato sul debito in rapporto al PIL",
+   "come_leggerlo": "È la parte di spesa che non compra servizi: paga il debito passato. Più è alta, meno spazio resta nella manovra per tagliare tasse o spendere.",
+   "valori": {
+    "AT": [
+     "2025",
+     1.6,
+     null,
+     1.5
+    ],
+    "BE": [
+     "2025",
+     2.3,
+     null,
+     2.2
+    ],
+    "BG": [
+     "2025",
+     0.8,
+     null,
+     0.5
+    ],
+    "CY": [
+     "2025",
+     1.1,
+     null,
+     1.1
+    ],
+    "CZ": [
+     "2025",
+     1.3,
+     null,
+     1.3
+    ],
+    "DE": [
+     "2025",
+     1.1,
+     null,
+     1.0
+    ],
+    "DK": [
+     "2025",
+     0.8,
+     null,
+     0.8
+    ],
+    "EE": [
+     "2025",
+     0.5,
+     null,
+     0.6
+    ],
+    "EL": [
+     "2025",
+     3.1,
+     null,
+     3.5
+    ],
+    "ES": [
+     "2025",
+     2.4,
+     null,
+     2.4
+    ],
+    "EU27_2020": [
+     "2025",
+     1.9,
+     null,
+     1.9
+    ],
+    "FI": [
+     "2025",
+     1.6,
+     null,
+     1.6
+    ],
+    "FR": [
+     "2025",
+     2.2,
+     null,
+     2.0
+    ],
+    "HR": [
+     "2025",
+     1.4,
+     null,
+     1.5
+    ],
+    "HU": [
+     "2025",
+     3.8,
+     null,
+     4.9
+    ],
+    "IE": [
+     "2025",
+     0.5,
+     null,
+     0.6
+    ],
+    "IT": [
+     "2025",
+     3.8,
+     null,
+     3.9
+    ],
+    "LT": [
+     "2025",
+     0.9,
+     null,
+     0.8
+    ],
+    "LU": [
+     "2025",
+     0.3,
+     null,
+     0.3
+    ],
+    "LV": [
+     "2025",
+     1.1,
+     null,
+     1.1
+    ],
+    "MT": [
+     "2025",
+     1.2,
+     null,
+     1.2
+    ],
+    "NL": [
+     "2025",
+     0.7,
+     null,
+     0.7
+    ],
+    "PL": [
+     "2025",
+     2.5,
+     null,
+     2.2
+    ],
+    "PT": [
+     "2025",
+     2.0,
+     null,
+     2.1
+    ],
+    "RO": [
+     "2025",
+     2.8,
+     null,
+     2.4
+    ],
+    "SE": [
+     "2025",
+     0.6,
+     null,
+     0.7
+    ],
+    "SI": [
+     "2025",
+     1.3,
+     null,
+     1.3
+    ],
+    "SK": [
+     "2025",
+     1.5,
+     null,
+     1.4
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "gov_10dd_edpt1",
+   "filtri": {
+    "na_item": "D41PAY",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
+  },
+  "spesa_pensioni": {
+   "titolo": "Spesa pubblica per la vecchiaia (pensioni) / PIL",
+   "sezione": "Pensioni",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "spesa pubblica per la vecchiaia, quasi tutta pensioni, in rapporto al PIL",
+   "come_leggerlo": "Cresce se aumentano gli anziani o se le pensioni salgono più del PIL. Non comprende le pensioni di invalidità e ai superstiti, che stanno in altre voci.",
+   "valori": {
+    "AT": [
+     "2024",
+     14.3,
+     null,
+     13.3
+    ],
+    "BE": [
+     "2024",
+     10.2,
+     "p",
+     9.8
+    ],
+    "BG": [
+     "2024",
+     9.4,
+     null,
+     9.2
+    ],
+    "CY": [
+     "2024",
+     7.7,
+     null,
+     9.8
+    ],
+    "CZ": [
+     "2024",
+     8.0,
+     null,
+     8.1
+    ],
+    "DE": [
+     "2024",
+     9.9,
+     "p",
+     9.4
+    ],
+    "DK": [
+     "2024",
+     7.2,
+     null,
+     7.1
+    ],
+    "EE": [
+     "2024",
+     8.1,
+     null,
+     7.5
+    ],
+    "EL": [
+     "2024",
+     11.8,
+     null,
+     12.2
+    ],
+    "ES": [
+     "2024",
+     10.4,
+     "p",
+     10.2
+    ],
+    "EU27_2020": [
+     "2024",
+     10.6,
+     null,
+     10.4
+    ],
+    "FI": [
+     "2024",
+     15.5,
+     null,
+     14.9
+    ],
+    "FR": [
+     "2024",
+     13.4,
+     "p",
+     13.1
+    ],
+    "HR": [
+     "2024",
+     8.2,
+     null,
+     7.7
+    ],
+    "HU": [
+     "2024",
+     6.9,
+     null,
+     6.8
+    ],
+    "IE": [
+     "2024",
+     3.0,
+     null,
+     3.0
+    ],
+    "IT": [
+     "2024",
+     13.9,
+     null,
+     13.6
+    ],
+    "LT": [
+     "2024",
+     6.9,
+     null,
+     6.5
+    ],
+    "LU": [
+     "2025",
+     10.8,
+     null,
+     10.4
+    ],
+    "LV": [
+     "2024",
+     8.1,
+     null,
+     7.8
+    ],
+    "MT": [
+     "2024",
+     5.9,
+     null,
+     5.9
+    ],
+    "NL": [
+     "2024",
+     6.1,
+     null,
+     6.0
+    ],
+    "PL": [
+     "2024",
+     10.8,
+     null,
+     10.3
+    ],
+    "PT": [
+     "2024",
+     10.8,
+     "p",
+     10.4
+    ],
+    "RO": [
+     "2024",
+     9.8,
+     null,
+     9.0
+    ],
+    "SE": [
+     "2024",
+     10.9,
+     null,
+     10.7
+    ],
+    "SI": [
+     "2024",
+     10.3,
+     null,
+     9.9
+    ],
+    "SK": [
+     "2024",
+     9.2,
+     "p",
+     8.9
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "gov_10a_exp",
+   "filtri": {
+    "cofog99": "GF1002",
+    "na_item": "TE",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
+  },
+  "spesa_sanita": {
+   "titolo": "Spesa pubblica per la sanità / PIL",
+   "sezione": "Sanità",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "spesa delle amministrazioni pubbliche per la sanità in rapporto al PIL",
+   "come_leggerlo": "È solo la parte pubblica: quello che le famiglie pagano di tasca propria (ticket, visite private) non c'è.",
+   "valori": {
+    "AT": [
+     "2024",
+     9.5,
+     null,
+     9.0
+    ],
+    "BE": [
+     "2024",
+     8.0,
+     "p",
+     7.8
+    ],
+    "BG": [
+     "2024",
+     5.4,
+     null,
+     5.4
+    ],
+    "CY": [
+     "2024",
+     6.1,
+     null,
+     6.0
+    ],
+    "CZ": [
+     "2024",
+     9.0,
+     null,
+     8.8
+    ],
+    "DE": [
+     "2024",
+     7.6,
+     "p",
+     7.4
+    ],
+    "DK": [
+     "2024",
+     8.3,
+     null,
+     8.3
+    ],
+    "EE": [
+     "2024",
+     6.3,
+     null,
+     6.2
+    ],
+    "EL": [
+     "2024",
+     5.7,
+     null,
+     5.9
+    ],
+    "ES": [
+     "2024",
+     6.5,
+     "p",
+     6.6
+    ],
+    "EU27_2020": [
+     "2024",
+     7.3,
+     null,
+     7.2
+    ],
+    "FI": [
+     "2024",
+     7.7,
+     null,
+     7.6
+    ],
+    "FR": [
+     "2024",
+     8.9,
+     "p",
+     8.8
+    ],
+    "HR": [
+     "2024",
+     9.0,
+     null,
+     7.7
+    ],
+    "HU": [
+     "2024",
+     4.7,
+     null,
+     4.7
+    ],
+    "IE": [
+     "2024",
+     5.2,
+     null,
+     5.1
+    ],
+    "IT": [
+     "2024",
+     6.6,
+     null,
+     6.5
+    ],
+    "LT": [
+     "2024",
+     5.8,
+     null,
+     5.2
+    ],
+    "LU": [
+     "2025",
+     5.8,
+     null,
+     5.6
+    ],
+    "LV": [
+     "2024",
+     5.4,
+     null,
+     5.4
+    ],
+    "MT": [
+     "2024",
+     5.0,
+     null,
+     5.0
+    ],
+    "NL": [
+     "2024",
+     7.3,
+     null,
+     7.1
+    ],
+    "PL": [
+     "2024",
+     6.1,
+     null,
+     5.7
+    ],
+    "PT": [
+     "2024",
+     6.8,
+     "p",
+     6.7
+    ],
+    "RO": [
+     "2024",
+     5.2,
+     null,
+     4.8
+    ],
+    "SE": [
+     "2024",
+     7.4,
+     null,
+     7.4
+    ],
+    "SI": [
+     "2024",
+     8.0,
+     null,
+     7.3
+    ],
+    "SK": [
+     "2024",
+     6.9,
+     "p",
+     6.6
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "gov_10a_exp",
+   "filtri": {
+    "cofog99": "GF07",
+    "na_item": "TE",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
+  },
+  "quota_treno": {
+   "titolo": "Quota del treno negli spostamenti",
+   "sezione": "Trasporti",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "parte dei chilometri percorsi dai passeggeri via terra fatti in treno",
+   "come_leggerlo": "Il resto sono auto, bus e pullman. Una quota che sale vuol dire che il treno toglie spostamenti all'auto.",
+   "valori": {
+    "AT": [
+     "2024",
+     13.7,
+     "e",
+     13.6
+    ],
+    "BE": [
+     "2024",
+     9.7,
+     "e",
+     9.4
+    ],
+    "BG": [
+     "2024",
+     2.2,
+     "e",
+     2.4
+    ],
+    "CZ": [
+     "2024",
+     8.8,
+     null,
+     9.0
+    ],
+    "DE": [
+     "2024",
+     10.6,
+     "e",
+     9.9
+    ],
+    "DK": [
+     "2024",
+     7.7,
+     null,
+     7.3
+    ],
+    "EE": [
+     "2024",
+     2.5,
+     "be",
+     2.6
+    ],
+    "EL": [
+     "2024",
+     0.6,
+     "e",
+     0.5
+    ],
+    "ES": [
+     "2024",
+     8.8,
+     "e",
+     8.2
+    ],
+    "EU27_2020": [
+     "2024",
+     8.9,
+     "be",
+     8.5
+    ],
+    "FI": [
+     "2024",
+     7.4,
+     null,
+     7.1
+    ],
+    "FR": [
+     "2024",
+     11.6,
+     null,
+     11.1
+    ],
+    "HR": [
+     "2024",
+     4.0,
+     null,
+     4.0
+    ],
+    "HU": [
+     "2024",
+     14.0,
+     "ep",
+     10.0
+    ],
+    "IE": [
+     "2024",
+     3.1,
+     "e",
+     2.9
+    ],
+    "IT": [
+     "2024",
+     7.0,
+     null,
+     6.7
+    ],
+    "LT": [
+     "2024",
+     1.1,
+     "e",
+     1.0
+    ],
+    "LU": [
+     "2024",
+     5.4,
+     "e",
+     5.0
+    ],
+    "LV": [
+     "2024",
+     4.3,
+     null,
+     3.8
+    ],
+    "NL": [
+     "2024",
+     11.0,
+     "e",
+     12.0
+    ],
+    "PL": [
+     "2024",
+     9.2,
+     "e",
+     8.5
+    ],
+    "PT": [
+     "2024",
+     4.6,
+     "e",
+     4.2
+    ],
+    "RO": [
+     "2024",
+     3.8,
+     "e",
+     4.0
+    ],
+    "SE": [
+     "2024",
+     11.3,
+     "e",
+     10.5
+    ],
+    "SI": [
+     "2024",
+     3.0,
+     "ep",
+     2.6
+    ],
+    "SK": [
+     "2024",
+     9.1,
+     "e",
+     9.2
+    ]
+   },
+   "mancanti": [
+    "CY",
+    "MT"
+   ],
+   "assoluto": null,
+   "dataset": "tran_hv_psmod",
+   "filtri": {
+    "vehicle": "TRN",
+    "unit": "PC"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table?lang=it"
+  },
   "mix_energia": {
    "titolo": "Da dove arriva l'energia",
    "sezione": "Energia",
@@ -11778,7 +12893,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -14938,7 +16053,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -18157,7 +19272,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -19269,7 +20384,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20394,7 +21509,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20707,7 +21822,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38440,
@@ -23983,7 +25098,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -27261,7 +28376,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -28031,7 +29146,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 23265000,
@@ -28348,7 +29463,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -28663,7 +29778,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -33242,7 +34357,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -33613,7 +34728,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -33961,7 +35076,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -34320,7 +35435,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -34638,7 +35753,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -34790,7 +35905,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -34926,7 +36041,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -35197,7 +36312,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -35437,7 +36552,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -35857,7 +36972,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -36275,7 +37390,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -37039,7 +38154,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -40258,7 +41373,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -43477,7 +44592,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -44584,7 +45699,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -47851,7 +48966,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -48117,7 +49232,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -48347,7 +49462,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -49573,7 +50688,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -49833,7 +50948,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -50093,7 +51208,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -50393,7 +51508,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -50795,7 +51910,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -51083,7 +52198,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -51423,7 +52538,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -51641,7 +52756,1943 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ok"
+  },
+  {
+   "id": "spesa_difesa",
+   "chi_decide": {
+    "chi": "Stato",
+    "testo": "La spesa militare la decide il Governo con la legge di bilancio, approvata dal Parlamento. Gli impegni NATO (2% del PIL, poi 3,5% + 1,5%) sono obiettivi politici, non vincoli di legge."
+   },
+   "sezione": "Armi e difesa",
+   "titolo": "Spesa pubblica per la difesa / PIL",
+   "dataset": "gov_10a_exp",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "spesa delle amministrazioni pubbliche per la difesa in rapporto al PIL",
+   "come_leggerlo": "È la spesa per la funzione «difesa» nei conti pubblici europei. La NATO usa una definizione più larga (pensioni dei militari, alcune infrastrutture): per questo i suoi numeri sono più alti.",
+   "nota_esperto": "COFOG GF02, spesa totale (TE) delle amministrazioni pubbliche (S13), dati annuali Eurostat.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2010",
+      1.4,
+      null
+     ],
+     [
+      "2011",
+      1.3,
+      null
+     ],
+     [
+      "2012",
+      1.2,
+      null
+     ],
+     [
+      "2013",
+      1.2,
+      null
+     ],
+     [
+      "2014",
+      1.1,
+      null
+     ],
+     [
+      "2015",
+      1.2,
+      null
+     ],
+     [
+      "2016",
+      1.2,
+      null
+     ],
+     [
+      "2017",
+      1.2,
+      null
+     ],
+     [
+      "2018",
+      1.2,
+      null
+     ],
+     [
+      "2019",
+      1.2,
+      null
+     ],
+     [
+      "2020",
+      1.3,
+      null
+     ],
+     [
+      "2021",
+      1.3,
+      null
+     ],
+     [
+      "2022",
+      1.3,
+      null
+     ],
+     [
+      "2023",
+      1.3,
+      null
+     ],
+     [
+      "2024",
+      1.5,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2000",
+      1.1,
+      null
+     ],
+     [
+      "2001",
+      1.2,
+      null
+     ],
+     [
+      "2002",
+      1.1,
+      null
+     ],
+     [
+      "2003",
+      1.2,
+      null
+     ],
+     [
+      "2004",
+      1.3,
+      null
+     ],
+     [
+      "2005",
+      1.3,
+      null
+     ],
+     [
+      "2006",
+      1.2,
+      null
+     ],
+     [
+      "2007",
+      1.2,
+      null
+     ],
+     [
+      "2008",
+      1.3,
+      null
+     ],
+     [
+      "2009",
+      1.5,
+      null
+     ],
+     [
+      "2010",
+      1.4,
+      null
+     ],
+     [
+      "2011",
+      1.4,
+      null
+     ],
+     [
+      "2012",
+      1.3,
+      null
+     ],
+     [
+      "2013",
+      1.2,
+      null
+     ],
+     [
+      "2014",
+      1.2,
+      null
+     ],
+     [
+      "2015",
+      1.2,
+      null
+     ],
+     [
+      "2016",
+      1.3,
+      null
+     ],
+     [
+      "2017",
+      1.3,
+      null
+     ],
+     [
+      "2018",
+      1.2,
+      null
+     ],
+     [
+      "2019",
+      1.3,
+      null
+     ],
+     [
+      "2020",
+      1.4,
+      null
+     ],
+     [
+      "2021",
+      1.4,
+      null
+     ],
+     [
+      "2022",
+      1.2,
+      null
+     ],
+     [
+      "2023",
+      1.2,
+      null
+     ],
+     [
+      "2024",
+      1.3,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=en&cofog99=GF02&na_item=TE&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-10-21T23:00:00+0200",
+   "dataset_usato": "gov_10a_exp",
+   "filtri_usati": {
+    "cofog99": "GF02",
+    "na_item": "TE",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10a_exp",
+    "filtri": {
+     "cofog99": "GF02",
+     "na_item": "TE",
+     "sector": "S13",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ok"
+  },
+  {
+   "id": "pressione_fiscale",
+   "chi_decide": {
+    "chi": "Stato",
+    "testo": "Le tasse principali (IRPEF, IVA, IRES) e i contributi li decidono Governo e Parlamento. Regioni e Comuni hanno addizionali e tributi propri (IRAP, IMU, TARI)."
+   },
+   "sezione": "Manovra e tasse",
+   "titolo": "Pressione fiscale",
+   "dataset": "gov_10a_taxag",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "tasse e contributi sociali incassati in rapporto al PIL",
+   "come_leggerlo": "Dice quanta parte della ricchezza prodotta passa per le casse pubbliche. Non dice chi paga: a parità di pressione, il peso può cadere più sul lavoro o più sui consumi.",
+   "nota_esperto": "Imposte e contributi sociali effettivi al netto delle imposte riscosse e non pagate (D2+D5+D91+D61-D995), istituzioni pubbliche e UE.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2000",
+      41.1,
+      null
+     ],
+     [
+      "2001",
+      40.2,
+      null
+     ],
+     [
+      "2002",
+      39.8,
+      null
+     ],
+     [
+      "2003",
+      39.8,
+      null
+     ],
+     [
+      "2004",
+      39.5,
+      null
+     ],
+     [
+      "2005",
+      39.7,
+      null
+     ],
+     [
+      "2006",
+      40.0,
+      null
+     ],
+     [
+      "2007",
+      40.1,
+      null
+     ],
+     [
+      "2008",
+      39.5,
+      null
+     ],
+     [
+      "2009",
+      39.2,
+      null
+     ],
+     [
+      "2010",
+      39.0,
+      null
+     ],
+     [
+      "2011",
+      39.4,
+      null
+     ],
+     [
+      "2012",
+      40.4,
+      null
+     ],
+     [
+      "2013",
+      41.0,
+      null
+     ],
+     [
+      "2014",
+      41.0,
+      null
+     ],
+     [
+      "2015",
+      40.8,
+      null
+     ],
+     [
+      "2016",
+      40.9,
+      null
+     ],
+     [
+      "2017",
+      41.0,
+      null
+     ],
+     [
+      "2018",
+      41.1,
+      null
+     ],
+     [
+      "2019",
+      40.9,
+      null
+     ],
+     [
+      "2020",
+      41.0,
+      null
+     ],
+     [
+      "2021",
+      41.2,
+      null
+     ],
+     [
+      "2022",
+      40.6,
+      null
+     ],
+     [
+      "2023",
+      39.9,
+      null
+     ],
+     [
+      "2024",
+      40.2,
+      null
+     ],
+     [
+      "2025",
+      40.7,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2000",
+      40.0,
+      null
+     ],
+     [
+      "2001",
+      39.9,
+      null
+     ],
+     [
+      "2002",
+      39.6,
+      null
+     ],
+     [
+      "2003",
+      39.8,
+      null
+     ],
+     [
+      "2004",
+      39.2,
+      null
+     ],
+     [
+      "2005",
+      39.0,
+      null
+     ],
+     [
+      "2006",
+      40.1,
+      null
+     ],
+     [
+      "2007",
+      41.4,
+      null
+     ],
+     [
+      "2008",
+      41.3,
+      null
+     ],
+     [
+      "2009",
+      41.9,
+      null
+     ],
+     [
+      "2010",
+      41.6,
+      null
+     ],
+     [
+      "2011",
+      41.4,
+      null
+     ],
+     [
+      "2012",
+      43.4,
+      null
+     ],
+     [
+      "2013",
+      43.5,
+      null
+     ],
+     [
+      "2014",
+      43.3,
+      null
+     ],
+     [
+      "2015",
+      43.2,
+      null
+     ],
+     [
+      "2016",
+      42.4,
+      null
+     ],
+     [
+      "2017",
+      42.1,
+      null
+     ],
+     [
+      "2018",
+      41.9,
+      null
+     ],
+     [
+      "2019",
+      42.6,
+      null
+     ],
+     [
+      "2020",
+      43.0,
+      null
+     ],
+     [
+      "2021",
+      42.6,
+      null
+     ],
+     [
+      "2022",
+      41.9,
+      null
+     ],
+     [
+      "2023",
+      41.4,
+      null
+     ],
+     [
+      "2024",
+      42.3,
+      null
+     ],
+     [
+      "2025",
+      43.0,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?lang=en&na_item=D2_D5_D91_D61_M_D995&sector=S13_S212&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-11-05T23:00:00+0100",
+   "dataset_usato": "gov_10a_taxag",
+   "filtri_usati": {
+    "na_item": "D2_D5_D91_D61_M_D995",
+    "sector": "S13_S212",
+    "unit": "PC_GDP"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10a_taxag",
+    "filtri": {
+     "na_item": "D2_D5_D91_D61_M_D995",
+     "sector": "S13_S212",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ok"
+  },
+  {
+   "id": "spesa_interessi",
+   "chi_decide": {
+    "chi": "Mercati",
+    "testo": "Dipende dal debito accumulato e dai tassi: li fissano i mercati quando lo Stato emette titoli, guardando ai conti pubblici e alla politica della BCE."
+   },
+   "sezione": "Manovra e tasse",
+   "titolo": "Spesa per interessi sul debito / PIL",
+   "dataset": "gov_10dd_edpt1",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "interessi pagati dallo Stato sul debito in rapporto al PIL",
+   "come_leggerlo": "È la parte di spesa che non compra servizi: paga il debito passato. Più è alta, meno spazio resta nella manovra per tagliare tasse o spendere.",
+   "nota_esperto": "Interessi passivi (D41) delle amministrazioni pubbliche, definizione EDP.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2000",
+      3.8,
+      null
+     ],
+     [
+      "2001",
+      3.6,
+      null
+     ],
+     [
+      "2002",
+      3.4,
+      null
+     ],
+     [
+      "2003",
+      3.1,
+      null
+     ],
+     [
+      "2004",
+      3.0,
+      null
+     ],
+     [
+      "2005",
+      2.8,
+      null
+     ],
+     [
+      "2006",
+      2.7,
+      null
+     ],
+     [
+      "2007",
+      2.7,
+      null
+     ],
+     [
+      "2008",
+      2.8,
+      null
+     ],
+     [
+      "2009",
+      2.7,
+      null
+     ],
+     [
+      "2010",
+      2.7,
+      null
+     ],
+     [
+      "2011",
+      2.9,
+      null
+     ],
+     [
+      "2012",
+      2.9,
+      null
+     ],
+     [
+      "2013",
+      2.7,
+      null
+     ],
+     [
+      "2014",
+      2.5,
+      null
+     ],
+     [
+      "2015",
+      2.2,
+      null
+     ],
+     [
+      "2016",
+      2.0,
+      null
+     ],
+     [
+      "2017",
+      1.8,
+      null
+     ],
+     [
+      "2018",
+      1.7,
+      null
+     ],
+     [
+      "2019",
+      1.5,
+      null
+     ],
+     [
+      "2020",
+      1.4,
+      null
+     ],
+     [
+      "2021",
+      1.4,
+      null
+     ],
+     [
+      "2022",
+      1.6,
+      null
+     ],
+     [
+      "2023",
+      1.7,
+      null
+     ],
+     [
+      "2024",
+      1.9,
+      null
+     ],
+     [
+      "2025",
+      1.9,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2000",
+      6.1,
+      null
+     ],
+     [
+      "2001",
+      6.0,
+      null
+     ],
+     [
+      "2002",
+      5.4,
+      null
+     ],
+     [
+      "2003",
+      4.9,
+      null
+     ],
+     [
+      "2004",
+      4.6,
+      null
+     ],
+     [
+      "2005",
+      4.5,
+      null
+     ],
+     [
+      "2006",
+      4.4,
+      null
+     ],
+     [
+      "2007",
+      4.7,
+      null
+     ],
+     [
+      "2008",
+      4.9,
+      null
+     ],
+     [
+      "2009",
+      4.4,
+      null
+     ],
+     [
+      "2010",
+      4.3,
+      "b"
+     ],
+     [
+      "2011",
+      4.6,
+      null
+     ],
+     [
+      "2012",
+      5.1,
+      null
+     ],
+     [
+      "2013",
+      4.8,
+      null
+     ],
+     [
+      "2014",
+      4.6,
+      null
+     ],
+     [
+      "2015",
+      4.1,
+      null
+     ],
+     [
+      "2016",
+      3.9,
+      null
+     ],
+     [
+      "2017",
+      3.8,
+      null
+     ],
+     [
+      "2018",
+      3.6,
+      null
+     ],
+     [
+      "2019",
+      3.3,
+      null
+     ],
+     [
+      "2020",
+      3.4,
+      null
+     ],
+     [
+      "2021",
+      3.4,
+      null
+     ],
+     [
+      "2022",
+      4.1,
+      null
+     ],
+     [
+      "2023",
+      3.6,
+      null
+     ],
+     [
+      "2024",
+      3.9,
+      null
+     ],
+     [
+      "2025",
+      3.8,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=en&na_item=D41PAY&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-10-21T11:00:00+0200",
+   "dataset_usato": "gov_10dd_edpt1",
+   "filtri_usati": {
+    "na_item": "D41PAY",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10dd_edpt1",
+    "filtri": {
+     "na_item": "D41PAY",
+     "sector": "S13",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ok"
+  },
+  {
+   "id": "spesa_pensioni",
+   "chi_decide": {
+    "chi": "Stato",
+    "testo": "Le regole delle pensioni (età, calcolo, rivalutazioni) le decidono Governo e Parlamento; l'INPS le paga."
+   },
+   "sezione": "Pensioni",
+   "titolo": "Spesa pubblica per la vecchiaia (pensioni) / PIL",
+   "dataset": "gov_10a_exp",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "spesa pubblica per la vecchiaia, quasi tutta pensioni, in rapporto al PIL",
+   "come_leggerlo": "Cresce se aumentano gli anziani o se le pensioni salgono più del PIL. Non comprende le pensioni di invalidità e ai superstiti, che stanno in altre voci.",
+   "nota_esperto": "COFOG GF1002 (old age), spesa totale delle amministrazioni pubbliche.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2010",
+      10.3,
+      null
+     ],
+     [
+      "2011",
+      10.2,
+      null
+     ],
+     [
+      "2012",
+      10.5,
+      null
+     ],
+     [
+      "2013",
+      10.6,
+      null
+     ],
+     [
+      "2014",
+      10.6,
+      null
+     ],
+     [
+      "2015",
+      10.5,
+      null
+     ],
+     [
+      "2016",
+      10.5,
+      null
+     ],
+     [
+      "2017",
+      10.4,
+      null
+     ],
+     [
+      "2018",
+      10.3,
+      null
+     ],
+     [
+      "2019",
+      10.4,
+      null
+     ],
+     [
+      "2020",
+      11.2,
+      null
+     ],
+     [
+      "2021",
+      10.6,
+      null
+     ],
+     [
+      "2022",
+      10.3,
+      null
+     ],
+     [
+      "2023",
+      10.4,
+      null
+     ],
+     [
+      "2024",
+      10.6,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2001",
+      11.3,
+      null
+     ],
+     [
+      "2002",
+      11.0,
+      null
+     ],
+     [
+      "2003",
+      11.5,
+      null
+     ],
+     [
+      "2004",
+      11.6,
+      null
+     ],
+     [
+      "2005",
+      11.6,
+      null
+     ],
+     [
+      "2006",
+      11.7,
+      null
+     ],
+     [
+      "2007",
+      11.8,
+      null
+     ],
+     [
+      "2008",
+      12.2,
+      null
+     ],
+     [
+      "2009",
+      13.1,
+      null
+     ],
+     [
+      "2010",
+      13.2,
+      null
+     ],
+     [
+      "2011",
+      13.2,
+      null
+     ],
+     [
+      "2012",
+      13.5,
+      null
+     ],
+     [
+      "2013",
+      13.8,
+      null
+     ],
+     [
+      "2014",
+      13.7,
+      null
+     ],
+     [
+      "2015",
+      13.7,
+      null
+     ],
+     [
+      "2016",
+      13.3,
+      null
+     ],
+     [
+      "2017",
+      13.3,
+      null
+     ],
+     [
+      "2018",
+      13.3,
+      null
+     ],
+     [
+      "2019",
+      13.6,
+      null
+     ],
+     [
+      "2020",
+      15.1,
+      null
+     ],
+     [
+      "2021",
+      14.0,
+      null
+     ],
+     [
+      "2022",
+      13.5,
+      null
+     ],
+     [
+      "2023",
+      13.6,
+      null
+     ],
+     [
+      "2024",
+      13.9,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=en&cofog99=GF1002&na_item=TE&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-10-21T23:00:00+0200",
+   "dataset_usato": "gov_10a_exp",
+   "filtri_usati": {
+    "cofog99": "GF1002",
+    "na_item": "TE",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10a_exp",
+    "filtri": {
+     "cofog99": "GF1002",
+     "na_item": "TE",
+     "sector": "S13",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ok"
+  },
+  {
+   "id": "spesa_sanita",
+   "chi_decide": {
+    "chi": "Regione",
+    "testo": "Lo Stato decide quanto mettere nel Fondo sanitario nazionale; le Regioni organizzano ospedali, ASL e liste d'attesa."
+   },
+   "sezione": "Sanità",
+   "titolo": "Spesa pubblica per la sanità / PIL",
+   "dataset": "gov_10a_exp",
+   "unita": "% del PIL",
+   "decimali": 1,
+   "frase": "spesa delle amministrazioni pubbliche per la sanità in rapporto al PIL",
+   "come_leggerlo": "È solo la parte pubblica: quello che le famiglie pagano di tasca propria (ticket, visite private) non c'è.",
+   "nota_esperto": "COFOG GF07, spesa totale delle amministrazioni pubbliche.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2010",
+      7.2,
+      null
+     ],
+     [
+      "2011",
+      7.1,
+      null
+     ],
+     [
+      "2012",
+      7.1,
+      null
+     ],
+     [
+      "2013",
+      7.1,
+      null
+     ],
+     [
+      "2014",
+      7.1,
+      null
+     ],
+     [
+      "2015",
+      7.0,
+      null
+     ],
+     [
+      "2016",
+      7.0,
+      null
+     ],
+     [
+      "2017",
+      6.9,
+      null
+     ],
+     [
+      "2018",
+      6.9,
+      null
+     ],
+     [
+      "2019",
+      7.0,
+      null
+     ],
+     [
+      "2020",
+      8.0,
+      null
+     ],
+     [
+      "2021",
+      8.0,
+      null
+     ],
+     [
+      "2022",
+      7.5,
+      null
+     ],
+     [
+      "2023",
+      7.2,
+      null
+     ],
+     [
+      "2024",
+      7.3,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2000",
+      5.8,
+      null
+     ],
+     [
+      "2001",
+      6.1,
+      null
+     ],
+     [
+      "2002",
+      6.2,
+      null
+     ],
+     [
+      "2003",
+      6.2,
+      null
+     ],
+     [
+      "2004",
+      6.5,
+      null
+     ],
+     [
+      "2005",
+      6.8,
+      null
+     ],
+     [
+      "2006",
+      6.8,
+      null
+     ],
+     [
+      "2007",
+      6.6,
+      null
+     ],
+     [
+      "2008",
+      7.0,
+      null
+     ],
+     [
+      "2009",
+      7.4,
+      null
+     ],
+     [
+      "2010",
+      7.4,
+      null
+     ],
+     [
+      "2011",
+      7.1,
+      null
+     ],
+     [
+      "2012",
+      7.1,
+      null
+     ],
+     [
+      "2013",
+      7.0,
+      null
+     ],
+     [
+      "2014",
+      7.0,
+      null
+     ],
+     [
+      "2015",
+      7.0,
+      null
+     ],
+     [
+      "2016",
+      6.8,
+      null
+     ],
+     [
+      "2017",
+      6.8,
+      null
+     ],
+     [
+      "2018",
+      6.7,
+      null
+     ],
+     [
+      "2019",
+      6.7,
+      null
+     ],
+     [
+      "2020",
+      7.8,
+      null
+     ],
+     [
+      "2021",
+      7.4,
+      null
+     ],
+     [
+      "2022",
+      6.9,
+      null
+     ],
+     [
+      "2023",
+      6.5,
+      null
+     ],
+     [
+      "2024",
+      6.6,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=en&cofog99=GF07&na_item=TE&sector=S13&unit=PC_GDP&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-10-21T23:00:00+0200",
+   "dataset_usato": "gov_10a_exp",
+   "filtri_usati": {
+    "cofog99": "GF07",
+    "na_item": "TE",
+    "sector": "S13",
+    "unit": "PC_GDP"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "gov_10a_exp",
+    "filtri": {
+     "cofog99": "GF07",
+     "na_item": "TE",
+     "sector": "S13",
+     "unit": "PC_GDP"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ok"
+  },
+  {
+   "id": "posti_letto",
+   "chi_decide": {
+    "chi": "Regione",
+    "testo": "Gli ospedali li organizzano le Regioni, dentro gli standard nazionali (DM 70/2015)."
+   },
+   "sezione": "Sanità",
+   "titolo": "Posti letto negli ospedali",
+   "dataset": "hlth_rs_bds1",
+   "unita": "ogni 100.000 abitanti",
+   "decimali": 0,
+   "frase": "posti letto ospedalieri disponibili ogni 100.000 abitanti",
+   "come_leggerlo": "Meno posti letto non vuol dire per forza cure peggiori: molti interventi oggi si fanno in day hospital. Ma un calo forte pesa su pronto soccorso e liste d'attesa.",
+   "nota_esperto": "Tutti i posti letto ospedalieri (HBEDT), pubblici e privati.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2004",
+      619.81,
+      "e"
+     ],
+     [
+      "2005",
+      612.26,
+      null
+     ],
+     [
+      "2006",
+      603.68,
+      null
+     ],
+     [
+      "2007",
+      595.55,
+      null
+     ],
+     [
+      "2008",
+      590.53,
+      null
+     ],
+     [
+      "2009",
+      582.14,
+      null
+     ],
+     [
+      "2010",
+      573.83,
+      null
+     ],
+     [
+      "2011",
+      567.62,
+      null
+     ],
+     [
+      "2012",
+      563.01,
+      "e"
+     ],
+     [
+      "2013",
+      556.81,
+      null
+     ],
+     [
+      "2014",
+      551.89,
+      null
+     ],
+     [
+      "2015",
+      549.02,
+      null
+     ],
+     [
+      "2016",
+      545.14,
+      null
+     ],
+     [
+      "2017",
+      541.21,
+      null
+     ],
+     [
+      "2018",
+      538.18,
+      null
+     ],
+     [
+      "2019",
+      531.97,
+      null
+     ]
+    ],
+    "IT": [
+     [
+      "2000",
+      470.73,
+      null
+     ],
+     [
+      "2001",
+      461.37,
+      null
+     ],
+     [
+      "2002",
+      444.12,
+      null
+     ],
+     [
+      "2003",
+      417.99,
+      null
+     ],
+     [
+      "2004",
+      402.03,
+      null
+     ],
+     [
+      "2005",
+      404.31,
+      null
+     ],
+     [
+      "2006",
+      399.3,
+      null
+     ],
+     [
+      "2007",
+      390.64,
+      null
+     ],
+     [
+      "2008",
+      379.1,
+      null
+     ],
+     [
+      "2009",
+      369.34,
+      null
+     ],
+     [
+      "2010",
+      364.35,
+      null
+     ],
+     [
+      "2011",
+      351.73,
+      null
+     ],
+     [
+      "2012",
+      342.16,
+      null
+     ],
+     [
+      "2013",
+      331.17,
+      null
+     ],
+     [
+      "2014",
+      321.09,
+      null
+     ],
+     [
+      "2015",
+      319.55,
+      null
+     ],
+     [
+      "2016",
+      317.21,
+      null
+     ],
+     [
+      "2017",
+      318.07,
+      null
+     ],
+     [
+      "2018",
+      314.05,
+      null
+     ],
+     [
+      "2019",
+      316.28,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_bds?lang=en&facility=HBEDT&unit=P_HTHAB&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2024-01-03T23:00:00+0100",
+   "dataset_usato": "hlth_rs_bds",
+   "filtri_usati": {
+    "facility": "HBEDT",
+    "unit": "P_HTHAB"
+   },
+   "da_usato": "2000",
+   "ferma": true,
+   "avvisi": [
+    "hlth_rs_bds1 {'facility': 'HBEDT', 'unit': 'P_HTHAB'}: risposta ambigua: più serie per EU27_2020 (servono filtri più precisi)",
+    "hlth_rs_bds: serie ferma a 2019"
+   ],
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "hlth_rs_bds",
+    "filtri": {
+     "facility": "HBEDT",
+     "unit": "P_HTHAB"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bds/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
+   "stato": "ferma"
+  },
+  {
+   "id": "morti_strade",
+   "chi_decide": {
+    "chi": "Stato",
+    "testo": "Codice della strada e controlli sono statali; strade, limiti in città e piste ciclabili sono di Comuni, Province e ANAS."
+   },
+   "sezione": "Trasporti",
+   "titolo": "Morti sulle strade",
+   "dataset": "tran_sf_roadus",
+   "unita": "ogni milione di abitanti",
+   "decimali": 0,
+   "frase": "persone morte in incidenti stradali ogni milione di abitanti",
+   "come_leggerlo": "Conta chi muore entro 30 giorni dall'incidente. L'obiettivo UE è dimezzare i morti tra il 2019 e il 2030.",
+   "nota_esperto": "Vittime della strada (entro 30 giorni) per milione di abitanti, dati CARE trasmessi a Eurostat.",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "tran_sf_roadus",
+    "filtri": {
+     "unit": "P_MHAB"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table?lang=it"
+   },
+   "stato": "non_disponibile",
+   "errore": "tran_sf_roadus {'unit': 'P_MHAB'}: risposta ambigua: più serie per EU27_2020 (servono filtri più precisi) | tran_sf_roadus {'unit': 'RT_MHAB'}: la risposta non contiene dati per IT (filtri o codici forse cambiati)",
+   "diagnostica": {
+    "freq": [
+     "A"
+    ],
+    "sex": [
+     "T",
+     "M",
+     "F",
+     "UNK"
+    ],
+    "age": [
+     "TOTAL",
+     "Y_LT15",
+     "Y15-17",
+     "Y18-24",
+     "Y25-49",
+     "Y50-64",
+     "Y_GE65",
+     "UNK"
+    ],
+    "unit": [
+     "NR",
+     "P_MHAB"
+    ],
+    "pers_cat": [
+     "TOTAL",
+     "PAS",
+     "DRIV",
+     "PED",
+     "UNK"
+    ]
+   }
+  },
+  {
+   "id": "auto_abitanti",
+   "chi_decide": {
+    "chi": "Famiglie",
+    "testo": "Lo decidono le famiglie; incidono incentivi e bollo (Stato e Regioni) e quanto funzionano bus e treni (Comuni e Regioni)."
+   },
+   "sezione": "Trasporti",
+   "titolo": "Auto ogni 1.000 abitanti",
+   "dataset": "road_eqs_carhab",
+   "unita": "auto ogni 1.000 abitanti",
+   "decimali": 0,
+   "frase": "automobili immatricolate ogni 1.000 abitanti",
+   "come_leggerlo": "L'Italia è tra i paesi con più auto in Europa. Più auto non vuol dire più ricchezza: spesso vuol dire meno alternative pubbliche.",
+   "nota_esperto": "Autovetture in circolazione al 31 dicembre ogni 1.000 abitanti.",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "road_eqs_carhab",
+    "filtri": {
+     "unit": "P_THAB"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carhab/default/table?lang=it"
+   },
+   "stato": "non_disponibile",
+   "errore": "road_eqs_carhab {'unit': 'P_THAB'}: la risposta non contiene dati per IT (filtri o codici forse cambiati)",
+   "diagnostica": {
+    "freq": [
+     "A"
+    ],
+    "unit": [
+     "NR"
+    ]
+   }
+  },
+  {
+   "id": "quota_treno",
+   "chi_decide": {
+    "chi": "Regione",
+    "testo": "I treni regionali li programmano e pagano le Regioni; l'alta velocità e la rete sono dello Stato (RFI)."
+   },
+   "sezione": "Trasporti",
+   "titolo": "Quota del treno negli spostamenti",
+   "dataset": "tran_hv_psmod",
+   "unita": "%",
+   "decimali": 1,
+   "frase": "parte dei chilometri percorsi dai passeggeri via terra fatti in treno",
+   "come_leggerlo": "Il resto sono auto, bus e pullman. Una quota che sale vuol dire che il treno toglie spostamenti all'auto.",
+   "nota_esperto": "Ripartizione modale del trasporto passeggeri terrestre (auto, bus, treno), in passeggeri-km.",
+   "serie": {
+    "EU27_2020": [
+     [
+      "2000",
+      7.5,
+      "be"
+     ],
+     [
+      "2001",
+      7.4,
+      "e"
+     ],
+     [
+      "2002",
+      7.1,
+      "e"
+     ],
+     [
+      "2003",
+      6.9,
+      "e"
+     ],
+     [
+      "2004",
+      7.0,
+      "be"
+     ],
+     [
+      "2005",
+      7.1,
+      "be"
+     ],
+     [
+      "2006",
+      7.3,
+      "be"
+     ],
+     [
+      "2007",
+      7.3,
+      "e"
+     ],
+     [
+      "2008",
+      7.3,
+      "be"
+     ],
+     [
+      "2009",
+      7.1,
+      "be"
+     ],
+     [
+      "2010",
+      8.7,
+      "be"
+     ],
+     [
+      "2011",
+      9.0,
+      "be"
+     ],
+     [
+      "2012",
+      9.2,
+      "be"
+     ],
+     [
+      "2013",
+      7.6,
+      "be"
+     ],
+     [
+      "2014",
+      7.6,
+      "e"
+     ],
+     [
+      "2015",
+      7.6,
+      "e"
+     ],
+     [
+      "2016",
+      7.6,
+      "be"
+     ],
+     [
+      "2017",
+      7.6,
+      "e"
+     ],
+     [
+      "2018",
+      7.7,
+      "e"
+     ],
+     [
+      "2019",
+      7.9,
+      "e"
+     ],
+     [
+      "2020",
+      5.5,
+      "e"
+     ],
+     [
+      "2021",
+      5.7,
+      "e"
+     ],
+     [
+      "2022",
+      8.0,
+      "e"
+     ],
+     [
+      "2023",
+      8.5,
+      "e"
+     ],
+     [
+      "2024",
+      8.9,
+      "be"
+     ]
+    ],
+    "IT": [
+     [
+      "2000",
+      5.8,
+      "e"
+     ],
+     [
+      "2001",
+      5.8,
+      "e"
+     ],
+     [
+      "2002",
+      5.7,
+      "e"
+     ],
+     [
+      "2003",
+      5.6,
+      "e"
+     ],
+     [
+      "2004",
+      5.6,
+      "e"
+     ],
+     [
+      "2005",
+      6.0,
+      "e"
+     ],
+     [
+      "2006",
+      6.1,
+      "e"
+     ],
+     [
+      "2007",
+      6.0,
+      "e"
+     ],
+     [
+      "2008",
+      6.0,
+      "e"
+     ],
+     [
+      "2009",
+      5.5,
+      "e"
+     ],
+     [
+      "2010",
+      5.5,
+      "b"
+     ],
+     [
+      "2011",
+      5.7,
+      "e"
+     ],
+     [
+      "2012",
+      6.4,
+      null
+     ],
+     [
+      "2013",
+      6.3,
+      null
+     ],
+     [
+      "2014",
+      6.3,
+      null
+     ],
+     [
+      "2015",
+      6.3,
+      null
+     ],
+     [
+      "2016",
+      6.1,
+      null
+     ],
+     [
+      "2017",
+      5.9,
+      null
+     ],
+     [
+      "2018",
+      6.3,
+      null
+     ],
+     [
+      "2019",
+      6.3,
+      null
+     ],
+     [
+      "2020",
+      4.1,
+      null
+     ],
+     [
+      "2021",
+      4.0,
+      null
+     ],
+     [
+      "2022",
+      6.3,
+      null
+     ],
+     [
+      "2023",
+      6.7,
+      "e"
+     ],
+     [
+      "2024",
+      7.0,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?lang=en&vehicle=TRN&unit=PC&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-08-26T23:00:00+0200",
+   "dataset_usato": "tran_hv_psmod",
+   "filtri_usati": {
+    "vehicle": "TRN",
+    "unit": "PC"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "tran_hv_psmod",
+    "filtri": {
+     "vehicle": "TRN",
+     "unit": "PC"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   },
   {
@@ -53534,7 +56585,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T12:18:17Z",
+   "scaricato": "2026-12-18T12:24:01Z",
    "stato": "ok"
   }
  ],
@@ -57327,7 +60378,7 @@
   }
  },
  "riepilogo": {
-  "ok": 38,
-  "totale": 38
+  "ok": 44,
+  "totale": 47
  }
 }
