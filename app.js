@@ -557,6 +557,59 @@
   }
 
   // ---------------------------------------------------------- scheda indicatore
+  // ---- cifre in euro per gli indicatori in % del PIL (assoluto = stessa tabella Eurostat in milioni di euro)
+  function migliaia(x, dec) { var p = Number(x).toFixed(dec).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (p[1] ? "," + p[1] : ""); }
+  function mld(v) { var a = Math.abs(v) / 1e9; return migliaia(v / 1e9, a >= 100 ? 0 : 1); }
+  function pilAnno(geo, t) {
+    if (geo === "IT") { var i = indIT("pil_euro"); var r = i && i.serie && i.serie.IT ? trova(i.serie.IT, t) : null; return r ? r[1] * 1e9 : null; }
+    var e = DATI.europa && DATI.europa.pil_euro; if (!e) return null;
+    var x = geo === "EU27_2020" ? e.totale_ue : e.valori[geo];
+    return x && x[0] === t ? x[1] * 1e9 : null;
+  }
+  function popAnno(geo, t) {
+    if (geo === "IT") { var i = indIT("popolazione"); var r = i && i.serie && i.serie.IT ? (trova(i.serie.IT, t) || i.serie.IT[i.serie.IT.length - 1]) : null; return r ? r[1] : null; }
+    var e = DATI.europa && DATI.europa.popolazione; if (!e) return null;
+    var x = geo === "EU27_2020" ? e.totale_ue : e.valori[geo];
+    return x ? x[1] : null;
+  }
+  // o: {pc, dec, eur, t, pil, pop, cosa, cosa_neg, quota (true se l'indicatore è in % del PIL), dataset}
+  function notaEuro(o) {
+    return '<p class="eur-nota">Cifra in euro: Eurostat' + (o.dataset ? ", tabella " + esc(o.dataset) : "") + (o.quota ? ", la stessa della percentuale, in milioni di euro" : "") +
+      (o.quota && o.pil ? " · PIL " + esc(periodo(o.t)) + ": " + mld(o.pil) + " miliardi di euro" : "") + "." +
+      (o.quota && o.pop ? " A testa = cifra divisa per i residenti al 1° gennaio (calcolo del sito)." : "") + "</p>";
+  }
+  function bloccoEuro(o, display, periodoHtml) {
+    var neg = o.eur < 0, v = Math.abs(o.eur), grande = v >= 1e9;
+    var cosa = neg && o.cosa_neg ? o.cosa_neg : o.cosa;
+    var testa = o.quota && o.pop ? migliaia(Math.round(v / o.pop), 0) + " €" : null;
+    var rulli = function (txt) {
+      return txt.split("").map(function (c) {
+        if (!/\d/.test(c)) return '<span class="ec-sep">' + c + "</span>";
+        return '<span class="ec-rullo"><span style="--d:' + c + '">' + "0123456789".split("").map(function (x) { return "<i>" + x + "</i>"; }).join("") + "</span></span>";
+      }).join("");
+    };
+    // scontrino con il totale sui rulli del contatore (le cifre in miliardi arrotondate ai 100 milioni)
+    var tot = grande ? Math.round(v / 1e8) * 1e8 : Math.round(v);
+    var num = '<div class="eur-scontrino"><div class="es-t">' + esc(cosa) + " · " + esc(periodo(o.t)) + "</div>" +
+      '<div class="es-tot"><span>TOTALE</span><div class="ec-cifre"><span class="ec-sep">€</span>' + rulli(migliaia(tot, 0)) + "</div>" +
+      (grande ? '<div class="es-mld"><b>' + mld(v) + "</b> miliardi di euro</div>" : "") + "</div>" +
+      (testa ? '<div class="es-r es-p"><span>a testa</span><span><b>' + testa + "</b> per ogni residente</span></div>" : "") + "</div>";
+    var fetta = "";
+    if (o.quota && Math.abs(o.pc) <= 100) {
+      var w = Math.max(Math.abs(o.pc), 1.2);
+      fetta = '<button type="button" class="eur-fetta-bt" aria-expanded="false">Fetta del PIL <span>▾</span></button>' +
+        '<div class="eur-fetta" hidden><div class="ef-cap">Tutto il PIL ' + esc(periodo(o.t)) + (o.pil ? ": <b>" + mld(o.pil) + " miliardi di euro</b>" : "") + "</div>" +
+        '<div class="ef-bar"><i style="width:' + Math.min(w, 100).toFixed(1) + '%"></i></div>' +
+        '<div class="ef-lab"><b>' + mld(v) + " miliardi</b> " + esc(cosa) + " · " + numero(Math.abs(o.pc), o.dec) + "% del PIL</div></div>";
+    }
+    return display + periodoHtml + num + fetta + notaEuro(o);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".eur-fetta-bt"); if (!b) return;
+    var f = b.nextElementSibling, apri = f.hidden;
+    f.hidden = !apri; b.setAttribute("aria-expanded", apri ? "true" : "false"); b.classList.toggle("on", apri);
+  });
+
   function scheda(ind, generato) {
     var unita = ind.unita || "";
     var unitaBreve = /^%/.test(unita) ? "%" : "";                       // "% del PIL" -> 41,2% del PIL
@@ -645,15 +698,22 @@
       : '<p class="come"><b>Come leggerlo</b>' + esc(ind.come_leggerlo) + "</p>";
     var definizione = DEFINIZIONI[ind.id] ? '<p class="definizione"><b>Che cos\'è</b> ' + esc(DEFINIZIONI[ind.id]) + "</p>" : '<p class="frase">' + esc(ind.frase.charAt(0).toUpperCase() + ind.frase.slice(1)) + ".</p>";
 
+    var dispIT = '<div class="' + clsValore(numero(v, ind.decimali)) + '">' + led(numero(v, ind.decimali)) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>";
+    var perIT = '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="dato-stato"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>";
+    var eurIT = null;
+    if (ind.assoluto && ind.assoluto.cosa && ind.assoluto.periodo === t && ind.assoluto.valore != null) {
+      var quota = ind.unita === "% del PIL";
+      eurIT = { pc: v, dec: ind.decimali, eur: ind.assoluto.valore, t: t, pil: quota ? pilAnno("IT", t) : null, pop: quota ? popAnno("IT", t) : null,
+        cosa: ind.assoluto.cosa, cosa_neg: ind.assoluto.cosa_neg, quota: quota, dataset: ind.assoluto.dataset };
+    }
     return '<article class="scheda" id="' + esc(ind.id) + '">' +
       "<h3>" + esc(ind.titolo) + "</h3>" + avviso +
-      '<div class="' + clsValore(numero(v, ind.decimali)) + '">' + led(numero(v, ind.decimali)) + (unitaBreve ? '<span class="pc">' + unitaBreve + '</span>' : '') + (unitaLunga ? "<small>" + esc(unitaLunga) + "</small>" : "") + "</div>" +
-      '<div class="periodo">' + esc(periodo(t)) + (flag ? '<span class="dato-stato"> · dato ' + esc(statoTesto(flag)) + "</span>" : "") + "</div>" +
+      (eurIT ? bloccoEuro(eurIT, dispIT, perIT) : dispIT + perIT) +
       definizione + cfr + spreadRiga +
       (ind.mix ? barreMix(ind) : "") + periodoSchema(it, ind.decimali, ub, t) +
       (ind.esempio_euro && v != null && ind.unita === "%" ? '<p class="in-numeri"><b>In euro</b> Con una variazione del ' + numero(v, ind.decimali) + "% in un anno, " + esc(ind.esempio_euro.testo) + " oggi " + (v >= 0 ? "costerebbe" : "costerebbe invece") + " in media <strong>" + esc(euro(ind.esempio_euro.base * (1 + v / 100))) + "</strong>" + ' <span class="periodo">(' + (v >= 0 ? "+" : "−") + esc(euro(Math.abs(ind.esempio_euro.base * v / 100))) + "). Esempio di calcolo: non è un prezzo medio rilevato.</span></p>" : "") +
       (ind.esempio_consumo && v != null ? '<p class="in-numeri"><b>In euro</b> Per ' + esc(ind.esempio_consumo.testo) + ": circa <strong>" + esc(euro(v * ind.esempio_consumo.quantita)) + "</strong> l'anno di elettricità, tasse incluse " + '<span class="periodo">(prezzo medio × consumo: esempio di calcolo)</span></p>' : "") +
-      (ind.assoluto && ind.assoluto.valore != null ? '<p class="in-numeri"><b>In numeri</b> ' + esc(numeroGrande(ind.assoluto.valore)) + " " + esc(ind.assoluto.etichetta) + " (" + esc(periodo(ind.assoluto.periodo)) + ")" +
+      (ind.assoluto && ind.assoluto.valore != null && !eurIT ? '<p class="in-numeri"><b>In numeri</b> ' + esc(numeroGrande(ind.assoluto.valore)) + " " + esc(ind.assoluto.etichetta) + " (" + esc(periodo(ind.assoluto.periodo)) + ")" +
         (ind.assoluto.anno_prima != null ? '<span class="periodo"> · un anno prima ' + esc(numeroGrande(ind.assoluto.anno_prima)) + "</span>" : "") + "</p>" : "") +
       come +
       '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div>' +
@@ -860,10 +920,10 @@
   var MENU = [
     { nome: "Home", url: "index.html", icona: "home", pagine: ["home"] },
     { nome: "Italia", url: "italia.html", bandiera: "italia", pagine: ["italia", "casa"], gruppi: [
-      ["Moneta", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"]]],
+      ["Moneta", [["Prezzi", "italia.html#prezzi"], ["Redditi e bollette", "italia.html#redditi-e-bollette"], ["Casa", "italia.html#casa"], ["Tassi e BCE", "italia.html#tassi-e-bce"]]],
       ["Economia", [["Crescita", "italia.html#crescita", "capo"], ["Lavoro", "italia.html#lavoro", "capo"], ["Conti pubblici e finanza", "italia.html#conti-pubblici-e-finanza", "capo"],
         ["Armi e difesa", "italia.html#armi-e-difesa"], ["Manovra e tasse", "italia.html#manovra-e-tasse"], ["Pensioni", "italia.html#pensioni"], ["Sanità", "italia.html#sanita"]]],
-      ["Società", [["Popolazione e salute", "italia.html#societa"], ["Sicurezza", "italia.html#sicurezza"]]],
+      ["Società", [["Popolazione e salute", "italia.html#societa"], ["Sicurezza", "italia.html#sicurezza"], ["Trasporti", "italia.html#trasporti"]]],
       ["Energia e ambiente", [["Energia", "italia.html#energia"], ["Ambiente", "italia.html#ambiente"]]],
       ["Mappa", [["Mappa delle regioni", "italia.html#mappa-delle-regioni"]]],
       ["Vedi anche", [["Confronto con l'UE", "europa.html"], ["Calcolatrice", "calcolatrice.html"], ["Chi decide cosa", "chi-decide.html"]]]] },
@@ -878,7 +938,7 @@
       ["Moneta", [["Prezzi", "europa.html#prezzi"], ["Redditi e bollette", "europa.html#redditi-e-bollette"], ["Casa", "europa.html#casa"]]],
       ["Economia", [["Crescita", "europa.html#crescita", "capo"], ["Lavoro", "europa.html#lavoro", "capo"], ["Conti pubblici e finanza", "europa.html#conti-pubblici-e-finanza", "capo"],
         ["Armi e difesa", "europa.html#armi-e-difesa"], ["Manovra e tasse", "europa.html#manovra-e-tasse"], ["Pensioni", "europa.html#pensioni"], ["Sanità", "europa.html#sanita"]]],
-      ["Società", [["Popolazione e salute", "europa.html#societa"], ["Sicurezza", "europa.html#sicurezza"]]],
+      ["Società", [["Popolazione e salute", "europa.html#societa"], ["Sicurezza", "europa.html#sicurezza"], ["Trasporti", "europa.html#trasporti"]]],
       ["Energia e ambiente", [["Energia", "europa.html#energia"], ["Ambiente", "europa.html#ambiente"]]],
       ["Mappa", [["Mappa dei 27 paesi", "europa.html#mappa-ue"]]]] },
     { nome: "Elezioni", url: "elezioni.html", icona: "urna", pagine: ["elezioni", "governo"], gruppi: [
@@ -2691,11 +2751,12 @@
     var vals = paesi.map(function (p) { return d.valori[p][1]; }), lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
     if (hi === lo) hi = lo + 1;
     var X = function (v) { return (v - lo) / (hi - lo) * 100; }, med = d.valori.EU27_2020;
+    var eurP = function (p) { var a = d.assoluto && d.assoluto.cosa && d.assoluto.valori ? d.assoluto.valori[p] : null; return a && a[0] === d.valori[p][0] ? (Math.abs(a[1]) >= 1e9 ? mld(a[1]) + " mld €" : migliaia(Math.round(a[1]), 0) + " €") : ""; };
     return '<div class="g-titolo">Classifica dei paesi <span>' + esc(periodo(d.valori[paesi[0]][0])) + "</span></div>" +
       '<div class="classifica">' + paesi.map(function (p, i) {
         var v = d.valori[p][1], a = X(Math.min(v, 0)), w = Math.abs(X(v) - X(0));
         return '<div class="cl-riga' + (p === "IT" ? " it" : "") + (v < 0 ? " neg" : "") + '"><span class="cl-pos">' + (i + 1) + '</span><span class="cl-nome">' + esc(NOMI_UE[p] || p) + '</span><span class="cl-bar">' + '<i class="cl-zero" style="left:' + X(0).toFixed(1) + '%"></i>' +
-          (med ? '<i class="cl-cento" style="left:' + X(med[1]).toFixed(1) + '%"></i>' : "") + '<b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.5).toFixed(1) + '%"></b></span><span class="cl-val">' + numero(v, dec) + u + "</span></div>";
+          (med ? '<i class="cl-cento" style="left:' + X(med[1]).toFixed(1) + '%"></i>' : "") + '<b style="left:' + a.toFixed(1) + "%;width:" + Math.max(w, 0.5).toFixed(1) + '%"></b></span><span class="cl-val">' + numero(v, dec) + u + (eurP(p) ? '<small class="cl-eur">' + eurP(p) + "</small>" : "") + "</span></div>";
       }).join("") + "</div>" + (med ? '<p class="g-nota">La linea verticale è la media UE (' + numero(med[1], dec) + u + ").</p>" : "");
   }
   // Mix energetico di ogni paese (barre impilate), in ordine di quota fossile
@@ -2755,10 +2816,14 @@
     var chi = CHI_UE[id];
     var copiaRecente = sUE && (ii.serie || {}).IT ? { titolo: d.titolo, decimali: dec, serie: { EU27_2020: sUE, IT: ii.serie.IT }, principale: "EU27_2020" } : null;
     var opz = paesi.slice().sort(function (a, b) { return (NOMI_UE[a] || a).localeCompare(NOMI_UE[b] || b); }).map(function (p) { return '<option value="' + p + '"' + (p === "DE" ? " selected" : "") + ">" + esc(NOMI_UE[p] || p) + "</option>"; }).join("");
+    var dispUE = '<div class="' + (centro ? clsValore(numero(centro.v, dec)) : "valore") + '">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>";
+    var perUE = '<div class="periodo">' + (tot ? "totale UE a 27" : stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + (!stima && (tot || med) && (tot || med)[2] ? '<span class="dato-stato"> · dato ' + esc(statoTesto((tot || med)[2])) + "</span>" : "") + "</div>";
+    var eurUE = null, aUE = d.assoluto && d.assoluto.cosa && centro && !stima ? d.assoluto.valori.EU27_2020 : null, qUE = d.unita === "% del PIL";
+    if (aUE && aUE[0] === centro.t) eurUE = { pc: centro.v, dec: dec, eur: aUE[1], t: centro.t, pil: qUE ? pilAnno("EU27_2020", centro.t) : null, pop: qUE ? popAnno("EU27_2020", centro.t) : null,
+      cosa: d.assoluto.cosa + " nell'UE", cosa_neg: d.assoluto.cosa_neg ? d.assoluto.cosa_neg + " nell'UE" : null, quota: qUE, dataset: d.dataset };
     return '<article class="scheda scheda-ue2" id="' + esc(id) + '">' +
       "<h3>" + esc(d.titolo) + "</h3>" +
-      '<div class="' + (centro ? clsValore(numero(centro.v, dec)) : "valore") + '">' + (centro ? led(numero(centro.v, dec)) + (ub ? '<span class="pc">' + ub + "</span>" : "") + (ul ? "<small>" + esc(ul) + "</small>" : "") : "n.d.") + "</div>" +
-      '<div class="periodo">' + (tot ? "totale UE a 27" : stima ? "mediana dei " + paesi.length + " paesi, calcolata dal sito (Eurostat non pubblica la media UE)" : "media UE") + (centro ? " · " + esc(periodo(centro.t)) : "") + (!stima && (tot || med) && (tot || med)[2] ? '<span class="dato-stato"> · dato ' + esc(statoTesto((tot || med)[2])) + "</span>" : "") + "</div>" +
+      (eurUE ? bloccoEuro(eurUE, dispUE, perUE) : dispUE + perUE) +
       def + cfr + mixBase + (sUE ? periodoSchema(sUE, dec, ub, sUE[sUE.length - 1][0]).replace("Nel periodo <span>", "Nel periodo · media UE <span>") : "") +
       '<div class="come lettura"><b>Come leggerlo</b><ul>' + lettura.map(function (x) { return "<li>" + esc(articoli(x)) + "</li>"; }).join("") + "</ul></div>" +
       '<div class="solo-esperto esperto-blocco"><div class="esperto-etichetta">Per esperti</div>' +
@@ -3451,8 +3516,11 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       // indicatori nuovi in prova (18/12/2026): scaricati ogni notte ma non ancora mostrati, finché la loro pagina non è pronta
-      var IN_PROVA = window.ANTEPRIMA_DATI_NUOVI ? [] : ["Trasporti", "Tassi e BCE"];
-      d.indicatori = (d.indicatori || []).filter(function (i) { return IN_PROVA.indexOf(i.sezione) < 0; });
+      var IN_PROVA = [];
+      // morti sulle strade: la tabella Eurostat sdg_11_40 non dà ancora una serie univoca per l'Italia (18/12/2026)
+      var NASCOSTI = ["morti_strade"];
+      d.indicatori = (d.indicatori || []).filter(function (i) { return IN_PROVA.indexOf(i.sezione) < 0 && NASCOSTI.indexOf(i.id) < 0; });
+      NASCOSTI.forEach(function (k) { if (d.europa) delete d.europa[k]; });
       Object.keys(d.europa || {}).forEach(function (k) { if (IN_PROVA.indexOf(d.europa[k].sezione) >= 0) delete d.europa[k]; });
       DATI = d;
       if (d.generato) {
