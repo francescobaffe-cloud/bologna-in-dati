@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:59:31.199374+00:00",
+ "generato": "2026-12-18T14:45:15.939361+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -19,12 +19,13 @@
    "errori": []
   },
   "Eunews": {
-   "stato": "ok",
-   "feed": [
-    "https://www.eunews.it/feed/"
-   ],
-   "titoli": 10,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.eunews.it/feed/: URLError <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
+    "ricerca nella home: URLError <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi"
+   ]
   },
   "Politico Europe": {
    "stato": "ok",
@@ -104,7 +105,7 @@
    "feed": [
     "https://feeds.bbci.co.uk/news/world/rss.xml"
    ],
-   "titoli": 22,
+   "titoli": 21,
    "errori": []
   },
   "Al Jazeera English": {
@@ -166,6 +167,26 @@
   }
  },
  "titoli": [
+  {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Click smart, stay safe! How the EU is protecting consumers",
+   "link": "https://www.france24.com/en/tv-shows/talking-europe/20261218-click-smart-stay-safe-how-the-eu-is-protecting-consumers",
+   "data": "2026-12-18T14:19:57+00:00",
+   "visto": "2026-12-18T14:45:15.939361+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
   {
    "testata": "France 24",
    "area": "europa",

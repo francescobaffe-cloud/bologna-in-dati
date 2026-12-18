@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:59:05.114367+00:00",
+ "generato": "2026-12-18T14:44:50.599611+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 168,
+   "titoli": 161,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 64,
+   "titoli": 63,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -124,13 +124,6 @@
    "precedenti_7": 18
   },
   {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
-   "ultimi_7": 11,
-   "precedenti_7": 10
-  },
-  {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
@@ -138,11 +131,18 @@
    "precedenti_7": 16
   },
   {
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 10,
+   "precedenti_7": 11
+  },
+  {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
-   "ultimi_7": 10,
-   "precedenti_7": 2
+   "ultimi_7": 9,
+   "precedenti_7": 3
   },
   {
    "id": "natalita",
@@ -196,6 +196,139 @@
  ],
  "titoli": [
   {
+   "testata": "Il Messaggero",
+   "titolo": "Condono, il governo riapre alla sanatoria del 2003: ecco chi potrà fare domanda, da quando (e cosa cambia)",
+   "link": "https://www.ilmessaggero.it/economia/news/condono_sanatoria_2003_ultime_notizie_cosa_cambia-9959665.html",
+   "data": "2026-12-18T14:44:50.599611+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Gommone di migranti sugli scogli a Lampedusa: il soccorso a nuoto nel mare in tempesta",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/naufragio-lampedusa-migranti-gommone-notizie/8607068/",
+   "data": "2026-12-18T14:44:14+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Divisi si perde: le cinque lezioni degli anni Duemila che il campo largo teme di dimenticare",
+   "link": "https://www.repubblica.it/politica/rubriche/la-verita-vi-prego/2026/12/18/news/leader_campo_largo_cinque_lezioni_passato-425807710/?rss",
+   "data": "2026-12-18T14:37:14+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Divisi",
+   "dichiarazione": true,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il petrolio poco mosso a New York a 81,50 dollari",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/il-petrolio-poco-mosso-a-new-york-a-8150-dollari_e21aaee9-594a-45fc-89ca-2a1ebf258bd1.html",
+   "data": "2026-12-18T14:15:19+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Elettricità Futura, 'in manovra sull'idroelettrico grave ferita al libero mercato'",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/elettricita-futura-in-manovra-sullidroelettrico-grave-ferita-al-libero-mercato_886b5e0b-6118-4fb9-8a80-712801266c1f.html",
+   "data": "2026-12-18T14:11:16+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia",
+    "manovra"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Unem, a novembre rimbalzo consumi petroliferi, +10% il jet fuel",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/unem-a-novembre-rimbalzo-consumi-petroliferi-10-il-jet-fuel_3e69c6e9-43d1-4cd7-aecc-82c40a2cefc7.html",
+   "data": "2026-12-18T14:10:50+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Enel Energia nel mirino dell’Antitrust: “Sospende forniture diverse da quelle in ritardo sui pagamenti, è squilibrio contrattuale”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/enel-energia-antitrust-clausole-vessatorie-notizie/8606952/",
+   "data": "2026-12-18T14:09:42+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Enel Energia",
+   "dichiarazione": true,
+   "caldi": [
+    "energia",
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "“Prezzi Wizz Air in calo in Italia, pronti a prendere spazi da vettori in crisi”: il piano Váradi",
+   "link": "https://www.repubblica.it/economia/2026/12/18/news/wizz_air_biglietti_aerei_italia_spazi_concorrenti_piano_varadi-425806912/?rss",
+   "data": "2026-12-18T13:58:44+00:00",
+   "visto": "2026-12-18T14:44:50.599611+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "prezzi"
+   ]
+  },
+  {
    "testata": "la Repubblica",
    "titolo": "Ultimo blitz sul condono: il governo riapre la sanatoria 2003 di Berlusconi in tutta l’Italia",
    "link": "https://www.repubblica.it/economia/2026/12/18/news/condono_governo_riapertura_sanatoria_2003_berlusconi_italia-425807528/?rss",
@@ -209,6 +342,9 @@
    "dichiarazione": true,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -225,6 +361,9 @@
    "dichiarazione": false,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -241,6 +380,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -257,6 +399,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -273,6 +418,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -289,6 +437,9 @@
    "dichiarazione": false,
    "citta": [
     "treni"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
