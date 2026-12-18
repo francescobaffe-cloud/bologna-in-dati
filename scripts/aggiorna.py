@@ -558,6 +558,12 @@ def main():
             print("        nessuna testata leggibile: tengo il radar del giorno prima")
     except Exception as e:
         print(f"Radar: errore ({e}); resta quello del giorno prima")
+    # ---- BTP a 30 anni (prova: cerca una fonte ufficiale leggibile, data/btp30.json)
+    try:
+        import btp30
+        btp30.aggiorna(os.path.join(RADICE, "data", "btp30.json"))
+    except Exception as e:
+        print(f"BTP 30 anni: errore ({e})")
     # ---- Testate europee e del mondo (prova: file a parte, il sito non lo usa ancora)
     try:
         file_estero = os.path.join(RADICE, "data", "radar_estero.json")
