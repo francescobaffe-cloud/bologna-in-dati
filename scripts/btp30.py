@@ -79,3 +79,6 @@ def aggiorna(percorso):
         print(f"BTP 30 anni: ok, {len(r['serie'])} mesi, ultimo {r['serie'][-1]} ({r['fonte']})")
     else:
         print("BTP 30 anni: nessuna fonte ufficiale leggibile trovata (vedi righe sopra)")
+        # in prova: si salva il registro, così si può leggere anche senza aprire Actions
+        with open(percorso, "w", encoding="utf-8") as f:
+            json.dump({"stato": "nessuna_fonte", "registro": log}, f, ensure_ascii=False, indent=1)

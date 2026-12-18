@@ -547,6 +547,15 @@ def main():
         "riepilogo": {"ok": ok, "totale": len(INDICATORI)},
     }
 
+    # ---- Tassi e BCE: dati della Banca centrale europea, stesso formato degli indicatori
+    try:
+        import bce
+        voci_bce, log_bce = bce.indicatori(adesso)
+        dati["indicatori"] += voci_bce
+        print("Tassi e BCE: " + " | ".join(log_bce))
+    except Exception as e:
+        print(f"Tassi e BCE: errore ({e})")
+
     # ---- Radar delle testate (titoli e link, nessun verdetto automatico)
     try:
         r = radar.aggiorna_radar(dati, carica(FILE_RADAR, {}))

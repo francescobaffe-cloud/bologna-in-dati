@@ -506,11 +506,11 @@ def stampa_registro(r):
 # non usa ancora. L'area (Europa o Mondo) è fissata per testata, non indovinata dal titolo.
 # «Accreditate» qui vuol dire: testate di accesso libero, con sito e feed pubblici (agenzie, servizi pubblici,
 # quotidiani di riferimento). Prova del 18/12: Reuters e AP bloccano la lettura, ANSA Europa e CBC non rispondono,
-# il feed NHK è in giapponese: sostituite con The Brussels Times, Sky News, CNN International, Africanews, The Japan Times.
+# il feed NHK è in giapponese: sostituite con RFI (al posto di The Brussels Times, che non risponde), Sky News, CNN International, Africanews, The Japan Times.
 TESTATE_ESTERE = {
     # Europa
     "Euronews (italiano)": {"area": "europa", "lingua": "it", "home": "https://it.euronews.com/", "feed": ["https://it.euronews.com/rss"]},
-    "The Brussels Times": {"area": "europa", "lingua": "en", "home": "https://www.brusselstimes.com/", "feed": ["https://www.brusselstimes.com/feed"]},
+    "RFI (English)": {"area": "europa", "lingua": "en", "home": "https://www.rfi.fr/en/", "feed": ["https://www.rfi.fr/en/europe/rss", "https://www.rfi.fr/en/rss"]},
     "Eunews": {"area": "europa", "lingua": "it", "home": "https://www.eunews.it/", "feed": ["https://www.eunews.it/feed/"]},
     "Politico Europe": {"area": "europa", "lingua": "en", "home": "https://www.politico.eu/", "feed": ["https://www.politico.eu/feed/"]},
     "Euractiv": {"area": "europa", "lingua": "en", "home": "https://www.euractiv.com/", "feed": ["https://www.euractiv.com/feed/"]},
