@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T12:28:18.815403+00:00",
+ "generato": "2026-12-18T12:44:13.871049+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 171,
+   "titoli": 172,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 63,
+   "titoli": 62,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -103,13 +103,6 @@
    "precedenti_7": 14
   },
   {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 13,
-   "precedenti_7": 14
-  },
-  {
    "id": "case",
    "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
@@ -121,6 +114,13 @@
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
    "ultimi_7": 13,
+   "precedenti_7": 15
+  },
+  {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 12,
    "precedenti_7": 15
   },
   {
@@ -196,6 +196,22 @@
  ],
  "titoli": [
   {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Tinto Brass ha guadagnato tantissimo negli anni ’90, ma io questo patrimonio non l’ho trovato. C’è solo la pensione di reversibilità di 480,88 euro”: parla la vedova Caterina Varzi",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/tinto-brass-ha-guadagnato-tantissimo-negli-anni-90-ma-io-questo-patrimonio-non-lho-trovato-ce-solo-la-pensione-di-reversibilita-di-48088-euro-parla-la-vedova-caterina-varzi/8606922/",
+   "data": "2026-12-18T12:30:56+00:00",
+   "visto": "2026-12-18T12:44:13.871049+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "pensioni"
+   ]
+  },
+  {
    "testata": "Il Messaggero",
    "titolo": "Campo largo, Avs avverte M5s e Pd: «Niente primarie senza un accordo sul programma»",
    "link": "https://www.ilmessaggero.it/politica/primarie_campo_largo_conte_schlein_avs_programma-9959491.html",
@@ -228,6 +244,9 @@
    "dichiarazione": false,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -244,6 +263,9 @@
    "dichiarazione": true,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -260,6 +282,9 @@
    "dichiarazione": false,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -276,6 +301,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -292,6 +320,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -308,6 +339,9 @@
    "dichiarazione": true,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -397,6 +431,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -528,6 +565,9 @@
    "dichiarazione": true,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -547,6 +587,22 @@
    ],
    "testate": [
     "la Repubblica"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Armi a Kiev, malumori sui social di Avs. La strategia di Conte per guadagnare consensi",
+   "link": "https://www.repubblica.it/politica/2026/12/18/news/avs_m5s_invio_armi_ucraina_voti_elezioni-425806513/",
+   "data": "2026-12-18T10:12:48+00:00",
+   "visto": "2026-12-18T12:44:13.871049+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
    ]
   },
   {

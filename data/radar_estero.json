@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T12:28:34.406366+00:00",
+ "generato": "2026-12-18T12:44:43.639343+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -165,6 +165,41 @@
   }
  },
  "titoli": [
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Enilive può acquisire Harvest Energie e vendere in Germania e Austria",
+   "link": "https://www.eunews.it/2026/12/18/enilive-harvest-energie/",
+   "data": "2026-12-18T12:35:52+00:00",
+   "visto": "2026-12-18T12:44:43.639343+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "DW",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Japan embarks on largest postwar military buildup",
+   "link": "https://www.dw.com/en/japan-embarks-on-largest-postwar-military-buildup/a-80261392?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-18T12:31:00+00:00",
+   "visto": "2026-12-18T12:44:43.639343+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ]
+   ]
+  },
   {
    "testata": "Euronews (italiano)",
    "area": "europa",
@@ -4549,29 +4584,6 @@
     [
      "lagarde",
      "Lagarde"
-    ]
-   ]
-  },
-  {
-   "testata": "DW",
-   "area": "europa",
-   "lingua": "en",
-   "titolo": "Germany's energy transition boosted by first electricity highway",
-   "link": "https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-rdf",
-   "data": "2026-12-04T12:43:00+00:00",
-   "visto": "2026-12-18T11:15:35.223596+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "energy",
-     "energia"
-    ],
-    [
-     "electricit",
-     "elettricità"
     ]
    ]
   }
