@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T11:15:18.955529+00:00",
+ "generato": "2026-12-18T12:22:15.027369+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 173,
+   "titoli": 171,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 32,
+   "titoli": 31,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 60,
+   "titoli": 63,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -197,6 +197,121 @@
  "titoli": [
   {
    "testata": "Il Messaggero",
+   "titolo": "Campo largo, Avs avverte M5s e Pd: «Niente primarie senza un accordo sul programma»",
+   "link": "https://www.ilmessaggero.it/politica/primarie_campo_largo_conte_schlein_avs_programma-9959491.html",
+   "data": "2026-12-18T12:22:15.027369+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Campo",
+   "dichiarazione": true,
+   "caldi": [
+    "elezioni_gov"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "A Fincantieri contratto da 1,2 miliardi per 4 navi della Us Navy",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/a-fincantieri-contratto-da-12-miliardi-per-4-navi-della-us-navy_6a178812-2526-4ac9-b0b0-72b346dbd9ed.html",
+   "data": "2026-12-18T12:16:28+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Campo largo, Fratoianni e Bonelli: “Nostra proposta su Kiev non supera lo stallo. Avanti per l’unità. Ma senza programma niente primarie”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/campo-largo-avs-primarie-programma-armi-ucraina-coalizione-notizie/8606845/",
+   "data": "2026-12-18T12:01:18+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Campo",
+   "dichiarazione": true,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Avs, la nostra proposta non supera lo stallo nel campo largo, ma avanti per l'unità",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/18/avs-la-nostra-proposta-non-supera-lo-stallo-nel-campo-largo-ma-avanti_9eebf41f-2862-4f00-994c-a4f1d844e66f.html",
+   "data": "2026-12-18T11:25:40+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Borsa: l'Europa sale con energia e banche, Milano +0,3%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/borsa-leuropa-sale-con-energia-e-banche-milano-03_bebeebd3-73be-43c0-8dbb-7c625f0d1bb7.html",
+   "data": "2026-12-18T11:21:09+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Quasi un italiano adulto su sei non vuole più appoggiare la difesa ucraina. Vale qualcosa? No",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/sondaggio-ucraina-italiani-armi-kiev-notizie/8604486/",
+   "data": "2026-12-18T11:19:07+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Luci e regali di Natale fuorilegge: nella rete della Finanza anche i lavoratori in nero",
+   "link": "https://www.ilrestodelcarlino.it/civitanova-marche/cronaca/luci-regali-natale-fuorilegge-finanza-aaa4ca43",
+   "data": "2026-12-18T11:17:08+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Luci",
+   "dichiarazione": true,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
    "titolo": "Pensione anticipata, quanto si perde uscendo prima? Quota 64, contributiva e ordinaria: quale e quando conviene, tutte le cifre",
    "link": "https://www.ilmessaggero.it/economia/schede/pensione_anticipata_quota_64_quanto_di_perde_importi_ape_sociale_cosa_cambia-9959190.html",
    "data": "2026-12-18T11:15:18.955529+00:00",
@@ -244,6 +359,9 @@
    "dichiarazione": false,
    "caldi": [
     "pensioni"
+   ],
+   "testate": [
+    "Il Messaggero"
    ]
   },
   {
@@ -260,6 +378,25 @@
    "dichiarazione": true,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "L’Iran prova a forzare il blocco navale a Hormuz: in 24 ore colpite otto petroliere",
+   "link": "https://www.repubblica.it/esteri/2026/12/18/news/iran_prova_a_forzare_blocco_navale_hormuz_in_24_ore_colpite_otto_petroliere-425806707/",
+   "data": "2026-12-18T11:03:03+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
    ]
   },
   {
@@ -276,6 +413,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -292,6 +432,9 @@
    "dichiarazione": false,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -327,6 +470,9 @@
    "dichiarazione": false,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -343,6 +489,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -360,6 +509,25 @@
    "caldi": [
     "energia",
     "prezzi"
+   ],
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Campo largo, Avs: resta lo stallo ma si va avanti. Non esiste altra alleanza. Contatti Schlein-Conte",
+   "link": "https://www.repubblica.it/politica/2026/12/18/news/pd_m5s_schlein_conte_campo_largo_mediazione_avs-425806590/",
+   "data": "2026-12-18T10:32:11+00:00",
+   "visto": "2026-12-18T12:22:15.027369+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Campo",
+   "dichiarazione": true,
+   "caldi": [
+    "elezioni_gov"
    ]
   },
   {
@@ -376,6 +544,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -392,6 +563,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -426,7 +600,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": "Arrestato",
-   "dichiarazione": true
+   "dichiarazione": true,
+   "testate": [
+    "Il Fatto Quotidiano"
+   ]
   },
   {
    "testata": "ANSA",
@@ -442,6 +619,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -458,6 +638,9 @@
    "dichiarazione": true,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -473,7 +656,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "Il Sole 24 Ore",
@@ -489,6 +675,9 @@
    "dichiarazione": true,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -505,6 +694,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -538,6 +730,9 @@
    "caldi": [
     "armi",
     "manovra"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -554,6 +749,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -591,6 +789,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -608,6 +809,9 @@
    "caldi": [
     "energia",
     "lavoro"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -624,6 +828,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -649,7 +856,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "ANSA",
@@ -665,6 +875,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -681,6 +894,9 @@
    "dichiarazione": false,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -697,6 +913,9 @@
    "dichiarazione": false,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -713,6 +932,9 @@
    "dichiarazione": false,
    "caldi": [
     "prezzi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -730,6 +952,9 @@
    "caldi": [
     "energia",
     "prezzi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -746,6 +971,9 @@
    "dichiarazione": false,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -762,6 +990,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -778,6 +1009,9 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -796,6 +1030,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -812,6 +1049,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -828,6 +1068,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -863,6 +1106,9 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1188,6 +1434,9 @@
    "dichiarazione": false,
    "caldi": [
     "ue"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -1256,6 +1505,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1434,6 +1686,9 @@
    "dichiarazione": false,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -1978,6 +2233,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -4106,6 +4364,9 @@
    "dichiarazione": false,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {

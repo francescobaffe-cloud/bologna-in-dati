@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T11:15:35.223596+00:00",
+ "generato": "2026-12-18T12:22:31.206177+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -47,7 +47,7 @@
     "https://rss.dw.com/rdf/rss-en-eu",
     "https://rss.dw.com/rdf/rss-en-all"
    ],
-   "titoli": 159,
+   "titoli": 160,
    "errori": []
   },
   "France 24": {
@@ -167,6 +167,238 @@
  },
  "titoli": [
   {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "lingua": "it",
+   "titolo": "L'Ungheria toglie il veto sull'adesione UE dell'Ucraina: ora è la Moldova a correre",
+   "link": "https://it.euronews.com/2026/12/18/lungheria-toglie-il-veto-sulladesione-ue-dellucraina-ora-e-la-moldova-a-correre",
+   "data": "2026-12-18T12:01:40+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "Greek court acquits ex-minister in farm funds scandal, defying EU prosecutor",
+   "link": "https://www.rapporteur.com/news/greek-court-acquits-ex-minister-in-farm-funds-scandal-defying-eu-prosecutor/",
+   "data": "2026-12-18T12:01:29+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "EPP gets lead negotiator role on EU’s quantum law",
+   "link": "https://www.rapporteur.com/news/epp-gets-lead-negotiator-role-on-eus-quantum-law/",
+   "data": "2026-12-18T12:00:49+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "lingua": "en",
+   "titolo": "At least 14 migrants dead as dinghy hits rocks off Italian island",
+   "link": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-18T11:57:00+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "migra",
+     "migranti"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "Conservatives take charge of EU oil security overhaul",
+   "link": "https://www.rapporteur.com/news/conservatives-take-charge-of-eu-oil-security-overhaul/",
+   "data": "2026-12-18T11:49:13+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "energia",
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "oil",
+     "petrolio"
+    ],
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "Copenhagen, Paris explore Aster missile production",
+   "link": "https://www.rapporteur.com/news/copenhagen-paris-explore-aster-missile-production/",
+   "data": "2026-12-18T11:42:39+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "missile",
+     "missili"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "lingua": "it",
+   "titolo": "L'Ucraina punta a chiudere i negoziati di adesione UE entro il 2028",
+   "link": "https://it.euronews.com/2026/12/18/lucraina-punta-a-chiudere-i-negoziati-di-adesione-ue-entro-il-2028",
+   "data": "2026-12-18T11:39:45+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Le Monde (English)",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "Billionaire Bolloré's defense argues 'no corrupt offer' at trial",
+   "link": "https://www.lemonde.fr/en/france/article/2026/12/18/billionaire-bollore-s-defense-argues-no-corrupt-offer-at-trial_6807154_7.html",
+   "data": "2026-12-18T11:34:17+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defense",
+     "difesa"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "lingua": "it",
+   "titolo": "Nuove banconote in euro dalla Bce nei primi anni 2030, le attuali restano valide",
+   "link": "https://it.euronews.com/2026/12/18/nuove-banconote-in-euro-dalla-bce-nei-primi-anni-2030-le-attuali-restano-valide",
+   "data": "2026-12-18T11:33:29+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "bce"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "lingua": "it",
+   "titolo": "Bilancio UE, scontro a The Ring: Botenga accusa l’EPP di doppi standard",
+   "link": "https://it.euronews.com/2026/12/18/bilancio-ue-scontro-a-the-ring-botenga-accusa-lepp-di-doppi-standard",
+   "data": "2026-12-18T11:28:47+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "lingua": "it",
+   "titolo": "L’UE attrae meno richiedenti asilo: nel 2025 domande in calo del 26 per cento",
+   "link": "https://www.eunews.it/2026/12/18/lue-attrae-meno-richiedenti-asilo-nel-2025-domande-in-calo-del-26-per-cento/",
+   "data": "2026-12-18T11:25:05+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue",
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "lingua": "en",
+   "titolo": "Japan overhauls defence strategy citing ‘strong sense of crisis’",
+   "link": "https://www.thehindu.com/news/international/japan-overhauls-defence-strategy-citing-strong-sense-of-crisis/article71830892.ece",
+   "data": "2026-12-18T11:22:54+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defence",
+     "difesa"
+    ]
+   ]
+  },
+  {
+   "testata": "Le Monde (English)",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "French debt nears 120% of GDP, setting new record",
+   "link": "https://www.lemonde.fr/en/politics/article/2026/12/18/french-debt-nears-120-of-gdp-setting-new-record_6807121_5.html",
+   "data": "2026-12-18T11:12:42+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "gdp",
+     "PIL"
+    ]
+   ]
+  },
+  {
    "testata": "DW",
    "area": "europa",
    "lingua": "en",
@@ -182,6 +414,25 @@
     [
      "eu",
      "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "The European Commission waited eight years to end the cage age. Hens should not wait twelve more. [Promoted Content]",
+   "link": "https://www.rapporteur.com/opinion/the-european-commission-waited-eight-years-to-end-the-cage-age-hens-should-not-wait-twelve-more/",
+   "data": "2026-12-18T11:00:56+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "european commission",
+     "Commissione europea"
     ]
    ]
   },
@@ -235,6 +486,25 @@
     [
      "elderly",
      "anziani"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "Ukraine hits Crimea bridge to Russia with fresh strike",
+   "link": "https://www.rapporteur.com/news/ukraine-hits-crimea-bridge-to-russia-with-fresh-strike/",
+   "data": "2026-12-18T10:45:44+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
     ]
    ]
   },
@@ -311,6 +581,25 @@
     [
      "famil",
      "famiglie"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "lingua": "en",
+   "titolo": "Brussels nears decision on India-Pakistan basmati rice spat",
+   "link": "https://www.rapporteur.com/news/brussels-nears-decision-on-india-pakistan-basmati-rice-spat/",
+   "data": "2026-12-18T10:20:07+00:00",
+   "visto": "2026-12-18T12:22:31.206177+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "brussels",
+     "Bruxelles"
     ]
    ]
   },
