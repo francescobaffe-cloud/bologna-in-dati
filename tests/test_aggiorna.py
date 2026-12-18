@@ -774,3 +774,11 @@ def test_radar_estero_area_e_parole_inglesi():
     assert "https://www.bbc.com/b" not in per                                      # nessun tema
     assert per["https://www.theguardian.com/c"]["area"] == "europa"                # stesso link in due feed: vale la prima area
     assert per["https://www.eunews.it/d"]["lingua"] == "it" and per["https://www.eunews.it/d"]["parole"] == []
+
+
+def test_radar_estero_titolo_cambia_area():
+    import radar
+    assert radar.area_titolo("USA, raid militare nei Caraibi: 3 morti", "europa") == "mondo"
+    assert radar.area_titolo("ECB raises rates amid Iran war", "europa") == "europa"      # nomina anche l'Europa: resta
+    assert radar.area_titolo("Germany's coalition agrees pension reform", "mondo") == "europa"
+    assert radar.area_titolo("Floods hit the coast", "mondo") == "mondo"
