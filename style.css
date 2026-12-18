@@ -1971,8 +1971,8 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .mc-ramo .ff-gr:not(:last-child)::before { content: ""; position: absolute; left: 5px; width: 4px; top: 15px; bottom: -15px; background: var(--c); border-radius: 2px; }
 .mc-ramo .ff-gr.aperto:last-child::before { content: ""; position: absolute; left: 5px; width: 4px; top: 15px; height: 18px; background: var(--c); border-radius: 2px; }
 .mc-ramo .mc-fe.mc-capo { font-weight: 800; }
-.mc-ramo .ff-gr > .mc-fe.mc-capo::after { content: "▾"; margin-left: 2px; color: #FFC21A; font-size: 12px; transition: transform .2s; }
-.mc-ramo .ff-gr:not(.aperto) > .mc-fe.mc-capo::after { transform: rotate(-90deg); }
+.mc-ramo .ff-gr.ha-sub > .mc-fe.mc-capo::after { content: "▾"; margin-left: 2px; color: #FFC21A; font-size: 12px; transition: transform .2s; }
+.mc-ramo .ff-gr.ha-sub:not(.aperto) > .mc-fe.mc-capo::after { transform: rotate(-90deg); }
 .mc-ramo .ff-gr.aperto > .mc-fe.mc-capo { color: #FFC21A !important; }
 .mc-ramo .ff-sub { position: relative; margin-left: 22px; max-height: 0; overflow: hidden; transition: max-height .3s ease; }
 .mc-ramo .ff-gr.aperto > .ff-sub { max-height: 520px; padding-bottom: 4px; }
@@ -2165,3 +2165,9 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .ef-lab b { font: 900 17px "Doto", "IBM Plex Mono", monospace; background: #0B0B0B; color: #FFC21A; padding: 1px 6px; border-radius: 3px; }
 .cl-val .cl-eur { display: block; font-size: 10.5px; color: #6B6B6B; font-weight: 500; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .ec-rullo > span { animation: none; } }
+
+/* tendine vicine: il riquadro di un ramo largo (es. Economia) non deve rubare il mouse al ramo accanto (Società) */
+.mc-rami.aperti .mc-ramo { pointer-events: none; }
+.mc-rami.aperti .mc-ramo .mc-fe, .mc-rami.aperti .mc-ramo .ff-sub { pointer-events: auto; }
+.mc-rami.aperti .mc-ramo.su { z-index: 4; }
+.mc-ramo .ff.gruppi .mc-fe { width: max-content; max-width: 100%; }

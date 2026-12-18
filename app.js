@@ -588,11 +588,11 @@
         return '<span class="ec-rullo"><span style="--d:' + c + '">' + "0123456789".split("").map(function (x) { return "<i>" + x + "</i>"; }).join("") + "</span></span>";
       }).join("");
     };
-    // scontrino con il totale sui rulli del contatore (le cifre in miliardi arrotondate ai 100 milioni)
-    var tot = grande ? Math.round(v / 1e8) * 1e8 : Math.round(v);
+    // scontrino con il totale sui rulli del contatore (in miliardi sopra il miliardo)
+    var tot = grande ? mld(v) : migliaia(Math.round(v), 0);
     var num = '<div class="eur-scontrino"><div class="es-t">' + esc(cosa) + " · " + esc(periodo(o.t)) + "</div>" +
-      '<div class="es-tot"><span>TOTALE</span><div class="ec-cifre"><span class="ec-sep">€</span>' + rulli(migliaia(tot, 0)) + "</div>" +
-      (grande ? '<div class="es-mld"><b>' + mld(v) + "</b> miliardi di euro</div>" : "") + "</div>" +
+      '<div class="es-tot"><span>TOTALE</span><div class="ec-cifre"><span class="ec-sep">€</span>' + rulli(tot) + "</div>" +
+      '<div class="es-mld">' + (grande ? "miliardi di euro" : "euro") + "</div></div>" +
       (testa ? '<div class="es-r es-p"><span>a testa</span><span><b>' + testa + "</b> per ogni residente</span></div>" : "") + "</div>";
     var fetta = "";
     if (o.quota && Math.abs(o.pc) <= 100) {
@@ -1175,7 +1175,7 @@
       if (!L.some(function (f) { return f[2] === chiave; })) return L.map(fe).join("");
       var gr = [];
       L.forEach(function (f) { if (f[2] === chiave || !gr.length) gr.push([f, []]); else gr[gr.length - 1][1].push(f); });
-      return gr.map(function (g) { return '<div class="ff-gr">' + fe(g[0]) + (g[1].length ? '<div class="ff-sub">' + (sotto ? livello(g[1], sotto, null) : g[1].map(fe).join("")) + "</div>" : "") + "</div>"; }).join("");
+      return gr.map(function (g) { return '<div class="ff-gr' + (g[1].length ? " ha-sub" : "") + '">' + fe(g[0]) + (g[1].length ? '<div class="ff-sub">' + (sotto ? livello(g[1], sotto, null) : g[1].map(fe).join("")) + "</div>" : "") + "</div>"; }).join("");
     };
     return '<div class="ff gruppi">' + livello(lista, "capo", "capo2") + "</div>";
   }
@@ -1246,7 +1246,7 @@
       var t = null;
       [].forEach.call(m.querySelectorAll(".ff-gr"), function (g) {
         var c = g.firstElementChild, apriGr = function () { [].forEach.call(g.parentNode.children, function (x) { if (x !== g) { x.classList.remove("aperto"); [].forEach.call(x.querySelectorAll(".ff-gr.aperto"), function (y) { y.classList.remove("aperto"); }); } }); g.classList.add("aperto"); };
-        if (!c) return;
+        if (!c || !g.classList.contains("ha-sub")) return;
         c.addEventListener("mouseenter", function () { clearTimeout(t); t = setTimeout(apriGr, 120); });
         c.addEventListener("mouseleave", function () { clearTimeout(t); });
         c.addEventListener("focus", apriGr);
