@@ -782,3 +782,14 @@ def test_radar_estero_titolo_cambia_area():
     assert radar.area_titolo("ECB raises rates amid Iran war", "europa") == "europa"      # nomina anche l'Europa: resta
     assert radar.area_titolo("Germany's coalition agrees pension reform", "mondo") == "europa"
     assert radar.area_titolo("Floods hit the coast", "mondo") == "mondo"
+
+
+def test_btp30_legge_zip_banca_italia():
+    import io, zipfile, btp30
+    csvt = ('"DATA_OSS";"MFN_BMK.M.020.922.0.EUR.210";"MFN_BMK.M.020.922.0.EUR.230"\n'
+            '"2026/10/31";"4.67973";"5.13126"\n"2026/09/30";"4.3622";"5.00993"\n"2026/08/31";"4.1";""\n')
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("20261211_101010-TIMESERIES-MULTICUBE.csv", csvt)
+        z.writestr("BMK0100_LEGEND.csv", "x")
+    assert btp30.leggi_zip(b.getvalue()) == [["2026-09", 5.01, None], ["2026-10", 5.13, None]]
