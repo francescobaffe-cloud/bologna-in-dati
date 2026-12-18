@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T11:05:10Z",
+ "generato": "2026-12-18T11:10:32Z",
  "risultati": {
   "quartieri": [
    {
@@ -793,15 +793,33 @@
     ]
    },
    {
-    "id": "workshop-bcn-isocrone-total",
-    "titolo": "Workshop BCN - Isocrone total",
-    "modificato": "2021-06-09T11:59:46+00:00",
-    "righe": 12,
+    "id": "popolazione_insistente",
+    "titolo": "Popolazione residente, popolazione insistente diurna e tipologia di individui, destinazione e motivo (valori assoluti) e indicatori",
+    "modificato": "2023-12-31T11:05:31+00:00",
+    "righe": 8,
     "campi": [
-     "area:text",
-     "geo_point:geo_point_2d",
-     "geo_shape:geo_shape",
-     "isocrona:double"
+     "anno_di_riferimento:date",
+     "codice_istat_grande_comune:text",
+     "denominazione:text",
+     "popolazione_residente_anagrafica_al_01_01_dell_anno_successivo_all_anno_di_riferimento:int",
+     "individui_statici_senza_attivita_di_lavoro_studio:int",
+     "individui_dinamici_con_mobilita_all_interno_del_proprio_comune_per_lavoro_studio:int",
+     "sezione_in_uscita_dal_comune_totale:int",
+     "sezione_in_uscita_dal_comune_di_cui_per_lavoro:int",
+     "sezione_in_uscita_dal_comune_con_destinazione_all_interno_della_provincia:int",
+     "sezione_in_uscita_dal_comune_di_cui_per_lavoro0:int",
+     "sezione_in_entrata_nel_comune_totale:int",
+     "sezione_in_entrata_nel_comune_di_cui_per_lavoro:int",
+     "sezione_in_entrata_nel_comune_con_origine_all_interno_della_provincia:int",
+     "sezione_in_entrata_nel_comune_di_cui_per_lavoro0:int",
+     "totale:int",
+     "lus:double",
+     "indice_di_attrazione_rispetto_a_italia:double",
+     "indice_di_autocontenimento_rispetto_a_italia:double",
+     "indice_di_attrazione_rispetto_ad_area:double",
+     "indice_di_autocontenimento_rispetto_ad_area:double",
+     "indice_di_coesistenza_pop_insistente_pop_residente:double",
+     "nota_metodologica:text"
     ]
    }
   ],
@@ -2977,6 +2995,24 @@
     ]
    },
    {
+    "id": "bilancio-di-previsione-previsione-entrate",
+    "titolo": "Bilancio di Previsione - Previsione Entrate",
+    "modificato": "2025-12-31T14:20:00+00:00",
+    "righe": 561,
+    "campi": [
+     "anno_di_riferimento_del_bilancio:date",
+     "titolo:int",
+     "descrizione_titolo:text",
+     "tipologia:text",
+     "descrizione_tipologia:text",
+     "categoria:text",
+     "descrizione_categoria:text",
+     "previsioni_di_competenza_primo_anno:double",
+     "previsioni_di_competenza_secondo_anno:double",
+     "previsioni_di_competenza_terzo_anno:double"
+    ]
+   },
+   {
     "id": "bilancio-partecipativo",
     "titolo": "Bilancio partecipativo",
     "modificato": "2024-12-05T15:13:40.852000+00:00",
@@ -3021,24 +3057,6 @@
      "riaccertamenti_residui:double",
      "impegni:double",
      "fondo_pluriennale_vincolato:double"
-    ]
-   },
-   {
-    "id": "bilancio-di-previsione-previsione-entrate",
-    "titolo": "Bilancio di Previsione - Previsione Entrate",
-    "modificato": "2025-12-31T14:20:00+00:00",
-    "righe": 561,
-    "campi": [
-     "anno_di_riferimento_del_bilancio:date",
-     "titolo:int",
-     "descrizione_titolo:text",
-     "tipologia:text",
-     "descrizione_tipologia:text",
-     "categoria:text",
-     "descrizione_categoria:text",
-     "previsioni_di_competenza_primo_anno:double",
-     "previsioni_di_competenza_secondo_anno:double",
-     "previsioni_di_competenza_terzo_anno:double"
     ]
    },
    {
