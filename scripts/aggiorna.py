@@ -290,6 +290,9 @@ def scarica_indicatore(ind):
     if errori and "avvisi" not in risultato:
         risultato["avvisi"] = errori
     serie = risultato["serie"]
+    if ind.get("scala"):   # es. milioni di euro -> miliardi
+        for geo in serie:
+            serie[geo] = [[r[0], round(r[1] * ind["scala"], 1) if r[1] is not None else None] + list(r[2:]) for r in serie[geo]]
 
     if ind.get("spread"):
         s = ind["spread"]
@@ -337,7 +340,8 @@ def main():
                     t_a, v_a = sa[-1][0], sa[-1][1]
                     prima = next((x[1] for x in sa if chiave_tempo(x[0]) == (chiave_tempo(t_a)[0] - 1, chiave_tempo(t_a)[1])), None)
                     voce["assoluto"] = {"periodo": t_a, "valore": v_a * a["fattore"], "anno_prima": prima * a["fattore"] if prima is not None else None,
-                                        "etichetta": a["etichetta"], "dataset": a["dataset"], "filtri": a["filtri"], "fattore": a["fattore"]}
+                                        "etichetta": a["etichetta"], "dataset": a["dataset"], "filtri": a["filtri"], "fattore": a["fattore"],
+                                        "cosa": a.get("cosa"), "cosa_neg": a.get("cosa_neg")}
                 except Exception as e:
                     voce["assoluto"] = None
                     print(f"        {ind['id']}: numero assoluto non disponibile ({str(e)[:150]})")

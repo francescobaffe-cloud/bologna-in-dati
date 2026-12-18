@@ -38,6 +38,8 @@ def confronto(prova_variante, indicatori_scaricati, assoluti=None, storiche=None
         except Exception as e:
             note.append(f"{voce['id']}: {str(e)[:200]}")
             continue
+        if voce.get("scala"):
+            r["serie"] = {g: [[x[0], round(x[1] * voce["scala"], 1) if x[1] is not None else None] + list(x[2:]) for x in sr] for g, sr in r["serie"].items()}
         valori = _ultimi(r["serie"])
         # un totale (es. popolazione): l'aggregato UE è il totale UE, non una media; si tiene a parte
         totale_ue = valori.pop("EU27_2020", None) if voce.get("senza_media_ue") else None
@@ -48,7 +50,7 @@ def confronto(prova_variante, indicatori_scaricati, assoluti=None, storiche=None
         if a:
             try:
                 ra = prova_variante(a["dataset"], a["filtri"], ["IT"] + [p for p in UE27 if p != "IT"] + ["EU27_2020"], voce.get("da_usato"))
-                ass = {"etichetta": a["etichetta"], "valori": {}}
+                ass = {"etichetta": a["etichetta"], "cosa": a.get("cosa"), "cosa_neg": a.get("cosa_neg"), "valori": {}}
                 for geo, serie in ra["serie"].items():
                     if serie:
                         ass["valori"][geo] = [serie[-1][0], serie[-1][1] * a["fattore"]]

@@ -79,7 +79,7 @@ INDICATORI = [
     # ------------------------------------------------------------ CRESCITA
     {
         "id": "pil_trimestre",
-        "assoluto": {"dataset": 'namq_10_gdp', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_MEUR', 's_adj': 'SCA'}, "fattore": 1000000.0, "etichetta": 'euro di PIL nel trimestre (prezzi correnti)'},
+        "assoluto": {"dataset": 'namq_10_gdp', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_MEUR', 's_adj': 'SCA'}, "fattore": 1000000.0, "etichetta": 'euro di PIL nel trimestre (prezzi correnti)', "cosa": 'di PIL nel trimestre, prezzi correnti'},
         "chi_decide": {"chi": 'Nessuno da solo', "testo": "Dipende da imprese, famiglie, commercio mondiale. Lo Stato incide con tasse, spesa e riforme; l'UE con regole e fondi (PNRR); la BCE con i tassi."},
         "sezione": "Crescita",
         "titolo": "PIL, variazione sul trimestre",
@@ -93,8 +93,25 @@ INDICATORI = [
         "nota_esperto": "Volumi concatenati, destagionalizzati e corretti per il calendario. Le prime stime vengono riviste nei mesi successivi.",
     },
     {
+        "id": "pil_euro",
+        "chi_decide": {"chi": 'Nessuno da solo', "testo": "È il risultato di tutta l'economia, non di una sola decisione."},
+        "sezione": "Crescita",
+        "titolo": "PIL in euro (prezzi correnti)",
+        "dataset": "nama_10_gdp",
+        "filtri": {"na_item": "B1GQ", "unit": "CP_MEUR"},
+        "scala": 0.001,
+        "paesi": ["IT"],
+        "senza_media_ue": True,
+        "unita": "miliardi di euro",
+        "decimali": 0,
+        "da": "2000",
+        "frase": "valore di tutti i beni e servizi prodotti nel paese in un anno, in euro di quell'anno",
+        "come_leggerlo": "È in prezzi correnti: cresce anche per l'inflazione, quindi non misura la crescita reale (per quella c'è «PIL, variazione sull'anno»). È la base su cui si calcolano tutte le percentuali «del PIL» del sito.",
+        "nota_esperto": "Prodotto interno lordo a prezzi di mercato (B1GQ), milioni di euro a prezzi correnti (CP_MEUR), diviso 1.000 per averlo in miliardi. Dati annuali Istat trasmessi a Eurostat.",
+    },
+    {
         "id": "pil_anno",
-        "assoluto": {"dataset": 'namq_10_gdp', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_MEUR', 's_adj': 'SCA'}, "fattore": 1000000.0, "etichetta": 'euro di PIL nel trimestre (prezzi correnti)'},
+        "assoluto": {"dataset": 'namq_10_gdp', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_MEUR', 's_adj': 'SCA'}, "fattore": 1000000.0, "etichetta": 'euro di PIL nel trimestre (prezzi correnti)', "cosa": 'di PIL nel trimestre, prezzi correnti'},
         "chi_decide": {"chi": 'Nessuno da solo', "testo": 'Come sopra: è il risultato di molti fattori, non di una sola decisione.'},
         "sezione": "Crescita",
         "titolo": "PIL, variazione sull'anno",
@@ -109,7 +126,7 @@ INDICATORI = [
     },
     {
         "id": "pil_pro_capite",
-        "assoluto": {"dataset": 'nama_10_pc', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_EUR_HAB'}, "fattore": 1, "etichetta": 'euro per abitante (prezzi correnti)'},
+        "assoluto": {"dataset": 'nama_10_pc', "filtri": {'na_item': 'B1GQ', 'unit': 'CP_EUR_HAB'}, "fattore": 1, "etichetta": 'euro per abitante (prezzi correnti)', "cosa": 'di PIL per abitante, prezzi correnti'},
         "chi_decide": {"chi": 'Nessuno da solo', "testo": 'Riflette decenni di scelte e di andamento economico, non un singolo governo.'},
         "sezione": "Crescita",
         "titolo": "PIL pro capite (UE = 100)",
@@ -174,7 +191,7 @@ INDICATORI = [
     # ------------------------------------------------------------ CONTI PUBBLICI E FINANZA
     {
         "id": "debito",
-        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'GD', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di debito pubblico'},
+        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'GD', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di debito pubblico', "cosa": 'di debito pubblico'},
         "chi_decide": {"chi": 'Stato', "testo": 'Il debito è soprattutto dello Stato centrale. Le regole di bilancio sono fissate in sede UE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Debito pubblico / PIL",
@@ -189,7 +206,7 @@ INDICATORI = [
     },
     {
         "id": "deficit",
-        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'B9', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di saldo di bilancio'},
+        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'B9', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di saldo di bilancio', "cosa": 'di avanzo (entrate oltre le spese)', "cosa_neg": 'di deficit (spese oltre le entrate)'},
         "chi_decide": {"chi": 'Stato', "testo": 'Il Governo lo decide ogni anno con la legge di bilancio approvata dal Parlamento, dentro le regole UE.'},
         "sezione": "Conti pubblici e finanza",
         "titolo": "Saldo di bilancio / PIL",
@@ -641,6 +658,7 @@ INDICATORI = [
     # Spesa pubblica per funzione (COFOG): difesa, vecchiaia (pensioni), sanità; tasse; interessi; trasporti.
     {
         "id": "spesa_difesa",
+        "assoluto": {"dataset": 'gov_10a_exp', "filtri": {'cofog99': 'GF02', 'na_item': 'TE', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di spesa pubblica per la difesa', "cosa": 'per la difesa'},
         "chi_decide": {"chi": 'Stato', "testo": "La spesa militare la decide il Governo con la legge di bilancio, approvata dal Parlamento. Gli impegni NATO (2% del PIL, poi 3,5% + 1,5%) sono obiettivi politici, non vincoli di legge."},
         "sezione": "Armi e difesa",
         "titolo": "Spesa pubblica per la difesa / PIL",
@@ -653,6 +671,7 @@ INDICATORI = [
     },
     {
         "id": "pressione_fiscale",
+        "assoluto": {"dataset": 'gov_10a_taxag', "filtri": {'na_item': 'D2_D5_D91_D61_M_D995', 'sector': 'S13_S212', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di tasse e contributi', "cosa": 'di tasse e contributi'},
         "chi_decide": {"chi": 'Stato', "testo": "Le tasse principali (IRPEF, IVA, IRES) e i contributi li decidono Governo e Parlamento. Regioni e Comuni hanno addizionali e tributi propri (IRAP, IMU, TARI)."},
         "sezione": "Manovra e tasse",
         "titolo": "Pressione fiscale",
@@ -666,6 +685,7 @@ INDICATORI = [
     },
     {
         "id": "spesa_interessi",
+        "assoluto": {"dataset": 'gov_10dd_edpt1', "filtri": {'na_item': 'D41PAY', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di interessi sul debito', "cosa": 'di interessi sul debito'},
         "chi_decide": {"chi": 'Mercati', "testo": "Dipende dal debito accumulato e dai tassi: li fissano i mercati quando lo Stato emette titoli, guardando ai conti pubblici e alla politica della BCE."},
         "sezione": "Manovra e tasse",
         "titolo": "Spesa per interessi sul debito / PIL",
@@ -678,6 +698,7 @@ INDICATORI = [
     },
     {
         "id": "spesa_pensioni",
+        "assoluto": {"dataset": 'gov_10a_exp', "filtri": {'cofog99': 'GF1002', 'na_item': 'TE', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di spesa per le pensioni di vecchiaia', "cosa": 'per le pensioni di vecchiaia'},
         "chi_decide": {"chi": 'Stato', "testo": "Le regole delle pensioni (età, calcolo, rivalutazioni) le decidono Governo e Parlamento; l'INPS le paga."},
         "sezione": "Pensioni",
         "titolo": "Spesa pubblica per la vecchiaia (pensioni) / PIL",
@@ -690,6 +711,7 @@ INDICATORI = [
     },
     {
         "id": "spesa_sanita",
+        "assoluto": {"dataset": 'gov_10a_exp', "filtri": {'cofog99': 'GF07', 'na_item': 'TE', 'sector': 'S13', 'unit': 'MIO_EUR'}, "fattore": 1000000.0, "etichetta": 'euro di spesa pubblica per la sanità', "cosa": 'per la sanità pubblica'},
         "chi_decide": {"chi": 'Regione', "testo": "Lo Stato decide quanto mettere nel Fondo sanitario nazionale; le Regioni organizzano ospedali, ASL e liste d'attesa."},
         "sezione": "Sanità",
         "titolo": "Spesa pubblica per la sanità / PIL",
