@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:18:12.795789+00:00",
+ "generato": "2026-12-18T13:53:44.030270+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -15,7 +15,7 @@
     "https://www.rfi.fr/en/europe/rss",
     "https://www.rfi.fr/en/rss"
    ],
-   "titoli": 53,
+   "titoli": 50,
    "errori": []
   },
   "Eunews": {
@@ -72,7 +72,7 @@
    "feed": [
     "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada"
    ],
-   "titoli": 62,
+   "titoli": 61,
    "errori": []
   },
   "The Guardian (Europa)": {
@@ -166,6 +166,66 @@
   }
  },
  "titoli": [
+  {
+   "testata": "El País (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "‘Mangionistas’: the supporters of the self-confessed killer who became a symbol against the cruelty of the US healthcare system",
+   "link": "https://english.elpais.com/usa/2026-12-18/mangionistas-the-supporters-of-the-self-confessed-killer-who-became-a-symbol-against-the-cruelty-of-the-us-healthcare-system.html",
+   "data": "2026-12-18T13:21:36+00:00",
+   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "healthcare",
+     "sanità"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "China guarded on India's trade pacts with U.S., EU, Canada; state media sees supply-chain ambitions",
+   "link": "https://www.thehindu.com/news/international/china-guarded-on-indias-trade-pacts-with-us-eu-canada-state-media-sees-supply-chain-ambitions/article71831388.ece",
+   "data": "2026-12-18T13:17:49+00:00",
+   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Sweden says it beat tobacco, but EU’s goal is nicotine too",
+   "link": "https://www.rapporteur.com/news/sweden-says-it-beat-tobacco-but-eus-goal-is-nicotine-too/",
+   "data": "2026-12-18T12:58:05+00:00",
+   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
   {
    "testata": "The Guardian (Europa)",
    "area": "europa",
@@ -272,6 +332,32 @@
    ]
   },
   {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU countries delay talks on ‘Made in Europe’, auto emission rules",
+   "link": "https://www.rapporteur.com/news/eu-countries-delay-talks-on-made-in-europe-auto-emission-rules/",
+   "data": "2026-12-18T12:31:12+00:00",
+   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ],
+    [
+     "emission",
+     "emissioni"
+    ]
+   ]
+  },
+  {
    "testata": "DW",
    "area": "mondo",
    "area_testata": "europa",
@@ -343,6 +429,26 @@
     [
      "eu",
      "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Japan’s new PM commits to higher defence spend, ties with India, Quad",
+   "link": "https://www.thehindu.com/news/international/japans-new-pm-commits-to-higher-defence-spend-ties-with-india-quad/article70198094.ece",
+   "data": "2026-12-18T11:57:58+00:00",
+   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defence",
+     "difesa"
     ]
    ]
   },
@@ -1336,6 +1442,26 @@
    "link": "https://www.dw.com/en/a-reset-of-diplomatic-ties-between-the-eu-and-the-aes/a-80230135?maca=en-rss-en-all-1573-rdf",
    "data": "2026-12-18T06:39:00+00:00",
    "visto": "2026-12-18T11:15:35.223596+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "A reset of diplomatic ties between the EU and the Sahel?",
+   "link": "https://www.dw.com/en/a-reset-of-diplomatic-ties-between-the-eu-and-the-sahel/a-80230135?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-18T06:39:00+00:00",
+   "visto": "2026-12-18T13:53:44.030270+00:00",
    "caldi": [
     "ue"
    ],

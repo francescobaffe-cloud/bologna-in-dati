@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:17:36.807714+00:00",
+ "generato": "2026-12-18T13:53:02.018134+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 167,
+   "titoli": 168,
    "errori": []
   },
   "Corriere della Sera": {
@@ -196,6 +196,102 @@
  ],
  "titoli": [
   {
+   "testata": "ANSA",
+   "titolo": "Gommone con migranti a bordo contro la scogliera a Lampedusa, almeno 15 morti",
+   "link": "https://www.ansa.it/sito/notizie/cronaca/2026/12/18/gommone-con-migranti-a-bordo-contro-la-scogliera-a-lampedusa-almeno-15-morti_96342136-aa0e-4895-a866-eb2905301958.html",
+   "data": "2026-12-18T13:47:01+00:00",
+   "visto": "2026-12-18T13:53:02.018134+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Ultimo blitz sul condono: il governo riapre la sanatoria 2003 di Berlusconi in tutta l’Italia",
+   "link": "https://www.repubblica.it/economia/2026/12/18/news/condono_governo_riapertura_sanatoria_2003_berlusconi_italia-425807528/?rss",
+   "data": "2026-12-18T13:44:22+00:00",
+   "visto": "2026-12-18T13:53:02.018134+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Ultimo",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Mark Zuckerberg papà per la quarta volta: è nato Leo, il primo figlio maschio del fondatore di Facebook",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/mark-zuckerberg-papa-per-la-quarta-volta-e-nato-leo-il-primo-figlio-maschio-del-fondatore-di-facebook/8606971/",
+   "data": "2026-12-18T13:42:14+00:00",
+   "visto": "2026-12-18T13:53:02.018134+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Mark Zuckerberg",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Idroelettrico, l’emendamento affossa le utility in Borsa. Le associazioni chiedono lo stralcio",
+   "link": "https://www.repubblica.it/economia/2026/12/18/news/idroelettrico_emendamento_manovra_utility_borsa_a2a_enel_iren-425807462/?rss",
+   "data": "2026-12-18T13:37:39+00:00",
+   "visto": "2026-12-18T13:53:02.018134+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Condono in Campania verso il traguardo, via libera della Cultura",
+   "link": "https://www.ilsole24ore.com/art/condono-campania-il-traguardo-via-libera-cultura-AJKLtGqC",
+   "data": "2026-12-18T13:36:00+00:00",
+   "visto": "2026-12-18T13:53:02.018134+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Aeroporto Bologna cresce, 'nel 2032 puntiamo a 15 milioni di passeggeri'",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/18/aeroporto-bologna-cresce-nel-2032-puntiamo-a-15-milioni-di-passeggeri_a944c940-aa08-46fd-abaa-69462cff48df.html",
+   "data": "2026-12-18T13:23:13+00:00",
+   "visto": "2026-12-18T13:53:02.018134+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "treni"
+   ]
+  },
+  {
    "testata": "Il Fatto Quotidiano",
    "titolo": "Il governo riscrive il bonus per i giovani lavoratori. Che resta più generoso per chi guadagna di più",
    "link": "https://www.ilfattoquotidiano.it/2026/12/18/bonus-under-30-reddito-imponibile-irpef-notizie/8606944/",
@@ -209,6 +305,9 @@
    "dichiarazione": false,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -225,6 +324,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -241,6 +343,9 @@
    "dichiarazione": false,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
