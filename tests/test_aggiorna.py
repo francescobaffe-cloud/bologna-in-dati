@@ -738,3 +738,39 @@ def test_radar_temi_citta_bologna():
     assert per["https://www.ilrestodelcarlino.it/bologna/cronaca/tram-1"]["bologna"] is True
     assert "https://www.ilrestodelcarlino.it/bologna/cronaca/rina-2" not in per   # nessun tema caldo nominato
     assert "https://www.ansa.it/toscana/x-3" not in per                          # cantieri, ma non a Bologna
+
+
+def test_radar_temi_caldi_nazionali():
+    import radar
+    from datetime import datetime, timezone
+    assert radar.temi_nazionali("Bruxelles boccia la manovra") == ["ue", "manovra"]
+    assert radar.temi_nazionali("Sanremo, ecco i cantanti in gara") == []
+    adesso = datetime(2026, 12, 17, 6, tzinfo=timezone.utc)
+    nuovi = [{"testata": "ANSA", "titolo": "Riarmo, la Nato chiede più spese militari", "link": "https://www.ansa.it/sito/x-1", "data": "2026-12-16T10:00:00+00:00"},
+             {"testata": "ANSA", "titolo": "Sanremo, ecco i cantanti in gara", "link": "https://www.ansa.it/sito/x-2", "data": "2026-12-16T11:00:00+00:00"},
+             {"testata": "il Resto del Carlino", "titolo": "Pensionato truffato in centro", "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/p-3", "data": "2026-12-16T12:00:00+00:00"}]
+    r = radar.aggiorna_radar(_dati_radar(), {}, adesso=adesso, raccogli_fn=lambda: (nuovi, {}))
+    per = {x["link"]: x for x in r["titoli"]}
+    assert per["https://www.ansa.it/sito/x-1"]["caldi"] == ["armi"]
+    assert "https://www.ansa.it/sito/x-2" not in per                                  # nessun tema caldo nominato
+    assert "https://www.ilrestodelcarlino.it/bologna/cronaca/p-3" not in per          # cronaca di Bologna: valgono solo i temi della città
+
+
+def test_radar_estero_area_e_parole_inglesi():
+    import radar
+    from datetime import datetime, timezone
+    c, a, p = radar.parole_en("EU agrees new defence budget as energy prices climb")
+    assert c == ["armi", "energia", "ue", "manovra", "prezzi"] and "economia" in a
+    assert ["defence", "difesa"] in p and ["eu", "UE"] in p
+    adesso = datetime(2026, 12, 18, 6, tzinfo=timezone.utc)
+    nuovi = [{"testata": "Politico Europe", "titolo": "Brussels unveils migration pact", "link": "https://www.politico.eu/a", "data": "2026-12-17T10:00:00+00:00"},
+             {"testata": "BBC World", "titolo": "Celebrity wedding in Hollywood", "link": "https://www.bbc.com/b", "data": "2026-12-17T10:00:00+00:00"},
+             {"testata": "The Guardian (Europa)", "titolo": "Floods hit Spain", "link": "https://www.theguardian.com/c", "data": "2026-12-17T09:00:00+00:00"},
+             {"testata": "The Guardian (Mondo)", "titolo": "Floods hit Spain", "link": "https://www.theguardian.com/c", "data": "2026-12-17T09:00:00+00:00"},
+             {"testata": "Eunews", "titolo": "Bruxelles, via libera al piano sui migranti", "link": "https://www.eunews.it/d", "data": "2026-12-17T08:00:00+00:00"}]
+    r = radar.aggiorna_estero({}, adesso=adesso, raccogli_fn=lambda: (nuovi, {}))
+    per = {x["link"]: x for x in r["titoli"]}
+    assert per["https://www.politico.eu/a"]["area"] == "europa" and per["https://www.politico.eu/a"]["caldi"] == ["ue", "migranti"]
+    assert "https://www.bbc.com/b" not in per                                      # nessun tema
+    assert per["https://www.theguardian.com/c"]["area"] == "europa"                # stesso link in due feed: vale la prima area
+    assert per["https://www.eunews.it/d"]["lingua"] == "it" and per["https://www.eunews.it/d"]["parole"] == []
