@@ -1,11 +1,1 @@
-{
- "stato": "nessuna_fonte",
- "registro": [
-  "BCE FM M.IT.....: HTTPError HTTP Error 404: Not Found",
-  "BCE FM M.IT......: HTTPError HTTP Error 400: Bad Request",
-  "BCE FM M.IT....: HTTPError HTTP Error 400: Bad Request",
-  "Banca d'Italia https://infostat.bancaditalia.it/inquiry/api/data/BMK0100?format=csv: HTTPError HTTP Error 404: Not Found",
-  "Banca d'Italia https://infostat.bancaditalia.it/inquiry/rest/BMK0100/csv: HTTPError HTTP Error 404: Not Found",
-  "Banca d'Italia https://infostat.bancaditalia.it/GIAVAInquiry-public/publish/BMK0100?format=csv: HTTPError HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe l"
- ]
-}
+{"stato": "ok", "registro": ["btp30: ok, 396 mesi, ultimo ['2026-11', 4.96, None]"], "aggiornato": "2026-12-18T15:00:10Z"}

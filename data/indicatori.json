@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T14:40:29Z",
+ "generato": "2026-12-18T15:00:10Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -13876,7 +13876,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -17036,7 +17036,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -20255,7 +20255,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -21367,7 +21367,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -21555,7 +21555,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -22667,7 +22667,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -22982,7 +22982,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38440,
@@ -26260,7 +26260,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -29540,7 +29540,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -30312,7 +30312,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 23265000,
@@ -30631,7 +30631,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -30948,7 +30948,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -35529,7 +35529,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -35900,7 +35900,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -36248,7 +36248,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -36609,7 +36609,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -36929,7 +36929,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -37081,7 +37081,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -37219,7 +37219,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -37492,7 +37492,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -37732,7 +37732,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -38152,7 +38152,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -38570,7 +38570,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -39334,7 +39334,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -42553,7 +42553,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -45772,7 +45772,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -46879,7 +46879,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -50146,7 +50146,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -50412,7 +50412,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -50642,7 +50642,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -51868,7 +51868,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -52128,7 +52128,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -52388,7 +52388,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -52688,7 +52688,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -53090,7 +53090,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -53378,7 +53378,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -53718,7 +53718,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -53936,7 +53936,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -54180,7 +54180,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 28301000000.0,
@@ -54498,7 +54498,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 974911000000.0,
@@ -54815,7 +54815,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 87158000000.0,
@@ -55069,7 +55069,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 306359000000.0,
@@ -55329,7 +55329,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 146075000000.0,
@@ -55570,7 +55570,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bds/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ferma"
   },
   {
@@ -55863,7 +55863,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carhab/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -56153,7 +56153,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -58046,7 +58046,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -58386,7 +58386,7 @@
     "dataset": "FM/B.U2.EUR.4F.KR.DFR.LEV",
     "url": "https://data.ecb.europa.eu/data/datasets/FM"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   },
   {
@@ -61639,7 +61639,2017 @@
     "dataset": "MIR/M.IT.B.A2C.A.R.A.2250.EUR.N / MIR/M.U2.B.A2C.A.R.A.2250.EUR.N",
     "url": "https://data.ecb.europa.eu/data/datasets/MIR"
    },
-   "scaricato": "2026-12-18T14:40:29Z",
+   "scaricato": "2026-12-18T15:00:10Z",
+   "stato": "ok"
+  },
+  {
+   "id": "btp30",
+   "sezione": "Conti pubblici e finanza",
+   "titolo": "Rendimento del BTP a 30 anni",
+   "unita": "%",
+   "decimali": 2,
+   "frase": "interesse annuo lordo che lo Stato paga a chi gli presta soldi per 30 anni (BTP di riferimento, media del mese)",
+   "come_leggerlo": "Più è alto, più costa allo Stato finanziarsi a lungo. Di solito è più alto del rendimento a 10 anni, perché chi presta per più tempo chiede di più. È un dato lordo, prima delle tasse (12,5% sui titoli di Stato).",
+   "nota_esperto": "Banca d'Italia, BDS, tavola BMK0100 «Titoli di Stato guida», serie MFN_BMK.M.020.922.0.EUR.230 (rendimento lordo del BTP benchmark a 30 anni, media mensile). Il dato a 10 anni del sito viene invece da Eurostat (criterio di convergenza), con un metodo diverso: i due numeri non vanno confrontati tra loro alla seconda cifra.",
+   "chi_decide": {
+    "chi": "Mercati",
+    "testo": "Lo fissano le aste del Tesoro e gli scambi sul mercato, guardando ai conti pubblici, all'inflazione e ai tassi della BCE."
+   },
+   "paesi": [
+    "IT"
+   ],
+   "serie": {
+    "IT": [
+     [
+      "1993-12",
+      9.5,
+      null
+     ],
+     [
+      "1994-01",
+      9.17,
+      null
+     ],
+     [
+      "1994-02",
+      9.32,
+      null
+     ],
+     [
+      "1994-03",
+      9.97,
+      null
+     ],
+     [
+      "1994-04",
+      9.59,
+      null
+     ],
+     [
+      "1994-05",
+      9.92,
+      null
+     ],
+     [
+      "1994-06",
+      10.72,
+      null
+     ],
+     [
+      "1994-07",
+      11.15,
+      null
+     ],
+     [
+      "1994-08",
+      11.94,
+      null
+     ],
+     [
+      "1994-09",
+      12.33,
+      null
+     ],
+     [
+      "1994-10",
+      12.35,
+      null
+     ],
+     [
+      "1994-11",
+      12.32,
+      null
+     ],
+     [
+      "1994-12",
+      12.49,
+      null
+     ],
+     [
+      "1995-01",
+      12.68,
+      null
+     ],
+     [
+      "1995-02",
+      12.74,
+      null
+     ],
+     [
+      "1995-03",
+      13.64,
+      null
+     ],
+     [
+      "1995-04",
+      13.44,
+      null
+     ],
+     [
+      "1995-05",
+      12.55,
+      null
+     ],
+     [
+      "1995-06",
+      12.64,
+      null
+     ],
+     [
+      "1995-07",
+      12.49,
+      null
+     ],
+     [
+      "1995-08",
+      12.01,
+      null
+     ],
+     [
+      "1995-09",
+      11.9,
+      null
+     ],
+     [
+      "1995-10",
+      12.3,
+      null
+     ],
+     [
+      "1995-11",
+      11.97,
+      null
+     ],
+     [
+      "1995-12",
+      11.58,
+      null
+     ],
+     [
+      "1996-01",
+      10.8,
+      null
+     ],
+     [
+      "1996-02",
+      10.84,
+      null
+     ],
+     [
+      "1996-03",
+      10.93,
+      null
+     ],
+     [
+      "1996-04",
+      10.64,
+      null
+     ],
+     [
+      "1996-05",
+      10.06,
+      null
+     ],
+     [
+      "1996-06",
+      9.88,
+      null
+     ],
+     [
+      "1996-07",
+      9.76,
+      null
+     ],
+     [
+      "1996-08",
+      9.79,
+      null
+     ],
+     [
+      "1996-09",
+      9.49,
+      null
+     ],
+     [
+      "1996-10",
+      8.74,
+      null
+     ],
+     [
+      "1996-11",
+      8.22,
+      null
+     ],
+     [
+      "1996-12",
+      8.1,
+      null
+     ],
+     [
+      "1997-01",
+      7.93,
+      null
+     ],
+     [
+      "1997-02",
+      7.94,
+      null
+     ],
+     [
+      "1997-03",
+      8.28,
+      null
+     ],
+     [
+      "1997-04",
+      8.08,
+      null
+     ],
+     [
+      "1997-05",
+      7.9,
+      null
+     ],
+     [
+      "1997-06",
+      7.71,
+      null
+     ],
+     [
+      "1997-07",
+      7.22,
+      null
+     ],
+     [
+      "1997-08",
+      7.3,
+      null
+     ],
+     [
+      "1997-09",
+      6.97,
+      null
+     ],
+     [
+      "1997-10",
+      6.74,
+      null
+     ],
+     [
+      "1997-11",
+      6.6,
+      null
+     ],
+     [
+      "1997-12",
+      6.13,
+      null
+     ],
+     [
+      "1998-01",
+      5.94,
+      null
+     ],
+     [
+      "1998-02",
+      5.9,
+      null
+     ],
+     [
+      "1998-03",
+      5.74,
+      null
+     ],
+     [
+      "1998-04",
+      5.65,
+      null
+     ],
+     [
+      "1998-05",
+      5.73,
+      null
+     ],
+     [
+      "1998-06",
+      5.61,
+      null
+     ],
+     [
+      "1998-07",
+      5.54,
+      null
+     ],
+     [
+      "1998-08",
+      5.4,
+      null
+     ],
+     [
+      "1998-09",
+      5.34,
+      null
+     ],
+     [
+      "1998-10",
+      5.45,
+      null
+     ],
+     [
+      "1998-11",
+      5.28,
+      null
+     ],
+     [
+      "1998-12",
+      4.78,
+      null
+     ],
+     [
+      "1999-01",
+      4.79,
+      null
+     ],
+     [
+      "1999-02",
+      4.97,
+      null
+     ],
+     [
+      "1999-03",
+      5.23,
+      null
+     ],
+     [
+      "1999-04",
+      5.08,
+      null
+     ],
+     [
+      "1999-05",
+      5.25,
+      null
+     ],
+     [
+      "1999-06",
+      5.5,
+      null
+     ],
+     [
+      "1999-07",
+      5.67,
+      null
+     ],
+     [
+      "1999-08",
+      5.86,
+      null
+     ],
+     [
+      "1999-09",
+      5.97,
+      null
+     ],
+     [
+      "1999-10",
+      6.14,
+      null
+     ],
+     [
+      "1999-11",
+      5.86,
+      null
+     ],
+     [
+      "1999-12",
+      5.94,
+      null
+     ],
+     [
+      "2000-01",
+      6.28,
+      null
+     ],
+     [
+      "2000-02",
+      6.11,
+      null
+     ],
+     [
+      "2000-03",
+      5.98,
+      null
+     ],
+     [
+      "2000-04",
+      5.86,
+      null
+     ],
+     [
+      "2000-05",
+      5.98,
+      null
+     ],
+     [
+      "2000-06",
+      5.89,
+      null
+     ],
+     [
+      "2000-07",
+      5.94,
+      null
+     ],
+     [
+      "2000-08",
+      5.84,
+      null
+     ],
+     [
+      "2000-09",
+      5.98,
+      null
+     ],
+     [
+      "2000-10",
+      6.02,
+      null
+     ],
+     [
+      "2000-11",
+      6.03,
+      null
+     ],
+     [
+      "2000-12",
+      5.89,
+      null
+     ],
+     [
+      "2001-01",
+      5.8,
+      null
+     ],
+     [
+      "2001-02",
+      5.78,
+      null
+     ],
+     [
+      "2001-03",
+      5.77,
+      null
+     ],
+     [
+      "2001-04",
+      5.88,
+      null
+     ],
+     [
+      "2001-05",
+      6.04,
+      null
+     ],
+     [
+      "2001-06",
+      6.0,
+      null
+     ],
+     [
+      "2001-07",
+      5.97,
+      null
+     ],
+     [
+      "2001-08",
+      5.8,
+      null
+     ],
+     [
+      "2001-09",
+      5.9,
+      null
+     ],
+     [
+      "2001-10",
+      5.65,
+      null
+     ],
+     [
+      "2001-11",
+      5.4,
+      null
+     ],
+     [
+      "2001-12",
+      5.48,
+      null
+     ],
+     [
+      "2002-01",
+      5.55,
+      null
+     ],
+     [
+      "2002-02",
+      5.6,
+      null
+     ],
+     [
+      "2002-03",
+      5.78,
+      null
+     ],
+     [
+      "2002-04",
+      5.8,
+      null
+     ],
+     [
+      "2002-05",
+      5.77,
+      null
+     ],
+     [
+      "2002-06",
+      5.61,
+      null
+     ],
+     [
+      "2002-07",
+      5.48,
+      null
+     ],
+     [
+      "2002-08",
+      5.28,
+      null
+     ],
+     [
+      "2002-09",
+      5.16,
+      null
+     ],
+     [
+      "2002-10",
+      5.3,
+      null
+     ],
+     [
+      "2002-11",
+      5.33,
+      null
+     ],
+     [
+      "2002-12",
+      5.17,
+      null
+     ],
+     [
+      "2003-01",
+      5.03,
+      null
+     ],
+     [
+      "2003-02",
+      4.92,
+      null
+     ],
+     [
+      "2003-03",
+      4.99,
+      null
+     ],
+     [
+      "2003-04",
+      5.08,
+      null
+     ],
+     [
+      "2003-05",
+      4.84,
+      null
+     ],
+     [
+      "2003-06",
+      4.72,
+      null
+     ],
+     [
+      "2003-07",
+      5.03,
+      null
+     ],
+     [
+      "2003-08",
+      5.08,
+      null
+     ],
+     [
+      "2003-09",
+      5.13,
+      null
+     ],
+     [
+      "2003-10",
+      5.17,
+      null
+     ],
+     [
+      "2003-11",
+      5.24,
+      null
+     ],
+     [
+      "2003-12",
+      5.21,
+      null
+     ],
+     [
+      "2004-01",
+      5.15,
+      null
+     ],
+     [
+      "2004-02",
+      5.11,
+      null
+     ],
+     [
+      "2004-03",
+      4.97,
+      null
+     ],
+     [
+      "2004-04",
+      5.1,
+      null
+     ],
+     [
+      "2004-05",
+      5.23,
+      null
+     ],
+     [
+      "2004-06",
+      5.23,
+      null
+     ],
+     [
+      "2004-07",
+      5.13,
+      null
+     ],
+     [
+      "2004-08",
+      4.99,
+      null
+     ],
+     [
+      "2004-09",
+      4.92,
+      null
+     ],
+     [
+      "2004-10",
+      4.82,
+      null
+     ],
+     [
+      "2004-11",
+      4.69,
+      null
+     ],
+     [
+      "2004-12",
+      4.45,
+      null
+     ],
+     [
+      "2005-01",
+      4.32,
+      null
+     ],
+     [
+      "2005-02",
+      4.21,
+      null
+     ],
+     [
+      "2005-03",
+      4.41,
+      null
+     ],
+     [
+      "2005-04",
+      4.3,
+      null
+     ],
+     [
+      "2005-05",
+      4.14,
+      null
+     ],
+     [
+      "2005-06",
+      4.01,
+      null
+     ],
+     [
+      "2005-07",
+      4.07,
+      null
+     ],
+     [
+      "2005-08",
+      4.04,
+      null
+     ],
+     [
+      "2005-09",
+      3.87,
+      null
+     ],
+     [
+      "2005-10",
+      3.97,
+      null
+     ],
+     [
+      "2005-11",
+      4.12,
+      null
+     ],
+     [
+      "2005-12",
+      4.0,
+      null
+     ],
+     [
+      "2006-01",
+      3.94,
+      null
+     ],
+     [
+      "2006-02",
+      4.1,
+      null
+     ],
+     [
+      "2006-03",
+      4.24,
+      null
+     ],
+     [
+      "2006-04",
+      4.59,
+      null
+     ],
+     [
+      "2006-05",
+      4.68,
+      null
+     ],
+     [
+      "2006-06",
+      4.7,
+      null
+     ],
+     [
+      "2006-07",
+      4.7,
+      null
+     ],
+     [
+      "2006-08",
+      4.55,
+      null
+     ],
+     [
+      "2006-09",
+      4.36,
+      null
+     ],
+     [
+      "2006-10",
+      4.34,
+      null
+     ],
+     [
+      "2006-11",
+      4.22,
+      null
+     ],
+     [
+      "2006-12",
+      4.28,
+      null
+     ],
+     [
+      "2007-01",
+      4.49,
+      null
+     ],
+     [
+      "2007-02",
+      4.52,
+      null
+     ],
+     [
+      "2007-03",
+      4.47,
+      null
+     ],
+     [
+      "2007-04",
+      4.69,
+      null
+     ],
+     [
+      "2007-05",
+      4.78,
+      null
+     ],
+     [
+      "2007-06",
+      5.05,
+      null
+     ],
+     [
+      "2007-07",
+      5.02,
+      null
+     ],
+     [
+      "2007-08",
+      4.9,
+      null
+     ],
+     [
+      "2007-09",
+      4.9,
+      null
+     ],
+     [
+      "2007-10",
+      4.91,
+      null
+     ],
+     [
+      "2007-11",
+      4.87,
+      null
+     ],
+     [
+      "2007-12",
+      4.96,
+      null
+     ],
+     [
+      "2008-01",
+      4.93,
+      null
+     ],
+     [
+      "2008-02",
+      4.96,
+      null
+     ],
+     [
+      "2008-03",
+      5.04,
+      null
+     ],
+     [
+      "2008-04",
+      5.06,
+      null
+     ],
+     [
+      "2008-05",
+      5.13,
+      null
+     ],
+     [
+      "2008-06",
+      5.32,
+      null
+     ],
+     [
+      "2008-07",
+      5.37,
+      null
+     ],
+     [
+      "2008-08",
+      5.19,
+      null
+     ],
+     [
+      "2008-09",
+      5.26,
+      null
+     ],
+     [
+      "2008-10",
+      5.08,
+      null
+     ],
+     [
+      "2008-11",
+      5.15,
+      null
+     ],
+     [
+      "2008-12",
+      5.09,
+      null
+     ],
+     [
+      "2009-01",
+      5.39,
+      null
+     ],
+     [
+      "2009-02",
+      5.31,
+      null
+     ],
+     [
+      "2009-03",
+      5.44,
+      null
+     ],
+     [
+      "2009-04",
+      5.26,
+      null
+     ],
+     [
+      "2009-05",
+      5.27,
+      null
+     ],
+     [
+      "2009-06",
+      5.47,
+      null
+     ],
+     [
+      "2009-07",
+      5.34,
+      null
+     ],
+     [
+      "2009-08",
+      5.02,
+      null
+     ],
+     [
+      "2009-09",
+      5.01,
+      null
+     ],
+     [
+      "2009-10",
+      4.94,
+      null
+     ],
+     [
+      "2009-11",
+      4.9,
+      null
+     ],
+     [
+      "2009-12",
+      4.82,
+      null
+     ],
+     [
+      "2010-01",
+      4.88,
+      null
+     ],
+     [
+      "2010-02",
+      4.86,
+      null
+     ],
+     [
+      "2010-03",
+      4.87,
+      null
+     ],
+     [
+      "2010-04",
+      4.83,
+      null
+     ],
+     [
+      "2010-05",
+      4.92,
+      null
+     ],
+     [
+      "2010-06",
+      5.1,
+      null
+     ],
+     [
+      "2010-07",
+      5.01,
+      null
+     ],
+     [
+      "2010-08",
+      4.75,
+      null
+     ],
+     [
+      "2010-09",
+      4.79,
+      null
+     ],
+     [
+      "2010-10",
+      4.72,
+      null
+     ],
+     [
+      "2010-11",
+      5.02,
+      null
+     ],
+     [
+      "2010-12",
+      5.34,
+      null
+     ],
+     [
+      "2011-01",
+      5.45,
+      null
+     ],
+     [
+      "2011-02",
+      5.49,
+      null
+     ],
+     [
+      "2011-03",
+      5.6,
+      null
+     ],
+     [
+      "2011-04",
+      5.59,
+      null
+     ],
+     [
+      "2011-05",
+      5.51,
+      null
+     ],
+     [
+      "2011-06",
+      5.59,
+      null
+     ],
+     [
+      "2011-07",
+      6.02,
+      null
+     ],
+     [
+      "2011-08",
+      6.05,
+      null
+     ],
+     [
+      "2011-09",
+      6.5,
+      null
+     ],
+     [
+      "2011-10",
+      6.6,
+      null
+     ],
+     [
+      "2011-11",
+      7.17,
+      null
+     ],
+     [
+      "2011-12",
+      6.8,
+      null
+     ],
+     [
+      "2012-01",
+      6.82,
+      null
+     ],
+     [
+      "2012-02",
+      6.03,
+      null
+     ],
+     [
+      "2012-03",
+      5.69,
+      null
+     ],
+     [
+      "2012-04",
+      6.11,
+      null
+     ],
+     [
+      "2012-05",
+      6.09,
+      null
+     ],
+     [
+      "2012-06",
+      6.24,
+      null
+     ],
+     [
+      "2012-07",
+      6.42,
+      null
+     ],
+     [
+      "2012-08",
+      6.34,
+      null
+     ],
+     [
+      "2012-09",
+      5.87,
+      null
+     ],
+     [
+      "2012-10",
+      5.64,
+      null
+     ],
+     [
+      "2012-11",
+      5.52,
+      null
+     ],
+     [
+      "2012-12",
+      5.14,
+      null
+     ],
+     [
+      "2013-01",
+      4.94,
+      null
+     ],
+     [
+      "2013-02",
+      5.12,
+      null
+     ],
+     [
+      "2013-03",
+      5.28,
+      null
+     ],
+     [
+      "2013-04",
+      4.99,
+      null
+     ],
+     [
+      "2013-05",
+      4.74,
+      null
+     ],
+     [
+      "2013-06",
+      5.04,
+      null
+     ],
+     [
+      "2013-07",
+      5.14,
+      null
+     ],
+     [
+      "2013-08",
+      5.06,
+      null
+     ],
+     [
+      "2013-09",
+      5.16,
+      null
+     ],
+     [
+      "2013-10",
+      5.01,
+      null
+     ],
+     [
+      "2013-11",
+      4.95,
+      null
+     ],
+     [
+      "2013-12",
+      4.9,
+      null
+     ],
+     [
+      "2014-01",
+      4.7,
+      null
+     ],
+     [
+      "2014-02",
+      4.55,
+      null
+     ],
+     [
+      "2014-03",
+      4.37,
+      null
+     ],
+     [
+      "2014-04",
+      4.22,
+      null
+     ],
+     [
+      "2014-05",
+      4.15,
+      null
+     ],
+     [
+      "2014-06",
+      4.04,
+      null
+     ],
+     [
+      "2014-07",
+      3.99,
+      null
+     ],
+     [
+      "2014-08",
+      3.82,
+      null
+     ],
+     [
+      "2014-09",
+      3.7,
+      null
+     ],
+     [
+      "2014-10",
+      3.76,
+      null
+     ],
+     [
+      "2014-11",
+      3.7,
+      null
+     ],
+     [
+      "2014-12",
+      3.33,
+      null
+     ],
+     [
+      "2015-01",
+      3.02,
+      null
+     ],
+     [
+      "2015-02",
+      2.63,
+      null
+     ],
+     [
+      "2015-03",
+      2.17,
+      null
+     ],
+     [
+      "2015-04",
+      2.26,
+      null
+     ],
+     [
+      "2015-05",
+      2.87,
+      null
+     ],
+     [
+      "2015-06",
+      3.23,
+      null
+     ],
+     [
+      "2015-07",
+      3.12,
+      null
+     ],
+     [
+      "2015-08",
+      2.84,
+      null
+     ],
+     [
+      "2015-09",
+      2.95,
+      null
+     ],
+     [
+      "2015-10",
+      2.71,
+      null
+     ],
+     [
+      "2015-11",
+      2.69,
+      null
+     ],
+     [
+      "2015-12",
+      2.65,
+      null
+     ],
+     [
+      "2016-01",
+      2.66,
+      null
+     ],
+     [
+      "2016-02",
+      2.72,
+      null
+     ],
+     [
+      "2016-03",
+      2.53,
+      null
+     ],
+     [
+      "2016-04",
+      2.54,
+      null
+     ],
+     [
+      "2016-05",
+      2.65,
+      null
+     ],
+     [
+      "2016-06",
+      2.52,
+      null
+     ],
+     [
+      "2016-07",
+      2.25,
+      null
+     ],
+     [
+      "2016-08",
+      2.13,
+      null
+     ],
+     [
+      "2016-09",
+      2.29,
+      null
+     ],
+     [
+      "2016-10",
+      2.49,
+      null
+     ],
+     [
+      "2016-11",
+      3.01,
+      null
+     ],
+     [
+      "2016-12",
+      2.99,
+      null
+     ],
+     [
+      "2017-01",
+      3.1,
+      null
+     ],
+     [
+      "2017-02",
+      3.34,
+      null
+     ],
+     [
+      "2017-03",
+      3.33,
+      null
+     ],
+     [
+      "2017-04",
+      3.26,
+      null
+     ],
+     [
+      "2017-05",
+      3.28,
+      null
+     ],
+     [
+      "2017-06",
+      3.23,
+      null
+     ],
+     [
+      "2017-07",
+      3.38,
+      null
+     ],
+     [
+      "2017-08",
+      3.27,
+      null
+     ],
+     [
+      "2017-09",
+      3.32,
+      null
+     ],
+     [
+      "2017-10",
+      3.3,
+      null
+     ],
+     [
+      "2017-11",
+      3.05,
+      null
+     ],
+     [
+      "2017-12",
+      3.06,
+      null
+     ],
+     [
+      "2018-01",
+      3.21,
+      null
+     ],
+     [
+      "2018-02",
+      3.12,
+      null
+     ],
+     [
+      "2018-03",
+      2.99,
+      null
+     ],
+     [
+      "2018-04",
+      2.85,
+      null
+     ],
+     [
+      "2018-05",
+      3.16,
+      null
+     ],
+     [
+      "2018-06",
+      3.49,
+      null
+     ],
+     [
+      "2018-07",
+      3.43,
+      null
+     ],
+     [
+      "2018-08",
+      3.63,
+      null
+     ],
+     [
+      "2018-09",
+      3.55,
+      null
+     ],
+     [
+      "2018-10",
+      3.93,
+      null
+     ],
+     [
+      "2018-11",
+      3.97,
+      null
+     ],
+     [
+      "2018-12",
+      3.68,
+      null
+     ],
+     [
+      "2019-01",
+      3.61,
+      null
+     ],
+     [
+      "2019-02",
+      3.74,
+      null
+     ],
+     [
+      "2019-03",
+      3.69,
+      null
+     ],
+     [
+      "2019-04",
+      3.57,
+      null
+     ],
+     [
+      "2019-05",
+      3.59,
+      null
+     ],
+     [
+      "2019-06",
+      3.27,
+      null
+     ],
+     [
+      "2019-07",
+      2.71,
+      null
+     ],
+     [
+      "2019-08",
+      2.42,
+      null
+     ],
+     [
+      "2019-09",
+      1.97,
+      null
+     ],
+     [
+      "2019-10",
+      2.02,
+      null
+     ],
+     [
+      "2019-11",
+      2.27,
+      null
+     ],
+     [
+      "2019-12",
+      2.43,
+      null
+     ],
+     [
+      "2020-01",
+      2.34,
+      null
+     ],
+     [
+      "2020-02",
+      2.0,
+      null
+     ],
+     [
+      "2020-03",
+      2.31,
+      null
+     ],
+     [
+      "2020-04",
+      2.56,
+      null
+     ],
+     [
+      "2020-05",
+      2.57,
+      null
+     ],
+     [
+      "2020-06",
+      2.36,
+      null
+     ],
+     [
+      "2020-07",
+      2.09,
+      null
+     ],
+     [
+      "2020-08",
+      1.93,
+      null
+     ],
+     [
+      "2020-09",
+      1.89,
+      null
+     ],
+     [
+      "2020-10",
+      1.62,
+      null
+     ],
+     [
+      "2020-11",
+      1.54,
+      null
+     ],
+     [
+      "2020-12",
+      1.46,
+      null
+     ],
+     [
+      "2021-01",
+      1.5,
+      null
+     ],
+     [
+      "2021-02",
+      1.51,
+      null
+     ],
+     [
+      "2021-03",
+      1.64,
+      null
+     ],
+     [
+      "2021-04",
+      1.78,
+      null
+     ],
+     [
+      "2021-05",
+      1.97,
+      null
+     ],
+     [
+      "2021-06",
+      1.85,
+      null
+     ],
+     [
+      "2021-07",
+      1.71,
+      null
+     ],
+     [
+      "2021-08",
+      1.58,
+      null
+     ],
+     [
+      "2021-09",
+      1.72,
+      null
+     ],
+     [
+      "2021-10",
+      1.82,
+      null
+     ],
+     [
+      "2021-11",
+      1.81,
+      null
+     ],
+     [
+      "2021-12",
+      1.82,
+      null
+     ],
+     [
+      "2022-01",
+      2.12,
+      null
+     ],
+     [
+      "2022-02",
+      2.43,
+      null
+     ],
+     [
+      "2022-03",
+      2.45,
+      null
+     ],
+     [
+      "2022-04",
+      2.92,
+      null
+     ],
+     [
+      "2022-05",
+      3.35,
+      null
+     ],
+     [
+      "2022-06",
+      3.85,
+      null
+     ],
+     [
+      "2022-07",
+      3.6,
+      null
+     ],
+     [
+      "2022-08",
+      3.53,
+      null
+     ],
+     [
+      "2022-09",
+      4.14,
+      null
+     ],
+     [
+      "2022-10",
+      4.49,
+      null
+     ],
+     [
+      "2022-11",
+      4.12,
+      null
+     ],
+     [
+      "2022-12",
+      4.11,
+      null
+     ],
+     [
+      "2023-01",
+      4.25,
+      null
+     ],
+     [
+      "2023-02",
+      4.37,
+      null
+     ],
+     [
+      "2023-03",
+      4.56,
+      null
+     ],
+     [
+      "2023-04",
+      4.64,
+      null
+     ],
+     [
+      "2023-05",
+      4.76,
+      null
+     ],
+     [
+      "2023-06",
+      4.52,
+      null
+     ],
+     [
+      "2023-07",
+      4.54,
+      null
+     ],
+     [
+      "2023-08",
+      4.66,
+      null
+     ],
+     [
+      "2023-09",
+      4.95,
+      null
+     ],
+     [
+      "2023-10",
+      5.31,
+      null
+     ],
+     [
+      "2023-11",
+      4.92,
+      null
+     ],
+     [
+      "2023-12",
+      4.41,
+      null
+     ],
+     [
+      "2024-01",
+      4.44,
+      null
+     ],
+     [
+      "2024-02",
+      4.45,
+      null
+     ],
+     [
+      "2024-03",
+      4.24,
+      null
+     ],
+     [
+      "2024-04",
+      4.36,
+      null
+     ],
+     [
+      "2024-05",
+      4.36,
+      null
+     ],
+     [
+      "2024-06",
+      4.46,
+      null
+     ],
+     [
+      "2024-07",
+      4.42,
+      null
+     ],
+     [
+      "2024-08",
+      4.26,
+      null
+     ],
+     [
+      "2024-09",
+      4.22,
+      null
+     ],
+     [
+      "2024-10",
+      4.21,
+      null
+     ],
+     [
+      "2024-11",
+      4.21,
+      null
+     ],
+     [
+      "2024-12",
+      4.0,
+      null
+     ],
+     [
+      "2025-01",
+      4.3,
+      null
+     ],
+     [
+      "2025-02",
+      4.21,
+      null
+     ],
+     [
+      "2025-03",
+      4.58,
+      null
+     ],
+     [
+      "2025-04",
+      4.49,
+      null
+     ],
+     [
+      "2025-05",
+      4.45,
+      null
+     ],
+     [
+      "2025-06",
+      4.32,
+      null
+     ],
+     [
+      "2025-07",
+      4.4,
+      null
+     ],
+     [
+      "2025-08",
+      4.46,
+      null
+     ],
+     [
+      "2025-09",
+      4.52,
+      null
+     ],
+     [
+      "2025-10",
+      4.39,
+      null
+     ],
+     [
+      "2025-11",
+      4.36,
+      null
+     ],
+     [
+      "2025-12",
+      4.44,
+      null
+     ],
+     [
+      "2026-01",
+      4.39,
+      null
+     ],
+     [
+      "2026-02",
+      4.33,
+      null
+     ],
+     [
+      "2026-03",
+      4.54,
+      null
+     ],
+     [
+      "2026-04",
+      4.61,
+      null
+     ],
+     [
+      "2026-05",
+      4.61,
+      null
+     ],
+     [
+      "2026-06",
+      4.53,
+      null
+     ],
+     [
+      "2026-07",
+      4.67,
+      null
+     ],
+     [
+      "2026-08",
+      4.78,
+      null
+     ],
+     [
+      "2026-09",
+      5.01,
+      null
+     ],
+     [
+      "2026-10",
+      5.13,
+      null
+     ],
+     [
+      "2026-11",
+      4.96,
+      null
+     ]
+    ]
+   },
+   "dataset": "BMK0100",
+   "dataset_usato": "BMK0100",
+   "fonte": {
+    "nome": "Banca d'Italia, Base dati statistica",
+    "dataset": "BMK0100",
+    "url": "https://infostat.bancaditalia.it/inquiry/home?spyglass/taxo:CUBESET=&ep:LC=IT&COMM=BANKITALIA&ENV=LIVE&CTX=DIFF&view:CUBEIDS=BMK0100"
+   },
+   "scaricato": "2026-12-18T15:00:10Z",
    "stato": "ok"
   }
  ],
