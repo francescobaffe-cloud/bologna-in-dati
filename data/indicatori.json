@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T04:53:21Z",
+ "generato": "2026-12-18T11:05:10Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -637,7 +637,7 @@
      "2026-Q3",
      0.3,
      null,
-     0.0
+     -0.1
     ],
     "FR": [
      "2026-Q3",
@@ -786,7 +786,7 @@
      ],
      "FI": [
       "2026-Q3",
-      72876000000.0
+      72815000000.0
      ],
      "FR": [
       "2026-Q3",
@@ -940,7 +940,7 @@
      "2026-Q3",
      1.5,
      null,
-     0.3
+     0.2
     ],
     "FR": [
      "2026-Q3",
@@ -1089,7 +1089,7 @@
      ],
      "FI": [
       "2026-Q3",
-      72876000000.0
+      72815000000.0
      ],
      "FR": [
       "2026-Q3",
@@ -1241,9 +1241,9 @@
     ],
     "FI": [
      "2025",
-     100.7,
+     101.7,
      null,
-     101.7
+     102.6
     ],
     "FR": [
      "2025",
@@ -1392,7 +1392,7 @@
      ],
      "FI": [
       "2025",
-      49870
+      49860
      ],
      "FR": [
       "2025",
@@ -6069,10 +6069,10 @@
      14.52
     ],
     "EL": [
-     "2026-Q1",
-     -3.31,
+     "2026-Q2",
+     -3.95,
      "p",
-     -1.77
+     -6.32
     ],
     "ES": [
      "2026-Q2",
@@ -6806,7 +6806,7 @@
     ],
     "EU27_2020": [
      "2025",
-     26.697,
+     26.596,
      null,
      25.241
     ],
@@ -6992,7 +6992,7 @@
     ],
     "EU27_2020": [
      "2025",
-     50.764,
+     49.933,
      null,
      47.503
     ],
@@ -11778,7 +11778,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -14938,7 +14938,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -18157,7 +18157,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -19251,7 +19251,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&geo=IT&geo=EU27_2020&sinceTimePeriod=2000-Q1",
-   "aggiornato_fonte": "2026-12-16T23:00:00+0100",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
    "dataset_usato": "namq_10_gdp",
    "filtri_usati": {
     "na_item": "B1GQ",
@@ -19269,7 +19269,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20376,7 +20376,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA&geo=IT&geo=EU27_2020&sinceTimePeriod=2000-Q1",
-   "aggiornato_fonte": "2026-12-16T23:00:00+0100",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
    "dataset_usato": "namq_10_gdp",
    "filtri_usati": {
     "na_item": "B1GQ",
@@ -20394,7 +20394,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20691,7 +20691,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?lang=en&na_item=B1GQ&unit=PC_EU27_2020_HAB_MPPS_CP&geo=IT&geo=EU27_2020&sinceTimePeriod=2000",
-   "aggiornato_fonte": "2026-12-17T23:00:00+0100",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
    "dataset_usato": "nama_10_pc",
    "filtri_usati": {
     "na_item": "B1GQ",
@@ -20707,7 +20707,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38440,
@@ -23983,7 +23983,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -27261,7 +27261,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -28031,7 +28031,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 23265000,
@@ -28348,7 +28348,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -28663,7 +28663,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -33242,7 +33242,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -33613,7 +33613,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -33961,7 +33961,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -34320,7 +34320,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -34638,7 +34638,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -34790,7 +34790,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -34926,7 +34926,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -35197,7 +35197,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -35437,7 +35437,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -35857,7 +35857,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -36275,7 +36275,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -37039,7 +37039,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -40258,7 +40258,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -43477,7 +43477,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -44561,7 +44561,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasq_10_ki?lang=en&na_item=SRG_S14_S15&sector=S14_S15&unit=PC&s_adj=NSA&geo=IT&geo=EU27_2020&sinceTimePeriod=2000-Q1",
-   "aggiornato_fonte": "2026-10-28T11:00:00+0100",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
    "dataset_usato": "nasq_10_ki",
    "filtri_usati": {
     "na_item": "SRG_S14_S15",
@@ -44584,7 +44584,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -47851,7 +47851,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -48117,7 +48117,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -48347,7 +48347,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -49573,7 +49573,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -49699,7 +49699,7 @@
      ],
      [
       "2025",
-      26.697,
+      26.596,
       null
      ]
     ],
@@ -49817,7 +49817,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&nrg_bal=REN&unit=PC&geo=IT&geo=EU27_2020&sinceTimePeriod=2004",
-   "aggiornato_fonte": "2026-12-11T23:00:00+0100",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
    "dataset_usato": "nrg_ind_ren",
    "filtri_usati": {
     "nrg_bal": "REN",
@@ -49833,7 +49833,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -49959,7 +49959,7 @@
      ],
      [
       "2025",
-      50.764,
+      49.933,
       null
      ]
     ],
@@ -50077,7 +50077,7 @@
     ]
    },
    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&nrg_bal=REN_ELC&unit=PC&geo=IT&geo=EU27_2020&sinceTimePeriod=2004",
-   "aggiornato_fonte": "2026-12-11T23:00:00+0100",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
    "dataset_usato": "nrg_ind_ren",
    "filtri_usati": {
     "nrg_bal": "REN_ELC",
@@ -50093,7 +50093,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -50393,7 +50393,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -50795,7 +50795,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -51083,7 +51083,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -51423,7 +51423,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -51641,7 +51641,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   },
   {
@@ -53534,7 +53534,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T04:53:21Z",
+   "scaricato": "2026-12-18T11:05:10Z",
    "stato": "ok"
   }
  ],
@@ -53795,13 +53795,13 @@
    "note": [
     "annuale_popolazione_residente_eta_quart_zonadal1986: HTTPError: HTTP Error 404: Not Found",
     "popolazione-residente-per-stato-civile-eta-sessocittadinanza-quartiere-e-zona-se: HTTPError: HTTP Error 404: Not Found",
-    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'patrimonio-abitativo', 'indici-di-fragilita-dal-2021', 'sportelli-sociali', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
+    "candidati dal catalogo: ['020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno', 'quartieri-statistiche-socio-demografiche', 'patrimonio-abitativo', 'indici-di-fragilita-dal-2021', 'bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere', 'sportelli-sociali', 'servizi-per-giovani', 'case-di-quartiere-di-bologna', 'spesa-a-domicilio', 'segnalazioni-open-citizen-relationship-management-czrm']",
     "020_pop_quartiere_zona_sesso_eta_cittadinanza_provnascita_anno: valido, ultimo anno 2025",
     "quartieri-statistiche-socio-demografiche: valido, ultimo anno 2019",
     "patrimonio-abitativo: campi non riconosciuti (anno=None, quartiere=numquart, valore=numquart); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'zona_fiu:text', 'numquart:double', 'nomequart:text', 'shape_area:double', 'uiu_abitaz:int', 'data_ril:date']",
     "indici-di-fragilita-dal-2021: HTTPError: HTTP Error 400: Bad Request",
-    "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
     "bilancio-partecipativo-2022-2023-votanti-per-quartiere-e-genere: campi non riconosciuti (anno=anno, quartiere=quartiere, valore=None); campi: ['eta:text', 'femmine:double', 'maschi:double', 'ns:double', 'voti_totali:double', 'quartiere:text', 'anno:text']",
+    "sportelli-sociali: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['geo_point_2d:geo_point_2d', 'geo_shape:geo_shape', 'indirizzo:text', 'telefono_centralino:text', 'fax:text', 'e_mail:text', 'web:text', 'orari_apertura_sportello:text', 'name:text', 'quartiere:text']",
     "servizi-per-giovani: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['quartiere:text', 'nome:text', 'tipo_attiv:text', 'civico:text', 'indirizzo:text', 'fascia_eta:text', 'apertura:text', 'periodo:text', 'contatti:text', 'sito_web:text', 'attivita:text', 'gestore:text', 'capienz_mx:text', 'lat:double', 'long:double', 'coordinate:geo_point_2d']",
     "case-di-quartiere-di-bologna: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['nome_casa:text', 'via:text', 'gestore:text', 'specifiche:text', 'area_verde:text', 'lat:text', 'lon:text', 'quartiere:text', 'numero_civico:text', 'area_ortiva:text', 'attivita:text', 'zona_di_prossimita:text', 'area_statistica:text', 'geopoint:geo_point_2d']",
     "spesa-a-domicilio: campi non riconosciuti (anno=None, quartiere=quartiere, valore=None); campi: ['id:int', 'azienda:text', 'numero_telefono:text', 'telefono_cellulare:text', 'indirizzo:text', 'tipologia:text', 'note:text', 'quartiere:text', 'longitudine:double', 'latitudine:double', 'geopoint:geo_point_2d']",
