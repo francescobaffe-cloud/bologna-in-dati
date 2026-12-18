@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T12:44:43.639343+00:00",
+ "generato": "2026-12-18T13:12:04.091277+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -53,10 +53,12 @@
   "France 24": {
    "stato": "ok",
    "feed": [
-    "https://www.france24.com/en/europe/rss"
+    "https://www.france24.com/en/rss"
    ],
-   "titoli": 30,
-   "errori": []
+   "titoli": 24,
+   "errori": [
+    "https://www.france24.com/en/europe/rss: HTTPError HTTP Error 403: Forbidden"
+   ]
   },
   "Le Monde (English)": {
    "stato": "ok",
@@ -166,6 +168,56 @@
  },
  "titoli": [
   {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Letter to Giorgia Meloni about poor state of Roman road in Spain goes viral",
+   "link": "https://www.theguardian.com/world/2026/dec/18/letter-giorgia-meloni-roman-road-spain-goes-viral",
+   "data": "2026-12-18T12:57:51+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "caldi": [],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "road",
+     "strade"
+    ]
+   ]
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "La Commissione europea rafforza la risposta all’ebola con più di 3 milioni. Lahbib: “Saremo più sicuri a livello globale”",
+   "link": "https://www.eunews.it/2026/12/18/ue-risposta-ebola-3-milioni/",
+   "data": "2026-12-18T12:52:00+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "L’UE firma l’accordo con Washington sui controlli alle frontiere",
+   "link": "https://www.eunews.it/2026/12/18/lue-firma-laccordo-con-washington-sui-controlli-alle-frontiere/",
+   "data": "2026-12-18T12:44:58+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
    "testata": "Eunews",
    "area": "europa",
    "area_testata": "europa",
@@ -179,6 +231,26 @@
    ],
    "argomenti": [],
    "parole": []
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Eight people die as floods hit Tanzanian capital",
+   "link": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-18T12:34:50+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "floods",
+     "alluvioni"
+    ]
+   ]
   },
   {
    "testata": "DW",
@@ -462,6 +534,26 @@
     [
      "gdp",
      "PIL"
+    ]
+   ]
+  },
+  {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Mangione faces sentencing over killing of US health care boss",
+   "link": "https://www.france24.com/en/video/20261218-mangione-faces-sentencing-over-killing-of-us-health-care-boss",
+   "data": "2026-12-18T11:12:37+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "health",
+     "sanità"
     ]
    ]
   },
@@ -1790,6 +1882,26 @@
    ]
   },
   {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "US Congress overrides veto of Epstein bill",
+   "link": "https://www.france24.com/en/tv-shows/a-propos/20261217-us-congress-override-veto-of-epstein-bill",
+   "data": "2026-12-17T21:59:01+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "bill",
+     "bollette"
+    ]
+   ]
+  },
+  {
    "testata": "The Guardian (Mondo)",
    "area": "mondo",
    "lingua": "en",
@@ -2342,6 +2454,32 @@
    "link": "https://www.dw.com/en/peruvians-target-german-energy-giant-in-new-climate-lawsuit/a-80255430?maca=en-rss-en-all-1573-rdf",
    "data": "2026-12-17T15:14:00+00:00",
    "visto": "2026-12-18T11:15:35.223596+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "energy",
+     "energia"
+    ],
+    [
+     "climate",
+     "clima"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Can Peruvians force a German energy giant to pay for climate risks?",
+   "link": "https://www.dw.com/en/can-peruvians-force-a-german-energy-giant-to-pay-for-climate-risks/a-80255430?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-17T15:14:00+00:00",
+   "visto": "2026-12-18T13:12:04.091277+00:00",
    "caldi": [
     "energia"
    ],

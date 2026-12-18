@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T12:44:13.871049+00:00",
+ "generato": "2026-12-18T13:11:21.034077+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 172,
+   "titoli": 167,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 62,
+   "titoli": 64,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -117,13 +117,6 @@
    "precedenti_7": 15
   },
   {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 12,
-   "precedenti_7": 15
-  },
-  {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
@@ -136,6 +129,13 @@
    "pagina": "italia.html#sicurezza",
    "ultimi_7": 11,
    "precedenti_7": 10
+  },
+  {
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 11,
+   "precedenti_7": 16
   },
   {
    "id": "occupazione",
@@ -197,6 +197,54 @@
  "titoli": [
   {
    "testata": "Il Fatto Quotidiano",
+   "titolo": "Il governo riscrive il bonus per i giovani lavoratori. Che resta più generoso per chi guadagna di più",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/bonus-under-30-reddito-imponibile-irpef-notizie/8606944/",
+   "data": "2026-12-18T12:57:20+00:00",
+   "visto": "2026-12-18T13:11:21.034077+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Un polo per la nautica nell'ex arsenale militare di La Maddalena",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/un-polo-per-la-nautica-nellex-arsenale-militare-di-la-maddalena_f7a87e1e-d073-44d3-9c88-caf6677fe68c.html",
+   "data": "2026-12-18T12:56:43+00:00",
+   "visto": "2026-12-18T13:11:21.034077+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Gommone di migranti naufraga al largo di Lampedusa, almeno 15 vittime",
+   "link": "https://www.ilsole24ore.com/art/gommone-migranti-naufraga-largo-lampedusa-almeno-15-vittime-AJhhAEqC",
+   "data": "2026-12-18T12:52:25+00:00",
+   "visto": "2026-12-18T13:11:21.034077+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
    "titolo": "“Tinto Brass ha guadagnato tantissimo negli anni ’90, ma io questo patrimonio non l’ho trovato. C’è solo la pensione di reversibilità di 480,88 euro”: parla la vedova Caterina Varzi",
    "link": "https://www.ilfattoquotidiano.it/2026/12/18/tinto-brass-ha-guadagnato-tantissimo-negli-anni-90-ma-io-questo-patrimonio-non-lho-trovato-ce-solo-la-pensione-di-reversibilita-di-48088-euro-parla-la-vedova-caterina-varzi/8606922/",
    "data": "2026-12-18T12:30:56+00:00",
@@ -209,6 +257,9 @@
    "dichiarazione": true,
    "caldi": [
     "pensioni"
+   ],
+   "testate": [
+    "Il Fatto Quotidiano"
    ]
   },
   {
@@ -603,6 +654,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
