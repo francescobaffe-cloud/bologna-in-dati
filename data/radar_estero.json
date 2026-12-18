@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:12:04.091277+00:00",
+ "generato": "2026-12-18T13:18:12.795789+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -9,13 +9,14 @@
    "titoli": 50,
    "errori": []
   },
-  "The Brussels Times": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
-   "errori": [
-    "https://www.brusselstimes.com/feed: ParseError mismatched tag: line 59, column 3583"
-   ]
+  "RFI (English)": {
+   "stato": "ok",
+   "feed": [
+    "https://www.rfi.fr/en/europe/rss",
+    "https://www.rfi.fr/en/rss"
+   ],
+   "titoli": 53,
+   "errori": []
   },
   "Eunews": {
    "stato": "ok",
@@ -53,12 +54,10 @@
   "France 24": {
    "stato": "ok",
    "feed": [
-    "https://www.france24.com/en/rss"
+    "https://www.france24.com/en/europe/rss"
    ],
-   "titoli": 24,
-   "errori": [
-    "https://www.france24.com/en/europe/rss: HTTPError HTTP Error 403: Forbidden"
-   ]
+   "titoli": 30,
+   "errori": []
   },
   "Le Monde (English)": {
    "stato": "ok",
@@ -175,7 +174,7 @@
    "titolo": "Letter to Giorgia Meloni about poor state of Roman road in Spain goes viral",
    "link": "https://www.theguardian.com/world/2026/dec/18/letter-giorgia-meloni-roman-road-spain-goes-viral",
    "data": "2026-12-18T12:57:51+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [],
    "argomenti": [
     "trasporti"
@@ -193,9 +192,9 @@
    "area_testata": "europa",
    "lingua": "it",
    "titolo": "La Commissione europea rafforza la risposta all’ebola con più di 3 milioni. Lahbib: “Saremo più sicuri a livello globale”",
-   "link": "https://www.eunews.it/2026/12/18/ue-risposta-ebola-3-milioni/",
+   "link": "https://www.eunews.it/2026/12/18/la-commissione-europea-rafforza-la-risposta-allebola-con-piu-di-3-milioni-lahbib-saremo-piu-sicuri-a-livello-globale/",
    "data": "2026-12-18T12:52:00+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [
     "ue"
    ],
@@ -210,12 +209,32 @@
    "titolo": "L’UE firma l’accordo con Washington sui controlli alle frontiere",
    "link": "https://www.eunews.it/2026/12/18/lue-firma-laccordo-con-washington-sui-controlli-alle-frontiere/",
    "data": "2026-12-18T12:44:58+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [
     "ue"
    ],
    "argomenti": [],
    "parole": []
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "French court jails recruiters over exploitation of Moroccan farm workers",
+   "link": "https://www.rfi.fr/en/france/20261218-french-court-jails-recruiters-over-exploitation-of-moroccan-farm-workers",
+   "data": "2026-12-18T12:40:56+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "workers",
+     "lavoratori"
+    ]
+   ]
   },
   {
    "testata": "Eunews",
@@ -240,7 +259,7 @@
    "titolo": "Eight people die as floods hit Tanzanian capital",
    "link": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_medium=RSS&at_campaign=rss",
    "data": "2026-12-18T12:34:50+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [],
    "argomenti": [
     "ambiente"
@@ -430,6 +449,31 @@
    "parole": []
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "First migrants rejected by group of EU countries to arrive in Rwanda by mid-2027",
+   "link": "https://www.rfi.fr/en/africa/20261218-rwanda-says-first-migrants-rejected-by-group-of-eu-countries-to-arrive-mid-2027",
+   "data": "2026-12-18T11:34:28+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "ue",
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ],
+    [
+     "migrants",
+     "migranti"
+    ]
+   ]
+  },
+  {
    "testata": "Le Monde (English)",
    "area": "europa",
    "area_testata": "europa",
@@ -534,26 +578,6 @@
     [
      "gdp",
      "PIL"
-    ]
-   ]
-  },
-  {
-   "testata": "France 24",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Mangione faces sentencing over killing of US health care boss",
-   "link": "https://www.france24.com/en/video/20261218-mangione-faces-sentencing-over-killing-of-us-health-care-boss",
-   "data": "2026-12-18T11:12:37+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "health",
-     "sanità"
     ]
    ]
   },
@@ -1882,26 +1906,6 @@
    ]
   },
   {
-   "testata": "France 24",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "US Congress overrides veto of Epstein bill",
-   "link": "https://www.france24.com/en/tv-shows/a-propos/20261217-us-congress-override-veto-of-epstein-bill",
-   "data": "2026-12-17T21:59:01+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "bill",
-     "bollette"
-    ]
-   ]
-  },
-  {
    "testata": "The Guardian (Mondo)",
    "area": "mondo",
    "lingua": "en",
@@ -2479,7 +2483,7 @@
    "titolo": "Can Peruvians force a German energy giant to pay for climate risks?",
    "link": "https://www.dw.com/en/can-peruvians-force-a-german-energy-giant-to-pay-for-climate-risks/a-80255430?maca=en-rss-en-all-1573-rdf",
    "data": "2026-12-17T15:14:00+00:00",
-   "visto": "2026-12-18T13:12:04.091277+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [
     "energia"
    ],
@@ -3137,6 +3141,34 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Global wildfire emissions hit lowest level on record, despite European heatwaves",
+   "link": "https://www.rfi.fr/en/international/20261217-global-wildfire-emissions-hit-lowest-level-on-record-despite-european-heatwaves",
+   "data": "2026-12-17T07:06:29+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "emissions",
+     "emissioni"
+    ],
+    [
+     "wildfire",
+     "incendi"
+    ],
+    [
+     "heatwaves",
+     "ondata di calore"
+    ]
+   ]
+  },
+  {
    "testata": "France 24",
    "area": "europa",
    "lingua": "en",
@@ -3461,6 +3493,26 @@
    ]
   },
   {
+   "testata": "Sky News",
+   "area": "europa",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "PM strikes agreement to list Kazakh and Uzbek firms worth up to £65bn on UK stock market",
+   "link": "https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606",
+   "data": "2026-12-16T22:00:00+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
    "testata": "BBC World",
    "area": "mondo",
    "lingua": "en",
@@ -3534,6 +3586,30 @@
     [
      "young",
      "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Senegal Youth Olympics workers issue deadline over unpaid salaries",
+   "link": "https://www.rfi.fr/en/sports/20261216-senegal-youth-olympics-workers-issue-deadline-over-unpaid-salaries",
+   "data": "2026-12-16T17:57:06+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "salaries",
+     "stipendi"
+    ],
+    [
+     "workers",
+     "lavoratori"
     ]
    ]
   },
@@ -3696,6 +3772,26 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU urged to demand release of ousted Niger leader before engaging with junta",
+   "link": "https://www.rfi.fr/en/africa/20261216-eu-urged-to-demand-release-of-ousted-niger-leader-before-engaging-with-junta",
+   "data": "2026-12-16T15:21:18+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
    "testata": "Africanews",
    "area": "mondo",
    "area_testata": "mondo",
@@ -3841,6 +3937,26 @@
    "link": "https://www.rapporteur.com/news/spaniard-to-head-eu-medicines-agency/",
    "data": "2026-12-16T12:27:19+00:00",
    "visto": "2026-12-18T11:15:35.223596+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU fishing quota cuts put French coastal communities under pressure",
+   "link": "https://www.rfi.fr/en/international/20261216-eu-fishing-quota-cuts-put-french-coastal-communities-under-pressure",
+   "data": "2026-12-16T12:04:59+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [
     "ue"
    ],
@@ -4154,6 +4270,26 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Zelensky heads to Paris for talks on cheaper missiles to defend Ukraine",
+   "link": "https://www.rfi.fr/en/international/20261216-zelensky-heads-to-paris-for-talks-on-cheaper-missiles-to-defend-ukraine",
+   "data": "2026-12-16T07:01:57+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "missiles",
+     "missili"
+    ]
+   ]
+  },
+  {
    "testata": "Euractiv",
    "area": "europa",
    "lingua": "en",
@@ -4238,6 +4374,26 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Israel pledges action on settler violence in diplomatic reset with EU",
+   "link": "https://www.rfi.fr/en/international/20261215-israel-pledges-action-on-settler-violence-in-diplomatic-reset-with-eu",
+   "data": "2026-12-15T17:08:52+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
    "testata": "DW",
    "area": "europa",
    "lingua": "en",
@@ -4283,6 +4439,26 @@
    "link": "https://www.dw.com/en/international-criminal-court-receives-eu-s-sakharov-prize/a-80229812?maca=en-rss-en-eu-2092-rdf",
    "data": "2026-12-15T13:14:00+00:00",
    "visto": "2026-12-18T11:15:35.223596+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "ICC urges EU to act 'now' to protect it against US sanctions",
+   "link": "https://www.rfi.fr/en/international/20261215-icc-urges-eu-to-act-now-to-protect-it-against-us-sanctions",
+   "data": "2026-12-15T12:49:54+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [
     "ue"
    ],
@@ -4371,6 +4547,26 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU ready for 'new chapter' in relations with Israel under new leadership",
+   "link": "https://www.rfi.fr/en/international/20261214-eu-ready-to-turn-page-on-relations-with-israel-under-new-leadership",
+   "data": "2026-12-14T16:10:29+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
    "testata": "The Guardian (Europa)",
    "area": "europa",
    "lingua": "en",
@@ -4430,6 +4626,26 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Belgian government collapses as PM resigns after budget talks fail",
+   "link": "https://www.rfi.fr/en/international/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail",
+   "data": "2026-12-12T15:40:06+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "budget",
+     "bilancio"
+    ]
+   ]
+  },
+  {
    "testata": "DW",
    "area": "europa",
    "lingua": "en",
@@ -4473,6 +4689,66 @@
    ]
   },
   {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "In wartime Kyiv, women are taking weekend classes in the art of flying drones",
+   "link": "https://www.rfi.fr/en/international/20261212-in-wartime-kyiv-women-take-weekend-classes-in-the-art-of-flying-drones",
+   "data": "2026-12-12T13:24:46+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "drones",
+     "droni"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Turkey races to ditch Russian missiles and resolve impasse over US fighter jets",
+   "link": "https://www.rfi.fr/en/podcasts/international-report/20261212-turkey-races-to-ditch-russian-missiles-and-resolve-impasse-over-us-fighter-jets",
+   "data": "2026-12-12T06:38:34+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "missiles",
+     "missili"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Taliban gain diplomatic foothold in Europe as governments push to deport Afghans",
+   "link": "https://www.rfi.fr/en/international/20261211-taliban-gain-diplomatic-foothold-in-europe-as-governments-push-to-deport-afghans",
+   "data": "2026-12-11T17:01:36+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "deport",
+     "rimpatri"
+    ]
+   ]
+  },
+  {
    "testata": "DW",
    "area": "europa",
    "lingua": "en",
@@ -4493,6 +4769,46 @@
     [
      "budget",
      "bilancio"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Who could benefit from Morocco's plan to boost its defence industry?",
+   "link": "https://www.rfi.fr/en/international/20261211-morocco-s-drive-to-build-its-own-weapons-industry-opens-doors-for-israel",
+   "data": "2026-12-11T16:02:55+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defence",
+     "difesa"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Kyiv opera hopes for ‘fairytale ending’ with Christmas ballet after deadly strike",
+   "link": "https://www.rfi.fr/en/international/20261211-kyiv-opera-hopes-for-fairytale-ending-with-christmas-ballet-after-deadly-strike",
+   "data": "2026-12-11T12:05:33+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
     ]
    ]
   },
@@ -4546,6 +4862,26 @@
    "link": "https://www.dw.com/en/eu-reaches-key-agreement-on-digital-euro/a-80187046?maca=en-rss-en-eu-2092-rdf",
    "data": "2026-12-10T09:40:00+00:00",
    "visto": "2026-12-18T11:15:35.223596+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU agrees to create digital euro to cut reliance on US payment systems",
+   "link": "https://www.rfi.fr/en/international/20261210-eu-agrees-to-create-digital-euro-to-cut-reliance-on-us-payment-systems",
+   "data": "2026-12-10T06:37:47+00:00",
+   "visto": "2026-12-18T13:18:12.795789+00:00",
    "caldi": [
     "ue"
    ],
