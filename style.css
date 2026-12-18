@@ -2110,3 +2110,27 @@ body[data-pagina="verifica"] .radar-meta, body[data-pagina="verifica"] .bottone-
 .titolo-pagina.cartellone .bandierina svg{height:24px}
 .titolo-pagina.cartellone .bv-linea{margin:0;font-size:17px}
 @media (max-width:700px){.titolo-pagina.cartellone{padding-right:12px}.titolo-pagina.cartellone .cp-fascia{font-size:28px;padding:6px 14px}.titolo-pagina.cartellone .bv-linea{margin-left:14px}}
+
+/* Stampa: titoli delle testate estere in inglese, parola trovata e traduzione */
+.pp-tr{display:block;margin-top:6px;font:italic 500 12.5px/1.4 "Work Sans",sans-serif;color:#5f6b66}
+.pp-tr::first-letter{font-style:normal}
+
+/* Stampa, messaggio di benvenuto: bottone «Testate» con tendine Italia / Europa / Mondo */
+.m3-riga{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.m3-tst{position:relative;flex:none;margin-top:12px;z-index:30}
+.m3-tst-b{display:inline-flex;align-items:center;gap:6px;background:#0F7A5F;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:800 13px "Work Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 #2B2218}
+.m3-tst-b i{font-style:normal;transition:transform .2s}
+.m3-tst:hover .m3-tst-b i,.m3-tst.aperto .m3-tst-b i{transform:rotate(180deg)}
+.m3-tst-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;background:#1d1d1b;border-radius:10px;padding:6px;box-shadow:0 12px 28px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.m3-tst-menu::before{content:"";position:absolute;right:22px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#1d1d1b}
+.m3-tst:hover .m3-tst-menu,.m3-tst.aperto .m3-tst-menu{opacity:1;visibility:visible;transform:none}
+.m3-tst-g{position:relative}
+.m3-tst-area{display:flex;align-items:center;gap:8px;width:100%;background:transparent;color:#fff;border:0;border-radius:7px;padding:9px 10px;font:700 14px "Work Sans",sans-serif;text-align:left;cursor:pointer}
+.m3-tst-area small{background:#0F7A5F;border-radius:999px;padding:0 7px;font-size:11px}
+.m3-tst-area i{margin-left:auto;font-style:normal;color:#FFC21A}
+.m3-tst-g.aperto .m3-tst-area{background:#2d2d2a}
+.m3-tst-g ul{list-style:none;margin:0;padding:0;max-height:0;overflow:hidden;transition:max-height .25s ease}
+.m3-tst-g.aperto ul{max-height:520px;padding:2px 0 8px}
+.m3-tst-g li a{display:block;margin-left:14px;padding:5px 10px 5px 14px;border-left:3px solid #0F7A5F;color:#e8e4da;font:500 13.5px "Work Sans",sans-serif;text-decoration:none}
+.m3-tst-g li a:hover{color:#FFC21A;background:#2d2d2a}
+@media (max-width:600px){.m3-riga{flex-wrap:wrap}.m3-tst{margin-top:0}.m3-tst-menu{right:auto;left:0}}

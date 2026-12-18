@@ -848,6 +848,8 @@
   function bandierina(chi) { return EMBLEMI[chi] ? '<span class="bandierina" aria-hidden="true">' + EMBLEMI[chi] + "</span>" : ""; }
 
   // Menu: voci principali con pannello a tendina (gruppi di sotto-argomenti)
+  // Mondo · temi caldi (dalle testate del mondo, data/radar_estero.json)
+  var MO_CALDI = ["Armi e difesa", "Energia e bollette", "Migranti", "Lavoro e salari", "Prezzi e carrello", "Sanità", "Tassi d'interesse"];
   var MENU = [
     { nome: "Home", url: "index.html", icona: "home", pagine: ["home"] },
     { nome: "Italia", url: "italia.html", bandiera: "italia", pagine: ["italia", "casa"], gruppi: [
@@ -880,8 +882,8 @@
     { nome: "Stampa", url: "verifica.html", icona: "giornale", pagine: ["verifica"], gruppi: [
       ["In evidenza oggi", [["Il treno dei titoli", "verifica.html#in-evidenza"]]],
       ["Bologna", [["Per argomento", "verifica.html#bologna", "capo"], ["Società", "verifica.html#bo-arg-societa"], ["Economia e casa", "verifica.html#bo-arg-economia-e-casa"], ["Trasporti", "verifica.html#bo-arg-trasporti"], ["Ambiente", "verifica.html#bo-arg-ambiente"], ["Comunali 2027", "verifica.html#bo-arg-comunali-2027"], ["Chi parla", "verifica.html#bologna-chi-parla", "capo"], ["Matteo Lepore", "verifica.html#bo-chi-matteo-lepore"], ["Elisabetta Gualmini", "verifica.html#bo-chi-elisabetta-gualmini"], ["Giovanni Favia", "verifica.html#bo-chi-giovanni-favia"], ["Alberto Zanni", "verifica.html#bo-chi-alberto-zanni"], ["Elena Ugolini", "verifica.html#bo-chi-elena-ugolini"], ["Temi caldi", "verifica.html#bologna-temi-caldi", "capo"], ["Tram", "verifica.html#bo-caldi-tram"], ["Traffico", "verifica.html#bo-caldi-traffico"], ["Cantieri", "verifica.html#bo-caldi-cantieri"], ["Bus e Tper", "verifica.html#bo-caldi-bus-e-tper"], ["Parcheggi", "verifica.html#bo-caldi-parcheggi"], ["Bici e pedoni", "verifica.html#bo-caldi-bici-e-pedoni"], ["Treni e stazione", "verifica.html#bo-caldi-treni-e-stazione"], ["Sicurezza", "verifica.html#bo-caldi-sicurezza"], ["Casa e affitti", "verifica.html#bo-caldi-casa-e-affitti"], ["Rifiuti e pulizia", "verifica.html#bo-caldi-rifiuti-e-pulizia"], ["Aria e clima", "verifica.html#bo-caldi-aria-e-clima"], ["Scuole e nidi", "verifica.html#bo-caldi-scuole-e-nidi"]]],
-      ["Italia ed Europa", [["Italia", "verifica.html#italia-argomento", "capo"], ["Per argomento", "verifica.html#italia-argomento", "capo2"], ["Società", "verifica.html#it-arg-societa"], ["Economia e casa", "verifica.html#it-arg-economia-e-casa"], ["Trasporti", "verifica.html#it-arg-trasporti"], ["Ambiente", "verifica.html#it-arg-ambiente"], ["Elezioni Gov. 2027", "verifica.html#it-arg-elezioni-gov-2027"], ["Temi caldi", "verifica.html#italia-temi-caldi", "capo2"], ["Armi e difesa", "verifica.html#it-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#it-caldi-energia-e-bollette"], ["Manovra e tasse", "verifica.html#it-caldi-manovra-e-tasse"], ["Prezzi e carrello", "verifica.html#it-caldi-prezzi-e-carrello"], ["Lavoro e salari", "verifica.html#it-caldi-lavoro-e-salari"], ["Pensioni", "verifica.html#it-caldi-pensioni"], ["Sanità", "verifica.html#it-caldi-sanita"], ["Migranti", "verifica.html#it-caldi-migranti"], ["Tassi e BCE", "verifica.html#it-caldi-tassi-e-bce"], ["Europa", "verifica.html#europa-argomento", "capo"], ["Per argomento", "verifica.html#europa-argomento", "capo2"], ["Società", "verifica.html#eu-arg-societa"], ["Economia e casa", "verifica.html#eu-arg-economia-e-casa"], ["Trasporti", "verifica.html#eu-arg-trasporti"], ["Ambiente", "verifica.html#eu-arg-ambiente"], ["Temi caldi", "verifica.html#europa-temi-caldi", "capo2"], ["Bruxelles e Strasburgo", "verifica.html#eu-caldi-bruxelles-e-strasburgo"], ["Armi e difesa", "verifica.html#eu-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#eu-caldi-energia-e-bollette"], ["Migranti", "verifica.html#eu-caldi-migranti"], ["Tassi e BCE", "verifica.html#eu-caldi-tassi-e-bce"], ["Prezzi e carrello", "verifica.html#eu-caldi-prezzi-e-carrello"]]],
-      ["Mondo", [["Per argomento", "verifica.html#mondo", "capo"], ["Società", "verifica.html#mo-arg-societa"], ["Economia e casa", "verifica.html#mo-arg-economia-e-casa"], ["Trasporti", "verifica.html#mo-arg-trasporti"], ["Ambiente", "verifica.html#mo-arg-ambiente"], ["Temi caldi", null, "capo"]]]] }
+      ["Italia ed Europa", [["Italia", "verifica.html#italia-argomento", "capo"], ["Per argomento", "verifica.html#italia-argomento", "capo2"], ["Società", "verifica.html#it-arg-societa"], ["Economia e casa", "verifica.html#it-arg-economia-e-casa"], ["Trasporti", "verifica.html#it-arg-trasporti"], ["Ambiente", "verifica.html#it-arg-ambiente"], ["Elezioni Gov. 2027", "verifica.html#it-arg-elezioni-gov-2027"], ["Temi caldi", "verifica.html#italia-temi-caldi", "capo2"], ["Armi e difesa", "verifica.html#it-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#it-caldi-energia-e-bollette"], ["Manovra e tasse", "verifica.html#it-caldi-manovra-e-tasse"], ["Prezzi e carrello", "verifica.html#it-caldi-prezzi-e-carrello"], ["Lavoro e salari", "verifica.html#it-caldi-lavoro-e-salari"], ["Pensioni", "verifica.html#it-caldi-pensioni"], ["Sanità", "verifica.html#it-caldi-sanita"], ["Migranti", "verifica.html#it-caldi-migranti"], ["Tassi e BCE", "verifica.html#it-caldi-tassi-e-bce"], ["Europa", "verifica.html#europa-argomento", "capo"], ["Per argomento", "verifica.html#europa-argomento", "capo2"], ["Società", "verifica.html#eu-arg-societa"], ["Economia e casa", "verifica.html#eu-arg-economia-e-casa"], ["Trasporti", "verifica.html#eu-arg-trasporti"], ["Ambiente", "verifica.html#eu-arg-ambiente"], ["Temi caldi", "verifica.html#europa-temi-caldi", "capo2"], ["Bruxelles e Strasburgo", "verifica.html#eu-caldi-bruxelles-e-strasburgo"], ["Armi e difesa", "verifica.html#eu-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#eu-caldi-energia-e-bollette"], ["Migranti", "verifica.html#eu-caldi-migranti"], ["Tassi e BCE", "verifica.html#eu-caldi-tassi-e-bce"], ["Prezzi e carrello", "verifica.html#eu-caldi-prezzi-e-carrello"], ["Lavoro e salari", "verifica.html#eu-caldi-lavoro-e-salari"], ["Sanità", "verifica.html#eu-caldi-sanita"]]],
+      ["Mondo", [["Per argomento", "verifica.html#mondo", "capo"], ["Società", "verifica.html#mo-arg-societa"], ["Economia e casa", "verifica.html#mo-arg-economia-e-casa"], ["Trasporti", "verifica.html#mo-arg-trasporti"], ["Ambiente", "verifica.html#mo-arg-ambiente"], ["Temi caldi", "verifica.html#mondo-temi-caldi", "capo"]].concat(MO_CALDI.map(function (n) { return [n, "verifica.html#mo-caldi-" + slug(n)]; }))]] }
   ];
   var ICONA_GRUPPO = { "Moneta": "moneta", "Economia": "crescita", "Società": "societa", "Vedi anche": "freccia", "La città": "citta", "Sicurezza": "sicurezza",
     "Mappa": "mappa", "Energia e ambiente": "foglia", "Persone": "societa", "Società": "societa", "Economia e casa": "moneta", "Trasporti": "bus", "Ambiente": "foglia", "Sindaco Bo. 2027": "voto", "Elezioni Gov. 2027": "palazzo", "Analisi": "grafico", "Calcolatrice": "calcolatrice", "In evidenza oggi": "orologio", "Bologna": "torri", "Italia e mondo": "mondo", "Italia ed Europa": "italiaeuropa", "Mondo": "mondo", "Chi decide cosa": "bilancia" };
@@ -1833,6 +1835,7 @@
       '<section class="sezione" id="europa-argomento">' + intestazione("Europa · per argomento", "", "italiaeuropa") + '<div id="rg-eu"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="europa-temi-caldi">' + intestazione("Europa · temi caldi", "", "italiaeuropa") + '<div id="rg-eu-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="mondo">' + intestazione("Mondo · per argomento", "", "mondo") + '<div id="rg-mo"><p class="caricamento">Caricamento…</p></div></section>' +
+      '<section class="sezione" id="mondo-temi-caldi">' + intestazione("Mondo · temi caldi", "", "mondo") + '<div id="rg-mo-caldi"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="italia-e-mondo">' + intestazione("Italia e mondo", "Tutti gli altri titoli degli ultimi 7 giorni, dal più recente.", "mondo") + '<div id="rg-italia"><p class="caricamento">Caricamento…</p></div></section>';
   }
 
@@ -1977,17 +1980,43 @@
   // M6 Stampa: messaggio di benvenuto nella fermata «In evidenza oggi» come prima pagina di giornale che si apre
   var MSG_STAMPA = {
     tit: "Questa è la sezione Stampa!",
-    testo: ["Qui trovi i titoli di otto testate giornalistiche italiane: ANSA, Corriere della Sera, la Repubblica, Il Sole 24 Ore, La Stampa, Il Messaggero, Il Fatto Quotidiano e il Resto del Carlino.",
-      "Si aggiornano ogni mattina e restano in linea per sette giorni: sono solo quelli che riguardano i temi dei dati raccolti nel sito.",
+    testo: ["Qui trovi i titoli di 28 testate giornalistiche: otto italiane, dieci europee e dieci dal resto del mondo (l'elenco è nel bottone «Testate»). Abbiamo scelto testate accreditate e di accesso libero: siti e feed pubblici, senza abbonamento.",
+      "I titoli delle testate estere vanno in Europa o in Mondo secondo dove ha sede la testata; se un titolo parla solo di paesi dell'altra area, passa lì. I titoli in inglese restano in lingua originale, con sotto la parola chiave tradotta.",
+      "Si aggiornano ogni mattina e restano in linea per sette giorni: sono solo quelli che riguardano i temi dei dati raccolti nel sito o un tema caldo.",
       "Presto arriverà anche la sezione «Fact checking»: potrai caricare un articolo e i suoi numeri verranno confrontati con i dati delle altre stazioni della metro."],
     fine: "Intanto… scegli il tuo vagone!"
   };
+  // elenco delle testate (stesso di scripts/radar.py, TESTATE e TESTATE_ESTERE), per il bottone «Testate» del messaggio
+  var ELENCO_TESTATE = [
+    ["Italia", [["ANSA", "https://www.ansa.it/"], ["Corriere della Sera", "https://www.corriere.it/"], ["la Repubblica", "https://www.repubblica.it/"], ["Il Sole 24 Ore", "https://www.ilsole24ore.com/"],
+      ["La Stampa", "https://www.lastampa.it/"], ["Il Messaggero", "https://www.ilmessaggero.it/"], ["Il Fatto Quotidiano", "https://www.ilfattoquotidiano.it/"], ["il Resto del Carlino", "https://www.ilrestodelcarlino.it/"]]],
+    ["Europa", [["Euronews (italiano)", "https://it.euronews.com/"], ["Eunews", "https://www.eunews.it/"], ["The Brussels Times", "https://www.brusselstimes.com/"], ["Politico Europe", "https://www.politico.eu/"],
+      ["Euractiv", "https://www.euractiv.com/"], ["DW", "https://www.dw.com/en/"], ["France 24", "https://www.france24.com/en/"], ["Le Monde (English)", "https://www.lemonde.fr/en/"],
+      ["El País (English)", "https://english.elpais.com/"], ["The Guardian (Europa)", "https://www.theguardian.com/world/europe-news"]]],
+    ["Mondo", [["BBC World", "https://www.bbc.com/news/world"], ["Sky News", "https://news.sky.com/world"], ["CNN International", "https://edition.cnn.com/world"], ["Al Jazeera English", "https://www.aljazeera.com/"],
+      ["NPR", "https://www.npr.org/sections/world/"], ["The Guardian (Mondo)", "https://www.theguardian.com/world"], ["The Japan Times", "https://www.japantimes.co.jp/"], ["ABC Australia", "https://www.abc.net.au/news/world"],
+      ["Africanews", "https://www.africanews.com/"], ["The Hindu", "https://www.thehindu.com/news/international/"]]]];
+  function bottoneTestate() {
+    return '<div class="m3-tst"><button type="button" class="m3-tst-b" aria-haspopup="true" aria-expanded="false">Testate <i aria-hidden="true">▾</i></button><div class="m3-tst-menu" role="menu">' +
+      ELENCO_TESTATE.map(function (g) {
+        return '<div class="m3-tst-g"><button type="button" class="m3-tst-area">' + esc(g[0]) + " <small>" + g[1].length + '</small><i aria-hidden="true">›</i></button><ul>' +
+          g[1].map(function (t) { return '<li><a href="' + esc(t[1]) + '" target="_blank" rel="noopener">' + esc(t[0]) + "</a></li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div></div>";
+  }
   function messaggioStampa(box) {
     if (!box) return;
     var M = MSG_STAMPA, fermo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     box.className = "rg-msg";
-    box.innerHTML = '<article class="m3-giornale' + (fermo ? "" : " apri") + '"><div class="m3-testata"><span>DataSubway · edizione del giorno</span><span>M6</span></div><h3 class="m3-tit">' + esc(M.tit) + '</h3><div class="m3-col">' +
+    box.innerHTML = '<article class="m3-giornale' + (fermo ? "" : " apri") + '"><div class="m3-testata"><span>DataSubway · edizione del giorno</span><span>M6</span></div><div class="m3-riga"><h3 class="m3-tit">' + esc(M.tit) + '</h3>' + bottoneTestate() + '</div><div class="m3-col">' +
       M.testo.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + '</div><p class="m3-fine">' + esc(M.fine) + "</p></article>";
+    // al tocco (telefono) si apre con un clic; col mouse basta passarci sopra
+    var tb = box.querySelector(".m3-tst"), bb = box.querySelector(".m3-tst-b");
+    bb.addEventListener("click", function () { var a = tb.classList.toggle("aperto"); bb.setAttribute("aria-expanded", a ? "true" : "false"); });
+    tb.querySelectorAll(".m3-tst-g").forEach(function (g) {
+      g.querySelector(".m3-tst-area").addEventListener("click", function () { tb.querySelectorAll(".m3-tst-g").forEach(function (x) { if (x !== g) x.classList.remove("aperto"); }); g.classList.toggle("aperto"); });
+      g.addEventListener("mouseenter", function () { tb.querySelectorAll(".m3-tst-g").forEach(function (x) { x.classList.toggle("aperto", x === g); }); });
+    });
+    document.addEventListener("click", function (e) { if (!tb.contains(e.target)) { tb.classList.remove("aperto"); bb.setAttribute("aria-expanded", "false"); } });
   }
   // M6 Stampa, fermata Bologna: un titolo entra in un gruppo SOLO se nel titolo compare una delle parole del gruppo (o il tema del sito)
   var BO_CANDIDATI = [["Matteo Lepore", /lepore/i, "candidato dichiarato"], ["Elisabetta Gualmini", /gualmini/i, "candidata dichiarata"], ["Giovanni Favia", /favia/i, "candidato dichiarato"],
@@ -2017,11 +2046,22 @@
     ["Pensioni", /pension/i, "societa"],
     ["Sanità", /sanit|ospedal|\bmedic|liste d.attesa|pronto soccorso/i, "societa"],
     ["Migranti", /migrant|sbarc|immigra|rimpatr|\bcpr\b|richiedent/i, "societa"],
-    ["Tassi e BCE", /\bbce\b|tass[io] d.interesse|\btass[io]\b|lagarde|mutu/i, "moneta"]];
+    ["Tassi e BCE", /\bbce\b|tass[io] d.interesse|\btass[io]\b|lagarde|mutu/i, "moneta"],
+    // Mondo: non c'è una sola banca centrale, quindi solo «Tassi d'interesse» (Fed, Banca del Giappone, BCE…)
+    ["Tassi d'interesse", /tass[io] d.interesse|\btass[io]\b|banc[ah]e? central|\bfed\b|mutu/i, "moneta"]];
   // Europa: titoli (non su Bologna, non su altri paesi) che nominano l'Unione europea o le sue istituzioni; Italia: tutti gli altri
   var SU_EUROPA = /\bue\b|\bu\.e\.|europ|bruxelles|strasburgo|von der leyen|\bbce\b|eurozona|lagarde|eurodeputat|eurocamera/i;
   var IT_CALDI = ["Armi e difesa", "Energia e bollette", "Manovra e tasse", "Prezzi e carrello", "Lavoro e salari", "Pensioni", "Sanità", "Migranti", "Tassi e BCE"];
-  var EU_CALDI = ["Bruxelles e Strasburgo", "Armi e difesa", "Energia e bollette", "Migranti", "Tassi e BCE", "Prezzi e carrello"];
+  var EU_CALDI = ["Bruxelles e Strasburgo", "Armi e difesa", "Energia e bollette", "Migranti", "Tassi e BCE", "Prezzi e carrello", "Lavoro e salari", "Sanità"];
+  // testate estere (data/radar_estero.json): i temi arrivano già come chiavi da scripts/radar.py (CALDI_EN, ARGOMENTI_EN)
+  var CHIAVE_CALDO = { armi: "Armi e difesa", energia: "Energia e bollette", ue: "Bruxelles e Strasburgo", manovra: "Manovra e tasse", prezzi: "Prezzi e carrello",
+    lavoro: "Lavoro e salari", pensioni: "Pensioni", sanita: "Sanità", migranti: "Migranti", bce: "Tassi e BCE" };
+  var CHIAVE_ARG = { societa: "Società", economia: "Economia e casa", trasporti: "Trasporti", ambiente: "Ambiente" };
+  function nelGruppo(t, nome, rx, chiaviTemi) {
+    if (t.area) return (t.caldi || []).some(function (k) { return CHIAVE_CALDO[k] === nome || (k === "bce" && nome === "Tassi d'interesse"); }) || (t.argomenti || []).some(function (k) { return CHIAVE_ARG[k] === nome; });
+    return rx.test(t.titolo) || (t.temi || []).some(function (k) { return (chiaviTemi || []).indexOf(k) >= 0; });
+  }
+  function traduzione(t) { return t.parole && t.parole.length ? '<span class="pp-tr">EN · ' + t.parole.map(function (p) { return esc(p[0]) + " → " + esc(p[1]); }).join(", ") + "</span>" : ""; }
   function voceBreve(t, nomeTema, CONT) {
     var c = t.confronto, e = c ? ESITI[c.esito] || ESITI.non_confrontabile : null;
     return '<div class="radar-voce"><div class="radar-meta"><b>' + esc(t.testata) + "</b> · " + esc(giornoRoma(t.data)) + ", " + esc(oraRoma(t.data)) + "</div>" +
@@ -2031,12 +2071,12 @@
   function bolognaStampa(box, lista, CONT, nomeTema, temi, stile, area) {
     area = area || "bo";
     if (!box) return;
-    var pre = ["", area + "-arg-", area + "-chi-", area + "-caldi-"][stile], CALDI = area === "it" ? IE_CALDI.filter(function (c) { return IT_CALDI.indexOf(c[0]) >= 0; }) : area === "eu" ? EU_CALDI.map(function (n) { return IE_CALDI.filter(function (c) { return c[0] === n; })[0]; }) : BO_CALDI,
+    var pre = ["", area + "-arg-", area + "-chi-", area + "-caldi-"][stile], CALDI = area === "it" ? IE_CALDI.filter(function (c) { return IT_CALDI.indexOf(c[0]) >= 0; }) : area === "eu" || area === "mo" ? (area === "eu" ? EU_CALDI : MO_CALDI).map(function (n) { return IE_CALDI.filter(function (c) { return c[0] === n; })[0]; }) : BO_CALDI,
       M2 = area === "it" ? IE_M2 : area === "bo" ? BO_M2 : BO_M2.slice(0, 4);
     var gruppi, testa = "";
     if (stile === 2) gruppi = BO_CANDIDATI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
-    else if (stile === 3) gruppi = CALDI.map(function (c) { return [c[0], lista.filter(function (t) { return c[1].test(t.titolo); }), c[2]]; });
-    else gruppi = M2.map(function (g) { return [g[0], lista.filter(function (t) { return g[1].test(t.titolo) || (t.temi || []).some(function (k) { return g[2].indexOf(k) >= 0; }); })]; });
+    else if (stile === 3) gruppi = CALDI.map(function (c) { return [c[0], lista.filter(function (t) { return nelGruppo(t, c[0], c[1]); }), c[2]]; });
+    else gruppi = M2.map(function (g) { return [g[0], lista.filter(function (t) { return nelGruppo(t, g[0], g[1], g[2]); })]; });
     var usati = {}; gruppi.forEach(function (g) { g[1].forEach(function (t) { usati[t.link] = 1; }); });
     var altri = lista.filter(function (t) { return !usati[t.link]; });
     if (stile !== 3) gruppi.push(["Altri titoli", altri, ""]);
@@ -2053,21 +2093,21 @@
     var retro = function (t) { return '<div class="pp-re"><span class="pp-tes">' + esc(t.testata) + '</span><span class="pp-ora">' + esc(oraRoma(t.data)) + '</span><span class="pp-g">' + esc(giornoRoma(t.data)) + '</span><a href="' + esc(t.link) + '" target="_blank" rel="noopener nofollow">Leggi l\'articolo →</a></div>'; };
     var carta = function (t, cls, fronte) { return '<div class="pp-k ' + cls + '" tabindex="0"><div class="pp-in"><div class="pp-fa">' + fronte + '<span class="pp-giro" aria-hidden="true">↻ gira</span></div>' + retro(t) + "</div></div>"; };
     var nota = stile === 2 ? "Un titolo compare sotto un nome solo se il nome è scritto nel titolo. Contare i titoli non dice chi ha ragione: dice di chi scrivono i giornali questa settimana." :
-      stile === 3 ? "Un titolo entra in questo tema solo se lo nomina. Parole cercate: " + String((CALDI.filter(function (c) { return c[0] === g[0]; })[0] || [0, ""])[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ") + "." :
+      stile === 3 ? "Un titolo entra in questo tema solo se lo nomina. Parole cercate: " + String((CALDI.filter(function (c) { return c[0] === g[0]; })[0] || [0, ""])[1]).replace(/^\/|\/i$/g, "").replace(/\\b/g, "").replace(/\|/g, ", ") + "." + (luogo === "Europa" || luogo === "Mondo" ? " Per i titoli delle testate estere in inglese valgono le parole equivalenti in inglese: sotto ogni titolo c'è la parola trovata con la traduzione." : "") :
       "Un titolo può stare in più fermate. Entra in una fermata se ne nomina il tema o se il sito l'ha già collegato a un dato di quel gruppo.";
     var h = '<section class="bo-g" id="' + pre + slug(g[0]) + '"><h3 class="bo-g-tit"><span class="bo-pal">M6</span>' + esc(g[0]) + " <small>" + L.length + (L.length === 1 ? " titolo" : " titoli") + "</small></h3>" +
       '<div class="pp"><div class="pp-test"><div class="pp-riga"><span>Linea M6 · Stampa</span><span>' + (L[0] ? esc(giornoRoma(L[0].data)) : "") + '</span><span>Ultimi 7 giorni</span></div><h4>' + esc(luogo) + " · " + esc(g[0]) + "</h4>" + (stile === 2 ? presentaCandidato(g[0], g[2]) : "") + '<p class="pp-rass">LA RASSEGNA DEI TITOLI</p></div>';
     if (!L.length) h += '<p class="pp-vuoto">Nessun titolo questa settimana.</p>';
     else {
-      h += carta(P[0], "pp-ap", '<span class="pp-occ">APERTURA</span><div class="pp-m">' + esc(P[0].testata) + " · " + esc(giornoRoma(P[0].data)) + ", " + esc(oraRoma(P[0].data)) + "</div><h5>" + esc(P[0].titolo) + "</h5>");
-      if (P.length > 1) h += '<div class="pp-cols">' + P.slice(1).map(function (t) { return carta(t, "", '<div class="pp-m">' + esc(t.testata) + "</div><h5>" + esc(t.titolo) + "</h5>"); }).join("") + "</div>";
+      h += carta(P[0], "pp-ap", '<span class="pp-occ">APERTURA</span><div class="pp-m">' + esc(P[0].testata) + " · " + esc(giornoRoma(P[0].data)) + ", " + esc(oraRoma(P[0].data)) + "</div><h5>" + esc(P[0].titolo) + "</h5>" + traduzione(P[0]));
+      if (P.length > 1) h += '<div class="pp-cols">' + P.slice(1).map(function (t) { return carta(t, "", '<div class="pp-m">' + esc(t.testata) + "</div><h5>" + esc(t.titolo) + "</h5>" + traduzione(t)); }).join("") + "</div>";
       h += '<p class="pp-aiuto">Passa sopra a un articolo (o toccalo) per girarlo e leggerlo sul giornale.</p>';
     }
     // la telescrivente c'è sempre: scrive, una sotto l'altra, i titoli oltre i primi 5 (restano tutti); se non ce ne sono, tre puntini in attesa
-    h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo, t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE · GLI ALTRI TITOLI</span><small>' + (R.length ? R.length + (R.length === 1 ? " titolo" : " titoli") : "in attesa di altri titoli") + '</small></div><div class="pp-sc">' + (R.length ? R.map(function () { return '<div class="pp-r" hidden></div>'; }).join("") : '<span class="pp-attesa" aria-label="in attesa"><i></i><i></i><i></i></span>') + "</div></div>";
+    h += '<div class="pp-tel" data-tel="' + esc(JSON.stringify(R.map(function (t) { return [oraRoma(t.data) + " " + t.testata.toUpperCase(), t.titolo + (t.parole && t.parole.length ? "  (EN: " + t.parole.map(function (p) { return p[1]; }).join(", ") + ")" : ""), t.link]; }))) + '"><div class="pp-et"><span><i></i>TELESCRIVENTE · GLI ALTRI TITOLI</span><small>' + (R.length ? R.length + (R.length === 1 ? " titolo" : " titoli") : "in attesa di altri titoli") + '</small></div><div class="pp-sc">' + (R.length ? R.map(function () { return '<div class="pp-r" hidden></div>'; }).join("") : '<span class="pp-attesa" aria-label="in attesa"><i></i><i></i><i></i></span>') + "</div></div>";
     return h + '</div><p class="bo-nota">' + esc(nota) + "</p></section>";
   }
-  var TIMER_TEL = [], CAND_INFO = {};
+  var TIMER_TEL = [], CAND_INFO = {}, ESTERO = null;
   function presentaCandidato(nome, ruolo) {
     var c = CAND_INFO[nome];
     if (!c) return ruolo ? '<p class="pp-ruolo">' + esc(ruolo) + "</p>" : "";
@@ -2108,7 +2148,7 @@
   function avviaVerifica() {
     var hGr = decodeURIComponent((location.hash || window.ANTEPRIMA_HASH || "").slice(1));
     var padre = /^bo-arg-/.test(hGr) ? "bologna" : /^bo-chi-/.test(hGr) ? "bologna-chi-parla" : /^bo-caldi-/.test(hGr) ? "bologna-temi-caldi" :
-      /^it-arg-/.test(hGr) ? "italia-argomento" : /^it-caldi-/.test(hGr) ? "italia-temi-caldi" : /^eu-arg-/.test(hGr) ? "europa-argomento" : /^eu-caldi-/.test(hGr) ? "europa-temi-caldi" : /^mo-arg-/.test(hGr) ? "mondo" : "in-evidenza";
+      /^it-arg-/.test(hGr) ? "italia-argomento" : /^it-caldi-/.test(hGr) ? "italia-temi-caldi" : /^eu-arg-/.test(hGr) ? "europa-argomento" : /^eu-caldi-/.test(hGr) ? "europa-temi-caldi" : /^mo-arg-/.test(hGr) ? "mondo" : /^mo-caldi-/.test(hGr) ? "mondo-temi-caldi" : "in-evidenza";
     unaSezione(padre);
     messaggioStampa(document.getElementById("rg-msg"));
     var ev = document.getElementById("rg-evidenza");
@@ -2118,6 +2158,10 @@
       var e27 = (M && M.elezioni_2027) || {}; CAND_INFO = {}; CAND_INFO._agg = e27.aggiornato || "";
       (e27.candidati || []).forEach(function (c) { CAND_INFO[c.nome] = { chi: c.chi, stato: "Candidato dichiarato" + (c.dal ? " dal " + c.dal : ""), att: false, nota: c.nota || "", sost: c.sostegni || [], fonti: c.fonti || [] }; });
       (e27.in_discussione || []).forEach(function (g) { (g.nomi || []).forEach(function (n) { if (n.chi) CAND_INFO[n.nome] = { chi: n.chi, stato: "Nome in discussione: nessuna candidatura annunciata", att: true, nota: n.dettaglio || "", sost: [], fonti: n.fonti || [] }; }); });
+      // testate europee e del mondo (file a parte): se manca, le fermate restano con i soli titoli italiani
+      return fetch("data/radar_estero.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }).then(function (E) {
+      ESTERO = E;
       return fetch("data/radar.json", { cache: "no-cache" });
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
       var temi = R.temi || [], CONT = R.contesto || {}, nomeTema = {};
@@ -2133,13 +2177,18 @@
       bolognaStampa(document.getElementById("rg-bologna-caldi"), boLista, CONT, nomeTema, temi, 3);
       var ieLista = sett.filter(function (t) { return !suBologna(t) && !t.altro_paese; }), moLista = sett.filter(function (t) { return !suBologna(t) && t.altro_paese; });
       var itLista = ieLista.filter(function (t) { return !SU_EUROPA.test(t.titolo); }), euLista = ieLista.filter(function (t) { return SU_EUROPA.test(t.titolo); });
+      var est = ((ESTERO && ESTERO.titoli) || []).filter(function (t) { return new Date(t.data).getTime() >= gen - 7 * 864e5; });
+      var piuRecenti = function (a, b) { return a.data < b.data ? 1 : -1; };
+      euLista = euLista.concat(est.filter(function (t) { return t.area === "europa"; })).sort(piuRecenti);
+      moLista = moLista.concat(est.filter(function (t) { return t.area === "mondo"; })).sort(piuRecenti);
       bolognaStampa(document.getElementById("rg-it"), itLista, CONT, nomeTema, temi, 1, "it");
       bolognaStampa(document.getElementById("rg-it-caldi"), itLista, CONT, nomeTema, temi, 3, "it");
       bolognaStampa(document.getElementById("rg-eu"), euLista, CONT, nomeTema, temi, 1, "eu");
       bolognaStampa(document.getElementById("rg-eu-caldi"), euLista, CONT, nomeTema, temi, 3, "eu");
       bolognaStampa(document.getElementById("rg-mo"), moLista, CONT, nomeTema, temi, 1, "mo");
+      bolognaStampa(document.getElementById("rg-mo-caldi"), moLista, CONT, nomeTema, temi, 3, "mo");
       // una fermata alla volta: nella sezione si vede solo l'argomento scelto (se si arriva dalla macro fermata, il primo)
-      [["rg-bologna", "bo-arg-"], ["rg-bologna-chi", "bo-chi-"], ["rg-bologna-caldi", "bo-caldi-"], ["rg-it", "it-arg-"], ["rg-it-caldi", "it-caldi-"], ["rg-eu", "eu-arg-"], ["rg-eu-caldi", "eu-caldi-"], ["rg-mo", "mo-arg-"]].forEach(function (p) {
+      [["rg-bologna", "bo-arg-"], ["rg-bologna-chi", "bo-chi-"], ["rg-bologna-caldi", "bo-caldi-"], ["rg-it", "it-arg-"], ["rg-it-caldi", "it-caldi-"], ["rg-eu", "eu-arg-"], ["rg-eu-caldi", "eu-caldi-"], ["rg-mo", "mo-arg-"], ["rg-mo-caldi", "mo-caldi-"]].forEach(function (p) {
         var bx = document.getElementById(p[0]); if (!bx) return;
         var tutti = [].filter.call(bx.querySelectorAll("[id]"), function (e) { return e.id.indexOf(p[1]) === 0; });
         var scelto = tutti.filter(function (e) { return e.id === hGr; })[0] || tutti[0];
@@ -3392,6 +3441,10 @@
   fetch("data/indicatori.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
+      // indicatori nuovi in prova (18/12/2026): scaricati ogni notte ma non ancora mostrati, finché la loro pagina non è pronta
+      var IN_PROVA = window.ANTEPRIMA_DATI_NUOVI ? [] : ["Armi e difesa", "Manovra e tasse", "Pensioni", "Sanità", "Trasporti"];
+      d.indicatori = (d.indicatori || []).filter(function (i) { return IN_PROVA.indexOf(i.sezione) < 0; });
+      Object.keys(d.europa || {}).forEach(function (k) { if (IN_PROVA.indexOf(d.europa[k].sezione) >= 0) delete d.europa[k]; });
       DATI = d;
       if (d.generato) {
         var dt = new Date(d.generato);
