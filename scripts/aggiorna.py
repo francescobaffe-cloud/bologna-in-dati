@@ -560,6 +560,17 @@ def main():
     except Exception as e:
         print(f"Tassi e BCE: errore ({e})")
 
+    # ---- BTP a 30 anni: Banca d'Italia (BDS, tavola BMK0100), registro in data/btp30.json
+    try:
+        import btp30
+        voci_btp, riga_btp = btp30.aggiorna(adesso, os.path.join(RADICE, "data", "btp30.json"))
+        if not voci_btp and vecchi.get("btp30"):   # la fonte non risponde: si tiene il dato di ieri
+            voci_btp = [dict(vecchi["btp30"], stato="non_aggiornato")]
+        dati["indicatori"] += voci_btp
+        print("BTP 30 anni: " + riga_btp)
+    except Exception as e:
+        print(f"BTP 30 anni: errore ({e})")
+
     # ---- Radar delle testate (titoli e link, nessun verdetto automatico)
     try:
         r = radar.aggiorna_radar(dati, carica(FILE_RADAR, {}))
@@ -571,12 +582,6 @@ def main():
             print("        nessuna testata leggibile: tengo il radar del giorno prima")
     except Exception as e:
         print(f"Radar: errore ({e}); resta quello del giorno prima")
-    # ---- BTP a 30 anni (prova: cerca una fonte ufficiale leggibile, data/btp30.json)
-    try:
-        import btp30
-        btp30.aggiorna(os.path.join(RADICE, "data", "btp30.json"))
-    except Exception as e:
-        print(f"BTP 30 anni: errore ({e})")
     # ---- Testate europee e del mondo (prova: file a parte, il sito non lo usa ancora)
     try:
         file_estero = os.path.join(RADICE, "data", "radar_estero.json")
