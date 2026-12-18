@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:53:44.030270+00:00",
+ "generato": "2026-12-18T13:59:31.199374+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -167,6 +167,66 @@
  },
  "titoli": [
   {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "'Shared success': Ukraine, Moldova reach milestone in EU accession bids",
+   "link": "https://www.france24.com/en/europe/20261218-shared-success-ukraine-moldova-reach-milestone-in-eu-accession-bids",
+   "data": "2026-12-18T13:58:32+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Israel strike on peacekeepers in Syria: What the investigation shows so far",
+   "link": "https://www.aljazeera.com/news/2026/12/18/israel-strike-on-peacekeepers-in-syria-what-the-investigation-shows-so-far?traffic_source=rss",
+   "data": "2026-12-18T13:45:57+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Bolloré’s defence calls for acquittal in Togo corruption trial",
+   "link": "http://www.africanews.com/2026/12/18/bollores-defence-calls-for-acquittal-in-togo-corruption-trial/",
+   "data": "2026-12-18T13:45:53+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defence",
+     "difesa"
+    ]
+   ]
+  },
+  {
    "testata": "El País (English)",
    "area": "europa",
    "area_testata": "europa",
@@ -174,7 +234,7 @@
    "titolo": "‘Mangionistas’: the supporters of the self-confessed killer who became a symbol against the cruelty of the US healthcare system",
    "link": "https://english.elpais.com/usa/2026-12-18/mangionistas-the-supporters-of-the-self-confessed-killer-who-became-a-symbol-against-the-cruelty-of-the-us-healthcare-system.html",
    "data": "2026-12-18T13:21:36+00:00",
-   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
    "caldi": [
     "sanita"
    ],
@@ -194,7 +254,7 @@
    "titolo": "China guarded on India's trade pacts with U.S., EU, Canada; state media sees supply-chain ambitions",
    "link": "https://www.thehindu.com/news/international/china-guarded-on-indias-trade-pacts-with-us-eu-canada-state-media-sees-supply-chain-ambitions/article71831388.ece",
    "data": "2026-12-18T13:17:49+00:00",
-   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
    "caldi": [
     "ue"
    ],
@@ -214,7 +274,7 @@
    "titolo": "Sweden says it beat tobacco, but EU’s goal is nicotine too",
    "link": "https://www.rapporteur.com/news/sweden-says-it-beat-tobacco-but-eus-goal-is-nicotine-too/",
    "data": "2026-12-18T12:58:05+00:00",
-   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
    "caldi": [
     "ue"
    ],
@@ -339,7 +399,7 @@
    "titolo": "EU countries delay talks on ‘Made in Europe’, auto emission rules",
    "link": "https://www.rapporteur.com/news/eu-countries-delay-talks-on-made-in-europe-auto-emission-rules/",
    "data": "2026-12-18T12:31:12+00:00",
-   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
    "caldi": [
     "ue"
    ],
@@ -440,7 +500,7 @@
    "titolo": "Japan’s new PM commits to higher defence spend, ties with India, Quad",
    "link": "https://www.thehindu.com/news/international/japans-new-pm-commits-to-higher-defence-spend-ties-with-india-quad/article70198094.ece",
    "data": "2026-12-18T11:57:58+00:00",
-   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
    "caldi": [
     "armi"
    ],
@@ -1461,7 +1521,7 @@
    "titolo": "A reset of diplomatic ties between the EU and the Sahel?",
    "link": "https://www.dw.com/en/a-reset-of-diplomatic-ties-between-the-eu-and-the-sahel/a-80230135?maca=en-rss-en-all-1573-rdf",
    "data": "2026-12-18T06:39:00+00:00",
-   "visto": "2026-12-18T13:53:44.030270+00:00",
+   "visto": "2026-12-18T13:59:31.199374+00:00",
    "caldi": [
     "ue"
    ],

@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T13:48:06Z",
+ "generato": "2026-12-18T13:54:29Z",
  "europa": {
   "inflazione": {
    "titolo": "Inflazione",
@@ -739,6 +739,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "euro di PIL nel trimestre (prezzi correnti)",
+    "cosa": "di PIL nel trimestre, prezzi correnti",
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2026-Q3",
@@ -861,6 +863,192 @@
     "s_adj": "SCA"
    },
    "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
+  },
+  "pil_euro": {
+   "titolo": "PIL in euro (prezzi correnti)",
+   "sezione": "Crescita",
+   "unita": "miliardi di euro",
+   "decimali": 0,
+   "frase": "valore di tutti i beni e servizi prodotti nel paese in un anno, in euro di quell'anno",
+   "come_leggerlo": "È in prezzi correnti: cresce anche per l'inflazione, quindi non misura la crescita reale (per quella c'è «PIL, variazione sull'anno»). È la base su cui si calcolano tutte le percentuali «del PIL» del sito.",
+   "valori": {
+    "AT": [
+     "2025",
+     518.2,
+     null,
+     499.9
+    ],
+    "BE": [
+     "2025",
+     640.9,
+     "p",
+     619.4
+    ],
+    "BG": [
+     "2025",
+     116.5,
+     null,
+     105.3
+    ],
+    "CY": [
+     "2025",
+     38.3,
+     "p",
+     36.3
+    ],
+    "CZ": [
+     "2025",
+     347.3,
+     null,
+     321.2
+    ],
+    "DE": [
+     "2025",
+     4529.7,
+     "p",
+     4386.9
+    ],
+    "DK": [
+     "2025",
+     417.8,
+     null,
+     400.3
+    ],
+    "EE": [
+     "2025",
+     41.9,
+     null,
+     39.9
+    ],
+    "EL": [
+     "2025",
+     249.7,
+     "p",
+     237.7
+    ],
+    "ES": [
+     "2025",
+     1690.0,
+     "p",
+     1598.6
+    ],
+    "FI": [
+     "2025",
+     281.7,
+     null,
+     276.3
+    ],
+    "FR": [
+     "2025",
+     2991.1,
+     "p",
+     2935.2
+    ],
+    "HR": [
+     "2025",
+     94.0,
+     "p",
+     87.3
+    ],
+    "HU": [
+     "2025",
+     219.5,
+     "p",
+     206.2
+    ],
+    "IE": [
+     "2025",
+     602.4,
+     null,
+     561.9
+    ],
+    "IT": [
+     "2025",
+     2265.0,
+     null,
+     2210.6
+    ],
+    "LT": [
+     "2025",
+     85.1,
+     null,
+     79.8
+    ],
+    "LU": [
+     "2025",
+     91.3,
+     "p",
+     87.3
+    ],
+    "LV": [
+     "2025",
+     43.6,
+     null,
+     41.1
+    ],
+    "MT": [
+     "2025",
+     24.7,
+     null,
+     23.1
+    ],
+    "NL": [
+     "2025",
+     1170.6,
+     null,
+     1115.3
+    ],
+    "PL": [
+     "2025",
+     923.5,
+     null,
+     852.2
+    ],
+    "PT": [
+     "2025",
+     308.5,
+     "p",
+     291.2
+    ],
+    "RO": [
+     "2025",
+     382.7,
+     "p",
+     355.3
+    ],
+    "SE": [
+     "2025",
+     601.0,
+     null,
+     563.6
+    ],
+    "SI": [
+     "2025",
+     71.2,
+     null,
+     67.5
+    ],
+    "SK": [
+     "2025",
+     138.7,
+     null,
+     132.0
+    ]
+   },
+   "mancanti": [],
+   "assoluto": null,
+   "dataset": "nama_10_gdp",
+   "filtri": {
+    "na_item": "B1GQ",
+    "unit": "CP_MEUR"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=it",
+   "totale_ue": [
+    "2025",
+    18885.2,
+    null,
+    18131.2
+   ]
   },
   "pil_anno": {
    "titolo": "PIL, variazione sull'anno",
@@ -1042,6 +1230,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "euro di PIL nel trimestre (prezzi correnti)",
+    "cosa": "di PIL nel trimestre, prezzi correnti",
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2026-Q3",
@@ -1345,6 +1535,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "euro per abitante (prezzi correnti)",
+    "cosa": "di PIL per abitante, prezzi correnti",
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2025",
@@ -1647,6 +1839,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "persone disoccupate",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2026-10",
@@ -1951,6 +2145,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "disoccupati sotto i 25 anni",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2026-10",
@@ -2255,6 +2451,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "occupati tra 20 e 64 anni",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2026-Q3",
@@ -2560,6 +2758,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "euro di debito pubblico",
+    "cosa": "di debito pubblico",
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2025",
@@ -2863,6 +3063,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "euro di saldo di bilancio",
+    "cosa": "di avanzo (entrate oltre le spese)",
+    "cosa_neg": "di deficit (spese oltre le entrate)",
     "valori": {
      "AT": [
       "2025",
@@ -3536,6 +3738,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "nati vivi nell'anno",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2025",
@@ -3837,6 +4041,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "decessi nell'anno",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2025",
@@ -4325,6 +4531,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "persone a rischio di povertà o esclusione",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2025",
@@ -4622,6 +4830,8 @@
    "mancanti": [],
    "assoluto": {
     "etichetta": "omicidi volontari registrati",
+    "cosa": null,
+    "cosa_neg": null,
     "valori": {
      "AT": [
       "2024",
@@ -8023,7 +8233,125 @@
     ]
    },
    "mancanti": [],
-   "assoluto": null,
+   "assoluto": {
+    "etichetta": "euro di spesa pubblica per la difesa",
+    "cosa": "per la difesa",
+    "cosa_neg": null,
+    "valori": {
+     "AT": [
+      "2024",
+      3339500000.0
+     ],
+     "BE": [
+      "2024",
+      7946400000.0
+     ],
+     "BG": [
+      "2024",
+      1344500000.0
+     ],
+     "CY": [
+      "2024",
+      626600000.0
+     ],
+     "CZ": [
+      "2024",
+      4182700000.0
+     ],
+     "DE": [
+      "2024",
+      58583000000.0
+     ],
+     "DK": [
+      "2024",
+      7234600000.0
+     ],
+     "EE": [
+      "2024",
+      1491200000.0
+     ],
+     "EL": [
+      "2024",
+      5270000000.0
+     ],
+     "ES": [
+      "2024",
+      14233000000.0
+     ],
+     "EU27_2020": [
+      "2024",
+      266360400000.00003
+     ],
+     "FI": [
+      "2024",
+      4300000000.0
+     ],
+     "FR": [
+      "2024",
+      54199000000.0
+     ],
+     "HR": [
+      "2024",
+      1259700000.0
+     ],
+     "HU": [
+      "2024",
+      4092600000.0
+     ],
+     "IE": [
+      "2024",
+      840700000.0
+     ],
+     "IT": [
+      "2024",
+      28301000000.0
+     ],
+     "LT": [
+      "2024",
+      2037300000.0
+     ],
+     "LU": [
+      "2025",
+      925300000.0
+     ],
+     "LV": [
+      "2024",
+      1104200000.0
+     ],
+     "MT": [
+      "2024",
+      121800000.0
+     ],
+     "NL": [
+      "2024",
+      18279000000.0
+     ],
+     "PL": [
+      "2024",
+      24952000000.0
+     ],
+     "PT": [
+      "2024",
+      2525800000.0
+     ],
+     "RO": [
+      "2024",
+      5802800000.0
+     ],
+     "SE": [
+      "2024",
+      10967900000.0
+     ],
+     "SI": [
+      "2024",
+      952100000.0
+     ],
+     "SK": [
+      "2024",
+      1800500000.0
+     ]
+    }
+   },
    "dataset": "gov_10a_exp",
    "filtri": {
     "cofog99": "GF02",
@@ -8211,7 +8539,125 @@
     ]
    },
    "mancanti": [],
-   "assoluto": null,
+   "assoluto": {
+    "etichetta": "euro di tasse e contributi",
+    "cosa": "di tasse e contributi",
+    "cosa_neg": null,
+    "valori": {
+     "AT": [
+      "2025",
+      227364100000.0
+     ],
+     "BE": [
+      "2025",
+      286566900000.0
+     ],
+     "BG": [
+      "2025",
+      35621800000.0
+     ],
+     "CY": [
+      "2025",
+      13898000000.0
+     ],
+     "CZ": [
+      "2025",
+      122237200000.0
+     ],
+     "DE": [
+      "2025",
+      1875952000000.0
+     ],
+     "DK": [
+      "2025",
+      185252400000.0
+     ],
+     "EE": [
+      "2025",
+      15314200000.0
+     ],
+     "EL": [
+      "2025",
+      103225000000.0
+     ],
+     "ES": [
+      "2025",
+      644489000000.0
+     ],
+     "EU27_2020": [
+      "2025",
+      7686102400000.0
+     ],
+     "FI": [
+      "2025",
+      119624000000.0
+     ],
+     "FR": [
+      "2025",
+      1376919000000.0
+     ],
+     "HR": [
+      "2025",
+      36558600000.0
+     ],
+     "HU": [
+      "2025",
+      77804500000.0
+     ],
+     "IE": [
+      "2025",
+      137039299999.99998
+     ],
+     "IT": [
+      "2025",
+      974911000000.0
+     ],
+     "LT": [
+      "2025",
+      28732600000.0
+     ],
+     "LU": [
+      "2025",
+      38508100000.0
+     ],
+     "LV": [
+      "2025",
+      14940500000.0
+     ],
+     "MT": [
+      "2025",
+      7471600000.0
+     ],
+     "NL": [
+      "2025",
+      464017000000.0
+     ],
+     "PL": [
+      "2025",
+      347659800000.0
+     ],
+     "PT": [
+      "2025",
+      114478000000.0
+     ],
+     "RO": [
+      "2025",
+      112271600000.0
+     ],
+     "SE": [
+      "2025",
+      247315100000.0
+     ],
+     "SI": [
+      "2025",
+      27800100000.0
+     ],
+     "SK": [
+      "2025",
+      50130900000.0
+     ]
+    }
+   },
    "dataset": "gov_10a_taxag",
    "filtri": {
     "na_item": "D2_D5_D91_D61_M_D995",
@@ -8398,7 +8844,125 @@
     ]
    },
    "mancanti": [],
-   "assoluto": null,
+   "assoluto": {
+    "etichetta": "euro di interessi sul debito",
+    "cosa": "di interessi sul debito",
+    "cosa_neg": null,
+    "valori": {
+     "AT": [
+      "2025",
+      8187300000.0
+     ],
+     "BE": [
+      "2025",
+      14511800000.0
+     ],
+     "BG": [
+      "2025",
+      908400000.0
+     ],
+     "CY": [
+      "2025",
+      421800000.0
+     ],
+     "CZ": [
+      "2025",
+      4515400000.0
+     ],
+     "DE": [
+      "2025",
+      49022000000.0
+     ],
+     "DK": [
+      "2025",
+      3321700000.0
+     ],
+     "EE": [
+      "2025",
+      202100000.0
+     ],
+     "EL": [
+      "2025",
+      7842000000.0
+     ],
+     "ES": [
+      "2025",
+      40432000000.0
+     ],
+     "EU27_2020": [
+      "2025",
+      356403700000.0
+     ],
+     "FI": [
+      "2025",
+      4559000000.0
+     ],
+     "FR": [
+      "2025",
+      65721000000.0
+     ],
+     "HR": [
+      "2025",
+      1299600000.0
+     ],
+     "HU": [
+      "2025",
+      8312700000.000001
+     ],
+     "IE": [
+      "2025",
+      2928200000.0
+     ],
+     "IT": [
+      "2025",
+      87158000000.0
+     ],
+     "LT": [
+      "2025",
+      769900000.0
+     ],
+     "LU": [
+      "2025",
+      315500000.0
+     ],
+     "LV": [
+      "2025",
+      475200000.0
+     ],
+     "MT": [
+      "2025",
+      297400000.0
+     ],
+     "NL": [
+      "2025",
+      8496000000.0
+     ],
+     "PL": [
+      "2025",
+      23146400000.0
+     ],
+     "PT": [
+      "2025",
+      6028200000.0
+     ],
+     "RO": [
+      "2025",
+      10767400000.0
+     ],
+     "SE": [
+      "2025",
+      3733000000.0
+     ],
+     "SI": [
+      "2025",
+      899000000.0
+     ],
+     "SK": [
+      "2025",
+      2132699999.9999998
+     ]
+    }
+   },
    "dataset": "gov_10dd_edpt1",
    "filtri": {
     "na_item": "D41PAY",
@@ -8585,7 +9149,125 @@
     ]
    },
    "mancanti": [],
-   "assoluto": null,
+   "assoluto": {
+    "etichetta": "euro di spesa per le pensioni di vecchiaia",
+    "cosa": "per le pensioni di vecchiaia",
+    "cosa_neg": null,
+    "valori": {
+     "AT": [
+      "2024",
+      70695500000.0
+     ],
+     "BE": [
+      "2024",
+      62983900000.0
+     ],
+     "BG": [
+      "2024",
+      9862100000.0
+     ],
+     "CY": [
+      "2024",
+      2682200000.0
+     ],
+     "CZ": [
+      "2024",
+      25553200000.0
+     ],
+     "DE": [
+      "2024",
+      427228000000.0
+     ],
+     "DK": [
+      "2024",
+      28357900000.0
+     ],
+     "EE": [
+      "2024",
+      3235900000.0
+     ],
+     "EL": [
+      "2024",
+      27947000000.0
+     ],
+     "ES": [
+      "2024",
+      165050000000.0
+     ],
+     "EU27_2020": [
+      "2024",
+      1928931600000.0
+     ],
+     "FI": [
+      "2024",
+      42720000000.0
+     ],
+     "FR": [
+      "2024",
+      391954300000.0
+     ],
+     "HR": [
+      "2024",
+      7075100000.0
+     ],
+     "HU": [
+      "2024",
+      14186400000.0
+     ],
+     "IE": [
+      "2024",
+      16827000000.0
+     ],
+     "IT": [
+      "2024",
+      306359000000.0
+     ],
+     "LT": [
+      "2024",
+      5478500000.0
+     ],
+     "LU": [
+      "2025",
+      9647500000.0
+     ],
+     "LV": [
+      "2024",
+      3281300000.0
+     ],
+     "MT": [
+      "2024",
+      1366400000.0
+     ],
+     "NL": [
+      "2024",
+      68841000000.0
+     ],
+     "PL": [
+      "2024",
+      91958400000.0
+     ],
+     "PT": [
+      "2024",
+      31407200000.0
+     ],
+     "RO": [
+      "2024",
+      34625300000.0
+     ],
+     "SE": [
+      "2024",
+      61346300000.0
+     ],
+     "SI": [
+      "2024",
+      6915900000.0
+     ],
+     "SK": [
+      "2024",
+      12017500000.0
+     ]
+    }
+   },
    "dataset": "gov_10a_exp",
    "filtri": {
     "cofog99": "GF1002",
@@ -8773,7 +9455,125 @@
     ]
    },
    "mancanti": [],
-   "assoluto": null,
+   "assoluto": {
+    "etichetta": "euro di spesa pubblica per la sanità",
+    "cosa": "per la sanità pubblica",
+    "cosa_neg": null,
+    "valori": {
+     "AT": [
+      "2024",
+      46782400000.0
+     ],
+     "BE": [
+      "2024",
+      49579900000.0
+     ],
+     "BG": [
+      "2024",
+      5618400000.0
+     ],
+     "CY": [
+      "2024",
+      2127000000.0
+     ],
+     "CZ": [
+      "2024",
+      28968000000.0
+     ],
+     "DE": [
+      "2024",
+      329254000000.0
+     ],
+     "DK": [
+      "2024",
+      32593700000.0
+     ],
+     "EE": [
+      "2024",
+      2520600000.0
+     ],
+     "EL": [
+      "2024",
+      13564000000.0
+     ],
+     "ES": [
+      "2024",
+      102942000000.0
+     ],
+     "EU27_2020": [
+      "2024",
+      1329508700000.0
+     ],
+     "FI": [
+      "2024",
+      21330000000.0
+     ],
+     "FR": [
+      "2024",
+      261156300000.0
+     ],
+     "HR": [
+      "2024",
+      7709400000.0
+     ],
+     "HU": [
+      "2024",
+      9726300000.0
+     ],
+     "IE": [
+      "2024",
+      29243400000.0
+     ],
+     "IT": [
+      "2024",
+      146075000000.0
+     ],
+     "LT": [
+      "2024",
+      4548900000.0
+     ],
+     "LU": [
+      "2025",
+      5176100000.0
+     ],
+     "LV": [
+      "2024",
+      2188200000.0
+     ],
+     "MT": [
+      "2024",
+      1155200000.0
+     ],
+     "NL": [
+      "2024",
+      81501000000.0
+     ],
+     "PL": [
+      "2024",
+      52094300000.0
+     ],
+     "PT": [
+      "2024",
+      19811300000.0
+     ],
+     "RO": [
+      "2024",
+      18319500000.0
+     ],
+     "SE": [
+      "2024",
+      41432100000.0
+     ],
+     "SI": [
+      "2024",
+      5402300000.0
+     ],
+     "SK": [
+      "2024",
+      9023900000.0
+     ]
+    }
+   },
    "dataset": "gov_10a_exp",
    "filtri": {
     "cofog99": "GF07",
@@ -13076,7 +13876,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -16236,7 +17036,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -19455,7 +20255,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -20567,7 +21367,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -20579,8 +21379,183 @@
      "unit": "CP_MEUR",
      "s_adj": "SCA"
     },
-    "fattore": 1000000.0
+    "fattore": 1000000.0,
+    "cosa": "di PIL nel trimestre, prezzi correnti",
+    "cosa_neg": null
    },
+   "stato": "ok"
+  },
+  {
+   "id": "pil_euro",
+   "chi_decide": {
+    "chi": "Nessuno da solo",
+    "testo": "È il risultato di tutta l'economia, non di una sola decisione."
+   },
+   "sezione": "Crescita",
+   "titolo": "PIL in euro (prezzi correnti)",
+   "dataset": "nama_10_gdp",
+   "scala": 0.001,
+   "paesi": [
+    "IT"
+   ],
+   "senza_media_ue": true,
+   "unita": "miliardi di euro",
+   "decimali": 0,
+   "frase": "valore di tutti i beni e servizi prodotti nel paese in un anno, in euro di quell'anno",
+   "come_leggerlo": "È in prezzi correnti: cresce anche per l'inflazione, quindi non misura la crescita reale (per quella c'è «PIL, variazione sull'anno»). È la base su cui si calcolano tutte le percentuali «del PIL» del sito.",
+   "nota_esperto": "Prodotto interno lordo a prezzi di mercato (B1GQ), milioni di euro a prezzi correnti (CP_MEUR), diviso 1.000 per averlo in miliardi. Dati annuali Istat trasmessi a Eurostat.",
+   "serie": {
+    "IT": [
+     [
+      "2000",
+      1244.7,
+      null
+     ],
+     [
+      "2001",
+      1308.6,
+      null
+     ],
+     [
+      "2002",
+      1355.5,
+      null
+     ],
+     [
+      "2003",
+      1399.4,
+      null
+     ],
+     [
+      "2004",
+      1457.4,
+      null
+     ],
+     [
+      "2005",
+      1499.1,
+      null
+     ],
+     [
+      "2006",
+      1559.9,
+      null
+     ],
+     [
+      "2007",
+      1621.7,
+      null
+     ],
+     [
+      "2008",
+      1643.7,
+      null
+     ],
+     [
+      "2009",
+      1584.1,
+      null
+     ],
+     [
+      "2010",
+      1615.7,
+      "b"
+     ],
+     [
+      "2011",
+      1655.4,
+      null
+     ],
+     [
+      "2012",
+      1630.7,
+      null
+     ],
+     [
+      "2013",
+      1619.0,
+      null
+     ],
+     [
+      "2014",
+      1633.1,
+      null
+     ],
+     [
+      "2015",
+      1660.5,
+      null
+     ],
+     [
+      "2016",
+      1701.9,
+      null
+     ],
+     [
+      "2017",
+      1741.3,
+      null
+     ],
+     [
+      "2018",
+      1774.5,
+      null
+     ],
+     [
+      "2019",
+      1800.3,
+      null
+     ],
+     [
+      "2020",
+      1666.0,
+      null
+     ],
+     [
+      "2021",
+      1838.7,
+      null
+     ],
+     [
+      "2022",
+      1998.3,
+      null
+     ],
+     [
+      "2023",
+      2141.8,
+      null
+     ],
+     [
+      "2024",
+      2210.6,
+      null
+     ],
+     [
+      "2025",
+      2265.0,
+      null
+     ]
+    ]
+   },
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&na_item=B1GQ&unit=CP_MEUR&geo=IT&sinceTimePeriod=2000",
+   "aggiornato_fonte": "2026-12-18T11:00:00+0100",
+   "dataset_usato": "nama_10_gdp",
+   "filtri_usati": {
+    "na_item": "B1GQ",
+    "unit": "CP_MEUR"
+   },
+   "da_usato": "2000",
+   "fonte": {
+    "nome": "Eurostat (dati trasmessi dall'Istat per l'Italia)",
+    "dataset": "nama_10_gdp",
+    "filtri": {
+     "na_item": "B1GQ",
+     "unit": "CP_MEUR"
+    },
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=it"
+   },
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -21692,7 +22667,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 586453400000.0,
@@ -21704,7 +22679,9 @@
      "unit": "CP_MEUR",
      "s_adj": "SCA"
     },
-    "fattore": 1000000.0
+    "fattore": 1000000.0,
+    "cosa": "di PIL nel trimestre, prezzi correnti",
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -22005,7 +22982,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 38440,
@@ -22016,7 +22993,9 @@
      "na_item": "B1GQ",
      "unit": "CP_EUR_HAB"
     },
-    "fattore": 1
+    "fattore": 1,
+    "cosa": "di PIL per abitante, prezzi correnti",
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -25281,7 +26260,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 1673000,
@@ -25294,7 +26273,9 @@
      "unit": "THS_PER",
      "s_adj": "SA"
     },
-    "fattore": 1000
+    "fattore": 1000,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -28559,7 +29540,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2026-10",
     "valore": 272000,
@@ -28572,7 +29553,9 @@
      "unit": "THS_PER",
      "s_adj": "SA"
     },
-    "fattore": 1000
+    "fattore": 1000,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -29329,7 +30312,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2026-Q3",
     "valore": 23265000,
@@ -29343,7 +30326,9 @@
      "unit": "THS_PER",
      "s_adj": "SA"
     },
-    "fattore": 1000
+    "fattore": 1000,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -29646,7 +30631,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 3097093300000.0,
@@ -29658,7 +30643,9 @@
      "sector": "S13",
      "unit": "MIO_EUR"
     },
-    "fattore": 1000000.0
+    "fattore": 1000000.0,
+    "cosa": "di debito pubblico",
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -29961,7 +30948,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2025",
     "valore": -69736000000.0,
@@ -29973,7 +30960,9 @@
      "sector": "S13",
      "unit": "MIO_EUR"
     },
-    "fattore": 1000000.0
+    "fattore": 1000000.0,
+    "cosa": "di avanzo (entrate oltre le spese)",
+    "cosa_neg": "di deficit (spese oltre le entrate)"
    },
    "stato": "ok"
   },
@@ -34540,7 +35529,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -34911,7 +35900,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -35259,7 +36248,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 355435,
@@ -35269,7 +36258,9 @@
     "filtri": {
      "indic_de": "LBIRTH"
     },
-    "fattore": 1
+    "fattore": 1,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -35618,7 +36609,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 651830,
@@ -35628,7 +36619,9 @@
     "filtri": {
      "indic_de": "DEATH"
     },
-    "fattore": 1
+    "fattore": 1,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -35936,7 +36929,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -36088,7 +37081,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2025",
     "valore": 13265000,
@@ -36100,7 +37093,9 @@
      "sex": "T",
      "unit": "THS_PER"
     },
-    "fattore": 1000
+    "fattore": 1000,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -36224,7 +37219,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "assoluto": {
     "periodo": "2024",
     "valore": 336,
@@ -36235,7 +37230,9 @@
      "iccs": "ICCS0101",
      "unit": "NR"
     },
-    "fattore": 1
+    "fattore": 1,
+    "cosa": null,
+    "cosa_neg": null
    },
    "stato": "ok"
   },
@@ -36495,7 +37492,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -36735,7 +37732,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -37155,7 +38152,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -37573,7 +38570,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -38337,7 +39334,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -41556,7 +42553,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -44775,7 +45772,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -45882,7 +46879,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nasq_10_ki/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -49149,7 +50146,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -49415,7 +50412,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -49645,7 +50642,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -50871,7 +51868,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -51131,7 +52128,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -51391,7 +52388,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -51691,7 +52688,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -52093,7 +53090,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -52381,7 +53378,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -52721,7 +53718,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -52939,7 +53936,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -53183,7 +54180,23 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
+   "assoluto": {
+    "periodo": "2024",
+    "valore": 28301000000.0,
+    "anno_prima": 25513000000.0,
+    "etichetta": "euro di spesa pubblica per la difesa",
+    "dataset": "gov_10a_exp",
+    "filtri": {
+     "cofog99": "GF02",
+     "na_item": "TE",
+     "sector": "S13",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0,
+    "cosa": "per la difesa",
+    "cosa_neg": null
+   },
    "stato": "ok"
   },
   {
@@ -53485,7 +54498,22 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 974911000000.0,
+    "anno_prima": 936119000000.0,
+    "etichetta": "euro di tasse e contributi",
+    "dataset": "gov_10a_taxag",
+    "filtri": {
+     "na_item": "D2_D5_D91_D61_M_D995",
+     "sector": "S13_S212",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0,
+    "cosa": "di tasse e contributi",
+    "cosa_neg": null
+   },
    "stato": "ok"
   },
   {
@@ -53787,7 +54815,22 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
+   "assoluto": {
+    "periodo": "2025",
+    "valore": 87158000000.0,
+    "anno_prima": 85475000000.0,
+    "etichetta": "euro di interessi sul debito",
+    "dataset": "gov_10dd_edpt1",
+    "filtri": {
+     "na_item": "D41PAY",
+     "sector": "S13",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0,
+    "cosa": "di interessi sul debito",
+    "cosa_neg": null
+   },
    "stato": "ok"
   },
   {
@@ -54026,7 +55069,23 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
+   "assoluto": {
+    "periodo": "2024",
+    "valore": 306359000000.0,
+    "anno_prima": 290902000000.0,
+    "etichetta": "euro di spesa per le pensioni di vecchiaia",
+    "dataset": "gov_10a_exp",
+    "filtri": {
+     "cofog99": "GF1002",
+     "na_item": "TE",
+     "sector": "S13",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0,
+    "cosa": "per le pensioni di vecchiaia",
+    "cosa_neg": null
+   },
    "stato": "ok"
   },
   {
@@ -54270,7 +55329,23 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
+   "assoluto": {
+    "periodo": "2024",
+    "valore": 146075000000.0,
+    "anno_prima": 139650000000.0,
+    "etichetta": "euro di spesa pubblica per la sanità",
+    "dataset": "gov_10a_exp",
+    "filtri": {
+     "cofog99": "GF07",
+     "na_item": "TE",
+     "sector": "S13",
+     "unit": "MIO_EUR"
+    },
+    "fattore": 1000000.0,
+    "cosa": "per la sanità pubblica",
+    "cosa_neg": null
+   },
    "stato": "ok"
   },
   {
@@ -54495,7 +55570,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bds/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ferma"
   },
   {
@@ -54788,7 +55863,7 @@
     "filtri": {},
     "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carhab/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -55078,7 +56153,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -56971,7 +58046,7 @@
     },
     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=it"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -57311,7 +58386,7 @@
     "dataset": "FM/B.U2.EUR.4F.KR.DFR.LEV",
     "url": "https://data.ecb.europa.eu/data/datasets/FM"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   },
   {
@@ -60564,7 +61639,7 @@
     "dataset": "MIR/M.IT.B.A2C.A.R.A.2250.EUR.N / MIR/M.U2.B.A2C.A.R.A.2250.EUR.N",
     "url": "https://data.ecb.europa.eu/data/datasets/MIR"
    },
-   "scaricato": "2026-12-18T13:48:06Z",
+   "scaricato": "2026-12-18T13:54:29Z",
    "stato": "ok"
   }
  ],
@@ -64357,7 +65432,7 @@
   }
  },
  "riepilogo": {
-  "ok": 45,
-  "totale": 47
+  "ok": 46,
+  "totale": 48
  }
 }
