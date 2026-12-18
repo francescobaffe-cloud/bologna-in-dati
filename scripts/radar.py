@@ -505,12 +505,12 @@ def stampa_registro(r):
 # Testate europee e del mondo (prova, 18/12/2026): per ora in un file a parte, data/radar_estero.json, che il sito
 # non usa ancora. L'area (Europa o Mondo) è fissata per testata, non indovinata dal titolo.
 # «Accreditate» qui vuol dire: testate di accesso libero, con sito e feed pubblici (agenzie, servizi pubblici,
-# quotidiani di riferimento). Alcune agenzie (Reuters, AP) non hanno più un feed pubblico: si prova la home page
-# e, se non si legge, il registro di Actions lo dice e la testata va sostituita.
+# quotidiani di riferimento). Prova del 18/12: Reuters e AP bloccano la lettura, ANSA Europa e CBC non rispondono,
+# il feed NHK è in giapponese: sostituite con The Brussels Times, Sky News, CNN International, Africanews, The Japan Times.
 TESTATE_ESTERE = {
     # Europa
     "Euronews (italiano)": {"area": "europa", "lingua": "it", "home": "https://it.euronews.com/", "feed": ["https://it.euronews.com/rss"]},
-    "ANSA Europa": {"area": "europa", "lingua": "it", "home": "https://www.ansa.it/europa/", "feed": ["https://www.ansa.it/europa/notizie/europa_rss.xml"]},
+    "The Brussels Times": {"area": "europa", "lingua": "en", "home": "https://www.brusselstimes.com/", "feed": ["https://www.brusselstimes.com/feed"]},
     "Eunews": {"area": "europa", "lingua": "it", "home": "https://www.eunews.it/", "feed": ["https://www.eunews.it/feed/"]},
     "Politico Europe": {"area": "europa", "lingua": "en", "home": "https://www.politico.eu/", "feed": ["https://www.politico.eu/feed/"]},
     "Euractiv": {"area": "europa", "lingua": "en", "home": "https://www.euractiv.com/", "feed": ["https://www.euractiv.com/feed/"]},
@@ -520,15 +520,15 @@ TESTATE_ESTERE = {
     "El País (English)": {"area": "europa", "lingua": "en", "home": "https://english.elpais.com/", "feed": ["https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada"]},
     "The Guardian (Europa)": {"area": "europa", "lingua": "en", "home": "https://www.theguardian.com/world/europe-news", "feed": ["https://www.theguardian.com/world/europe-news/rss"]},
     # Mondo
-    "Reuters": {"area": "mondo", "lingua": "en", "home": "https://www.reuters.com/world/", "feed": []},
-    "AP": {"area": "mondo", "lingua": "en", "home": "https://apnews.com/", "feed": ["https://apnews.com/index.rss"]},
+    "Sky News": {"area": "mondo", "lingua": "en", "home": "https://news.sky.com/world", "feed": ["https://feeds.skynews.com/feeds/rss/world.xml"]},
+    "CNN International": {"area": "mondo", "lingua": "en", "home": "https://edition.cnn.com/world", "feed": ["http://rss.cnn.com/rss/edition_world.rss"]},
     "BBC World": {"area": "mondo", "lingua": "en", "home": "https://www.bbc.com/news/world", "feed": ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
     "Al Jazeera English": {"area": "mondo", "lingua": "en", "home": "https://www.aljazeera.com/", "feed": ["https://www.aljazeera.com/xml/rss/all.xml"]},
     "NPR": {"area": "mondo", "lingua": "en", "home": "https://www.npr.org/sections/world/", "feed": ["https://feeds.npr.org/1004/rss.xml"]},
     "The Guardian (Mondo)": {"area": "mondo", "lingua": "en", "home": "https://www.theguardian.com/world", "feed": ["https://www.theguardian.com/world/rss"]},
-    "NHK World": {"area": "mondo", "lingua": "en", "home": "https://www3.nhk.or.jp/nhkworld/en/news/", "feed": ["https://www3.nhk.or.jp/rss/news/cat0.xml"]},
-    "ABC Australia": {"area": "mondo", "lingua": "en", "home": "https://www.abc.net.au/news/world", "feed": ["https://www.abc.net.au/news/feed/52278/rss.xml"]},
-    "CBC": {"area": "mondo", "lingua": "en", "home": "https://www.cbc.ca/news/world", "feed": ["https://www.cbc.ca/webfeed/rss/rss-world"]},
+    "The Japan Times": {"area": "mondo", "lingua": "en", "home": "https://www.japantimes.co.jp/", "feed": ["https://www.japantimes.co.jp/feed/"]},
+    "ABC Australia": {"area": "mondo", "lingua": "en", "home": "https://www.abc.net.au/news/world", "feed": ["https://www.abc.net.au/news/feed/2942460/rss.xml", "https://www.abc.net.au/news/feed/51120/rss.xml"]},
+    "Africanews": {"area": "mondo", "lingua": "en", "home": "https://www.africanews.com/", "feed": ["https://www.africanews.com/feed/rss"]},
     "The Hindu": {"area": "mondo", "lingua": "en", "home": "https://www.thehindu.com/news/international/", "feed": ["https://www.thehindu.com/news/international/feeder/default.rss"]},
 }
 
@@ -572,6 +572,27 @@ ARGOMENTI_IT = {
     "ambiente": r"rifiut|smog|\baria\b|alber|alluvion|clima|maltempo|emission|inquinament|siccit",
 }
 MAX_ESTERO = {"europa": 400, "mondo": 400}
+# L'area parte da dove ha sede la testata; il titolo passa all'altra area SOLO se nomina luoghi o persone
+# di quell'area e nessuno dell'area della testata (es. Euronews su un raid USA nei Caraibi → Mondo).
+FUORI_EUROPA = re.compile(r"\b(usa|u s|stati uniti|america\w*|trump|washington|cina|china|chinese|cinese|pechino|beijing|giappon\w*|japan\w*|"
+                          r"india\w*|israel\w*|gaza|iran\w*|venezuel\w*|maduro|caraibi|caribbean|africa\w*|brasil\w*|brazil\w*|messico|mexic\w*|"
+                          r"canad\w*|australia\w*|corea|korea\w*|pakistan\w*|siria|syria\w*|libano|leban\w*|sudan\w*|yemen|taiwan\w*|argentin\w*|"
+                          r"nigeria\w*|congo|egitt\w*|egypt\w*|arabia|saudi|qatar|afghan\w*|myanmar|thailand\w*|indonesia\w*|philippin\w*|filippin\w*)\b")
+IN_EUROPA = re.compile(r"\b(ue|eu|europ\w*|bruxelles|brussels|strasburgo|strasbourg|bce|ecb|lagarde|von der leyen|ucrain\w*|ukrain\w*|kiev|kyiv|"
+                       r"russia\w*|mosca|moscow|putin|zelensk\w*|german\w*|francia|france|french|spagn\w*|spain|spanish|italia\w*|italy|italian|"
+                       r"polon\w*|poland|polish|grecia|greece|greek|olanda|netherlands|dutch|belgi\w*|austria\w*|svezia|sweden|swedish|danimarca|denmark|"
+                       r"finland\w*|irland\w*|ireland|irish|portogall\w*|portugal|ungheria|hungar\w*|orban|romania\w*|bulgaria\w*|croazia|croatia|"
+                       r"cipro|cyprus|nato|macron|merz|meloni|sanchez|uk|britain|british|london|londra|starmer)\b")
+
+
+def area_titolo(titolo, area_testata):
+    n = " " + norm(titolo) + " "
+    fuori, dentro = bool(FUORI_EUROPA.search(n)), bool(IN_EUROPA.search(n))
+    if area_testata == "europa" and fuori and not dentro:
+        return "mondo"
+    if area_testata == "mondo" and dentro and not fuori:
+        return "europa"
+    return area_testata
 
 
 def parole_en(titolo):
@@ -585,7 +606,12 @@ def parole_en(titolo):
                 if m:
                     if k not in dest:
                         dest.append(k)
-                    p = [m.group(0).strip(), it]
+                    a, b = m.start(), m.end()          # la parola intera, non solo la radice cercata («militar» → «military»)
+                    while a > 0 and n[a - 1].isalnum():
+                        a -= 1
+                    while b < len(n) and n[b].isalnum():
+                        b += 1
+                    p = [n[a:b].strip(), it]
                     if p not in parole:
                         parole.append(p)
     return caldi, arg, parole
@@ -612,7 +638,8 @@ def aggiorna_estero(precedente, adesso=None, raccogli_fn=None):
         link = t["link"].split("?utm")[0]
         if link in vecchi:      # stesso articolo in due feed (es. Guardian Europa e Mondo): vale la prima area
             continue
-        vecchi[link] = {"testata": t["testata"], "area": conf.get("area", "mondo"), "lingua": conf.get("lingua", "en"),
+        vecchi[link] = {"testata": t["testata"], "area": area_titolo(t["titolo"], conf.get("area", "mondo")), "area_testata": conf.get("area", "mondo"),
+                        "lingua": conf.get("lingua", "en"),
                         "titolo": t["titolo"][:300], "link": link, "data": t["data"] or adesso.isoformat(), "visto": adesso.isoformat(),
                         "caldi": caldi, "argomenti": arg, "parole": parole}
     visti, tenuti, per_area = set(), [], {}
@@ -627,4 +654,4 @@ def aggiorna_estero(precedente, adesso=None, raccogli_fn=None):
         per_area[t["area"]] = per_area.get(t["area"], 0) + 1
         tenuti.append(t)
     return {"generato": adesso.isoformat(), "testate": stato, "titoli": tenuti,
-            "regole": "Solo titolo, link e data. Area fissata per testata. Titoli in lingua originale; per quelli in inglese, la parola trovata e la sua traduzione."}
+            "regole": "Solo titolo, link e data. Area = sede della testata, salvo titoli che nominano solo luoghi dell'altra area. Titoli in lingua originale; per quelli in inglese, la parola trovata e la sua traduzione."}
