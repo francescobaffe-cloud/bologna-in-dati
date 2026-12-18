@@ -499,3 +499,132 @@ def stampa_registro(r):
             print(f"        {n}: NON LEGGIBILE · " + " | ".join(s["errori"])[:600])
     conf = [t for t in r["titoli"] if t.get("confronto")]
     print(f"        titoli con un numero confrontato: {len(conf)}")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Testate europee e del mondo (prova, 18/12/2026): per ora in un file a parte, data/radar_estero.json, che il sito
+# non usa ancora. L'area (Europa o Mondo) è fissata per testata, non indovinata dal titolo.
+# «Accreditate» qui vuol dire: testate di accesso libero, con sito e feed pubblici (agenzie, servizi pubblici,
+# quotidiani di riferimento). Alcune agenzie (Reuters, AP) non hanno più un feed pubblico: si prova la home page
+# e, se non si legge, il registro di Actions lo dice e la testata va sostituita.
+TESTATE_ESTERE = {
+    # Europa
+    "Euronews (italiano)": {"area": "europa", "lingua": "it", "home": "https://it.euronews.com/", "feed": ["https://it.euronews.com/rss"]},
+    "ANSA Europa": {"area": "europa", "lingua": "it", "home": "https://www.ansa.it/europa/", "feed": ["https://www.ansa.it/europa/notizie/europa_rss.xml"]},
+    "Eunews": {"area": "europa", "lingua": "it", "home": "https://www.eunews.it/", "feed": ["https://www.eunews.it/feed/"]},
+    "Politico Europe": {"area": "europa", "lingua": "en", "home": "https://www.politico.eu/", "feed": ["https://www.politico.eu/feed/"]},
+    "Euractiv": {"area": "europa", "lingua": "en", "home": "https://www.euractiv.com/", "feed": ["https://www.euractiv.com/feed/"]},
+    "DW": {"area": "europa", "lingua": "en", "home": "https://www.dw.com/en/", "feed": ["https://rss.dw.com/rdf/rss-en-eu", "https://rss.dw.com/rdf/rss-en-all"]},
+    "France 24": {"area": "europa", "lingua": "en", "home": "https://www.france24.com/en/", "feed": ["https://www.france24.com/en/europe/rss"]},
+    "Le Monde (English)": {"area": "europa", "lingua": "en", "home": "https://www.lemonde.fr/en/", "feed": ["https://www.lemonde.fr/en/rss/une.xml"]},
+    "El País (English)": {"area": "europa", "lingua": "en", "home": "https://english.elpais.com/", "feed": ["https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada"]},
+    "The Guardian (Europa)": {"area": "europa", "lingua": "en", "home": "https://www.theguardian.com/world/europe-news", "feed": ["https://www.theguardian.com/world/europe-news/rss"]},
+    # Mondo
+    "Reuters": {"area": "mondo", "lingua": "en", "home": "https://www.reuters.com/world/", "feed": []},
+    "AP": {"area": "mondo", "lingua": "en", "home": "https://apnews.com/", "feed": ["https://apnews.com/index.rss"]},
+    "BBC World": {"area": "mondo", "lingua": "en", "home": "https://www.bbc.com/news/world", "feed": ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
+    "Al Jazeera English": {"area": "mondo", "lingua": "en", "home": "https://www.aljazeera.com/", "feed": ["https://www.aljazeera.com/xml/rss/all.xml"]},
+    "NPR": {"area": "mondo", "lingua": "en", "home": "https://www.npr.org/sections/world/", "feed": ["https://feeds.npr.org/1004/rss.xml"]},
+    "The Guardian (Mondo)": {"area": "mondo", "lingua": "en", "home": "https://www.theguardian.com/world", "feed": ["https://www.theguardian.com/world/rss"]},
+    "NHK World": {"area": "mondo", "lingua": "en", "home": "https://www3.nhk.or.jp/nhkworld/en/news/", "feed": ["https://www3.nhk.or.jp/rss/news/cat0.xml"]},
+    "ABC Australia": {"area": "mondo", "lingua": "en", "home": "https://www.abc.net.au/news/world", "feed": ["https://www.abc.net.au/news/feed/52278/rss.xml"]},
+    "CBC": {"area": "mondo", "lingua": "en", "home": "https://www.cbc.ca/news/world", "feed": ["https://www.cbc.ca/webfeed/rss/rss-world"]},
+    "The Hindu": {"area": "mondo", "lingua": "en", "home": "https://www.thehindu.com/news/international/", "feed": ["https://www.thehindu.com/news/international/feeder/default.rss"]},
+}
+
+# Parole chiave in inglese, ognuna con la sua traduzione (sul sito si vede «parola → traduzione» sotto il titolo).
+# Temi caldi: stesse chiavi di NAZIONALI. Per argomento: stesse fermate della pagina Stampa (Società, Economia e casa,
+# Trasporti, Ambiente).
+CALDI_EN = {
+    "armi": [(r"weapon", "armi"), (r"rearm", "riarmo"), (r"defen[cs]e", "difesa"), (r"militar", "militare"), (r"missile", "missili"),
+             (r"\bnato\b", "NATO"), (r"\barmy\b", "esercito"), (r"\btroops?\b", "truppe"), (r"\bdrones?\b", "droni")],
+    "energia": [(r"\benergy\b", "energia"), (r"\bgas\b", "gas"), (r"electricit", "elettricità"), (r"\boil\b", "petrolio"), (r"\bfuel", "carburante"),
+                (r"nuclear", "nucleare"), (r"renewable", "rinnovabili"), (r"\bbills?\b", "bollette")],
+    "ue": [(r"\beu\b", "UE"), (r"european commission", "Commissione europea"), (r"european parliament", "Parlamento europeo"),
+           (r"brussels", "Bruxelles"), (r"strasbourg", "Strasburgo"), (r"von der leyen", "von der Leyen"), (r"european council", "Consiglio europeo"),
+           (r"\bmeps?\b", "eurodeputati")],
+    "manovra": [(r"\bbudget", "bilancio"), (r"\btax", "tasse"), (r"\bfiscal\b", "fiscale"), (r"\bvat\b", "IVA")],
+    "prezzi": [(r"\bprices?\b", "prezzi"), (r"inflation", "inflazione"), (r"cost of living", "costo della vita")],
+    "lavoro": [(r"\bwages?\b", "salari"), (r"salar", "stipendi"), (r"\bworkers?\b", "lavoratori"), (r"\bjobs?\b", "lavoro"),
+               (r"unemploy", "disoccupazione"), (r"\bstrikes?\b", "sciopero")],
+    "pensioni": [(r"pension", "pensioni"), (r"retirement", "pensionamento")],
+    "sanita": [(r"\bhealth", "sanità"), (r"hospital", "ospedali"), (r"\bdoctors?\b", "medici"), (r"\bnhs\b", "sanità pubblica")],
+    "migranti": [(r"migra", "migranti"), (r"asylum", "asilo"), (r"refugee", "rifugiati"), (r"deport", "rimpatri")],
+    "bce": [(r"\becb\b", "BCE"), (r"interest rate", "tassi d'interesse"), (r"lagarde", "Lagarde"), (r"central bank", "banca centrale"),
+            (r"\bfed\b", "Fed"), (r"mortgage", "mutui")],
+}
+ARGOMENTI_EN = {
+    "societa": [(r"\byoung", "giovani"), (r"elderly", "anziani"), (r"student", "studenti"), (r"\bbirths?\b", "nascite"),
+                (r"population", "popolazione"), (r"\bfamil", "famiglie"), (r"school", "scuola")],
+    "economia": [(r"\brents?\b|\brental", "affitti"), (r"housing", "casa"), (r"\bjobs?\b", "lavoro"), (r"\bwages?\b", "salari"),
+                 (r"touris", "turismo"), (r"\beconom", "economia"), (r"\bgdp\b", "PIL"), (r"recession", "recessione"),
+                 (r"poverty", "povertà"), (r"\bprices?\b", "prezzi")],
+    "trasporti": [(r"\btrains?\b", "treni"), (r"\brail", "ferrovia"), (r"airport", "aeroporto"), (r"\bflights?\b", "voli"),
+                  (r"traffic", "traffico"), (r"\broads?\b", "strade"), (r"transport", "trasporti"), (r"airline", "compagnie aeree")],
+    "ambiente": [(r"climate", "clima"), (r"pollution", "inquinamento"), (r"emission", "emissioni"), (r"flood", "alluvioni"),
+                 (r"wildfire", "incendi"), (r"heatwave|heat wave", "ondata di calore"), (r"drought", "siccità"), (r"\bstorms?\b", "tempeste")],
+}
+# testate estere che scrivono in italiano: stesse parole delle fermate di Stampa (app.js, BO_M2)
+ARGOMENTI_IT = {
+    "societa": r"giovani|anzian|student|nascit|popolazione|famigli|scuol",
+    "economia": r"affitt|\bcasa\b|lavor|stipend|turism|negoz|commerc|bilancio|bollett|reddit|povert|prezz",
+    "trasporti": r"\btram\b|\bbus\b|autobus|traffic|parchegg|\bbici|stazione|\btren[io]\b|aeroporto|ferrovi|trasport",
+    "ambiente": r"rifiut|smog|\baria\b|alber|alluvion|clima|maltempo|emission|inquinament|siccit",
+}
+MAX_ESTERO = {"europa": 400, "mondo": 400}
+
+
+def parole_en(titolo):
+    """Per un titolo in inglese: (temi caldi, argomenti, [[parola trovata, traduzione], ...])."""
+    n = " " + norm(titolo) + " "
+    caldi, arg, parole = [], [], []
+    for gruppo, dest in ((CALDI_EN, caldi), (ARGOMENTI_EN, arg)):
+        for k, voci in gruppo.items():
+            for rx, it in voci:
+                m = re.search(rx, n)
+                if m:
+                    if k not in dest:
+                        dest.append(k)
+                    p = [m.group(0).strip(), it]
+                    if p not in parole:
+                        parole.append(p)
+    return caldi, arg, parole
+
+
+def classifica_estero(titolo, lingua):
+    if lingua == "en":
+        return parole_en(titolo)
+    n = " " + norm(titolo) + " "
+    return temi_nazionali(titolo), [k for k, rx in ARGOMENTI_IT.items() if re.search(rx, n)], []
+
+
+def aggiorna_estero(precedente, adesso=None, raccogli_fn=None):
+    """Titoli delle testate europee e del mondo che nominano un tema caldo o un argomento di Stampa."""
+    adesso = adesso or datetime.now(timezone.utc)
+    nuovi, stato = (raccogli_fn or (lambda: raccogli(TESTATE_ESTERE)))()
+    vecchi = {t["link"]: t for t in (precedente or {}).get("titoli", [])}
+    limite = adesso - timedelta(days=GIORNI)
+    for t in nuovi:
+        conf = TESTATE_ESTERE.get(t["testata"], {})
+        caldi, arg, parole = classifica_estero(t["titolo"], conf.get("lingua", "en"))
+        if not caldi and not arg:
+            continue
+        link = t["link"].split("?utm")[0]
+        if link in vecchi:      # stesso articolo in due feed (es. Guardian Europa e Mondo): vale la prima area
+            continue
+        vecchi[link] = {"testata": t["testata"], "area": conf.get("area", "mondo"), "lingua": conf.get("lingua", "en"),
+                        "titolo": t["titolo"][:300], "link": link, "data": t["data"] or adesso.isoformat(), "visto": adesso.isoformat(),
+                        "caldi": caldi, "argomenti": arg, "parole": parole}
+    visti, tenuti, per_area = set(), [], {}
+    for t in sorted(vecchi.values(), key=lambda x: x["data"], reverse=True):
+        chiave = (t["testata"], norm(t["titolo"]))
+        d = _data(t["data"]) or adesso
+        if chiave in visti or d < limite or d > adesso + timedelta(days=1):
+            continue
+        if per_area.get(t["area"], 0) >= MAX_ESTERO.get(t["area"], 400):
+            continue
+        visti.add(chiave)
+        per_area[t["area"]] = per_area.get(t["area"], 0) + 1
+        tenuti.append(t)
+    return {"generato": adesso.isoformat(), "testate": stato, "titoli": tenuti,
+            "regole": "Solo titolo, link e data. Area fissata per testata. Titoli in lingua originale; per quelli in inglese, la parola trovata e la sua traduzione."}

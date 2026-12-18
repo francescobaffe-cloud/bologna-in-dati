@@ -558,6 +558,19 @@ def main():
             print("        nessuna testata leggibile: tengo il radar del giorno prima")
     except Exception as e:
         print(f"Radar: errore ({e}); resta quello del giorno prima")
+    # ---- Testate europee e del mondo (prova: file a parte, il sito non lo usa ancora)
+    try:
+        file_estero = os.path.join(RADICE, "data", "radar_estero.json")
+        re_ = radar.aggiorna_estero(carica(file_estero, {}))
+        ok_e = [n for n, s in re_["testate"].items() if s["stato"] == "ok"]
+        print(f"Radar estero: {len(ok_e)}/{len(re_['testate'])} testate leggibili · {len(re_['titoli'])} titoli")
+        for n, s in re_["testate"].items():
+            print(f"        {n}: " + (f"ok, {s['titoli']} titoli" if s["stato"] == "ok" else "NON LEGGIBILE · " + " | ".join(s["errori"])[:300]))
+        if ok_e or not os.path.exists(file_estero):
+            with open(file_estero, "w", encoding="utf-8") as f:
+                json.dump(re_, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"Radar estero: errore ({e})")
     os.makedirs(os.path.dirname(FILE_DATI), exist_ok=True)
     with open(FILE_DATI, "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
