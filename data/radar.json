@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T15:04:22.293717+00:00",
+ "generato": "2026-12-18T15:12:09.638493+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 160,
+   "titoli": 162,
    "errori": []
   },
   "Corriere della Sera": {
@@ -24,16 +24,15 @@
    ]
   },
   "la Repubblica": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
-   "errori": [
-    "https://www.repubblica.it/rss/homepage/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.repubblica.it/rss/economia/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.repubblica.it/rss/politica/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://bologna.repubblica.it/rss/rss2.0.xml: HTTPError HTTP Error 403: Forbidden",
-    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
-   ]
+   "stato": "ok",
+   "feed": [
+    "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "https://www.repubblica.it/rss/economia/rss2.0.xml",
+    "https://www.repubblica.it/rss/politica/rss2.0.xml",
+    "https://bologna.repubblica.it/rss/rss2.0.xml"
+   ],
+   "titoli": 180,
+   "errori": []
   },
   "Il Sole 24 Ore": {
    "stato": "ok",
@@ -46,14 +45,14 @@
    "errori": []
   },
   "La Stampa": {
-   "stato": "errore",
-   "feed": [],
-   "titoli": 0,
+   "stato": "ok",
+   "feed": [
+    "https://www.lastampa.it/rss/copertina.xml"
+   ],
+   "titoli": 63,
    "errori": [
-    "https://www.lastampa.it/rss/copertina.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.lastampa.it/rss/economia.xml: HTTPError HTTP Error 403: Forbidden",
-    "https://www.lastampa.it/rss/politica.xml: HTTPError HTTP Error 403: Forbidden",
-    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
+    "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
+    "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
    ]
   },
   "Il Messaggero": {
@@ -198,6 +197,88 @@
  "titoli": [
   {
    "testata": "Il Messaggero",
+   "titolo": "Idroelettrico, Regioni Nord: «Ricorso a Consulta contro l'articolo in manovra»",
+   "link": "https://www.ilmessaggero.it/economia/news/idroelettrico_ricorso_regioni_nord_manovra_perche-9959698.html",
+   "data": "2026-12-18T15:12:09.638493+00:00",
+   "visto": "2026-12-18T15:12:09.638493+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Idroelettrico",
+   "dichiarazione": true,
+   "caldi": [
+    "energia",
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "La Cgil in presidio a Montecitorio, il segretario De Palma: “La Manovra non dà risposte sull’industria. Urso in un vicolo cieco”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/crisi-industriale-manovra-cgil-presidio-montecitorio-de-palma-urso-notizie/8607103/",
+   "data": "2026-12-18T15:10:38+00:00",
+   "visto": "2026-12-18T15:12:09.638493+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "La Cgil",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Manovra, le Regioni del Nord annunciano ricorso alla Consulta contro l’articolo sull’idroelettrico",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/manovra-idroelettrico-regioni-nord-consulta-ricorso/8607108/",
+   "data": "2026-12-18T15:09:31+00:00",
+   "visto": "2026-12-18T15:12:09.638493+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia",
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Lampedusa, Meloni dopo la strage: “Con noi gli sbarchi ridotti dell’80%”. Ma la mortalità ha raggiunto il picco dal 2014",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/18/naufragio-lampedusa-migranti-mortalita-mediterraneo-notizie/8607033/",
+   "data": "2026-12-18T15:04:17+00:00",
+   "visto": "2026-12-18T15:12:09.638493+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Lampedusa",
+   "dichiarazione": true,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Dodi Battaglia torna all’ospedale Bufalini: “Ringrazio chi mi ha restituito la voce, il mio Dna è romagnolo”",
+   "link": "https://www.ilrestodelcarlino.it/cesena/cronaca/dodi-battaglia-ospedale-bufalini-ujuv245o",
+   "data": "2026-12-18T15:03:43+00:00",
+   "visto": "2026-12-18T15:12:09.638493+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Dodi Battaglia",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
    "titolo": "Condono, il governo riapre alla sanatoria del 2003: ecco chi potrà fare domanda, da quando (e cosa cambia)",
    "link": "https://www.ilmessaggero.it/economia/news/condono_sanatoria_2003_ultime_notizie_cosa_cambia-9959665.html",
    "data": "2026-12-18T14:44:50.599611+00:00",
@@ -248,6 +329,9 @@
    "dichiarazione": true,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -329,6 +413,22 @@
    ]
   },
   {
+   "testata": "La Stampa",
+   "titolo": "Il governo riapre il condono del 2003, seconda chance per chi è rimasto escluso",
+   "link": "https://www.lastampa.it/economia/2026/12/18/news/il_governo_riapre_il_condono_del_2003_seconda_chance_per_chi_e_rimasto_escluso-15831715/",
+   "data": "2026-12-18T14:01:00+00:00",
+   "visto": "2026-12-18T15:12:09.638493+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
    "testata": "la Repubblica",
    "titolo": "“Prezzi Wizz Air in calo in Italia, pronti a prendere spazi da vettori in crisi”: il piano Váradi",
    "link": "https://www.repubblica.it/economia/2026/12/18/news/wizz_air_biglietti_aerei_italia_spazi_concorrenti_piano_varadi-425806912/?rss",
@@ -342,6 +442,9 @@
    "dichiarazione": true,
    "caldi": [
     "prezzi"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {

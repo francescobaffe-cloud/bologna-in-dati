@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18T15:04:31.660394+00:00",
+ "generato": "2026-12-18T15:12:22.437730+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -19,12 +19,13 @@
    "errori": []
   },
   "Eunews": {
-   "stato": "ok",
-   "feed": [
-    "https://www.eunews.it/feed/"
-   ],
-   "titoli": 10,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.eunews.it/feed/: URLError <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
+    "ricerca nella home: URLError <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi"
+   ]
   },
   "Politico Europe": {
    "stato": "ok",
@@ -167,26 +168,6 @@
  },
  "titoli": [
   {
-   "testata": "Al Jazeera English",
-   "area": "europa",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Shipwreck off Italy’s Lampedusa kills at least 15 migrants",
-   "link": "https://www.aljazeera.com/news/2026/12/18/shipwreck-off-italys-lampedusa-kills-at-least-15-migrants?traffic_source=rss",
-   "data": "2026-12-18T14:55:45+00:00",
-   "visto": "2026-12-18T15:04:31.660394+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "migrants",
-     "migranti"
-    ]
-   ]
-  },
-  {
    "testata": "France 24",
    "area": "europa",
    "area_testata": "europa",
@@ -194,7 +175,7 @@
    "titolo": "'We need a shield for our operations in the EU': International Criminal Court judge Guillou",
    "link": "https://www.france24.com/en/tv-shows/talking-europe/20261218-we-need-a-shield-for-our-operations-in-the-eu-international-criminal-court-judge-guillou",
    "data": "2026-12-18T14:54:18+00:00",
-   "visto": "2026-12-18T15:04:31.660394+00:00",
+   "visto": "2026-12-18T15:12:22.437730+00:00",
    "caldi": [
     "ue"
    ],
@@ -207,26 +188,6 @@
    ]
   },
   {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Al Jazeera tracks growth of Israeli weapons factories overseas",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/18/al-jazeera-tracks-growth-of-israeli-weapons-factories-overseas?traffic_source=rss",
-   "data": "2026-12-18T14:46:22+00:00",
-   "visto": "2026-12-18T15:04:31.660394+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "weapons",
-     "armi"
-    ]
-   ]
-  },
-  {
    "testata": "Africanews",
    "area": "mondo",
    "area_testata": "mondo",
@@ -234,7 +195,7 @@
    "titolo": "Egypt signs deal with US-backed Board of Peace to train Gaza police",
    "link": "http://www.africanews.com/2026/12/18/egypt-signs-deal-with-us-backed-board-of-peace-to-train-gaza-police/",
    "data": "2026-12-18T14:32:11+00:00",
-   "visto": "2026-12-18T15:04:31.660394+00:00",
+   "visto": "2026-12-18T15:12:22.437730+00:00",
    "caldi": [],
    "argomenti": [
     "trasporti"
@@ -265,21 +226,6 @@
      "UE"
     ]
    ]
-  },
-  {
-   "testata": "Eunews",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "CESE: “L’UE attivi una risposta coordinata per proteggere le infrastrutture critiche”",
-   "link": "https://www.eunews.it/2026/12/18/cese-lue-attivi-una-risposta-coordinata-per-proteggere-le-infrastrutture-critiche/",
-   "data": "2026-12-18T14:10:50+00:00",
-   "visto": "2026-12-18T15:04:31.660394+00:00",
-   "caldi": [
-    "ue"
-   ],
-   "argomenti": [],
-   "parole": []
   },
   {
    "testata": "France 24",
