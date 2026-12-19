@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-19T04:52:09.008357+00:00",
+ "generato": "2026-12-19T12:18:36.048115+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -15,7 +15,7 @@
     "https://www.rfi.fr/en/europe/rss",
     "https://www.rfi.fr/en/rss"
    ],
-   "titoli": 51,
+   "titoli": 52,
    "errori": []
   },
   "Eunews": {
@@ -80,7 +80,7 @@
    "feed": [
     "https://www.theguardian.com/world/europe-news/rss"
    ],
-   "titoli": 20,
+   "titoli": 19,
    "errori": []
   },
   "Sky News": {
@@ -166,6 +166,670 @@
   }
  },
  "titoli": [
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Europa Tonight, bilancio 2026: allargamento a Est, svolta a destra e dibattito sul Regno Unito",
+   "link": "https://it.euronews.com/2026/12/19/europa-tonight-bilancio-2026-allargamento-a-est-svolta-a-destra-e-dibattito-sul-regno-unit",
+   "data": "2026-12-19T12:14:56+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Cambridge chancellor denies misconduct allegations over kiss with student",
+   "link": "https://www.abc.net.au/news/2026-12-19/cambridge-chancellor-contests-allegations/107520492",
+   "data": "2026-12-19T11:55:17+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "student",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Haiti violence drives thousands from their homes as school becomes emergency shelter",
+   "link": "http://www.africanews.com/2026/12/19/haiti-violence-drives-thousands-from-their-homes-as-school-becomes-emergency-shelter/",
+   "data": "2026-12-19T11:23:51+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "school",
+     "scuola"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Iraq seizes Kataib Hezbollah weapons: Inside the push to disarm groups",
+   "link": "https://www.aljazeera.com/news-analysis/2026/12/19/iraq-seizes-kataib-hezbollah-weapons-inside-the-push-to-disarm-groups?traffic_source=rss",
+   "data": "2026-12-19T11:17:13+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "weapons",
+     "armi"
+    ]
+   ]
+  },
+  {
+   "testata": "Le Monde (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Macron's office denies giving job to teen prankster after right-wing outcry",
+   "link": "https://www.lemonde.fr/en/france/article/2026/12/19/macron-s-office-denies-giving-job-to-teen-prankster-after-right-wing-outcry_6808144_7.html",
+   "data": "2026-12-19T11:10:49+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "job",
+     "lavoro"
+    ]
+   ]
+  },
+  {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Foreign fighters in the Russia-Ukraine war: Colombian soldiers train in Ukraine",
+   "link": "https://www.france24.com/en/foreign-fighters-in-the-russia-ukraine-war-colombian-soldiers-train-in-ukraine",
+   "data": "2026-12-19T11:10:31+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "train",
+     "treni"
+    ]
+   ]
+  },
+  {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "War in Ukraine: Misleading jobs lure Southeast Asians to Russia's front lines",
+   "link": "https://www.france24.com/en/war-in-ukraine-misleading-jobs-lure-southeast-asians-to-russia-s-front-lines",
+   "data": "2026-12-19T11:04:31+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "jobs",
+     "lavoro"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Proposed $7bn US weapons deal for Israel: What we know",
+   "link": "https://www.aljazeera.com/news/2026/12/19/what-we-know-about-proposed-7bn-weapons-transfer-from-the-us-to-israel?traffic_source=rss",
+   "data": "2026-12-19T11:03:33+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "weapons",
+     "armi"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "India’s food safety crisis: A growing threat to public health",
+   "link": "https://www.aljazeera.com/video/101-east/2026/12/19/indias-food-safety-crisis-a-growing-threat-to-public-health?traffic_source=rss",
+   "data": "2026-12-19T11:00:00+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "health",
+     "sanità"
+    ]
+   ]
+  },
+  {
+   "testata": "Le Monde (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "French government survives no-confidence votes with far right's support to pass 2027 budget",
+   "link": "https://www.lemonde.fr/en/politics/article/2026/12/19/french-government-survives-no-confidence-votes-with-far-right-s-support-to-pass-2027-budget_6808111_5.html",
+   "data": "2026-12-19T10:33:13+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "budget",
+     "bilancio"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Powerful floods leave 11 dead and more missing in Ecuador",
+   "link": "https://www.aljazeera.com/news/2026/12/19/powerful-floods-leave-11-dead-and-more-missing-in-ecuador?traffic_source=rss",
+   "data": "2026-12-19T10:17:20+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "floods",
+     "alluvioni"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Amministrazione Trump approva armi per Israele da 7 miliardi, critiche dai democratici",
+   "link": "https://it.euronews.com/2026/12/19/amministrazione-trump-approva-armi-per-israele-da-7-miliardi-critiche-dai-democratici",
+   "data": "2026-12-19T10:09:12+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Politico Europe",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Three ships hit by drones off Romania’s Black Sea coast",
+   "link": "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/",
+   "data": "2026-12-19T10:05:15+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "drones",
+     "droni"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Europa verso un 2027 decisivo? Il dibattito degli eurodeputati a The Ring",
+   "link": "https://it.euronews.com/2026/12/19/europa-verso-un-2027-decisivo-il-dibattito-degli-eurodeputati-a-the-ring",
+   "data": "2026-12-19T10:00:14+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "France's parliament finally passes 2027 budget without a vote",
+   "link": "https://www.rfi.fr/en/france/20261219-france-s-parliament-finally-passes-2027-budget-without-a-vote",
+   "data": "2026-12-19T09:51:37+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "budget",
+     "bilancio"
+    ]
+   ]
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Cuba’s solar power drive gains momentum amid US oil blockade",
+   "link": "http://www.africanews.com/2026/12/19/cubas-solar-power-drive-gains-momentum-amid-us-oil-blockade/",
+   "data": "2026-12-19T09:24:25+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "oil",
+     "petrolio"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Spagna, allerta sanitaria: semi tossici in pepe rosa e mix di El Corte Inglés",
+   "link": "https://it.euronews.com/2026/12/19/spagna-allerta-sanitaria-semi-tossici-in-pepe-rosa-e-mix-di-el-corte-ingles",
+   "data": "2026-12-19T09:17:36+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Droni colpiscono tre mercantili nel Mar Nero al largo della Romania, disperso un comandante",
+   "link": "https://it.euronews.com/2026/12/19/droni-colpiscono-tre-mercantili-nel-mar-nero-al-largo-della-romania-disperso-un-comandante",
+   "data": "2026-12-19T09:04:00+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Trump threatens to pull US troops from South Korea over trade deficit",
+   "link": "https://www.aljazeera.com/news/2026/12/19/trump-threatens-to-pull-us-troops-from-south-korea-over-trade-deficit?traffic_source=rss",
+   "data": "2026-12-19T08:55:02+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "troops",
+     "truppe"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "‘We need justice’: Families mourn Nepali soldiers killed by Israel in Syria",
+   "link": "https://www.aljazeera.com/features/2026/12/19/we-need-justice-families-mourn-nepali-troops-killed-by-israel-in-syria?traffic_source=rss",
+   "data": "2026-12-19T08:53:59+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "families",
+     "famiglie"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Israel launches large-scale ‘military operation’ in occupied West Bank",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/19/israel-launches-large-scale-military-operation-in-occupied-west-bank?traffic_source=rss",
+   "data": "2026-12-19T08:41:21+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Israeli army shuts roads, tightens restrictions across occupied West Bank",
+   "link": "https://www.aljazeera.com/news/2026/12/19/israeli-army-shuts-roads-tightens-restrictions-across-occupied-west-bank?traffic_source=rss",
+   "data": "2026-12-19T08:31:49+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "army",
+     "esercito"
+    ],
+    [
+     "roads",
+     "strade"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Somali refugees in the US face deportation under new plans",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/19/somali-refugees-in-the-us-face-deportation-under-new-plans?traffic_source=rss",
+   "data": "2026-12-19T08:27:11+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "refugees",
+     "rifugiati"
+    ],
+    [
+     "deportation",
+     "rimpatri"
+    ]
+   ]
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "US says thousands of Somali refugees could be deported",
+   "link": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-19T07:27:23+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "refugees",
+     "rifugiati"
+    ],
+    [
+     "deported",
+     "rimpatri"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "‘I just want my son’: Families of Indian miners reject compensation offer",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/19/i-just-want-my-son-families-of-indian-miners-reject-compensation-offer?traffic_source=rss",
+   "data": "2026-12-19T07:07:34+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "families",
+     "famiglie"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "ECONOMY BRIEF: Who stole Christmas?",
+   "link": "https://www.rapporteur.com/news/economy-brief-who-stole-christmas/",
+   "data": "2026-12-19T07:00:09+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "economy",
+     "economia"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Trump administration moves to deport 4,400 Somali refugees",
+   "link": "https://www.dw.com/en/trump-administration-moves-to-deport-4-400-somali-refugees/a-80265534?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-19T07:00:00+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "refugees",
+     "rifugiati"
+    ],
+    [
+     "deport",
+     "rimpatri"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Police extradite alleged Top End gun trafficker",
+   "link": "https://www.abc.net.au/news/2026-12-19/police-extradite-43-year-old-man-perth-darwin-firearms-offences/107519978",
+   "data": "2026-12-19T06:37:52+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "trafficker",
+     "traffico"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Police issue Christmas road safety message after fatal crashes",
+   "link": "https://www.abc.net.au/news/2026-12-19/road-safety-message-for-festive-season-two-deaths-in-sa-roads/107519970",
+   "data": "2026-12-19T06:10:55+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "road",
+     "strade"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Powerful floods leave 11 dead, 12 missing in Ecuador",
+   "link": "https://www.thehindu.com/news/international/powerful-floods-leave-11-dead-12-missing-in-ecuador/article71834147.ece",
+   "data": "2026-12-19T06:06:32+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "floods",
+     "alluvioni"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "British man deported from Sweden ended up sleeping rough in UK",
+   "link": "https://www.theguardian.com/politics/2026/dec/19/british-man-deported-from-sweden-ended-up-sleeping-rough-uk",
+   "data": "2026-12-19T06:00:29+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "deported",
+     "rimpatri"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "‘Shielding families from collapse’: Yemeni women take on low-paid jobs",
+   "link": "https://www.aljazeera.com/economy/2026/12/19/shielding-families-from-collapse-yemeni-women-take-on-low-paid-jobs?traffic_source=rss",
+   "data": "2026-12-19T05:22:54+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [
+    "societa",
+    "economia"
+   ],
+   "parole": [
+    [
+     "jobs",
+     "lavoro"
+    ],
+    [
+     "families",
+     "famiglie"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+   "link": "https://www.thehindu.com/news/international/yemens-houthis-say-they-targeted-energy-facilities-across-saudi-arabia/article71834119.ece",
+   "data": "2026-12-19T05:09:37+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "energy",
+     "energia"
+    ]
+   ]
+  },
   {
    "testata": "BBC World",
    "area": "mondo",
@@ -409,6 +1073,26 @@
     [
      "fuel",
      "carburante"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Six friends bought a whole apartment block to hack the housing market",
+   "link": "https://www.abc.net.au/news/2026-12-19/housing-co-op-friends-apartment-block-co-owners/107489904",
+   "data": "2026-12-19T02:00:00+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "housing",
+     "casa"
     ]
    ]
   },
@@ -861,6 +1545,26 @@
    "parole": [
     [
      "healthcare",
+     "sanità"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Luigi Mangione sentenced to 35 years for health care CEO's killing",
+   "link": "https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-for-health-care-ceo-s-killing/a-80263160?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-18T21:30:00+00:00",
+   "visto": "2026-12-19T12:18:36.048115+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "health",
      "sanità"
     ]
    ]
@@ -6512,25 +7216,6 @@
     [
      "young",
      "giovani"
-    ]
-   ]
-  },
-  {
-   "testata": "DW",
-   "area": "europa",
-   "lingua": "en",
-   "titolo": "AI and economic stagnation reshape employment prospects for youths",
-   "link": "https://www.dw.com/en/ai-and-economic-stagnation-reshape-employment-prospects-for-youths/a-80117686?maca=en-rss-en-all-1573-rdf",
-   "data": "2026-12-05T12:11:00+00:00",
-   "visto": "2026-12-18T11:15:35.223596+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "econom",
-     "economia"
     ]
    ]
   }

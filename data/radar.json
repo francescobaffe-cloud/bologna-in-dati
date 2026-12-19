@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-19T04:51:51.521181+00:00",
+ "generato": "2026-12-19T12:18:17.657215+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 150,
+   "titoli": 137,
    "errori": []
   },
   "Corriere della Sera": {
@@ -41,7 +41,7 @@
     "https://www.ilsole24ore.com/rss/economia.xml",
     "https://www.ilsole24ore.com/rss/finanza.xml"
    ],
-   "titoli": 31,
+   "titoli": 32,
    "errori": []
   },
   "La Stampa": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 44,
+   "titoli": 57,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -92,78 +92,78 @@
    "id": "inflazione_energia",
    "nome": "Prezzi dell'energia",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 18,
-   "precedenti_7": 23
+   "ultimi_7": 17,
+   "precedenti_7": 15
   },
   {
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
    "ultimi_7": 15,
-   "precedenti_7": 15
-  },
-  {
-   "id": "stipendi",
-   "nome": "Stipendi",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 13,
-   "precedenti_7": 17
-  },
-  {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
-   "ultimi_7": 11,
-   "precedenti_7": 11
-  },
-  {
-   "id": "spread",
-   "nome": "Spread e BTP",
-   "pagina": "italia.html#conti-pubblici-e-finanza",
-   "ultimi_7": 11,
-   "precedenti_7": 17
+   "precedenti_7": 13
   },
   {
    "id": "case",
    "nome": "Prezzi delle case",
    "pagina": "italia.html#casa",
-   "ultimi_7": 11,
+   "ultimi_7": 12,
    "precedenti_7": 5
+  },
+  {
+   "id": "stipendi",
+   "nome": "Stipendi",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 12,
+   "precedenti_7": 12
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
    "ultimi_7": 11,
-   "precedenti_7": 19
+   "precedenti_7": 14
   },
   {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
+   "id": "spread",
+   "nome": "Spread e BTP",
+   "pagina": "italia.html#conti-pubblici-e-finanza",
+   "ultimi_7": 11,
+   "precedenti_7": 15
+  },
+  {
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 10,
+   "precedenti_7": 8
+  },
+  {
+   "id": "pil",
+   "nome": "Crescita (PIL)",
+   "pagina": "italia.html#crescita",
    "ultimi_7": 8,
-   "precedenti_7": 12
+   "precedenti_7": 4
   },
   {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
    "ultimi_7": 8,
-   "precedenti_7": 8
+   "precedenti_7": 6
   },
   {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
    "ultimi_7": 8,
-   "precedenti_7": 4
+   "precedenti_7": 3
   },
   {
-   "id": "pil",
-   "nome": "Crescita (PIL)",
-   "pagina": "italia.html#crescita",
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
    "ultimi_7": 7,
-   "precedenti_7": 5
+   "precedenti_7": 10
   },
   {
    "id": "natalita",
@@ -195,6 +195,742 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Pensioni, cosa cambia dal 2027: i nuovi importi, la rivalutazione, Quota 64, i bonus disponibili",
+   "link": "https://www.ilmessaggero.it/economia/schede/pensioni_2027_cosa_cambia_manovra_aumenti_importi_rivalutazione_quota_64_bonus_simulazioni_manovra-9961220.html",
+   "data": "2026-12-19T12:18:17.657215+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Pensioni",
+   "dichiarazione": true,
+   "caldi": [
+    "pensioni"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Cuba, l'esercito: carri armati e aerei dell'era sovietica, 50mila soldati. Distribuite armi per timori di un'operazione Usa",
+   "link": "https://www.ilmessaggero.it/schede/esercito_cuba_carri_armati_aerei_navi_soldati_stati_uniti-9961274.html",
+   "data": "2026-12-19T12:18:17.657215+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Cuba",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Giappone, il più grande riarmo dalla Seconda guerra mondiale: droni, sottomarini e la dottrina nucleare",
+   "link": "https://www.ilmessaggero.it/mondo/giappone_riarmo_guerra_sottomarini_droni_dottrina_nucleare_riforma_cosa_succede-9961338.html",
+   "data": "2026-12-19T12:18:17.657215+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi",
+    "energia"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Bonus 300 euro direttamente sul cedolino della pensione: chi può averlo (e perché l'Inps può chiedere indietro dei soldi)",
+   "link": "https://www.ilmessaggero.it/economia/schede/bonus_300_euro_cedolino_pensione_inps_chiede_indietro_soldi-9961218.html",
+   "data": "2026-12-19T12:18:17.657215+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "pensioni"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Manovra, Quota 64 in via sperimentale da maggio 2027. Approvati il fondo grandi ustionati e la tutela di ricercatori e donne",
+   "link": "https://www.ilmessaggero.it/schede/manovra_quota_64_cosa_cambia_legge_bilancio_punti_donne_ustionati_quanti_soldi-9961209.html",
+   "data": "2026-12-19T12:18:17.657215+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Ok della commissione Bilancio alla manovra, domani in Aula. Sì a Quota 64 e al silenzio-assenso sul condono. Le novità",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/19/ok-della-commissione-bilancio-alla-manovra-domani-in-aula.-si-a-quota-64-e-al-silenzio-assenso_0dd98c5d-e9e9-4b8c-ba69-a8831ec6bb98.html",
+   "data": "2026-12-19T12:08:21+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ],
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Cade in dirupo in Appennino e finisce su rete paramassi, ferito in ospedale",
+   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/19/cade-in-dirupo-in-appennino-e-finisce-su-rete-paramassi-ferito-in-ospedale_76a4e998-ba8a-455d-87f3-32bf8dc23a1e.html",
+   "data": "2026-12-19T11:54:55+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Natale in corsia, la Medicina interna al collasso: mancano dottori in otto reparti su 10. “Siamo al limite delle forze”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/natale-medicina-interna-mancano-dottori-indagine-dati/8607770/",
+   "data": "2026-12-19T11:51:33+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Hamas accusa Eisenkot: 'Palese disprezzo del cessate il fuoco a Gaza'",
+   "link": "https://www.ansa.it/sito/notizie/mondo/2026/12/19/hamas-accusa-eisenkot-palese-disprezzo-del-cessate-il-fuoco-a-gaza_77b1e0f9-53ec-4394-bd3f-5e40d458d970.html",
+   "data": "2026-12-19T11:20:04+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Hamas",
+   "dichiarazione": true,
+   "caldi": [
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Incendio in uno stabilimento aeronautico a Strasburgo. Le autorità francesi: “Restate al chiuso”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/incendio-safran-strasburgo-stabilimento-aeronautico-notizie/8607731/",
+   "data": "2026-12-19T11:14:49+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "ue"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Meloni rivendica il condono con silenzio-assenso: “Non è una sanatoria per i nuovi abusi, ma riguarda 4 milioni di pratiche ferme”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/meloni-rivendica-il-condono-con-silenzio-assenso-non-e-una-sanatoria-per-i-nuovi-abusi-ma-riguarda-4-milioni-di-pratiche-ferme/8607750/",
+   "data": "2026-12-19T11:13:41+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Antonio Albanese: “Bisogna salvare la sanità pubblica. Prima si criticava una visita rimandata di 3 o 4 settimane, adesso si arriva a 1 anno e mezzo o 2 anni”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/antonio-albanese-bisogna-salvare-la-sanita-pubblica-prima-si-criticava-una-visita-rimandata-di-3-o-4-settimane-adesso-si-arriva-a-1-anno-e-mezzo-o-2-anni/8607768/",
+   "data": "2026-12-19T11:02:49+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Antonio Albanese",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Meloni: 'Nessun condono per nuovi abusi, solo ordine dove altri finsero di non vedere'",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/19/meloni-nessun-condono-per-nuovi-abusi-solo-ordine-dove-altri_aaa32bfc-b2ce-4a94-ae23-409efe45b707.html",
+   "data": "2026-12-19T10:59:56+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Meloni",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Il naufragio di Lampedusa e la convenzione Onu sui migranti mai ratificata: il paradosso dell’Italia",
+   "link": "https://www.lastampa.it/cronaca/2026/12/19/news/il_naufragio_di_lampedusa_e_la_convenzione_onu_sui_migranti_mai_ratificata_il_paradosso_dell_italia-15832349/",
+   "data": "2026-12-19T10:52:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Ponte sullo Stretto, nella manovra spuntano 630 milioni di euro in più per l’opera",
+   "link": "https://www.repubblica.it/politica/2026/12/19/news/ponte_stretto_emendamento_governo_manovra_630_milioni-425809743/?rss",
+   "data": "2026-12-19T10:51:18+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Mimit, prezzi dei carburanti in calo con la benzina 'self' a 1,869 euro a litro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/19/mimit-prezzi-dei-carburanti-in-calo-con-la-benzina-self-a-1869-euro_1be5c9e5-2f01-47b4-bc02-2b1e54957240.html",
+   "data": "2026-12-19T10:22:56+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia",
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "La Cina sfrutta l’emarginazione europea e torna all’attacco con Bruxelles: “Diamo equilibrio alle nostre relazioni commerciali”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/cina-ue-relazioni-commerciali-xi-jinping-notizie/8607102/",
+   "data": "2026-12-19T10:19:43+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Bruxelles",
+   "dichiarazione": true,
+   "caldi": [
+    "ue"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Dagli Usa armi a Israele per 7 miliardi di dollari: l’iter avviato prima del cambio di maggioranza al Congresso",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/armi-usa-israele-trump-congresso-notizie/8607704/",
+   "data": "2026-12-19T10:17:53+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Gesù è nato a settembre del 3 a.C.”: lo studio che riscrive le credenze tradizionali sul Natale. Gli incastri celesti, il viaggio dei Magi e la data “sbagliata” della morte di Erode",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/gesu-e-nato-a-settembre-del-3-a-c-lo-studio-che-riscrive-le-credenze-tradizionali-sul-natale/8607726/",
+   "data": "2026-12-19T10:12:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Manovra, Quota 103 in via sperimentale da maggio 2027",
+   "link": "https://www.ilsole24ore.com/art/pensioni-quota-103-via-sperimentale-maggio-2027-AJfnYNrC",
+   "data": "2026-12-19T10:08:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Il Natale difficile degli ospedali italiani. Mancano medici internisti in otto reparti su dieci",
+   "link": "https://www.repubblica.it/cronaca/2026/12/19/news/il_natale_difficile_degli_ospedali_italiani_mancano_medici_internisti_in_otto_reparti_su_dieci-425809711/",
+   "data": "2026-12-19T10:02:10+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Meloni: nessun condono per nuovi abusi, solo ordine dove altri finsero di non vedere",
+   "link": "https://www.ilsole24ore.com/art/meloni-nessun-condono-nuovi-abusi-solo-ordine-dove-altri-finsero-non-vedere-AJ8X0NrC",
+   "data": "2026-12-19T09:47:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Meloni",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Sono fi*a anche post intervento e indosso delle calze antitrombo bianche autoreggenti che con un tacco 12 farebbero impazzire tutti”: Cristina Plevani in ospedale",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/19/sono-fia-anche-post-intervento-e-indosso-delle-calze-antitrombo-bianche-autoreggenti-che-con-un-tacco-12-farebbero-impazzire-tutti-cristina-plevani-in-ospedale/8607692/",
+   "data": "2026-12-19T09:43:13+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Lavoratori pagati 6,50 all’ora e alloggi senza riscaldamento. Indagine su azienda agricola cuneese",
+   "link": "https://www.lastampa.it/cuneo/2026/12/19/news/lavoratori_sottopagati_azienda_agricola_controllo_giudiziario-15832284/",
+   "data": "2026-12-19T09:36:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Mutui, con il rialzo dei tassi ci sono 32mila euro in meno per comprare casa. La guida al mercato",
+   "link": "https://www.repubblica.it/economia/diritti-e-consumi/casa/2026/12/19/news/mutui_con_il_rialzo_dei_tassi_ci_sono_32mila_euro_in_meno_per_comprare_casa_la_guida_al_mercato-425809511/",
+   "data": "2026-12-19T08:56:33+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [
+    "case"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "bce"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Sondaggio Ipsos: 'FdI risale al 26,7%, il Pd sotto il 19% e cala il M5s'",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/19/sondaggio-ipsos-fdi-risale-al-267-il-pd-sotto-il-19-e-cala-il-m5s_49ecf938-1722-4616-81f7-afd8fea82d60.html",
+   "data": "2026-12-19T08:49:10+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Sondaggio Ipsos",
+   "dichiarazione": true,
+   "caldi": [
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Attacchi cyber su vasta scala, sugli aiuti Ue il governo fissa le competenze dell’Acn e del ministero della Difesa",
+   "link": "https://www.ilsole24ore.com/art/attacchi-cyber-vasta-scala-aiuti-ue-governo-fissa-competenze-dell-acn-e-ministero-difesa-AJF1elqC",
+   "data": "2026-12-19T08:38:42+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi",
+    "ue"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Lampedusa, trovati altri corpi fra cui due bimbi: 19 i morti. Sbarcati nella notte altri gommoni",
+   "link": "https://www.lastampa.it/cronaca/2026/12/19/news/lampedusa_altra_notte_di_sbarchi_soccorsi_quattro_gommoni_negli_hotspot_oltre_400_migranti-15832211/",
+   "data": "2026-12-19T08:01:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il Nyt: 'L'amministrazione Trump spinge l'iter per 7 miliardi in armi a Israele'",
+   "link": "https://www.ansa.it/sito/notizie/mondo/2026/12/19/il-nyt-lamministrazione-trump-spinge-liter-per-7-miliardi-in-armi-a-israele_40abe017-7d84-486d-abcd-7966b8072a86.html",
+   "data": "2026-12-19T07:52:03+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Il Nyt",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "La Svizzera vuole auto più lente per ridurre i consumi di carburante: limiti a 80 km/h in autostrada",
+   "link": "https://www.repubblica.it/economia/2026/12/19/news/la_svizzera_vuole_auto_piu_lente_per_ridurre_i_consumi_di_carburante_limiti_a_80_kmh_in_autostrada-425809371/?rss",
+   "data": "2026-12-19T07:35:41+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Manovra, FdI e Fi stoppano la legge Crimi: i contributi all’editoria non saranno azzerati",
+   "link": "https://www.lastampa.it/politica/2026/12/19/news/manovra_l_1_della_web_tax_andra_al_fondo_per_l_editoria-15832194/",
+   "data": "2026-12-19T07:19:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "IL BOLLETTINO DA CASTELDEBOLE. Miranda-Bernardeschi, si deciderà all’ultimo. Dovbyk, ci risiamo: ancora ko. Orso dimesso",
+   "link": "https://www.ilrestodelcarlino.it/bologna/sport/bfc/il-bollettino-da-casteldebole-miranda-bernardeschi-0c629d96",
+   "data": "2026-12-19T07:06:19+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [
+    "inflazione_energia"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Ok della commissione Bilancio alla manovra, domani in Aula",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/19/ok-della-commissione-bilancio-alla-manovra-domani-in-aula_95d96b4e-62d3-40b8-acc2-b8df7f80eab0.html",
+   "data": "2026-12-19T07:03:46+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Sanità, ok al contratto per infermieri e tecnici: aumenti da 209 euro",
+   "link": "https://www.ilsole24ore.com/art/sanita-ok-contratto-infermieri-e-tecnici-aumenti-209-euro-AJfWlrqC",
+   "data": "2026-12-19T06:54:02+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro",
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Migranti, sbarchi in calo del 54% ma picco di 1.200 morti",
+   "link": "https://www.ilsole24ore.com/art/migranti-sbarchi-calo-54percento-ma-picco-1200-morti-AJXC1aqC",
+   "data": "2026-12-19T06:52:29+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "migranti"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Manovra, ok alla Camera dopo maratona di 17 ore. Condono con il silenzio-assenso, pensioni: quota 64 da maggio. Il testo domani in aula",
+   "link": "https://www.repubblica.it/economia/2026/12/19/news/manovra_ok_alla_camera_dopo_maratona_di_17_ore_condono_con_il_silenzio-assenso_pensioni_quota_64_da_maggio_il_testo_dom-425809321/",
+   "data": "2026-12-19T06:41:06+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra",
+    "pensioni"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Rest Edile, doccia fredda per i lavoratori in subappalto: \"Pagato solo il 20% del dovuto\"",
+   "link": "https://www.ilrestodelcarlino.it/macerata/cronaca/rest-edile-doccia-fredda-per-6292c902",
+   "data": "2026-12-19T06:13:15+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Ieg, indotto di 2,2 miliardi a sostegno della città: \"Vale il 18,8% del Pil\"",
+   "link": "https://www.ilrestodelcarlino.it/rimini/cronaca/ieg-indotto-di-22-miliardi-97797b47",
+   "data": "2026-12-19T06:11:15+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [
+    "pil"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 18.8,
+    "dove": "titolo",
+    "indicatore": "pil_anno",
+    "nome": "PIL, variazione sull'anno",
+    "unita": "%",
+    "ultimo": 0.9,
+    "periodo": "2026-Q3",
+    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Pomeriggio di allegria alla residenza Sanitas con la Croce Verde",
+   "link": "https://www.ilrestodelcarlino.it/ascoli/cronaca/pomeriggio-di-allegria-alla-residenza-ed7fe804",
+   "data": "2026-12-19T06:02:13+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Salizzoni ha deciso: \"Scelgo Gualmini. È l’elemento di novità\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/salizzoni-ha-deciso-scelgo-gualmini-1bfea628",
+   "data": "2026-12-19T05:43:43+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Salizzoni",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Tram, polemica in San Felice. Ascom protesta per la chiusura. E il Comune ‘accelera’ i lavori",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/tram-polemica-in-san-felice-a1dff221",
+   "data": "2026-12-19T05:35:56+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "tram"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Seduta fiume notturna, sì alla manovra. Tutte le novità: dal silenzio assenso a quota 64. Meloni: nessun nuovo condono",
+   "link": "https://www.lastampa.it/politica/2026/12/19/news/manovra_via_libera_a_quota_64_in_via_sperimentale_da_maggio_condono_si_al_silenzio-assenso-15832159/",
+   "data": "2026-12-19T05:23:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Ospedali, è allerta Covid: mascherine, tamponi e un solo parente in visita in tutte le strutture",
+   "link": "https://genova.repubblica.it/cronaca/2026/12/19/news/ospedali_e_allerta_covid_mascherine_tamponi_e_un_solo_parente_in_visita_in_tutte_le_strutture_atsl_liguria_aom_galliera_s-425808710/",
+   "data": "2026-12-19T05:00:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Ospedali",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Aggredisce la madre. Uomo di 42 anni finisce in manette",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/aggredisce-la-madre-uomo-di-11236666",
+   "data": "2026-12-19T04:56:06+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "sicurezza"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Condono, ok al silenzio-assenso. Salta il blitz sulla sanatoria 2003. Idroelettrico, contro tutti gli Enti",
@@ -264,6 +1000,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "Il Messaggero"
    ]
   },
   {
@@ -280,6 +1019,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Messaggero"
    ]
   },
   {
@@ -296,6 +1038,9 @@
    "dichiarazione": true,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "Il Messaggero"
    ]
   },
   {
@@ -313,6 +1058,29 @@
    "caldi": [
     "armi",
     "ue"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "L’aeroporto di Bologna decolla: \"Nel 2032 fine del maxi cantiere: avremo 15 milioni di passeggeri\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/economia/laeroporto-di-bologna-decolla-nel-100b1870",
+   "data": "2026-12-19T04:48:31+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "L’aeroporto",
+   "dichiarazione": true,
+   "citta": [
+    "cantieri",
+    "treni"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -530,6 +1298,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -546,6 +1317,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -578,6 +1352,25 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "La Stampa"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Auto, è stallo sul Made in Europe: fumata nera sui negoziati a Bruxelles",
+   "link": "https://www.lastampa.it/economia/2026/12/19/news/stallo_sul_made_in_europe_fumata_nera_sui_negoziati_a_bruxelles_per_l_auto-15832040/",
+   "data": "2026-12-19T03:00:00+00:00",
+   "visto": "2026-12-19T12:18:17.657215+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Auto",
+   "dichiarazione": true,
+   "caldi": [
+    "ue"
    ]
   },
   {
@@ -594,6 +1387,9 @@
    "dichiarazione": true,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -610,6 +1406,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -642,6 +1441,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -674,6 +1476,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -690,6 +1495,9 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -754,6 +1562,9 @@
    "dichiarazione": true,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -770,6 +1581,9 @@
    "dichiarazione": true,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -803,6 +1617,9 @@
    "dichiarazione": false,
    "caldi": [
     "prezzi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -819,6 +1636,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -835,6 +1655,9 @@
    "dichiarazione": true,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -899,6 +1722,9 @@
    "dichiarazione": false,
    "citta": [
     "aria"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -944,6 +1770,9 @@
    "dichiarazione": true,
    "caldi": [
     "prezzi"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -960,6 +1789,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -985,7 +1817,10 @@
    },
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "ANSA"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -1001,6 +1836,9 @@
    "dichiarazione": true,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -1048,6 +1886,9 @@
    "dichiarazione": true,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -1146,6 +1987,9 @@
    "caldi": [
     "energia",
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -1686,6 +2530,9 @@
    "dichiarazione": false,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -2077,6 +2924,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -2520,6 +3370,9 @@
    "dichiarazione": false,
    "caldi": [
     "ue"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -10643,588 +11496,6 @@
    "dichiarazione": false,
    "testate": [
     "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Poco mosso il petrolio a 83,07 dollari, in netto calo il prezzo del gas a 76,26 euro",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/poco-mosso-il-petrolio-a-8307-dollari-in-netto-calo-il-prezzo-del-gas_08a241eb-95d2-4b65-be6a-943004ead22d.html",
-   "data": "2026-12-07T12:27:13+00:00",
-   "visto": "2026-12-07T12:44:00.966302+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Il Pil dell’Eurozona cresce dello 0,4% nel terzo trimestre. Avanza la Spagna, Francia in calo",
-   "link": "https://www.repubblica.it/economia/2026/12/07/news/pil_eurozona_terzo_trimestre-425778186/?rss",
-   "data": "2026-12-07T11:03:08+00:00",
-   "visto": "2026-12-07T12:44:00.966302+00:00",
-   "temi": [
-    "pil"
-   ],
-   "bologna": false,
-   "confronto": {
-    "valore_titolo": 0.4,
-    "dove": "titolo",
-    "indicatore": "pil_anno",
-    "nome": "PIL, variazione sull'anno",
-    "unita": "%",
-    "ultimo": 0.9,
-    "periodo": "2026-Q3",
-    "nota": "il sito usa la variazione sullo stesso trimestre dell'anno prima; i titoli citano spesso la variazione sul trimestre precedente o le previsioni annuali",
-    "esito": "diverso"
-   },
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "Il Sole 24 Ore",
-   "titolo": "Mercedes trova l’intesa con i lavoratori: aumenta l’orario di 2,5 ore a parità di salario",
-   "link": "https://www.ilsole24ore.com/art/mercedes-trova-l-intesa-i-lavoratori-ora-tocca-volkswagen-AJKYkJeC",
-   "data": "2026-12-07T10:21:00+00:00",
-   "visto": "2026-12-07T12:44:00.966302+00:00",
-   "temi": [
-    "stipendi"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Mercedes",
-   "dichiarazione": true,
-   "testate": [
-    "Il Sole 24 Ore"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Lo spread tra Btp e Bund apre in calo a 99 punti",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/lo-spread-tra-btp-e-bund-apre-in-calo-a-99-punti_60ce50f4-9b16-41dd-ac27-4b328727916e.html",
-   "data": "2026-12-07T07:41:50+00:00",
-   "visto": "2026-12-07T12:44:00.966302+00:00",
-   "temi": [
-    "spread"
-   ],
-   "bologna": false,
-   "confronto": {
-    "valore_titolo": 99.0,
-    "dove": "titolo",
-    "indicatore": "spread",
-    "nome": "Spread BTP-Bund (media mensile)",
-    "unita": "punti base",
-    "ultimo": 126,
-    "periodo": "2026-10",
-    "nota": "il sito usa la media mensile; i titoli citano di solito il valore di un singolo giorno",
-    "esito": "diverso"
-   },
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Il prezzo del gas apre in rialzo a 80,92 euro al megawattora",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/il-prezzo-del-gas-apre-in-rialzo-a-8092-euro-al-megawattora_7697884d-8f68-48e6-a75a-d47352c5c453.html",
-   "data": "2026-12-07T07:14:45+00:00",
-   "visto": "2026-12-07T12:44:00.966302+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Tredicesime da record, ma l’inflazione si mangia il guadagno: quando arriva. Cautela sui regali",
-   "link": "https://www.repubblica.it/economia/2026/12/07/news/tredicesima_quando_arriva_quanto_vale-425776679/?rss",
-   "data": "2026-12-07T04:00:00+00:00",
-   "visto": "2026-12-07T12:44:00.966302+00:00",
-   "temi": [
-    "inflazione"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Dividere le compresse per prolungare la cura: la piaga della povertà sanitaria e la Torino solidale",
-   "link": "https://www.lastampa.it/torino/rubriche/un-mondo-di-salute/2026/12/07/news/dividere_le_compresse_per_prolungare_la_cura_la_piaga_della_poverta_sanitaria_e_la_torino_solidale-15819542/",
-   "data": "2026-12-07T03:00:00+00:00",
-   "visto": "2026-12-07T05:28:20.067733+00:00",
-   "temi": [
-    "poverta"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "La Stampa"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Bollette, il bonus in cerca di fondi. Allo studio l’intervento sui gestori delle reti",
-   "link": "https://www.repubblica.it/economia/2026/12/07/news/bollette_luce_governo_meloni-425777323/",
-   "data": "2026-12-07T00:00:00+00:00",
-   "visto": "2026-12-07T05:28:20.067733+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Se dimenticare ci rende più poveri",
-   "link": "https://www.repubblica.it/commenti/2026/12/07/news/poverta_futuro_memoria_degregorio-425776794/",
-   "data": "2026-12-06T23:01:00+00:00",
-   "visto": "2026-12-07T05:28:20.067733+00:00",
-   "temi": [
-    "poverta"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Il caro-energia affolla l'agenda di governo, tra dl bollette bis e nuovo intervento",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/06/il-caro-energia-affolla-lagenda-di-governo-tra-dl-bollette-bis-e-nuovo-intervento_16b1acfb-da7a-4d40-82f7-7776409ac731.html",
-   "data": "2026-12-06T17:03:26+00:00",
-   "visto": "2026-12-06T17:08:49.174140+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Garlasco e Cogne, venti anni di scontri tra Taormina e Garofano: «Tra noi denunce. Le piste alternative c'erano»",
-   "link": "https://www.ilmessaggero.it/italia/taormina_garlasco_cogne_scontro_garofano_piste_alternative_quali_sono-9935350.html",
-   "data": "2026-12-06T16:11:42.207660+00:00",
-   "visto": "2026-12-06T16:11:42.207660+00:00",
-   "temi": [
-    "sicurezza"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Garofano",
-   "dichiarazione": true,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Chi è Luciano Garofano: i guadagni record dalle ospitate in tv, il flop alle elezioni, le dimissioni dall'Arma e le ferie durante l'omicidio Garlasco",
-   "link": "https://www.ilmessaggero.it/persone/luciano_garofano_chi_e_quanto_guadagna-9933470.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "sicurezza"
-   ],
-   "bologna": false,
-   "confronto": null
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Sanità, più risorse per gli stipendi. Il governo cerca altri 500 milioni",
-   "link": "https://www.ilmessaggero.it/economia/news/sanita_piu_risorse_stipendi_governo_cerca_altri_500_milioni-9933884.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "stipendi"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Dl Bollette e idroelettrico, dubbi da Europa e Regioni. Il peso del gas sui rincari",
-   "link": "https://www.ilmessaggero.it/economia/news/decreto_bollette_cosa_prevede_prezzo_gas_rincari_cosa_cambia-9933944.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Bot e Btp, in un anno 147 miliardi in più a famiglie italiane e investitori stranieri",
-   "link": "https://www.ilmessaggero.it/economia/news/bot_btp_un_anno_147_miliardi_piu_famiglie_italiane_investitori_stranieri-9933873.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "spread"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Usa, calano gli occupati. La Fed prepara il rialzo",
-   "link": "https://www.ilmessaggero.it/economia/usa_calano_occupati_la_fed_prepara_rialzo-9932028.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "occupazione"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Meloni ad Atreju: «2,5 miliardi contro il caro energia. Campo largo? Governo corto. Sono senza identità»",
-   "link": "https://www.ilmessaggero.it/politica/meloni_atreju_cosa_ha_detto_bollette_2_5_miliardi_campo_largo-9933911.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Sanità, Schlein all?attacco: «Il governo ascolti i medici». Meloni: «Stipendi aumentati»",
-   "link": "https://www.ilmessaggero.it/politica/sanita_schlein_attacco_governo_ascolti_medici_meloni_stipendi_aumentati-9932003.html",
-   "data": "2026-12-06T15:16:59.616519+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "stipendi"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Mercedes, due ore e mezzo di lavoro in più a parità di stipendio. Intesa per evitare le chiusure",
-   "link": "https://www.repubblica.it/economia/2026/12/06/news/mercedes_due_ore_e_mezzo_lavoro_stipendio-425776603/?rss",
-   "data": "2026-12-06T15:03:14+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "stipendi"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Vera Politkovskaja: “La Russia ha cancellato ogni traccia di mia madre. Ma la verità sul suo omicidio verrà a galla”",
-   "link": "https://www.repubblica.it/cultura/2026/12/06/news/vera_politkovskaja_anna_madre_putin_russia_verita_assassinio_piu_libri_piu_liberi-425776516/",
-   "data": "2026-12-06T14:08:48+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "sicurezza"
-   ],
-   "bologna": false,
-   "confronto": null
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Sospetto omicidio nel veronese: cadavere del titolare di un’officina di Cerea trovato a terra con traumi alla testa",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/06/sospetto-omicidio-nel-veronese-cadavere-del-titolare-di-unofficina-di-cerea-trovato-a-terra-con-traumi-alla-testa/8594600/",
-   "data": "2026-12-06T14:06:47+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "sicurezza"
-   ],
-   "bologna": false,
-   "confronto": null
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "“Contro il carovita basta filetto, si torni alle interiora. Più verdure, pesce azzurro e un’attenzione in più in cucina”: così Barbieri, Cannavacciuolo e Locatelli a “MasterChef Italia”",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/06/contro-il-carovita-basta-filetto-si-torni-alle-interiora-piu-verdure-e-pesce-azzurro-cosi-barbieri-cannavacciuolo-e-locatelli-a-masterchef-italia/8589896/",
-   "data": "2026-12-06T13:00:16+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Fatto Quotidiano"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Meloni attacca il campo largo e promette 2,5 miliardi contro il caro bollette",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/05/meloni-ad-atreju-fdi-non-si-riposiziona-in-base-agli-ospiti-vuole-influenzarli_29d7e9c7-1986-4f3c-864f-0ba71e1a015f.html",
-   "data": "2026-12-06T06:28:10+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "La candidata Gualmini boccia il maxi condono: \"Premiata la cultura dell’illegalità\"",
-   "link": "https://www.ilrestodelcarlino.it/bologna/politica/la-candidata-boccia-il-maxi-5fb3bb50",
-   "data": "2026-12-06T05:31:32+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "comunali_bo"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Corticelli: \"Sostengo Gualmini, può fare breccia\"",
-   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/corticelli-sostengo-gualmini-puo-fare-4fa215d0",
-   "data": "2026-12-06T05:22:53+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "comunali_bo"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Daniele Corticelli: \"Sostengo Gualmini, può fare breccia\"",
-   "link": "https://www.ilrestodelcarlino.it/bologna/politica/corticelli-sostengo-gualmini-puo-fare-4fa215d0",
-   "data": "2026-12-06T05:22:53+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "comunali_bo"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Affittare una scrivania e fingere di avere un lavoro (sperando di trovarne uno)",
-   "link": "https://www.lastampa.it/specchio/rubriche/societa/2026/12/06/news/affittare_una_scrivania_e_fingere_di_avere_un_lavoro_sperando_di_trovarne_uno-15816639/",
-   "data": "2026-12-05T23:00:00+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "affitti"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "La Stampa"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Elettricità futura, 'spiace che Meloni veda elettrico unico responsabile caro energia'",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/05/elettricita-futura-spiace-che-meloni-veda-elettrico-unico-responsabile-caro_436159ac-d12e-4c4e-9284-7d9d0e2970d4.html",
-   "data": "2026-12-05T19:15:59+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Meloni, in arrivo un nuovo intervento da 2,5 miliardi contro il caro bollette",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/05/meloni-in-arrivo-un-nuovo-intervento-da-25-miliardi-contro-il-caro-bollette_3bd7e1fa-c580-40fc-ba88-db5a247600fb.html",
-   "data": "2026-12-05T18:07:41+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Sole 24 Ore",
-   "titolo": "Meloni: a fine legislatura l’Italia fuori dalla procedura Ue. Presto 2,5 miliardi contro il caro bollette",
-   "link": "https://www.ilsole24ore.com/art/meloni-fine-legislatura-l-italia-fuori-procedura-ue-deficit-eccessivo-AJUIBOdC",
-   "data": "2026-12-05T17:49:00+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "inflazione_energia"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "Il Sole 24 Ore"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Il paracadute del welfare tra salari fermi e demografia: torna il talk A&F Live",
-   "link": "https://www.repubblica.it/dossier/economia/a-f-live-welfare-2026/2026/12/06/news/il_paracadute_del_welfare_tra_salari_fermi_e_demografia_torna_il_talk_af_live-425771770/",
-   "data": "2026-12-05T17:00:00+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "stipendi"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "A Milano l’affitto arriva a mangiarsi il 76% dello stipendio. Cinque ricette per la sostenibilità",
-   "link": "https://www.repubblica.it/economia/2026/12/05/news/a_milano_l_affitto_arriva_a_mangiarsi_il_76_dello_stipendio_cinque_ricette_per_la_sostenibilita-425772517/?rss",
-   "data": "2026-12-05T14:00:00+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "stipendi",
-    "affitti"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Zanni e un civismo diffuso a cui non crede: \"Troppi veti da tutti, sono io quello reale\"",
-   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/zanni-e-un-civismo-diffuso-ce7c659a",
-   "data": "2026-12-05T05:54:46+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "comunali_bo"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Favia-Gualmini, è scontro sul sondaggio",
-   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/favia-gualmini-e-scontro-sul-sondaggio-bfe0be59",
-   "data": "2026-12-05T05:53:56+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "comunali_bo"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Ugolini, il nome divide Forza Italia: \"Gestione di pochi, così non va. Il partito rischia di implodere\"",
-   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/ugolini-il-nome-divide-forza-6677e4b2",
-   "data": "2026-12-05T05:46:36+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "comunali_bo"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Stretta sugli affitti brevi: \"In calo di 270 unità. Ma ora regole più severe\"",
-   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/stretta-sugli-affitti-brevi-in-bbd98a5f",
-   "data": "2026-12-05T04:56:56+00:00",
-   "visto": "2026-12-06T15:16:59.616519+00:00",
-   "temi": [
-    "affitti"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "testate": [
-    "il Resto del Carlino"
    ]
   }
  ],
