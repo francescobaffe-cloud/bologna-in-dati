@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-21T05:07:47.533604+00:00",
+ "generato": "2026-12-21T12:32:44.730577+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -15,7 +15,7 @@
     "https://www.rfi.fr/en/europe/rss",
     "https://www.rfi.fr/en/rss"
    ],
-   "titoli": 51,
+   "titoli": 52,
    "errori": []
   },
   "Eunews": {
@@ -80,7 +80,7 @@
    "feed": [
     "https://www.theguardian.com/world/europe-news/rss"
    ],
-   "titoli": 23,
+   "titoli": 21,
    "errori": []
   },
   "Sky News": {
@@ -104,7 +104,7 @@
    "feed": [
     "https://feeds.bbci.co.uk/news/world/rss.xml"
    ],
-   "titoli": 22,
+   "titoli": 29,
    "errori": []
   },
   "Al Jazeera English": {
@@ -166,6 +166,1179 @@
   }
  },
  "titoli": [
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Ireland’s pharma chief wants to turn its EU presidency into lasting leadership [Partner Content]",
+   "link": "https://www.rapporteur.com/interview/irelands-pharma-chief-wants-to-turn-its-eu-presidency-into-lasting-leadership/",
+   "data": "2026-12-21T12:21:22+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "North Korea’s growing nuclear and missile arsenal, visualised",
+   "link": "https://www.aljazeera.com/news/2026/12/21/north-koreas-growing-nuclear-and-missile-arsenal-visualised?traffic_source=rss",
+   "data": "2026-12-21T12:12:28+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi",
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "missile",
+     "missili"
+    ],
+    [
+     "nuclear",
+     "nucleare"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Life sentence would be justified for Philip Young who drugged and raped wife, prosecutor tells court – latest updates",
+   "link": "https://www.theguardian.com/uk-news/live/2026/dec/21/joanne-young-philip-young-sentencing-drug-rape-wife-latest-news-updates",
+   "data": "2026-12-21T12:09:18+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "young",
+     "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "House to vote on bill to tighten export controls on advanced chips after Nvidia scandal – US politics live",
+   "link": "https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates",
+   "data": "2026-12-21T12:01:32+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "bill",
+     "bollette"
+    ]
+   ]
+  },
+  {
+   "testata": "Le Monde (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Mykhailo Fedorov, former Ukrainian defense minister: 'We are living through the last war fought by humans'",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/21/mykhailo-fedorov-former-ukrainian-defense-minister-we-are-living-through-the-last-war-fought-by-humans_6809599_4.html",
+   "data": "2026-12-21T11:45:12+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defense",
+     "difesa"
+    ]
+   ]
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Guinea plans museum for ancient manuscripts but families fear losing heritage",
+   "link": "http://www.africanews.com/2026/12/21/guinea-plans-museum-for-ancient-manuscripts-but-families-fear-losing-heritage/",
+   "data": "2026-12-21T11:42:50+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "families",
+     "famiglie"
+    ]
+   ]
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "CESE: “La Commissione europea ritiri il Piano casa e lo sostituisca con un quadro più articolato”",
+   "link": "https://www.eunews.it/2026/12/21/cese-la-commissione-europea-ritiri-il-piano-casa-e-lo-sostituisca-con-un-quadro-piu-articolato/",
+   "data": "2026-12-21T11:38:54+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "La Brexit non ha mantenuto le promesse: il premier britannico riapre la porta all'Ue",
+   "link": "https://it.euronews.com/2026/12/21/la-brexit-non-ha-mantenuto-le-promesse-il-premier-britannico-riapre-la-porta-allue",
+   "data": "2026-12-21T11:32:55+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "The Japan Times",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "GSDF member arrested for allegedly assaulting hotel worker",
+   "link": "https://www.japantimes.co.jp/news/2026/12/21/japan/gsdf-member-arrest-hotel-assault/",
+   "data": "2026-12-21T11:19:00+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "worker",
+     "lavoratori"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Il Natale al palazzo presidenziale di Cipro: mercatino, film e attività per famiglie",
+   "link": "https://it.euronews.com/2026/12/21/il-natale-al-palazzo-presidenziale-di-cipro-mercatino-film-e-attivita-per-famiglie",
+   "data": "2026-12-21T11:01:48+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Tatas for Toys strip show breaks own charity record for hospitalized children",
+   "link": "https://www.theguardian.com/us-news/2026/dec/21/portland-tatas-for-toys-christmas-donations",
+   "data": "2026-12-21T11:00:33+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "hospitalized",
+     "ospedali"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Sicily approves €500-a-month grants for young people who stay on the island",
+   "link": "https://www.theguardian.com/society/2026/dec/21/sicily-grants-for-young-people-stay",
+   "data": "2026-12-21T10:39:38+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "young",
+     "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Manovra 2027, dai cani militari al motocross: le norme più insolite al rush finale",
+   "link": "https://it.euronews.com/2026/12/21/manovra-2027-dai-cani-militari-al-motocross-le-norme-piu-insolite-al-rush-finale",
+   "data": "2026-12-21T10:35:54+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi",
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Thai authorities rescue 240 people, probe suspected trafficking network",
+   "link": "https://www.aljazeera.com/news/2026/12/21/thai-authorities-rescue-240-people-from-suspected-trafficking-network?traffic_source=rss",
+   "data": "2026-12-21T10:35:35+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "trafficking",
+     "traffico"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "europa",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Lack of economic hope in UK puts democracy at risk, study finds",
+   "link": "https://www.theguardian.com/politics/2026/dec/21/lack-of-economic-hope-uk-democracy-risk-study",
+   "data": "2026-12-21T10:30:26+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "economic",
+     "economia"
+    ]
+   ]
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Kenyan aviation workers suspend strike notice until January",
+   "link": "http://www.africanews.com/2026/12/21/kenyan-aviation-workers-suspend-strike-notice-until-january/",
+   "data": "2026-12-21T10:14:09+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "workers",
+     "lavoratori"
+    ],
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU freezes talks on ‘Made in Europe’ and auto emission rules",
+   "link": "https://www.rapporteur.com/news/eu-freezes-talks-on-made-in-europe-and-auto-emission-rules/",
+   "data": "2026-12-21T09:51:31+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ],
+    [
+     "emission",
+     "emissioni"
+    ]
+   ]
+  },
+  {
+   "testata": "NPR",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "3 people survive U.S. strike on boat in Eastern Pacific",
+   "link": "https://www.npr.org/2026/12/21/nx-s1-6086968/3-people-survive-u-s-strike-on-boat-in-eastern-pacific",
+   "data": "2026-12-21T09:51:22+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Chavalit Yongchaiyudh, former Thai Prime Minister and Army chief, dies at 94",
+   "link": "https://www.thehindu.com/news/international/chavalit-yongchaiyudh-former-thai-prime-minister-and-army-chief-dies-at-94/article71840377.ece",
+   "data": "2026-12-21T09:43:40+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "army",
+     "esercito"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+   "link": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win?traffic_source=rss",
+   "data": "2026-12-21T09:35:31+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "deportivo",
+     "rimpatri"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Storm Diane batters Spain with 20-metre waves",
+   "link": "https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods",
+   "data": "2026-12-21T09:28:17+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "storm",
+     "tempeste"
+    ]
+   ]
+  },
+  {
+   "testata": "France 24",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Ukraine strikes Crimea bridge again",
+   "link": "https://www.france24.com/en/ukraine-strikes-crimea-bridge-again",
+   "data": "2026-12-21T09:26:57+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "India, rabbia davanti alla miniera: 42 morti e famiglie ancora senza notizie dei dispersi",
+   "link": "https://it.euronews.com/2026/12/21/india-rabbia-davanti-alla-miniera-42-morti-e-famiglie-ancora-senza-notizie-dei-dispersi",
+   "data": "2026-12-21T09:26:31+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "L'Ue assiste la Serbia nelle indagini sull'esplosione nella fabbrica di munizioni di Barič",
+   "link": "https://it.euronews.com/2026/12/21/lue-assiste-la-serbia-nelle-indagini-sullesplosione-nella-fabbrica-di-munizioni-di-baric",
+   "data": "2026-12-21T09:19:53+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "FIREPOWER: EU to send Kyiv another €8bn in defence aid",
+   "link": "https://www.rapporteur.com/news/firepower-eu-to-send-kyiv-another-e8bn-in-defence-aid/",
+   "data": "2026-12-21T09:16:40+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi",
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defence",
+     "difesa"
+    ],
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Alcol e smartphone alla guida, crescono i rischi tra i giovani: i dati dell'Osservatorio",
+   "link": "https://it.euronews.com/2026/12/21/giovani-alla-guida-meno-telefono-e-velocita-ma-aumentano-alcol-e-distrazioni",
+   "data": "2026-12-21T09:12:09+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Microsoft, l'allarme di Nadella: i lab di IA rischiano una 'tassa permanente' sulla difesa cyber",
+   "link": "https://it.euronews.com/2026/12/21/microsoft-lallarme-di-nadella-i-lab-di-ia-rischiano-una-tassa-permanente-sulla-difesa-cybe",
+   "data": "2026-12-21T09:06:53+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi",
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Di Maio: nel 2027 nuova era per l'alleanza strategica UE-Golfo",
+   "link": "https://it.euronews.com/2026/12/21/di-maio-nel-2027-nuova-era-per-lalleanza-strategica-ue-golfo",
+   "data": "2026-12-21T09:05:18+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Libyan students return to class after teachers' strike ends",
+   "link": "http://www.africanews.com/2026/12/21/libyan-students-return-to-class-after-teachers-strike-ends/",
+   "data": "2026-12-21T09:01:45+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ],
+    [
+     "students",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Making the Circular Economy Act a true driver of European competitiveness and strategic autonomy [Promoted Content]",
+   "link": "https://www.rapporteur.com/opinion/making-the-circular-economy-act-a-true-driver-of-european-competitiveness-and-strategic-autonomy/",
+   "data": "2026-12-21T09:00:47+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "economy",
+     "economia"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Over 120 migrants found on Thai island in human trafficking probe",
+   "link": "https://www.dw.com/en/over-120-migrants-found-on-thai-island-in-human-trafficking-probe/a-80269129?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-21T09:00:00+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "migranti"
+   ],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "migrants",
+     "migranti"
+    ],
+    [
+     "trafficking",
+     "traffico"
+    ]
+   ]
+  },
+  {
+   "testata": "The Japan Times",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Hawk vs. hawk is the defense fight Japan needs",
+   "link": "https://www.japantimes.co.jp/commentary/2026/12/21/japan/defense-fight-japan-needs/",
+   "data": "2026-12-21T08:51:00+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "defense",
+     "difesa"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "FIRST AID: EU health’s unfinished business",
+   "link": "https://www.rapporteur.com/news/first-aid-eu-healths-unfinished-business/",
+   "data": "2026-12-21T08:46:29+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue",
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ],
+    [
+     "health",
+     "sanità"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Lavorare all'estero nell'Ue: riforme e risposte dal chatbot AI di Euronews",
+   "link": "https://it.euronews.com/2026/12/21/lavorare-allestero-nellue-riforme-e-risposte-dal-chatbot-ai-di-euronews",
+   "data": "2026-12-21T08:30:35+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Probe into Beirut blast arrests former military officials",
+   "link": "https://www.aljazeera.com/news/2026/12/21/lebanon-judge-issues-arrest-warrant-for-ex-army-chief-over-beirut-blast?traffic_source=rss",
+   "data": "2026-12-21T08:28:59+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Cyberattacco al fisco belga: rubati i dati di 600.000 contribuenti",
+   "link": "https://it.euronews.com/2026/12/21/cyberattacco-al-fisco-belga-rubati-i-dati-di-600000-contribuenti",
+   "data": "2026-12-21T08:26:12+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Ship ablaze at Yemeni port after reported Saudi-led strike",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/ship-ablaze-at-yemeni-port-after-reported-saudi-led-strike?traffic_source=rss",
+   "data": "2026-12-21T08:24:17+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EXCLUSIVE: Von der Leyen dispatches closest aide to Israel",
+   "link": "https://www.rapporteur.com/news/exclusive-von-der-leyen-dispatches-closest-aide-to-israel/",
+   "data": "2026-12-21T08:21:42+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "von der leyen",
+     "von der Leyen"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Unione europea e diritti sociali: sondaggio sulla mobilità del lavoro",
+   "link": "https://it.euronews.com/2026/12/21/unione-europea-e-diritti-sociali-sondaggio-sulla-mobilita-del-lavoro",
+   "data": "2026-12-21T08:11:04+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "elezioni_gov"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "The Japan Times",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Cases of teacher sexual misconduct involving students rise over 25% in Japan",
+   "link": "https://www.japantimes.co.jp/news/2026/12/21/japan/educators-misconduct-survey/",
+   "data": "2026-12-21T08:00:00+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "students",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Earthquake of magnitude 3.9 strikes Afghanistan",
+   "link": "https://www.thehindu.com/news/international/earthquake-of-magnitude-39-strikes-afghanistan/article71840366.ece",
+   "data": "2026-12-21T07:52:20+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "‘Persistent’ family violence claims as woman charged over hit-and-run",
+   "link": "https://www.abc.net.au/news/2026-12-21/woman-faces-court-after-being-charged-with-running-over-man/107525166",
+   "data": "2026-12-21T07:51:14+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "family",
+     "famiglie"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Mum of schoolies bashing victim shares 'heartbreaking' update",
+   "link": "https://www.abc.net.au/news/2026-12-21/schoolies-bashing-victim-traumatic-brain-injury/107525692",
+   "data": "2026-12-21T07:50:19+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "schoolies",
+     "scuola"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "AI to scan CCTV footage for weapons and violence at Perth beach",
+   "link": "https://www.abc.net.au/news/2026-12-21/wa-police-hail-trial-of-ai-surveillance-system-scarborough/107525208",
+   "data": "2026-12-21T07:36:19+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "weapons",
+     "armi"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Libia, il generale Al Zubi arriva a Roma: da Haftar alla partita per un esercito unito",
+   "link": "https://it.euronews.com/2026/12/21/libia-il-generale-al-zubi-arriva-a-roma-da-haftar-alla-partita-per-un-esercito-unito",
+   "data": "2026-12-21T07:35:10+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Grant confirms Storm exit after signing with Titans",
+   "link": "https://www.abc.net.au/news/2026-12-21/nrl-harry-grant-melbourne-storm-gold-coast-titans/107525608",
+   "data": "2026-12-21T07:18:46+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "storm",
+     "tempeste"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Cina-Ue, quali rapporti commerciali ci possiamo attendere nel 2027",
+   "link": "https://it.euronews.com/2026/12/21/cina-ue-quali-rapporti-commerciali-ci-possiamo-attendere-nel-2027",
+   "data": "2026-12-21T07:13:28+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Ponte di Crimea, traffico sospeso dopo nuovo attacco di droni e missili ucraini",
+   "link": "https://it.euronews.com/2026/12/21/ponte-di-crimea-traffico-sospeso-dopo-nuovo-attacco-di-droni-e-missili-ucraini",
+   "data": "2026-12-21T07:12:12+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Aussie young gun makes NBA return after injury layoff",
+   "link": "https://www.abc.net.au/news/2026-12-21/nba-johnny-furphy-indiana-pacers-los-angeles-clippers/107525394",
+   "data": "2026-12-21T06:52:58+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "young",
+     "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Melbourne childcare centre shut down after child burnt, another fed allergens",
+   "link": "https://www.abc.net.au/news/2026-12-21/woodlands-st-kilda-shut-down-fter-safety-breaches/107525072",
+   "data": "2026-12-21T06:25:42+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "bce"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "fed",
+     "Fed"
+    ]
+   ]
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "'The young are dying': Drones carrying heroin plague skies of India's Punjab",
+   "link": "https://www.bbc.co.uk/news/videos/cke898jj03g8o?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-21T06:24:40+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "drones",
+     "droni"
+    ],
+    [
+     "young",
+     "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Spagna, temporale provoca mega-incendio di auto elettriche cinesi",
+   "link": "https://it.euronews.com/2026/12/21/spagna-temporale-provoca-mega-incendio-di-auto-elettriche-cinesi",
+   "data": "2026-12-21T06:22:19+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Von der Leyen’s man in Israel",
+   "link": "https://www.rapporteur.com/news/rapporteur-am-von-der-leyens-man-in-israel/",
+   "data": "2026-12-21T06:21:39+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "von der leyen",
+     "von der Leyen"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Portogallo, sciopero dei macchinisti: cancellati mille treni a Natale",
+   "link": "https://it.euronews.com/2026/12/21/portogallo-sciopero-dei-macchinisti-cancellati-mille-treni-a-natale",
+   "data": "2026-12-21T06:15:10+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Blaring YouTube shorts and conversations on loudspeaker: Australians are fed up with poor public transport etiquette",
+   "link": "https://www.theguardian.com/australia-news/2026/dec/21/blaring-youtube-shorts-and-conversations-on-loudspeaker-australians-are-fed-up-with-poor-public-transport-etiquette",
+   "data": "2026-12-21T06:02:24+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "bce"
+   ],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "fed",
+     "Fed"
+    ],
+    [
+     "transport",
+     "trasporti"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Il Giappone approva un piano di difesa da 410 miliardi di dollari, protestano Cina e Russia",
+   "link": "https://it.euronews.com/2026/12/21/il-giappone-approva-un-piano-di-difesa-da-410-miliardi-di-dollari-protestano-cina-e-russia",
+   "data": "2026-12-21T06:01:37+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Ebola treatment centres in DR Congo face increasing violence, workers warn",
+   "link": "http://www.africanews.com/2026/12/21/ebola-treatment-centres-in-dr-congo-face-increasing-violence-workers-warn/",
+   "data": "2026-12-21T06:00:48+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "workers",
+     "lavoratori"
+    ]
+   ]
+  },
+  {
+   "testata": "The Japan Times",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Bryce Young leads Panthers over Bengals and into playoffs",
+   "link": "https://www.japantimes.co.jp/sports/2026/12/21/more-sports/panthers-jaguars-playoff-berths/",
+   "data": "2026-12-21T05:35:00+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "young",
+     "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
+   "link": "https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-21T05:29:11+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "drone",
+     "droni"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Giving the gift of 'dignity' to families in need over Christmas",
+   "link": "https://www.abc.net.au/news/2026-12-21/bomaderry-christmas-toy-drive/107518104",
+   "data": "2026-12-21T05:15:48+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "families",
+     "famiglie"
+    ]
+   ]
+  },
   {
    "testata": "BBC World",
    "area": "mondo",
@@ -779,6 +1952,26 @@
     [
      "heatwave",
      "ondata di calore"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "New Zealand ends 15-year Australian drought to claim Adelaide thriller",
+   "link": "https://www.abc.net.au/news/2026-12-21/australia-vs-new-zealand-second-test-day-five-live-updates/107523320",
+   "data": "2026-12-21T00:00:31+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "drought",
+     "siccità"
     ]
    ]
   },
