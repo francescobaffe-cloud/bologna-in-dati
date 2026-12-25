@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-25T05:05:47.848760+00:00",
+ "generato": "2026-12-25T12:27:38.972006+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 85,
+   "titoli": 77,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 62,
+   "titoli": 50,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -99,14 +99,14 @@
    "id": "inflazione",
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
-   "ultimi_7": 16,
+   "ultimi_7": 15,
    "precedenti_7": 0
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 11,
+   "ultimi_7": 12,
    "precedenti_7": 0
   },
   {
@@ -117,17 +117,17 @@
    "precedenti_7": 0
   },
   {
-   "id": "sicurezza",
-   "nome": "Sicurezza e reati",
-   "pagina": "italia.html#sicurezza",
+   "id": "affitti",
+   "nome": "Affitti",
+   "pagina": "italia.html#casa",
    "ultimi_7": 9,
    "precedenti_7": 0
   },
   {
-   "id": "affitti",
-   "nome": "Affitti",
-   "pagina": "italia.html#casa",
-   "ultimi_7": 8,
+   "id": "sicurezza",
+   "nome": "Sicurezza e reati",
+   "pagina": "italia.html#sicurezza",
+   "ultimi_7": 9,
    "precedenti_7": 0
   },
   {
@@ -174,6 +174,264 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Finlandia, il \"drone\" abbattuto era un missile da crociera russo «carico di esplosivo»: colpito da un caccia 210 secondi prima dell'impatto",
+   "link": "https://www.ilmessaggero.it/mondo/finlandia_missile_russo_drone_obiettivo_dove_era_diretto_abbattuto_210_secondi_prima_impatto-9971161.html",
+   "data": "2026-12-25T12:27:38.972006+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Cuba, tensione Usa-Cina. Trump: «Non devono avere armi». Pechino: «Cessino le minacce di ricorrere alla forza»",
+   "link": "https://www.ilmessaggero.it/mondo/cuba_usa_cosa_succede_oggi_minacce_cina_risposta-9971134.html",
+   "data": "2026-12-25T12:27:38.972006+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Cuba",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Papa Leone chiede un risveglio delle coscienze: dai bambini dell'Ucraina alla difesa dell'umano nell'era dell'IA",
+   "link": "https://www.ilmessaggero.it/vaticano/papa_leone_urbi_orbi_natale_gaza_ucraina_putin_trump_guerra-9971167.html",
+   "data": "2026-12-25T12:27:38.972006+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Pensione anticipata 2027, tutte le strade per lasciare il lavoro prima dei 67 anni: arriva anche Quota 64",
+   "link": "https://www.ilmessaggero.it/economia/schede/pensioni_anticipate_quota_64_ape_sociale_altre_opzioni_requisiti_eta-9970994.html",
+   "data": "2026-12-25T12:27:38.972006+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "pensioni"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "«Abbiamo affittato 445 ettari per installare pannelli solari, nessuna attività agricola può rendere di più»",
+   "link": "https://www.ilmessaggero.it/persone/allevatore_utah_ranch_pannelli_solari_greg_kesler_guadagni_fotovoltaico-9970777.html",
+   "data": "2026-12-25T12:27:38.972006+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [
+    "affitti"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il sindaco Lepore in visita al carcere minorile del Pratello: “Un ragazzo non coincide con il suo reato”",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/lepore-visita-carcere-pratello-air3tfp3",
+   "data": "2026-12-25T12:22:00+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Pratello",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Stubb: 'Il drone abbattuto la notte del 23 dicembre era un missile russo'",
+   "link": "https://www.ansa.it/sito/notizie/mondo/europa/2026/12/25/stubb-il-drone-abbattuto-la-notte-del-23-dicembre-era-un-missile-russo_ea1dbc12-445c-4a59-8fcf-7fe7288209f2.html",
+   "data": "2026-12-25T12:20:50+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Stubb",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Gli auguri di Natale di Zuppi alle forze dell’ordine: “Grazie, aiutate a dare tanta sicurezza” / Video",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/auguri-natale-zuppi-forze-ordine-m9h63uyw",
+   "data": "2026-12-25T10:40:38+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "citta": [
+    "sicurezza"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Il Papa alla messa di Natale: “Guerre, ingiustizie e tecnologie disprezzano il volto umano”",
+   "link": "https://www.repubblica.it/cronaca/2026/12/25/news/il_papa_alla_messa_di_natale_guerre_ingiustizie_e_tecnologie_disprezzano_il_volto_umano-425825201/",
+   "data": "2026-12-25T09:51:28+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Il Papa",
+   "dichiarazione": true,
+   "caldi": [
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Cuba, l’invasione americana è già in atto. Monopolio dell’export, pressione psicologica e accordi economici: manca solo l’azione militare",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/25/cuba-guerra-ibrida-usa-embargo-notizie/8612675/",
+   "data": "2026-12-25T09:18:16+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "La slitta di Babbo Natale sui radar militari: tutto è nato da una telefonata al numero sbagliato",
+   "link": "https://www.lastampa.it/esteri/2026/12/25/video/babbo_natale_norad_radar_militari_slitta_telefonata-15836428/",
+   "data": "2026-12-25T09:09:00+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Manderemo altri missili Patriot, gli ucraini ne hanno disperato bisogno”: l’annuncio di Trump. Ultime ore per la tregua di Natale",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/25/manderemo-altri-missili-patriot-gli-ucraini-ne-hanno-disperato-bisogno-lannuncio-di-trump-ultime-ore-per-la-tregua-di-natale/8612869/",
+   "data": "2026-12-25T09:02:57+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Gaza, il racconto del medico italiano sopravvissuto al raid sull’ospedale Nasser: “I colleghi mi scrivono che non sanno dove far dormire i loro bambini”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/25/gaza-raid-ospedale-nasser-medico-italiano-notizie/8607232/",
+   "data": "2026-12-25T08:22:34+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Nasser",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“Non possiamo continuare a inviare armi, così alimentiamo solo la guerra. L’Ue dovrebbe fare un enorme sforzo diplomatico”. L’appello di Padre Zanotelli (anche al Campo largo)",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/25/non-possiamo-continuare-a-inviare-armi-cosi-alimentiamo-solo-la-guerra-lue-dovrebbe-fare-un-enorme-sforzo-diplomatico-lappello-di-padre-zanotelli-anche-al-campo-largo/8612495/",
+   "data": "2026-12-25T08:19:57+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "armi",
+    "ue",
+    "elezioni_gov"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Con l’inverno il conto delle guerre arriva nelle case: si aggrava l’emergenza della povertà energetica. E i bonus lasciano scoperto il 90% delle famiglie in difficoltà",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/25/conto-guerra-poverta-energetica-bollette-bonus-famiglie-focus/8611639/",
+   "data": "2026-12-25T08:16:58+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [
+    "poverta"
+   ],
+   "bologna": false,
+   "confronto": {
+    "valore_titolo": 90.0,
+    "dove": "titolo",
+    "indicatore": "poverta",
+    "nome": "Rischio di povertà o esclusione sociale",
+    "unita": "% della popolazione",
+    "ultimo": 22.6,
+    "periodo": "2025",
+    "nota": "il sito usa il rischio di povertà o esclusione sociale (Eurostat), diverso dalla povertà assoluta Istat",
+    "esito": "diverso"
+   },
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "Pensioni, allarme Red per 785mila pensionati: chi rischia sospensione e restituzione arretrati, e cosa deve fare",
@@ -224,6 +482,38 @@
    "caldi": [
     "manovra",
     "pensioni"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Guerra Ucraina-Russia, Helsinki denuncia: “Mercoledì sui nostri cieli abbattuto un missile russo”",
+   "link": "https://www.repubblica.it/esteri/2026/12/25/diretta/guerra_ucraina_russia_news_oggi-425824945/",
+   "data": "2026-12-24T23:13:42+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Guerra Ucraina-Russia",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Stubb: “Il velivolo abbattuto la notte del 23 dicembre sulla Finlandia era un missile russo”",
+   "link": "https://www.lastampa.it/esteri/2026/12/25/diretta/guerra_russia_ucraina_news_oggi-15836350/",
+   "data": "2026-12-24T23:01:00+00:00",
+   "visto": "2026-12-25T12:27:38.972006+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Stubb",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
    ]
   },
   {
@@ -294,6 +584,9 @@
    "dichiarazione": true,
    "caldi": [
     "lavoro"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -342,6 +635,9 @@
    "dichiarazione": false,
    "citta": [
     "tram"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -358,6 +654,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -427,6 +726,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -611,6 +913,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -10814,306 +11119,6 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Lavori a singhiozzo in commissione sulla manovra, attese riformulazioni",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/19/lavori-a-singhiozzo-in-commissione-sulla-manovra-attese-riformulazioni_dddaa4ff-e3a4-4bbe-94d7-73a59470c517.html",
-   "data": "2026-12-19T00:52:20+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Dighe, il Nord va alla Consulta. Lega spaccata sull’idroelettrico",
-   "link": "https://www.repubblica.it/economia/2026/12/19/news/dighe_nord_consulta_lega_idroelettrico_manovra-425809098/",
-   "data": "2026-12-19T00:00:00+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "energia"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Manovra, capacità di calcolo per la PA: via libera ai colossi Usa",
-   "link": "https://www.repubblica.it/economia/2026/12/19/news/manovra_pubblica_amministrazione_sanita_exit_tax-425809055/",
-   "data": "2026-12-19T00:00:00+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": true,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Lampedusa, il medico: “Abbiamo tentato di rianimare una bambina, la sorella l’ha vista morire così”",
-   "link": "https://palermo.repubblica.it/cronaca/2026/12/19/news/lampedusa_medico_abbiamo_tentato_rianimare_bambina_sorella_l_ha_vista_morire-425809149/",
-   "data": "2026-12-19T00:00:00+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Lampedusa",
-   "dichiarazione": true,
-   "caldi": [
-    "sanita"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "I sondaggisti divisi sul caso Ucraina: “Pesa ai gazebo, non alle urne”. “Agli elettori interessa più il lavoro”",
-   "link": "https://www.repubblica.it/politica/2026/12/19/news/sondaggisti_caso_ucraina_voto_elettori-425809134/",
-   "data": "2026-12-19T00:00:00+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Ucraina",
-   "dichiarazione": true,
-   "caldi": [
-    "elezioni_gov"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Tre mercantili centrati da droni in Romania, nel Mar Nero. Raid russo a Zhytomyr",
-   "link": "https://www.lastampa.it/esteri/2026/12/19/diretta/guerra_russia_ucraina_news_oggi-15832134/",
-   "data": "2026-12-18T22:12:00+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "armi"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Due giornalisti di Politico spiati con uno spyware “sofisticatissimo”: registrata una telefonata con un funzionario Ue",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/18/spyware-giornalisti-politico-bruxelles-notizie/8607415/",
-   "data": "2026-12-18T21:44:53+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "ue"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Strage di Lampedusa, Meloni attacca gli scafisti: “Lucrano sui disperati”. E tratta un cpr in Ruanda",
-   "link": "https://www.repubblica.it/politica/2026/12/18/news/cpr_ruanda_migranti_meloni_strage_lampedusa_scafisti-425808966/?rss",
-   "data": "2026-12-18T21:12:04+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Strage",
-   "dichiarazione": true,
-   "caldi": [
-    "migranti"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "L’appello di Schlein: “Sui migranti basta indifferenza. Stop alle norme che frenano i soccorsi”",
-   "link": "https://palermo.repubblica.it/politica/2026/12/18/news/elly_schlein_migranti_soccorsi_unita_centrosinistra_programma-425808343/?rss",
-   "data": "2026-12-18T19:30:39+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "L’appello",
-   "dichiarazione": true,
-   "caldi": [
-    "migranti"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "“Chi fugge da guerre, violenze e povertà è una persona che cerca futuro, non una minaccia”: Zuppi sul naufragio di Lampedusa",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/18/naufragio-lampedusa-zuppi-migranti-notizie/8607333/",
-   "data": "2026-12-18T19:26:53+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [
-    "poverta"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Bankitalia conferma la crescita, ma cresce l'inflazione, 'incertezza elevata'",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/bankitalia-conferma-la-crescita-ma-cresce-linflazione-incertezza-elevata_24b90e06-6715-4793-8baa-48169785bf18.html",
-   "data": "2026-12-18T18:58:23+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [
-    "inflazione"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "prezzi"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Blitz sul condono fallisce, protesta delle opposizioni in Parlamento",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/18/blitz-sul-condono-fallisce-protesta-delle-opposizioni-in-parlamento_6fea1700-c81f-43e8-932e-61a125f4e8db.html",
-   "data": "2026-12-18T18:31:20+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Bonus mamme, psicologo a scuola, fondi al 5xmille: gli ultimi ritocchi alla manovra",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/18/bonus-mamme-psicologo-a-scuola-fondi-al-5xmille-gli-ultimi-ritocchi-alla_f194d45a-7576-4873-b021-575c49b90c94.html",
-   "data": "2026-12-18T18:20:16+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Bonus",
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Nel 2027 scudo penale per i medici e stop all'aumento delle multe stradali. Resta la carta d'identità cartacea",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/18/bozza-decreto-milleproroghe-17-articoli-dal-pnrr-alla-carta-didentita-cartacea_ec910e5e-9088-4294-b6ef-8e41bf6fe642.html",
-   "data": "2026-12-18T18:13:28+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "sanita"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Altro schiaffo del Congresso a Trump: approvato il Porcupine Act, sostenuto dai repubblicani per accelerare gli aiuti militari a Taiwan",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/18/porcupine-act-taiwan-aiuti-militari-notizie/8607299/",
-   "data": "2026-12-18T17:55:57+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Altro",
-   "dichiarazione": true,
-   "caldi": [
-    "armi"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "“Anche questa è cura”, la Fondazione il Fatto con Medici Senza Frontiere a tutela della salute mentale nei contesti di guerra – la diretta con MSF, Monteverdi, Di Battista e Castigliani",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/18/salute-mentale-guerra-msf-fondazione-fq-notizie/8607282/",
-   "data": "2026-12-18T17:41:34+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "sanita"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Alluvione a Bologna, ancora respinto un ricorso di residenti sul Ravone",
-   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/18/alluvione-a-bologna-ancora-respinto-un-ricorso-di-residenti-sul-ravone_3c4caeca-ca86-48b6-bc70-2ae5e3e2ad8e.html",
-   "data": "2026-12-18T17:35:01+00:00",
-   "visto": "2026-12-19T04:51:51.521181+00:00",
-   "temi": [],
-   "bologna": true,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "citta": [
-    "aria"
-   ],
-   "testate": [
-    "ANSA"
    ]
   }
  ],
