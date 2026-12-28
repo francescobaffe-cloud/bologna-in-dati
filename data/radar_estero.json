@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-28T05:18:09.994825+00:00",
+ "generato": "2026-12-28T12:37:04.944327+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -15,7 +15,7 @@
     "https://www.rfi.fr/en/europe/rss",
     "https://www.rfi.fr/en/rss"
    ],
-   "titoli": 51,
+   "titoli": 46,
    "errori": []
   },
   "Eunews": {
@@ -53,12 +53,13 @@
    "errori": []
   },
   "France 24": {
-   "stato": "ok",
-   "feed": [
-    "https://www.france24.com/en/europe/rss"
-   ],
-   "titoli": 30,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.france24.com/en/europe/rss: HTTPError HTTP Error 403: Forbidden",
+    "ricerca nella home: HTTPError HTTP Error 403: Forbidden"
+   ]
   },
   "Le Monde (English)": {
    "stato": "ok",
@@ -73,7 +74,7 @@
    "feed": [
     "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada"
    ],
-   "titoli": 59,
+   "titoli": 60,
    "errori": []
   },
   "The Guardian (Europa)": {
@@ -105,7 +106,7 @@
    "feed": [
     "https://feeds.bbci.co.uk/news/world/rss.xml"
    ],
-   "titoli": 24,
+   "titoli": 23,
    "errori": []
   },
   "Al Jazeera English": {
@@ -167,6 +168,1304 @@
   }
  },
  "titoli": [
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Barcellona alza la tassa sui crocieristi: fino a 30 € a persona entro il 2030",
+   "link": "https://it.euronews.com/2026/12/28/barcellona-alza-la-tassa-sui-crocieristi-fino-a-30-a-persona-entro-il-2030",
+   "data": "2026-12-28T12:33:58+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "manovra"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "GAESA, il colosso economico controllato dai militari che gli Usa vogliono colpire a Cuba",
+   "link": "https://it.euronews.com/2026/12/28/gaesa-il-colosso-economico-controllato-dai-militari-che-gli-usa-vogliono-colpire-a-cuba",
+   "data": "2026-12-28T12:31:11+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "NPR",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "U.S. launched strike on Cuba. And, Megaspeed charged for alleged illegal chip transfers",
+   "link": "https://www.npr.org/2026/12/28/g-s1-161274/up-first-newsletter-trump-cuba-strikes-megaspeed-nvidia-eisenkot-israel",
+   "data": "2026-12-28T12:24:34+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Cuban President rejects U.S. justification for strike, says military ready to respond",
+   "link": "https://www.thehindu.com/news/international/cuban-president-rejects-us-justification-for-strike-says-military-ready-to-respond/article71865035.ece",
+   "data": "2026-12-28T12:19:39+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi",
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ],
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation",
+   "link": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+   "data": "2026-12-28T12:18:18+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "U.S. strikes Cuba LIVE updates: Cuban government says U.S. attack 'violates international law'",
+   "link": "https://www.thehindu.com/news/international/us-attacks-cuba-donald-trump-december-28-2026-live-updates/article71864419.ece",
+   "data": "2026-12-28T12:09:15+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Accedere alle cure mediche (anche) durante le vacanze natalizie all’estero: dall’UE la Tessera europea di assicurazione malattia",
+   "link": "https://www.eunews.it/2026/12/28/accedere-alle-cure-mediche-anche-durante-le-vacanze-natalizie-allestero-dallue-la-tessera-europea-di-assicurazione-malattia/",
+   "data": "2026-12-28T12:07:40+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "ue",
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "U.S.-Cuba tensions escalate: Timeline of key events from 1950s revolution to 2026 strikes",
+   "link": "https://www.thehindu.com/news/international/us-cuba-relations-timeline-from-1950s-revolution-to-2026-strikes/article71864685.ece",
+   "data": "2026-12-28T12:07:19+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "'Everyone woke up': Witnesses in Havana say they saw drones and felt explosions",
+   "link": "https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-28T12:07:00+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "drones",
+     "droni"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "europa",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Russian strikes on Ukraine kill 4 and bring new blackouts in Kyiv",
+   "link": "https://www.thehindu.com/news/international/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-in-kyiv/article71864909.ece",
+   "data": "2026-12-28T12:05:28+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "US launches 'precision strikes' on Cuba in 32-bomb operation",
+   "link": "https://www.abc.net.au/news/2026-12-28/us-launches-precision-strikes-on-cuba-in-32-bomb-operation/107541536",
+   "data": "2026-12-28T12:03:56+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "europa",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "‘Young people bring ideas’: how a UK climate and nature service could help solve Neets crisis",
+   "link": "https://www.theguardian.com/environment/2026/dec/28/campaign-uk-climate-and-nature-service-neets-youth-jobs",
+   "data": "2026-12-28T12:00:20+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa",
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "young",
+     "giovani"
+    ],
+    [
+     "climate",
+     "clima"
+    ]
+   ]
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Trump announces United State 'precision' strike on Cuba",
+   "link": "http://www.africanews.com/2026/12/28/trump-announces-united-state-precision-strike-on-cuba/",
+   "data": "2026-12-28T11:57:30+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU ban flights over Cuba",
+   "link": "https://www.rapporteur.com/news/eu-ban-flights-over-cuba/",
+   "data": "2026-12-28T11:54:12+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ],
+    [
+     "flights",
+     "voli"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Israeli attacks on Gaza kill one person as hospital generators fail",
+   "link": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
+   "data": "2026-12-28T11:53:44+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "hospital",
+     "ospedali"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "MPs urge Andy Burnham to condemn US strike on Cuba",
+   "link": "https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba",
+   "data": "2026-12-28T11:45:15+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "World reacts to US military attack on Cuba",
+   "link": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
+   "data": "2026-12-28T11:43:04+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU farm subsidy reform leave smallest farms behind",
+   "link": "https://www.rapporteur.com/news/eu-farm-subsidy-reform-leave-smallest-farms-behind/",
+   "data": "2026-12-28T11:42:41+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+   "link": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+   "data": "2026-12-28T11:09:04+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+   "data": "2026-12-28T11:00:17+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "US launches ‘precision strike’ against Cuba, Trump says",
+   "link": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+   "data": "2026-12-28T10:49:45+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Slovak PM Fico slams EU sanctions in talks with Putin",
+   "link": "https://www.rapporteur.com/news/slovak-pm-fico-slams-eu-sanctions-in-talks-with-putin/",
+   "data": "2026-12-28T10:48:31+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+   "link": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
+   "data": "2026-12-28T10:44:34+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Serbia’s student movement faces ideological reckoning after presidential election",
+   "link": "https://www.theguardian.com/world/2026/dec/28/serbia-student-movement-president-radomir-saicic-election",
+   "data": "2026-12-28T10:32:18+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "student",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Labour MP urges quick rollout of employment schemes for young disabled people",
+   "link": "https://www.theguardian.com/society/2026/dec/28/labour-mp-marie-tidball-employment-young-disabled-people-milburn-report",
+   "data": "2026-12-28T10:00:17+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "young",
+     "giovani"
+    ]
+   ]
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "L’UE è pronta a lavorare con la nuova leadership serba di Saičić",
+   "link": "https://www.eunews.it/2026/12/28/lue-e-pronta-a-lavorare-con-la-nuova-leadership-serba-di-saicic/",
+   "data": "2026-12-28T09:59:08+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
+   "link": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
+   "data": "2026-12-28T09:56:40+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "floods",
+     "alluvioni"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "US strikes Cuba: The Caribbean island explained in maps and charts",
+   "link": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
+   "data": "2026-12-28T09:50:18+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "El País (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Images of the alleged weapons and drones the US claims to have destroyed in Cuba",
+   "link": "https://english.elpais.com/usa/2026-12-28/images-of-the-alleged-weapons-and-drones-the-us-claims-to-have-destroyed-in-cuba.html",
+   "data": "2026-12-28T09:37:23+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "weapons",
+     "armi"
+    ],
+    [
+     "drones",
+     "droni"
+    ]
+   ]
+  },
+  {
+   "testata": "BBC World",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Frank Gardner: Cuba strike 'hasn't come out of nowhere'",
+   "link": "https://www.bbc.co.uk/news/videos/cm0llzyw4p6wo?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-28T09:35:35+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Le Monde (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "EU to ban Russian LNG, representing major challenges for both Europe and Russia",
+   "link": "https://www.lemonde.fr/en/economy/article/2026/12/28/eu-to-ban-russian-lng-representing-major-challenges-for-both-europe-and-russia_6814513_19.html",
+   "data": "2026-12-28T09:28:48+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "eu",
+     "UE"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Trump attacca la Fed, nemico 'più grande' degli Usa, e chiede tagli ai tassi",
+   "link": "https://it.euronews.com/2026/12/28/trump-attacca-la-fed-nemico-piu-grande-degli-usa-e-chiede-tagli-ai-tassi",
+   "data": "2026-12-28T09:24:48+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "bce"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Italia: polizze di guerra alle stelle per le navi, ma il vero rincaro è sui noli",
+   "link": "https://it.euronews.com/2026/12/28/italia-polizze-di-guerra-alle-stelle-per-le-navi-ma-il-vero-rincaro-e-sui-noli",
+   "data": "2026-12-28T09:20:44+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "prezzi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "The Japan Times",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Man indicted over kidnap of high schooler and abandonment of two bodies",
+   "link": "https://www.japantimes.co.jp/news/2026/12/28/japan/crime-legal/bodies-found-miyagi-man-indicted/",
+   "data": "2026-12-28T09:16:00+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "schooler",
+     "scuola"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "13 dead in Bolivia in El Nino-linked heat wave",
+   "link": "https://www.thehindu.com/news/international/13-dead-in-bolivia-in-el-nino-linked-heat-wave/article71864318.ece",
+   "data": "2026-12-28T09:15:53+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "heat wave",
+     "ondata di calore"
+    ]
+   ]
+  },
+  {
+   "testata": "El País (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Broken ties, missiles and threats: Nearly seven decades of hostility between Cuba and the United States",
+   "link": "https://english.elpais.com/usa/2026-12-28/broken-ties-missiles-and-threats-nearly-seven-decades-of-hostility-between-cuba-and-the-united-states.html",
+   "data": "2026-12-28T09:14:44+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "missiles",
+     "missili"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "U.S. hit military targets in Cuba, says Trump",
+   "link": "https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece",
+   "data": "2026-12-28T09:12:15+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Mercati 2026, tra energia, oro e IA: i vincitori e i rischi chiave per il 2027",
+   "link": "https://it.euronews.com/2026/12/28/mercati-2026-tra-energia-oro-e-ia-i-vincitori-e-i-rischi-chiave-per-il-2027",
+   "data": "2026-12-28T09:08:19+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Serbia's Student List candidate Radomir Saičić wins presidential election",
+   "link": "http://www.africanews.com/2026/12/28/serbias-student-list-candidate-radomir-saicic-wins-presidential-election/",
+   "data": "2026-12-28T09:03:27+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "student",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Europa)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Rome’s council blazes a trail by transforming squats into affordable social housing",
+   "link": "https://www.theguardian.com/society/2026/dec/28/rome-council-squats-affordable-social-housing-porto-fluviale",
+   "data": "2026-12-28T09:00:15+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "housing",
+     "casa"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "US strikes Cuba drone facility, Havana denies posing a threat",
+   "link": "https://www.dw.com/en/us-strikes-cuba-drone-facility-havana-denies-posing-a-threat/live-80303551?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-28T08:42:00+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi",
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "drone",
+     "droni"
+    ],
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Smoke rises and explosions heard above Cuba after US strikes",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/smoke-rises-and-explosions-heard-above-cuba-after-us-strikes?traffic_source=rss",
+   "data": "2026-12-28T08:35:44+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "NPR",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Trump says U.S. launched 'precision strike' against Cuba, Cuba calls the attack 'unjustified'",
+   "link": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike",
+   "data": "2026-12-28T08:20:42+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "RFI (English)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "US strike on Cuba prompts calls for France to act at UN Security Council",
+   "link": "https://www.rfi.fr/en/international/20261228-french-left-calls-for-action-as-trump-launches-military-strike-on-cuba",
+   "data": "2026-12-28T08:07:34+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "El País (English)",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Trump says US has launched ‘precision strike’ on Cuba",
+   "link": "https://english.elpais.com/usa/2026-12-28/trump-says-us-has-launched-attack-on-cuba.html",
+   "data": "2026-12-28T08:05:18+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euractiv",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Trump says US launches ‘precision’ strike against Cuba",
+   "link": "https://www.rapporteur.com/news/trump-says-us-launches-precision-strike-against-cuba/",
+   "data": "2026-12-28T07:52:36+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Political earthquake: Serbia elects student-backed professor as president",
+   "link": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president?traffic_source=rss",
+   "data": "2026-12-28T07:51:47+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "student",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Airnorth cancels multiple flights as engineers take protected action",
+   "link": "https://www.abc.net.au/news/2026-12-28/airnorth-cancels-nt-flights-amid-engineers-industrial-action/107540870",
+   "data": "2026-12-28T07:46:59+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "trasporti"
+   ],
+   "parole": [
+    [
+     "flights",
+     "voli"
+    ]
+   ]
+  },
+  {
+   "testata": "DW",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Trump says US military launched strike on Cuba",
+   "link": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-rdf",
+   "data": "2026-12-28T07:36:00+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi",
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "military",
+     "militare"
+    ],
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Camel farm and animal refuge at risk of closure amid tourism slump",
+   "link": "https://www.abc.net.au/news/2026-12-28/tourism-slump-puts-camel-farm-animal-refuge-at-risk/107534282",
+   "data": "2026-12-28T07:35:09+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": [
+    [
+     "tourism",
+     "turismo"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "mondo",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Cuba, attacco degli Stati Uniti su base militare, sei esplosioni: Tajani chiede di cessare le operazioni",
+   "link": "https://it.euronews.com/2026/12/28/cuba-attacco-degli-stati-uniti-colpita-una-base-militare",
+   "data": "2026-12-28T07:34:06+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euractiv",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "en",
+   "titolo": "Serbia’s student movement wins presidency as Vučić era ends",
+   "link": "https://www.rapporteur.com/news/serbias-student-movement-wins-presidency-as-vucic-era-ends/",
+   "data": "2026-12-28T07:24:05+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "societa"
+   ],
+   "parole": [
+    [
+     "student",
+     "studenti"
+    ]
+   ]
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Live: US launches 'precision strike' against Cuba",
+   "link": "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
+   "data": "2026-12-28T07:22:31+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "US strikes Cuba live: Trump hails Havana port attack as criticism rolls in",
+   "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+   "data": "2026-12-28T07:15:58+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "US launches strike against Cuba, Trump says",
+   "link": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+   "data": "2026-12-28T07:14:26+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Israeli air strike interrupts live report in eastern Lebanon",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
+   "data": "2026-12-28T07:12:14+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "strike",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Perù dichiara l'emergenza elettrica fino a maggio 2027 per rischio di interruzioni da El Niño",
+   "link": "https://it.euronews.com/2026/12/28/peru-dichiara-lemergenza-elettrica-fino-a-maggio-2027-per-rischio-di-interruzioni-da-el-ni",
+   "data": "2026-12-28T07:04:05+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Aeronautica Militare, addio al Tornado ECR: l'F-35 eredita le sue missioni",
+   "link": "https://it.euronews.com/2026/12/28/aeronautica-militare-addio-al-tornado-ecr-lf-35-eredita-le-sue-missioni",
+   "data": "2026-12-28T06:53:12+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "The Hindu",
+   "area": "europa",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Ukrainian drone strikes injure nine in southern Russia, officials say",
+   "link": "https://www.thehindu.com/news/international/ukrainian-drone-strikes-injure-nine-in-southern-russia-officials-say/article71864048.ece",
+   "data": "2026-12-28T06:45:45+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi",
+    "lavoro"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "drone",
+     "droni"
+    ],
+    [
+     "strikes",
+     "sciopero"
+    ]
+   ]
+  },
+  {
+   "testata": "Al Jazeera English",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Residents flee flooded homes in Paraguay as river rises to a record level",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/residents-flee-flooded-homes-in-paraguay-as-river-rises-to-a-record-level?traffic_source=rss",
+   "data": "2026-12-28T06:31:39+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "flooded",
+     "alluvioni"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Sanità del futuro 2026: specchi della longevità, robot chirurghi e wc smart",
+   "link": "https://it.euronews.com/2026/12/28/sanita-del-futuro-2026-specchi-della-longevita-robot-chirurghi-e-wc-smart",
+   "data": "2026-12-28T06:30:44+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "sanita"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "ABC Australia",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Residents rebuild sand dune washed away by Christmas storms",
+   "link": "https://www.abc.net.au/news/2026-12-28/surfside-residents-rebuild-dune-after-christmas-storm/107540416",
+   "data": "2026-12-28T06:27:53+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "storms",
+     "tempeste"
+    ]
+   ]
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "Le vittorie ambientali del 2026: rinnovabili da record e fauna in ripresa",
+   "link": "https://it.euronews.com/2026/12/28/le-vittorie-ambientali-del-2026-rinnovabili-da-record-e-fauna-in-ripresa",
+   "data": "2026-12-28T06:02:18+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": []
+  },
+  {
+   "testata": "Africanews",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Iran suspends nuclear inspections, demands security guarantees",
+   "link": "http://www.africanews.com/2026/12/28/iran-suspends-nuclear-inspections-demands-security-guarantees/",
+   "data": "2026-12-28T06:02:10+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "energia"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "nuclear",
+     "nucleare"
+    ]
+   ]
+  },
+  {
+   "testata": "The Guardian (Mondo)",
+   "area": "europa",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Land of fire and drought: how extreme weather affected UK wildlife in 2026",
+   "link": "https://www.theguardian.com/environment/2026/dec/28/extreme-weather-uk-wildlife-2026-national-trust",
+   "data": "2026-12-28T06:00:13+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [],
+   "argomenti": [
+    "ambiente"
+   ],
+   "parole": [
+    [
+     "drought",
+     "siccità"
+    ]
+   ]
+  },
+  {
+   "testata": "The Hindu",
+   "area": "mondo",
+   "area_testata": "mondo",
+   "lingua": "en",
+   "titolo": "Alleged BNP leader among three held with firearms ahead of Hasina’s planned Bangladesh return",
+   "link": "https://www.thehindu.com/news/international/alleged-bnp-leader-among-three-held-with-firearms-ahead-of-hasinas-planned-bangladesh-return/article71864056.ece",
+   "data": "2026-12-28T05:21:39+00:00",
+   "visto": "2026-12-28T12:37:04.944327+00:00",
+   "caldi": [
+    "armi"
+   ],
+   "argomenti": [],
+   "parole": [
+    [
+     "firearms",
+     "riarmo"
+    ]
+   ]
+  },
   {
    "testata": "Euractiv",
    "area": "europa",
@@ -12536,32 +13835,6 @@
    ]
   },
   {
-   "testata": "The Guardian (Mondo)",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Ethiopian refugees fleeing fighting told to leave school shelters in Kenya",
-   "link": "https://www.theguardian.com/world/2026/dec/22/ethiopian-refugees-told-to-leave-school-shelters-in-kenya-after-fleeing-fighting",
-   "data": "2026-12-22T05:00:56+00:00",
-   "visto": "2026-12-22T12:30:49.597719+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "refugees",
-     "rifugiati"
-    ],
-    [
-     "school",
-     "scuola"
-    ]
-   ]
-  },
-  {
    "testata": "Euractiv",
    "area": "europa",
    "area_testata": "europa",
@@ -12587,146 +13860,6 @@
    ]
   },
   {
-   "testata": "ABC Australia",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Independent MP pushes bill to kill off Hobart stadium",
-   "link": "https://www.abc.net.au/news/2026-12-22/mp-kristie-johnston-new-attempt-kill-hobart-stadium-project/107528530",
-   "data": "2026-12-22T04:36:50+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "bill",
-     "bollette"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "‘Like a bad film’: Latin Americans deported by Trump to the Central African Republic rage at plight",
-   "link": "https://www.japantimes.co.jp/news/2026/12/22/world/politics/latin-americans-trump-central-african-republic/",
-   "data": "2026-12-22T03:39:00+00:00",
-   "visto": "2026-12-22T12:30:49.597719+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "deported",
-     "rimpatri"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Allowances for imperial family to rise for first time in 30 years",
-   "link": "https://www.japantimes.co.jp/news/2026/12/22/japan/imperial-family-allowance-raise/",
-   "data": "2026-12-22T03:38:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "family",
-     "famiglie"
-    ]
-   ]
-  },
-  {
-   "testata": "The Hindu",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Kuwait intercepts missile attack as Iran’s Guards say targeted U.S. Patriot system",
-   "link": "https://www.thehindu.com/news/international/kuwait-intercepts-missile-attack-as-irans-guards-say-targeted-us-patriot-system/article71843746.ece",
-   "data": "2026-12-22T03:25:24+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "missile",
-     "missili"
-    ]
-   ]
-  },
-  {
-   "testata": "Sky News",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Greenland's PM says he feared Maduro-style US military capture",
-   "link": "https://news.sky.com/story/greenlands-pm-says-he-feared-maduro-style-us-military-capture-13626662",
-   "data": "2026-12-22T03:14:00+00:00",
-   "visto": "2026-12-22T12:30:49.597719+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "military",
-     "militare"
-    ]
-   ]
-  },
-  {
-   "testata": "ABC Australia",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Battle to protect bushland from bulldozers amid housing crisis",
-   "link": "https://www.abc.net.au/news/2026-12-22/erindale-road-bushland-fight-amid-perth-housing-crisis/107524298",
-   "data": "2026-12-22T03:12:22+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "housing",
-     "casa"
-    ]
-   ]
-  },
-  {
-   "testata": "ABC Australia",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Bushfire flares again on Flinders Island, tourists pulled from Three Capes Track",
-   "link": "https://www.abc.net.au/news/2026-12-22/bushfire-flares-on-flinders-island-during-hot-weather/107484124",
-   "data": "2026-12-22T03:10:52+00:00",
-   "visto": "2026-12-22T12:30:49.597719+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "tourists",
-     "turismo"
-    ]
-   ]
-  },
-  {
    "testata": "Euractiv",
    "area": "europa",
    "area_testata": "europa",
@@ -12743,46 +13876,6 @@
     [
      "eu",
      "UE"
-    ]
-   ]
-  },
-  {
-   "testata": "BBC World",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "US passes bill to ban prediction market bets on death and war",
-   "link": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-   "data": "2026-12-22T02:55:57+00:00",
-   "visto": "2026-12-22T12:30:49.597719+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "bill",
-     "bollette"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Kim stresses nuclear red line after Trump’s overture",
-   "link": "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/kim-jong-un-nuclear-trump/",
-   "data": "2026-12-22T02:44:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "nuclear",
-     "nucleare"
     ]
    ]
   },
@@ -12812,48 +13905,6 @@
   },
   {
    "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Surveillance tools and intelligence build-out boost U.S. immigration enforcement",
-   "link": "https://www.japantimes.co.jp/news/2026/12/22/world/politics/ice-target-lists-intelligence/",
-   "data": "2026-12-22T02:43:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "immigration",
-     "migranti"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Takaichi calls for wage hikes at levels similar to recent years",
-   "link": "https://www.japantimes.co.jp/business/2026/12/22/economy/japan-takaichi-wage-hike-call/",
-   "data": "2026-12-22T02:28:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "lavoro"
-   ],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "wage",
-     "salari"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
    "area": "europa",
    "area_testata": "mondo",
    "lingua": "en",
@@ -12869,71 +13920,6 @@
     [
      "nato",
      "NATO"
-    ]
-   ]
-  },
-  {
-   "testata": "The Hindu",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
-   "link": "https://www.thehindu.com/news/international/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027/article71843639.ece",
-   "data": "2026-12-22T01:54:34+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "nuclear",
-     "nucleare"
-    ]
-   ]
-  },
-  {
-   "testata": "The Guardian (Mondo)",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "The six bills Jess Wilson wants passed in Victoria before Christmas",
-   "link": "https://www.theguardian.com/australia-news/2026/dec/22/jess-wilson-victoria-parliament-new-legislation-crime-law-order-tax",
-   "data": "2026-12-22T01:52:46+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "bills",
-     "bollette"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Carney faces climate backlash as he tries to protect Canada’s economy",
-   "link": "https://www.japantimes.co.jp/environment/2026/12/22/climate-change/carney-climate-canada-economy/",
-   "data": "2026-12-22T01:41:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia",
-    "ambiente"
-   ],
-   "parole": [
-    [
-     "economy",
-     "economia"
-    ],
-    [
-     "climate",
-     "clima"
     ]
    ]
   },
@@ -12958,46 +13944,6 @@
    ]
   },
   {
-   "testata": "Sky News",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
-   "link": "https://news.sky.com/story/us-congress-approves-bill-to-tighten-ai-export-controls-amid-nvidia-turmoil-13626660",
-   "data": "2026-12-22T01:29:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "bill",
-     "bollette"
-    ]
-   ]
-  },
-  {
-   "testata": "ABC Australia",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Tech bungle at major Melbourne health service leaves patients without follow-ups",
-   "link": "https://www.abc.net.au/news/2026-12-22/western-health-blunder-leaves-patients-without-follow-ups/107524464",
-   "data": "2026-12-22T01:13:43+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "health",
-     "sanità"
-    ]
-   ]
-  },
-  {
    "testata": "Le Monde (English)",
    "area": "europa",
    "area_testata": "europa",
@@ -13014,221 +13960,6 @@
     [
      "tax",
      "tasse"
-    ]
-   ]
-  },
-  {
-   "testata": "The Japan Times",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Vance’s quest to emerge from Trump’s shadow meets skepticism on the young right",
-   "link": "https://www.japantimes.co.jp/news/2026/12/22/world/vance-trump-young-right/",
-   "data": "2026-12-22T00:53:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "young",
-     "giovani"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Iran war live: IRGC claims Kuwait attack; 3 Iranians killed in Iraq strike",
-   "link": "https://www.aljazeera.com/news/liveblog/2026/12/22/iran-war-live-irgc-claims-kuwait-attack-3-iranians-killed-in-iraq-strike?traffic_source=rss",
-   "data": "2026-12-22T00:00:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "lavoro"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "strike",
-     "sciopero"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "North Korea adopts new measures to strengthen nuclear arsenal",
-   "link": "https://www.aljazeera.com/news/2026/12/21/north-korea-adopts-new-measures-to-strengthen-nuclear-arsenal?traffic_source=rss",
-   "data": "2026-12-21T23:43:42+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "nuclear",
-     "nucleare"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Who is Saddam Haftar, eastern Libya’s new military commander?",
-   "link": "https://www.aljazeera.com/news/2026/12/21/who-is-saddam-haftar-the-new-military-commander-of-east-libya?traffic_source=rss",
-   "data": "2026-12-21T23:42:12+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "military",
-     "militare"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Iraq condemns drone strike amid suspicion of assassination",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/iraq-condemns-drone-strike-amid-suspicion-of-assassination?traffic_source=rss",
-   "data": "2026-12-21T23:38:01+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi",
-    "lavoro"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "drone",
-     "droni"
-    ],
-    [
-     "strike",
-     "sciopero"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Iraq orders probe after drone strike kills Iraqi fighter and 3 Iranians",
-   "link": "https://www.aljazeera.com/news/2026/12/21/iraq-orders-probe-after-flagrant-violation-drone-strike-kills-four?traffic_source=rss",
-   "data": "2026-12-21T23:35:31+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi",
-    "lavoro"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "drone",
-     "droni"
-    ],
-    [
-     "strike",
-     "sciopero"
-    ]
-   ]
-  },
-  {
-   "testata": "ABC Australia",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "More than 330 older Victorians stranded in hospital",
-   "link": "https://www.abc.net.au/news/2026-12-22/aged-care-increased-demand-hospital-system-under-pressure/107158792",
-   "data": "2026-12-21T22:57:57+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "hospital",
-     "ospedali"
-    ]
-   ]
-  },
-  {
-   "testata": "BBC World",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
-   "link": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-   "data": "2026-12-21T22:44:35+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "lavoro",
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "strikes",
-     "sciopero"
-    ],
-    [
-     "health",
-     "sanità"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Boat carrying ‘over a dozen migrants’ reaches San Diego beach",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/boat-carrying-over-a-dozen-migrants-reaches-san-diego-beach?traffic_source=rss",
-   "data": "2026-12-21T22:07:32+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "migrants",
-     "migranti"
-    ]
-   ]
-  },
-  {
-   "testata": "The Guardian (Mondo)",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
-   "link": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
-   "data": "2026-12-21T21:56:24+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "energia"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "bill",
-     "bollette"
     ]
    ]
   },
@@ -13258,68 +13989,6 @@
    ]
   },
   {
-   "testata": "The Hindu",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "SpaceX Starship blasts off on a test flight redo, aiming for a double catch back at the pad",
-   "link": "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece",
-   "data": "2026-12-21T21:36:41+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "trasporti"
-   ],
-   "parole": [
-    [
-     "flight",
-     "voli"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Four people killed in drone attack on Iraq highway",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/four-people-killed-in-drone-attack-on-iraq-highway?traffic_source=rss",
-   "data": "2026-12-21T21:05:29+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "drone",
-     "droni"
-    ]
-   ]
-  },
-  {
-   "testata": "Africanews",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Sudan’s community kitchens struggle to survive as war and soaring food prices deepen hunger crisis",
-   "link": "http://www.africanews.com/2026/12/21/sudans-community-kitchens-struggle-to-survive-as-war-and-soaring-food-prices-deepen-hunger/",
-   "data": "2026-12-21T20:17:09+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "prezzi"
-   ],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "prices",
-     "prezzi"
-    ]
-   ]
-  },
-  {
    "testata": "The Guardian (Europa)",
    "area": "europa",
    "area_testata": "europa",
@@ -13336,26 +14005,6 @@
     [
      "climate",
      "clima"
-    ]
-   ]
-  },
-  {
-   "testata": "ABC Australia",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Smith urges Australia to find 'old-school' cricket after Adelaide loss",
-   "link": "https://www.abc.net.au/news/2026-12-22/steve-smith-urges-australia-to-find-old-school-cricket/107526394",
-   "data": "2026-12-21T19:37:53+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "school",
-     "scuola"
     ]
    ]
   },
@@ -13401,26 +14050,6 @@
    ]
   },
   {
-   "testata": "The Guardian (Mondo)",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Joanne Young called ‘hero of our times’ as ex-husband jailed for drugging and raping her",
-   "link": "https://www.theguardian.com/society/2026/dec/21/philip-young-jailed-drug-rape-joanne-young",
-   "data": "2026-12-21T19:13:25+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "young",
-     "giovani"
-    ]
-   ]
-  },
-  {
    "testata": "BBC World",
    "area": "europa",
    "area_testata": "mondo",
@@ -13437,46 +14066,6 @@
     [
      "strikes",
      "sciopero"
-    ]
-   ]
-  },
-  {
-   "testata": "The Guardian (Mondo)",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Manchester City owners received £120m in taxpayer-funded property loans",
-   "link": "https://www.theguardian.com/uk-news/2026/dec/21/manchester-city-owners-received-110m-in-taxpayer-funded-property-loans",
-   "data": "2026-12-21T18:00:41+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "manovra"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "taxpayer",
-     "tasse"
-    ]
-   ]
-  },
-  {
-   "testata": "BBC World",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
-   "link": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
-   "data": "2026-12-21T17:59:27+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "school",
-     "scuola"
     ]
    ]
   },
@@ -13528,26 +14117,6 @@
    "parole": []
   },
   {
-   "testata": "Sky News",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Netanyahu says decision to cancel Iran strike has 'dire ramifications' for Israel",
-   "link": "https://news.sky.com/story/netanyahu-says-decision-to-cancel-iran-strike-has-dire-ramifications-for-israel-13626564",
-   "data": "2026-12-21T16:51:00+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "lavoro"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "strike",
-     "sciopero"
-    ]
-   ]
-  },
-  {
    "testata": "Euronews (italiano)",
    "area": "europa",
    "area_testata": "europa",
@@ -13585,46 +14154,6 @@
     [
      "school",
      "scuola"
-    ]
-   ]
-  },
-  {
-   "testata": "The Hindu",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "India, Egypt explore joint defence production and supply chain integration",
-   "link": "https://www.thehindu.com/news/national/india-egypt-explore-joint-defence-production-and-supply-chain-integration/article71842230.ece",
-   "data": "2026-12-21T16:10:44+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "defence",
-     "difesa"
-    ]
-   ]
-  },
-  {
-   "testata": "The Hindu",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Lebanon arrests ex-army chief, senior officers over 2020 Beirut port blast",
-   "link": "https://www.thehindu.com/news/international/lebanon-arrests-ex-army-chief-senior-officers-over-2020-beirut-port-blast/article71842405.ece",
-   "data": "2026-12-21T16:09:18+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "army",
-     "esercito"
     ]
    ]
   },
@@ -13681,26 +14210,6 @@
    ]
   },
   {
-   "testata": "Africanews",
-   "area": "mondo",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Saddam Haftar named eastern Libya’s army chief, replacing his father",
-   "link": "http://www.africanews.com/2026/12/21/saddam-haftar-named-eastern-libyas-army-chief-replacing-his-father/",
-   "data": "2026-12-21T15:35:59+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "army",
-     "esercito"
-    ]
-   ]
-  },
-  {
    "testata": "The Guardian (Europa)",
    "area": "europa",
    "area_testata": "europa",
@@ -13741,23 +14250,6 @@
    ]
   },
   {
-   "testata": "Euronews (italiano)",
-   "area": "mondo",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Thailandia, indagine su traffico di esseri umani: 240 migranti trovati su isole disabitate",
-   "link": "https://it.euronews.com/2026/12/21/thailandia-indagine-su-traffico-di-esseri-umani-240-migranti-trovati-su-isole-disabitate",
-   "data": "2026-12-21T14:47:37+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [
-    "trasporti"
-   ],
-   "parole": []
-  },
-  {
    "testata": "Eunews",
    "area": "europa",
    "area_testata": "europa",
@@ -13795,41 +14287,6 @@
      "rimpatri"
     ]
    ]
-  },
-  {
-   "testata": "RFI (English)",
-   "area": "mondo",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Nigeria's elections: Tinubu leads as cost of living tops concerns",
-   "link": "https://www.rfi.fr/en/africa/20261221-nigeria-s-election-tinubu-leads-as-cost-of-living-tops-concerns",
-   "data": "2026-12-21T14:07:44+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "prezzi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "cost of living",
-     "costo della vita"
-    ]
-   ]
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "mondo",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Un anno dopo la nuova lira in Siria: inflazione al 38% e valuta in calo",
-   "link": "https://it.euronews.com/2026/12/21/un-anno-dopo-la-nuova-lira-in-siria-inflazione-al-38-e-valuta-in-calo",
-   "data": "2026-12-21T13:55:20+00:00",
-   "visto": "2026-12-22T05:02:22.909932+00:00",
-   "caldi": [
-    "prezzi"
-   ],
-   "argomenti": [],
-   "parole": []
   },
   {
    "testata": "Euronews (italiano)",
@@ -15695,480 +16152,6 @@
     "armi"
    ],
    "argomenti": [],
-   "parole": []
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Europa Tonight, bilancio 2026: allargamento a Est, svolta a destra e dibattito sul Regno Unito",
-   "link": "https://it.euronews.com/2026/12/19/europa-tonight-bilancio-2026-allargamento-a-est-svolta-a-destra-e-dibattito-sul-regno-unit",
-   "data": "2026-12-19T12:14:56+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": []
-  },
-  {
-   "testata": "Le Monde (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Macron's office denies giving job to teen prankster after right-wing outcry",
-   "link": "https://www.lemonde.fr/en/france/article/2026/12/19/macron-s-office-denies-giving-job-to-teen-prankster-after-right-wing-outcry_6808144_7.html",
-   "data": "2026-12-19T11:10:49+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "lavoro"
-   ],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "job",
-     "lavoro"
-    ]
-   ]
-  },
-  {
-   "testata": "France 24",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Foreign fighters in the Russia-Ukraine war: Colombian soldiers train in Ukraine",
-   "link": "https://www.france24.com/en/foreign-fighters-in-the-russia-ukraine-war-colombian-soldiers-train-in-ukraine",
-   "data": "2026-12-19T11:10:31+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [],
-   "argomenti": [
-    "trasporti"
-   ],
-   "parole": [
-    [
-     "train",
-     "treni"
-    ]
-   ]
-  },
-  {
-   "testata": "France 24",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "War in Ukraine: Misleading jobs lure Southeast Asians to Russia's front lines",
-   "link": "https://www.france24.com/en/war-in-ukraine-misleading-jobs-lure-southeast-asians-to-russia-s-front-lines",
-   "data": "2026-12-19T11:04:31+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "lavoro"
-   ],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "jobs",
-     "lavoro"
-    ]
-   ]
-  },
-  {
-   "testata": "Le Monde (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "French government survives no-confidence votes with far right's support to pass 2027 budget",
-   "link": "https://www.lemonde.fr/en/politics/article/2026/12/19/french-government-survives-no-confidence-votes-with-far-right-s-support-to-pass-2027-budget_6808111_5.html",
-   "data": "2026-12-19T10:33:13+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "manovra"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "budget",
-     "bilancio"
-    ]
-   ]
-  },
-  {
-   "testata": "Politico Europe",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Three ships hit by drones off Romania’s Black Sea coast",
-   "link": "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/",
-   "data": "2026-12-19T10:05:15+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "drones",
-     "droni"
-    ]
-   ]
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Europa verso un 2027 decisivo? Il dibattito degli eurodeputati a The Ring",
-   "link": "https://it.euronews.com/2026/12/19/europa-verso-un-2027-decisivo-il-dibattito-degli-eurodeputati-a-the-ring",
-   "data": "2026-12-19T10:00:14+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "ue"
-   ],
-   "argomenti": [],
-   "parole": []
-  },
-  {
-   "testata": "RFI (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "France's parliament finally passes 2027 budget without a vote",
-   "link": "https://www.rfi.fr/en/france/20261219-france-s-parliament-finally-passes-2027-budget-without-a-vote",
-   "data": "2026-12-19T09:51:37+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "manovra"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "budget",
-     "bilancio"
-    ]
-   ]
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Spagna, allerta sanitaria: semi tossici in pepe rosa e mix di El Corte Inglés",
-   "link": "https://it.euronews.com/2026/12/19/spagna-allerta-sanitaria-semi-tossici-in-pepe-rosa-e-mix-di-el-corte-ingles",
-   "data": "2026-12-19T09:17:36+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": []
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Droni colpiscono tre mercantili nel Mar Nero al largo della Romania, disperso un comandante",
-   "link": "https://it.euronews.com/2026/12/19/droni-colpiscono-tre-mercantili-nel-mar-nero-al-largo-della-romania-disperso-un-comandante",
-   "data": "2026-12-19T09:04:00+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": []
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Francia, bilancio 2027 adottato: Lecornu usa il 49.3 e supera le mozioni di censura",
-   "link": "https://it.euronews.com/2026/12/19/francia-bilancio-2027-adottato-lecornu-usa-il-493-e-supera-le-mozioni-di-censura",
-   "data": "2026-12-19T08:35:44+00:00",
-   "visto": "2026-12-20T04:51:48.041419+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": []
-  },
-  {
-   "testata": "Euractiv",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "ECONOMY BRIEF: Who stole Christmas?",
-   "link": "https://www.rapporteur.com/news/economy-brief-who-stole-christmas/",
-   "data": "2026-12-19T07:00:09+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": [
-    [
-     "economy",
-     "economia"
-    ]
-   ]
-  },
-  {
-   "testata": "RFI (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Arrest of Uganda's former army chief exposes succession tensions",
-   "link": "https://www.rfi.fr/en/africa/20261219-arrest-of-uganda-s-former-army-chief-exposes-succession-tensions",
-   "data": "2026-12-19T06:25:51+00:00",
-   "visto": "2026-12-20T12:18:43.576675+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "army",
-     "esercito"
-    ]
-   ]
-  },
-  {
-   "testata": "The Guardian (Europa)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "British man deported from Sweden ended up sleeping rough in UK",
-   "link": "https://www.theguardian.com/politics/2026/dec/19/british-man-deported-from-sweden-ended-up-sleeping-rough-uk",
-   "data": "2026-12-19T06:00:29+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "migranti"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "deported",
-     "rimpatri"
-    ]
-   ]
-  },
-  {
-   "testata": "The Hindu",
-   "area": "europa",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Turkiye wants to dispose of Russian S-400s, says Defence Minister",
-   "link": "https://www.thehindu.com/news/international/turkiye-wants-to-dispose-of-russian-s-400s-says-defence-minister/article71834002.ece",
-   "data": "2026-12-19T04:17:53+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "defence",
-     "difesa"
-    ]
-   ]
-  },
-  {
-   "testata": "El País (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Cuban healthcare, in intensive care: ‘Life is no longer a human right’",
-   "link": "https://english.elpais.com/international/2026-12-19/cuban-healthcare-in-intensive-care-life-is-no-longer-a-human-right.html",
-   "data": "2026-12-19T04:00:00+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "healthcare",
-     "sanità"
-    ]
-   ]
-  },
-  {
-   "testata": "El País (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Estonia faces a growing Russian threat on two fronts: Military escalation and a hybrid strategy of sabotage and espionage",
-   "link": "https://english.elpais.com/international/2026-12-19/estonia-faces-a-growing-russian-threat-on-two-fronts-military-escalation-and-a-hybrid-strategy-of-sabotage-and-espionage.html",
-   "data": "2026-12-19T04:00:00+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "military",
-     "militare"
-    ]
-   ]
-  },
-  {
-   "testata": "DW",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "NYC subway killing: Jacky Liang's family demands tougher juvenile laws",
-   "link": "https://www.dw.com/en/nyc-subway-killing-jacky-liang-s-family-demands-tougher-juvenile-laws/a-80265465?maca=en-rss-en-all-1573-rdf",
-   "data": "2026-12-19T03:22:00+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
-   "parole": [
-    [
-     "family",
-     "famiglie"
-    ]
-   ]
-  },
-  {
-   "testata": "Le Monde (English)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "French parliament adopts 2027 budget as no-confidence motions fail",
-   "link": "https://www.lemonde.fr/en/france/article/2026/12/19/french-parliament-adopts-2027-budget-as-no-confidence-motions-fail_6807748_7.html",
-   "data": "2026-12-18T23:56:58+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "manovra"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "budget",
-     "bilancio"
-    ]
-   ]
-  },
-  {
-   "testata": "NPR",
-   "area": "europa",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "In Italy, a new generation of peace activists pushes back as European countries rearm",
-   "link": "https://www.npr.org/2026/12/18/nx-s1-6079681/in-italy-a-new-generation-of-peace-activists-pushes-back-as-european-countries-rearm",
-   "data": "2026-12-18T23:51:57+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "rearm",
-     "riarmo"
-    ]
-   ]
-  },
-  {
-   "testata": "Al Jazeera English",
-   "area": "europa",
-   "area_testata": "mondo",
-   "lingua": "en",
-   "titolo": "Drones hit three ships off Romania, leaving one captain missing",
-   "link": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing?traffic_source=rss",
-   "data": "2026-12-18T23:24:58+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "armi"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "drones",
-     "droni"
-    ]
-   ]
-  },
-  {
-   "testata": "DW",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Luigi Mangione sentenced to 35 years over healthcare CEO killing",
-   "link": "https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-over-healthcare-ceo-killing/a-80263160?maca=en-rss-en-all-1573-rdf",
-   "data": "2026-12-18T21:30:00+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "healthcare",
-     "sanità"
-    ]
-   ]
-  },
-  {
-   "testata": "DW",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "Luigi Mangione sentenced to 35 years for health care CEO's killing",
-   "link": "https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-for-health-care-ceo-s-killing/a-80263160?maca=en-rss-en-all-1573-rdf",
-   "data": "2026-12-18T21:30:00+00:00",
-   "visto": "2026-12-19T12:18:36.048115+00:00",
-   "caldi": [
-    "sanita"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "health",
-     "sanità"
-    ]
-   ]
-  },
-  {
-   "testata": "Politico Europe",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "en",
-   "titolo": "France passes 2027 budget, but specter of financial crisis remains",
-   "link": "https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/",
-   "data": "2026-12-18T20:29:27+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [
-    "manovra"
-   ],
-   "argomenti": [],
-   "parole": [
-    [
-     "budget",
-     "bilancio"
-    ]
-   ]
-  },
-  {
-   "testata": "Euronews (italiano)",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Sicilia, fino a 500 euro al mese ai giovani per rimanere sull'isola",
-   "link": "https://it.euronews.com/video/2026/12/18/sicilia-fino-a-500-euro-al-mese-ai-giovani-per-rimanere-sullisola",
-   "data": "2026-12-18T20:26:20+00:00",
-   "visto": "2026-12-19T04:52:09.008357+00:00",
-   "caldi": [],
-   "argomenti": [
-    "societa"
-   ],
    "parole": []
   }
  ],

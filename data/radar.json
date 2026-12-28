@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-28T05:17:58.117927+00:00",
+ "generato": "2026-12-28T12:36:47.166506+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 60,
+   "titoli": 93,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 48,
+   "titoli": 63,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -83,7 +83,7 @@
     "https://www.ilrestodelcarlino.it/bologna/rss",
     "https://www.ilrestodelcarlino.it/rss/bologna"
    ],
-   "titoli": 234,
+   "titoli": 250,
    "errori": []
   }
  },
@@ -92,63 +92,56 @@
    "id": "stipendi",
    "nome": "Stipendi",
    "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 38,
-   "precedenti_7": 2
-  },
-  {
-   "id": "inflazione",
-   "nome": "Inflazione e prezzi",
-   "pagina": "italia.html#prezzi",
-   "ultimi_7": 16,
-   "precedenti_7": 0
-  },
-  {
-   "id": "inflazione_energia",
-   "nome": "Prezzi dell'energia",
-   "pagina": "italia.html#redditi-e-bollette",
-   "ultimi_7": 12,
-   "precedenti_7": 0
+   "ultimi_7": 34,
+   "precedenti_7": 6
   },
   {
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 12,
+   "ultimi_7": 13,
    "precedenti_7": 0
+  },
+  {
+   "id": "inflazione",
+   "nome": "Inflazione e prezzi",
+   "pagina": "italia.html#prezzi",
+   "ultimi_7": 13,
+   "precedenti_7": 3
+  },
+  {
+   "id": "inflazione_energia",
+   "nome": "Prezzi dell'energia",
+   "pagina": "italia.html#redditi-e-bollette",
+   "ultimi_7": 11,
+   "precedenti_7": 1
   },
   {
    "id": "affitti",
    "nome": "Affitti",
    "pagina": "italia.html#casa",
-   "ultimi_7": 10,
-   "precedenti_7": 1
+   "ultimi_7": 9,
+   "precedenti_7": 2
   },
   {
    "id": "sicurezza",
    "nome": "Sicurezza e reati",
    "pagina": "italia.html#sicurezza",
-   "ultimi_7": 9,
-   "precedenti_7": 0
+   "ultimi_7": 8,
+   "precedenti_7": 1
   },
   {
    "id": "spread",
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 7,
-   "precedenti_7": 0
+   "precedenti_7": 1
   },
   {
    "id": "occupazione",
    "nome": "Occupazione",
    "pagina": "italia.html#lavoro",
    "ultimi_7": 6,
-   "precedenti_7": 0
-  },
-  {
-   "id": "pil",
-   "nome": "Crescita (PIL)",
-   "pagina": "italia.html#crescita",
-   "ultimi_7": 5,
    "precedenti_7": 0
   },
   {
@@ -159,6 +152,13 @@
    "precedenti_7": 0
   },
   {
+   "id": "pil",
+   "nome": "Crescita (PIL)",
+   "pagina": "italia.html#crescita",
+   "ultimi_7": 3,
+   "precedenti_7": 2
+  },
+  {
    "id": "poverta",
    "nome": "Povertà",
    "pagina": "italia.html#societa",
@@ -167,6 +167,600 @@
   }
  ],
  "titoli": [
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Cuba, l'esercito con 50mila soldati. Carri armati, navi e aerei dell'era sovietica. L'Avana: «Patria o morte, vinceremo»",
+   "link": "https://www.ilmessaggero.it/schede/esercito_cuba_soldati_carri_armati_navi_aerei_ultime_notizie-9974566.html",
+   "data": "2026-12-28T12:36:47.166506+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "L'Avana",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Cuba attacco Usa, perché è successo? L'allarme droni vicini alle coste, le pressioni sul regime e la faglia Maga: la posta in gioco di Trump",
+   "link": "https://www.ilmessaggero.it/mondo/cuba_usa_perche_attacco_trump_droni_esilio_economia-9974595.html",
+   "data": "2026-12-28T12:36:47.166506+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Pensioni gennaio 2027, il cedolino: gli importi tra rivalutazione, conguagli Irpef e le date di pagamento",
+   "link": "https://www.ilmessaggero.it/economia/schede/pensioni_gennaio_2027_cedolino_quando_vengono_pagate_importi_rivalutazione_conguagli_irpef-9974615.html",
+   "data": "2026-12-28T12:36:47.166506+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Pensioni",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra",
+    "pensioni"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Pensione sociale, i documenti da mettere a posto prima che scatti lo stop",
+   "link": "https://www.ilmessaggero.it/economia/schede/pensione_sociale_documenti_da_mettere_posto_prima_scatti_stop-9974625.html",
+   "data": "2026-12-28T12:36:47.166506+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "pensioni"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Flotta ombra russa, gli strani movimenti \"sincronizzati\" delle due petroliere sul cavo «cruciale per la sicurezza del Regno Unito»",
+   "link": "https://www.ilmessaggero.it/mondo/flotta_ombra_russa_petroliere_cavo_regno_unito_movimenti_sincronizzati_cosa_succede-9974722.html",
+   "data": "2026-12-28T12:36:47.166506+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
+   "titolo": "Di Battista: «Trump pericolo per umanità, vanno date armi a cubani»",
+   "link": "https://www.ilmessaggero.it/politica/di_battista_cuba_trump_criminale_guerra_armi-9974702.html",
+   "data": "2026-12-28T12:36:47.166506+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Di Battista",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Sardegna: tra rincari e prezzo del latte, riparte la mobilitazione dei pastori",
+   "link": "https://www.ilsole24ore.com/art/sardegna-rincari-e-prezzo-latte-aumentare-riparte-mobilitazione-pastori-AJiEDpyC",
+   "data": "2026-12-28T12:31:16+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Sardegna",
+   "dichiarazione": true,
+   "caldi": [
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Cuba, Tajani: “Trump cessi l’attacco”. Schlein: “Ferma condanna”. M5S provoca: “Ora armi all’Avana?”",
+   "link": "https://www.repubblica.it/politica/2026/12/28/news/cuba_attacco_trump_reazioni_governo_meloni_tajani_schlein_conte-425830183/?rss",
+   "data": "2026-12-28T12:27:04+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Cuba",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Il sindacato dei Medici ospedalieri attacca la legge di Bilancio: “Nessun piano sulla Sanità, si apra un tavolo”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/28/sindacato-medici-ospedalieri-contro-legge-bilancio/8614239/",
+   "data": "2026-12-28T12:26:33+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Bilancio",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra",
+    "sanita"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "L'attacco Usa a Cuba spinge il greggio e soprattutto il gas",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/lattacco-usa-a-cuba-spinge-il-greggio-e-soprattutto-il-gas_73b0bfa8-aeaf-47b4-b0ba-db847fb41c92.html",
+   "data": "2026-12-28T12:18:34+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ],
+   "testate": [
+    "ANSA"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Cuba, Alessandro Di Battista dopo l’attacco Usa: “Dare armi ai cubani per difendersi”. E chiede l’arresto di Trump",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/28/cuba-alessandro-di-battista-dopo-lattacco-usa-dare-armi-ai-cubani-per-difendersi-e-chiede-larresto-di-trump/8614167/",
+   "data": "2026-12-28T11:37:52+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Usa",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Di Battista: 'Ora armi difensive per i cubani e mandato d'arresto per Trump'",
+   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/28/di-battista-ora-armi-difensive-per-i-cubani-e-mandato-darresto-per-trump_dc557267-8144-4a9f-9d41-ac4cf20353e8.html",
+   "data": "2026-12-28T11:22:22+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Di Battista",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Attacco a Cuba, Bologna si muove: oggi il presidio in solidarietà. La chiamata di Lepore: \"L'1 gennaio in marcia\"",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/cuba-bologna-presidio-lepore-ijdzw7ga",
+   "data": "2026-12-28T10:53:40+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Attacco",
+   "dichiarazione": true,
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "“Diamo armi a Cuba e arrestiamo Trump”: la reazione di Di Battista all’attacco Usa",
+   "link": "https://www.lastampa.it/politica/2026/12/28/news/usa_attacco_cuba_di_battista_arrestiamo_trump-15837854/",
+   "data": "2026-12-28T10:28:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "La farsa dei droni per giustificare la guerra, un deja-vu dell’invasione Usa dell’Iraq",
+   "link": "https://www.repubblica.it/esteri/2026/12/28/news/cuba_attacco_usa_farsa_droni_giustificare_guerra_deja-vu_invasione_iraq-425830164/",
+   "data": "2026-12-28T10:05:03+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Senza scuole, medici e trasporti: in Piemonte 372 comuni a rischio estinzione",
+   "link": "https://www.lastampa.it/nord-ovest/2026/12/28/news/piemonte_372_comuni_senza_servizi_essenziali_studio_unito-15837825/",
+   "data": "2026-12-28T09:45:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Senza",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Petrolio in rialzo e scatto del gas dopo l'attacco Usa a Cuba",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/petrolio-in-rialzo-e-scatto-del-gas-dopo-lattacco-usa-a-cuba_3b937d25-2a4a-4ad6-8db9-f31c227a40db.html",
+   "data": "2026-12-28T09:41:37+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Malattia, l'Inps cambia le regole sul certificato: come funziona adesso per il lavoratore",
+   "link": "https://www.repubblica.it/economia/2026/12/28/news/malattia_inps_regole_certificato_lavoratore-425808507/?rss",
+   "data": "2026-12-28T09:00:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Flightradar24: i movimenti degli aerei militari Usa al largo dell'Avana",
+   "link": "https://www.lastampa.it/esteri/2026/12/28/video/attacco-usa-cuba-rotte-aerei-militari-flightradar24-avana-15837786/",
+   "data": "2026-12-28T08:37:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Flightradar24",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Trump: “Attacco di precisione contro Cuba per eliminare il programma di droni e missili”",
+   "link": "https://www.repubblica.it/esteri/2026/12/28/news/trump_annuncio_attacco_di_precisione_contro_cuba_per_eliminare_programma_droni_e_missili-425829876/",
+   "data": "2026-12-28T08:26:49+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Trump",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Mimit, prezzi carburanti poco mossi, benzina self a 1,865 euro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/mimit-prezzi-carburanti-poco-mossi-benzina-self-a-1865-euro_a3cdb508-f83c-4ba8-ab93-02e3b6516eaa.html",
+   "data": "2026-12-28T08:15:24+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia",
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Prezzo petrolio poco mosso, Wti scambiato a 81,13 dollari",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/prezzo-petrolio-poco-mosso-wti-scambiato-a-8113-dollari_2c686d67-7eed-47c2-ab9b-f62ffbc79bbf.html",
+   "data": "2026-12-28T07:52:02+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia",
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il gas gira al rialzo a 64,75 euro dopo l'attacco Usa a Cuba",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/il-gas-gira-al-rialzo-a-6475-euro-dopo-lattacco-usa-a-cuba_b550733f-e8ac-4429-a520-edd55062e19a.html",
+   "data": "2026-12-28T07:48:29+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Lo spread tra Btp e Bund tedeschi scende a 105,6 punti in apertura",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/lo-spread-tra-btp-e-bund-tedeschi-scende-a-1056-punti-in-apertura_ae762afb-35ec-4050-b79c-cc0b83df7e33.html",
+   "data": "2026-12-28T07:41:53+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [
+    "spread"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Coach Tubertini: \"A Cuneo una vittoria che ci lascia soddisfatti\"",
+   "link": "https://www.ilrestodelcarlino.it/modena/cronaca/coach-tubertini-a-cuneo-una-0fdddfdd",
+   "data": "2026-12-28T07:34:12+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Coach Tubertini",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "I Geran-2 capaci di colpire Washington e il Texas: quali armi cubane sono state distrutte",
+   "link": "https://www.lastampa.it/esteri/2026/12/28/news/cuba_usa_armi_distrutte_droni_geran_2-15837725/",
+   "data": "2026-12-28T07:28:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Cuba attaccata dagli Usa, le news. Diaz-Canel: “Raid pretestuoso, falso che abbiamo armi per colpirli”. La condanna del Cremlino: “Atto di aggressione non provocato”",
+   "link": "https://www.repubblica.it/esteri/2026/12/28/diretta/cuba_attacco_usa_news_diretta_oggi-425829695/",
+   "data": "2026-12-28T07:22:41+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Cuba",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Crisi Sella, la difesa non tiene. Davis non basta, ora serve la svolta",
+   "link": "https://www.ilrestodelcarlino.it/ferrara/cronaca/crisi-sella-la-difesa-non-f52b4078",
+   "data": "2026-12-28T07:21:58+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il nodo Dovbyk e il traffico a centrocampo: per il Bologna è un mercato d’attesa e di intrecci",
+   "link": "https://www.ilrestodelcarlino.it/bologna/sport/bfc/a-caccia-di-gol-il-87e15118",
+   "data": "2026-12-28T07:21:28+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "traffico"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Attacco Usa a Cuba, la diretta. Raid su base militare. Trump: “Non colpiremo ancora”. L’Avana: “Patria o morte, vinceremo”",
+   "link": "https://www.ilrestodelcarlino.it/cronaca/guerra-usa-cuba-diretta-oggi-x6nct8xz",
+   "data": "2026-12-28T07:19:35+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Trump",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "LA CASA BIANCONERA. Cinque su cinque: l’Unipol Hall è un fattore. E a breve comincerà il trasloco definitivo",
+   "link": "https://www.ilrestodelcarlino.it/bologna/sport/virtus/la-casa-bianconera-cinque-su-2883b321",
+   "data": "2026-12-28T07:12:08+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "casa"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Il gas si mantiene sotto i 64 euro sulla piazza Ttf di Amsterdam",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/il-gas-si-mantiene-sotto-i-64-euro-sulla-piazza-ttf-di-amsterdam_db71a22c-12dd-4cd1-b602-cce6cb6f53d1.html",
+   "data": "2026-12-28T07:08:29+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Prezzo oro in calo, Spot scambiato a 3.607 dollari",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/prezzo-oro-in-calo-spot-scambiato-a-3.607-dollari_463acf0b-98ad-4569-b7d5-282f1ab60ace.html",
+   "data": "2026-12-28T07:07:41+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "prezzi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Famiglie, imprese, lavoro e sanità: ecco la manovra",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/famiglie-imprese-lavoro-e-sanita-ecco-la-manovra_9b86ec09-cb1a-47d5-8964-2de060d5ad94.html",
+   "data": "2026-12-28T06:53:35+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Famiglie",
+   "dichiarazione": true,
+   "caldi": [
+    "manovra",
+    "sanita"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Attacco Usa a Cuba, Trump: “Distrutti droni e missili, non colpiremo ancora”. L'Avana: “Finirà in un'altra sanguinosa guerra”",
+   "link": "https://www.lastampa.it/esteri/2026/12/28/diretta/attacco_usa_cuba_trump_oggi_notizie-15837695/",
+   "data": "2026-12-28T06:23:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": "Attacco Usa",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Il ritorno del Modena Park. B&b e hotel quasi esauriti per il concerto di Vasco. E i prezzi schizzano",
+   "link": "https://www.ilrestodelcarlino.it/modena/cronaca/il-ritorno-del-modena-park-d59b729c",
+   "data": "2026-12-28T05:20:18+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "prezzi"
+   ]
+  },
   {
    "testata": "Il Messaggero",
    "titolo": "L'aereo spia americano in volo tra i droni russi sul fianco Est della Nato: sale la tensione tra Polonia e Romania (con un occhio a Kaliningrad)",
@@ -198,6 +792,9 @@
    "caldi": [
     "armi",
     "sanita"
+   ],
+   "testate": [
+    "Il Messaggero"
    ]
   },
   {
@@ -214,6 +811,9 @@
    "dichiarazione": false,
    "caldi": [
     "pensioni"
+   ],
+   "testate": [
+    "Il Messaggero"
    ]
   },
   {
@@ -230,6 +830,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -246,6 +849,9 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -334,7 +940,10 @@
    "confronto": null,
    "altro_paese": false,
    "chi": null,
-   "dichiarazione": false
+   "dichiarazione": false,
+   "testate": [
+    "la Repubblica"
+   ]
   },
   {
    "testata": "la Repubblica",
@@ -350,6 +959,9 @@
    "dichiarazione": false,
    "caldi": [
     "bce"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -366,6 +978,9 @@
    "dichiarazione": false,
    "caldi": [
     "pensioni"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -384,6 +999,25 @@
    "dichiarazione": true,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "La Stampa"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "Albenga e Savona senza medici. L’Asl si affida ai privati per i turni in ospedale",
+   "link": "https://www.lastampa.it/savona/2026/12/28/news/mancano_medici_asl_affida_privati_turni_ospedali_albenga_savona-15837413/",
+   "data": "2026-12-28T03:00:00+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "sanita"
    ]
   },
   {
@@ -436,6 +1070,9 @@
    "caldi": [
     "armi",
     "ue"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -468,6 +1105,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -501,6 +1141,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -565,6 +1208,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -582,6 +1228,9 @@
    "caldi": [
     "armi",
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -598,6 +1247,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -614,6 +1266,9 @@
    "dichiarazione": false,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -649,20 +1304,19 @@
    ]
   },
   {
-   "testata": "ANSA",
-   "titolo": "Famiglie, imprese, lavoro e sanità: ecco la manovra",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/27/famiglie-imprese-lavoro-e-sanita-ecco-la-manovra_9b86ec09-cb1a-47d5-8964-2de060d5ad94.html",
-   "data": "2026-12-27T15:41:54+00:00",
-   "visto": "2026-12-28T05:17:58.117927+00:00",
+   "testata": "la Repubblica",
+   "titolo": "I generali, i Castro e soprattutto il conglomerato militare Gaesa: chi ha in mano Cuba",
+   "link": "https://www.repubblica.it/esteri/2026/12/27/news/castro_gaesa_militari_chi_governa_cuba-425828638/",
+   "data": "2026-12-27T15:50:17+00:00",
+   "visto": "2026-12-28T12:36:47.166506+00:00",
    "temi": [],
    "bologna": false,
    "confronto": null,
    "altro_paese": false,
-   "chi": "Famiglie",
-   "dichiarazione": true,
+   "chi": null,
+   "dichiarazione": false,
    "caldi": [
-    "manovra",
-    "sanita"
+    "armi"
    ]
   },
   {
@@ -679,6 +1333,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -711,6 +1368,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -743,6 +1403,9 @@
    "dichiarazione": true,
    "caldi": [
     "migranti"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -781,6 +1444,9 @@
    "caldi": [
     "energia",
     "lavoro"
+   ],
+   "testate": [
+    "Il Sole 24 Ore"
    ]
   },
   {
@@ -797,6 +1463,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -10420,665 +11089,6 @@
    "dichiarazione": true,
    "caldi": [
     "sanita"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Dalla A di auto alla Z di Zes unica, passando per banche e targhe: ecco l’alfabeto della manovra",
-   "link": "https://www.lastampa.it/economia/2026/12/21/news/manovra_dalla_a_alla_z_alfabeto-15833435/",
-   "data": "2026-12-21T03:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "La Stampa"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Delrio: “Cattolici sono per la legittima difesa di Kiev, Ppe sui migranti abbia spirito cristiano”",
-   "link": "https://www.lastampa.it/politica/2026/12/21/news/delrio_cattolici_legittima_difesa_kiev_ppe_migranti_spirito_cristiano-15833453/",
-   "data": "2026-12-21T03:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Delrio",
-   "dichiarazione": true,
-   "caldi": [
-    "armi",
-    "migranti"
-   ],
-   "testate": [
-    "La Stampa"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Salgono i tassi in Europa e Giappone. E il dollaro resta forte",
-   "link": "https://www.lastampa.it/tuttosoldi/2026/12/21/news/salgono_tassi_europa_giappone_dollaro_forte-15833448/",
-   "data": "2026-12-21T03:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "bce"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Prezzi, dazi, Ai e crescita: l’equazione impossibile delle banche centrali",
-   "link": "https://www.lastampa.it/economia/2026/12/21/news/prezzi_dazi_ai_crescita_equazione_impossibile_banche_centrali_fed_bce-15833365/",
-   "data": "2026-12-21T03:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Prezzi",
-   "dichiarazione": true,
-   "caldi": [
-    "prezzi"
-   ],
-   "testate": [
-    "La Stampa"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Manovra, il governo pasticcia su 7 norme: “Vanno corrette”. Le opposizioni: “È uno schifo”",
-   "link": "https://www.repubblica.it/economia/2026/12/20/news/manovra_il_governo_pasticcia_su_7_norme_le_opposizioni_e_uno_schifo-425813775/?rss",
-   "data": "2026-12-21T00:31:14+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Trattativa su soglia e rendite: idee diverse per la tassa sui ricchi",
-   "link": "https://www.repubblica.it/politica/2026/12/21/news/trattativa_rendite_tassa_ricchi_campo_largo-425813852/",
-   "data": "2026-12-21T00:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Trattativa",
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Manovra, più vantaggi per le partite Iva. Tetto flat tax a 100mila euro",
-   "link": "https://www.repubblica.it/economia/2026/12/21/news/manovra_flat_tax_taglio_irpef_fisco-425813998/",
-   "data": "2026-12-21T00:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Pensioni, per la mancata rivalutazione 12 miliardi in meno in dieci anni",
-   "link": "https://www.repubblica.it/economia/2026/12/21/news/pensioni_mancata_rivalutazione_manovra_legge_di_bilancio-425813987/",
-   "data": "2026-12-21T00:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "pensioni"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Manovra, Leonardi: “Con questa Finanziaria ci guadagnano gli autonomi, i dipendenti pagano il conto”",
-   "link": "https://www.repubblica.it/economia/2026/12/20/news/manovra_marco_leonardi_flat_tax_irpef-425813978/?rss",
-   "data": "2026-12-21T00:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Leonardi",
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "La rivolta dell’idroelettrico. Spaccata la politica, aziende pronte a ricorrere",
-   "link": "https://www.lastampa.it/economia/2026/12/21/news/la_rivolta_dell_idroelettrico_spaccata_la_politica_aziende_pronte_a_ricorrere-15833470/",
-   "data": "2026-12-20T23:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "energia"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "La manovra in Aula per la fiducia, rush finale con pasticcio",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/20/manovra-183-milioni-in-3-anni-a-disposizione-dei-parlamentari-anche-per-micro_c83b9b90-4d46-4904-8399-15730866616c.html",
-   "data": "2026-12-20T22:08:35+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Bloccati in casa dall'acqua nel Bolognese, soccorsi due uomini",
-   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/20/bloccati-in-casa-dallacqua-nel-bolognese-soccorsi-due-uomini_2ab51b88-a7d3-4536-887c-bd8d06b8020a.html",
-   "data": "2026-12-20T20:14:35+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": true,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "citta": [
-    "casa"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Manovra, Ricciardi: “Logica di guerra e solite porcate della destra, meno soldi a sanità e scuola”",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/manovra-2025-ricciardi-sanita-scuola-notizie/8608933/",
-   "data": "2026-12-20T19:52:18+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Ricciardi",
-   "dichiarazione": true,
-   "caldi": [
-    "manovra",
-    "sanita"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Renzi fa capire come intende il campo largo: in Toscana la “sua” assessora passa col Pd e Italia Viva esce dalla maggioranza",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/campo-largo-renzi-italia-viva-toscana-notizie/8608843/",
-   "data": "2026-12-20T18:53:01+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "elezioni_gov"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Il buco nero dell’Albania: 900 ospiti in due anni e zero rimpatri diretti",
-   "link": "https://www.repubblica.it/politica/2026/12/20/news/centro_migranti_albania_zero_rimpatri-425813367/?rss",
-   "data": "2026-12-20T18:42:49+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Il",
-   "dichiarazione": true,
-   "caldi": [
-    "migranti"
-   ],
-   "testate": [
-    "la Repubblica"
-   ]
-  },
-  {
-   "testata": "Il Sole 24 Ore",
-   "titolo": "Tariffe Rsa e riabilitazione, cosa prevede la norma verso lo stralcio in manovra e perché non c’entra con la «tassa sull’Alzheimer»",
-   "link": "https://www.ilsole24ore.com/art/tariffe-rsa-e-riabilitazione-cosa-prevede-norma-lo-stralcio-manovra-e-perche-non-c-entra-la-tassa-sull-alzheimer-AJhLNVsC",
-   "data": "2026-12-20T18:11:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "Il Sole 24 Ore"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Scontro tra due auto nel Modenese, cinquantenne muore all'ospedale",
-   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/20/scontro-tra-due-auto-nel-modenese-cinquantenne-muore-allospedale_5fcc068f-1286-476c-a9e1-e69d20006e1f.html",
-   "data": "2026-12-20T17:42:29+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "sanita"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Manovra, Giachetti attacca il governo: “È uno scandalo. Avete trovato i soldi per tutto, pure per il condono ma non per sanità e rsa”",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/manovra-giachetti-iv-parlamento-sequestrato-notizie/8608835/",
-   "data": "2026-12-20T17:27:58+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "manovra",
-    "sanita"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Emergency: “A Gaza i beni medici sono solo l’8% di ciò che entra. Non abbiamo abbastanza farmaci per le cure”",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/gaza-emergency-crisi-umanitaria-notizie/8605732/",
-   "data": "2026-12-20T17:11:25+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Emergency",
-   "dichiarazione": true,
-   "caldi": [
-    "sanita"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Manovra, il testo torna in commissione Bilancio: sette norme da ritoccare o stralciare. Pd: “Oltre il dilettantismo”. Chiesta la fiducia",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/manovra-commissione-bilancio-emendamento-notizie/8608783/",
-   "data": "2026-12-20T15:52:34+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Pd",
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Legge di Bilancio, la discussione generale alla Camera: la diretta",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/legge-bilancio-camera-discussione-diretta/8608774/",
-   "data": "2026-12-20T15:30:53+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Missili Flamingo e droni contro la “zona dell’ammortizzatore”: così esercito e 007 militari hanno colpito il ponte di Kerch",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/ponte-kerch-attacco-ucraino-oggi/8608712/",
-   "data": "2026-12-20T15:03:57+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "armi"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Decine di interventi per maltempo in Emilia-Romagna, due frane nel Bolognese",
-   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/20/decine-di-interventi-per-maltempo-in-emilia-romagna-due-frane-nel-bolognese_32b5cc12-8816-4a1c-b031-663d08b08316.html",
-   "data": "2026-12-20T15:01:21+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": true,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "citta": [
-    "aria"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Sole 24 Ore",
-   "titolo": "Manovra in Aula alla Camera con 416 modifiche. Non è finita, altri sette ritocchi in arrivo: anche sulla rottamazione",
-   "link": "https://www.ilsole24ore.com/art/fisco-pensioni-e-condono-manovra-aula-camera-416-modifiche-coperture-sotto-lente-AJSEQPsC",
-   "data": "2026-12-20T14:44:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "Il Sole 24 Ore"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Manovra, il pasticcio dei sette ritocchi da fare. Martedì l’aula, il governo mette la fiducia",
-   "link": "https://www.lastampa.it/economia/2026/12/20/news/manovra_al_via_il_dibattito_alla_camera_ma_il_testo_torna_in_commissione_ecco_perche-15833174/",
-   "data": "2026-12-20T14:23:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Il Viminale prepara una missione in Ruanda: l’obiettivo è un hub per rimpatriare i migranti",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/migranti-hub-rimpatrio-ruanda-notizie/8608669/",
-   "data": "2026-12-20T13:47:18+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Il Viminale",
-   "dichiarazione": true,
-   "caldi": [
-    "migranti"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Filini (FdI), determinati a risolvere il caso Campania sul condono 2003",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/20/filini-fdi-determinati-a-risolvere-il-caso-campania-sul-condono-2003_f1a319bf-33ec-41e7-bdcf-0b323939e7fd.html",
-   "data": "2026-12-20T13:43:43+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Maltempo a Bologna, fiumi sotto osservazione e frane in Appennino. Il Comune: “Salite ai piani alti”. L’elenco delle vie",
-   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/maltempo-oggi-fvbbla5v",
-   "data": "2026-12-20T12:38:11+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": true,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Il Comune",
-   "dichiarazione": true,
-   "citta": [
-    "aria"
-   ],
-   "testate": [
-    "il Resto del Carlino"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Migranti, pronta una missione dell'Italia in Ruanda. Donna sbarcata a Lampedusa morta in ospedale",
-   "link": "https://www.ilmessaggero.it/italia/migranti_missione_italia_ruanda_lampedusa_oggi_ultime_notizie-9963166.html",
-   "data": "2026-12-20T12:18:25.984210+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "sanita",
-    "migranti"
-   ],
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Bce, il nuovo rialzo dei tassi di interesse costerà 1,2 miliardi a famiglie e imprese",
-   "link": "https://www.ilmessaggero.it/economia/news/bce_nuovo_rialzo_tassi_di_interesse_costera_1_2_miliardi_famiglie_imprese-9961894.html",
-   "data": "2026-12-20T12:18:25.984210+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "bce"
-   ],
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "Il Messaggero",
-   "titolo": "Meloni: questo non è un nuovo condono. Schlein: precari Cnr stabilizzati grazie a noi",
-   "link": "https://www.ilmessaggero.it/politica/meloni_silenzio_assenso_condono_cosa_ha_detto-9961896.html",
-   "data": "2026-12-20T12:18:25.984210+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Meloni",
-   "dichiarazione": true,
-   "caldi": [
-    "manovra"
-   ],
-   "testate": [
-    "Il Messaggero"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Migranti, pronta una missione dell'Italia in Ruanda",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/20/migranti-pronta-una-missione-dellitalia-in-ruanda_cc4f792a-b0ec-41b2-af8f-ad340b3159be.html",
-   "data": "2026-12-20T12:11:34+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "migranti"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "la Repubblica",
-   "titolo": "Più tasse sulle eredità per abbassare l’Irpef",
-   "link": "https://www.repubblica.it/economia/2026/12/20/news/piu_tasse_sulle_eredita_per_abbassare_l_irpef-425806878/?rss",
-   "data": "2026-12-20T12:00:00+00:00",
-   "visto": "2026-12-21T05:07:34.447386+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Il “Cadavere A” e le bare accatastate nel cimitero di Lampedusa: la fine dei migranti senza nome morti nel naufragio",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/foto-migranti-morti-lampedusa-bare-cadavere-a-notizie/8608539/",
-   "data": "2026-12-20T11:49:06+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": true,
-   "caldi": [
-    "migranti"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Varese, 17enne accoltellato fuori da una discoteca: trasportato in ospedale, è grave",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/varese-17enne-accoltellato-discoteca-grave-cassano-magnago/8608568/",
-   "data": "2026-12-20T11:35:27+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "sanita"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Leone, addolorato per Lampedusa, incoraggio chi soccorre migranti in pericolo",
-   "link": "https://www.ansa.it/sito/notizie/politica/2026/12/20/leone-addolorato-per-lampedusa-incoraggio-chi-soccorre-migranti-in-pericolo_1fd668bf-f63d-4569-8633-8d1f374906c8.html",
-   "data": "2026-12-20T11:31:16+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "migranti"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Fatto Quotidiano",
-   "titolo": "Lampedusa, ancora sbarchi e salvataggi: muore una migrante, 48 tratti in salvo. Papa Leone: “Incoraggio i soccorritori”",
-   "link": "https://www.ilfattoquotidiano.it/2026/12/20/sbarchi-lampedusa-migranti-soccorsi-notizie/8608537/",
-   "data": "2026-12-20T11:27:48+00:00",
-   "visto": "2026-12-20T12:18:25.984210+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Lampedusa",
-   "dichiarazione": true,
-   "caldi": [
-    "migranti"
    ]
   }
  ],
