@@ -1,40 +1,7 @@
 {
- "generato": "2026-12-29T20:17:40Z",
+ "generato": "2026-12-29T20:25:13Z",
  "risultati": {
   "quartieri": [
-   {
-    "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-santo-stefano",
-    "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Santo Stefano",
-    "modificato": "2021-10-05T11:31:30+00:00",
-    "righe": 79,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "lega_salvini_premier_altieri_donatella:int",
-     "lega_salvini_premier_bassi_pietro:int",
-     "lega_salvini_premier_bragaglia_luisa:int",
-     "lega_salvini_premier_catelli_letizia:int",
-     "lega_salvini_premier_de_lorenzi_vittorio:int",
-     "lega_salvini_premier_di_graci_sara_maria:int",
-     "lega_salvini_premier_di_nunzio_gianmarco:int",
-     "lega_salvini_premier_elia_aldo:int",
-     "lega_salvini_premier_giugni_andrea:int",
-     "lega_salvini_premier_luppi_manuele:int",
-     "lega_salvini_premier_mancino_annalisa:int",
-     "lega_salvini_premier_minarelli_fabrizio:int",
-     "lega_salvini_premier_perucca_carlo_angelo:int",
-     "lega_salvini_premier_sinardi_brunello_victoria_detta_brunello:int",
-     "lega_salvini_premier_venturi_giulio:int",
-     "centro_sinistra_amorevole_rosa_maria:int",
-     "centro_sinistra_cavalieri_paolo:int",
-     "centro_sinistra_costantini_cristiana:int",
-     "centro_sinistra_d_altri_marina:int",
-     "centro_sinistra_gentilini_francesco:int",
-     "centro_sinistra_malena_bruno_antonio:int"
-    ]
-   },
    {
     "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-porto-saragozza",
     "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Porto - Saragozza",
@@ -149,52 +116,6 @@
     ]
    },
    {
-    "id": "elezioni-politiche-2001-voti-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2001 - Voti liste Senato della Repubblica",
-    "modificato": "2021-12-14T14:37:50.516000+00:00",
-    "righe": 450,
-    "campi": [
-     "sezioni:int",
-     "quartiere:text",
-     "zona:text",
-     "collegio_senato:int",
-     "rifondazione_comunista:int",
-     "percentuale:double",
-     "democrazia_europea:int",
-     "percentuale0:double",
-     "lista_pannella_bonino:int",
-     "percentuale1:double",
-     "casa_delle_liberta:int",
-     "percentuale2:double",
-     "l_ulivo_per_rutelli:int",
-     "percentuale3:double",
-     "lista_di_pietro:int",
-     "percentuale4:double"
-    ]
-   },
-   {
-    "id": "zone_urbanistiche",
-    "titolo": "Zone di prossimità",
-    "modificato": "2026-11-24T18:02:48.656000+00:00",
-    "righe": 25,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "quartiere:text",
-     "cod_quar:text",
-     "zona_prossimita:text",
-     "cod_zona_prossimita:text",
-     "areastat1:text",
-     "areastat2:text",
-     "areastat3:text",
-     "areastat4:text",
-     "areastat5:text",
-     "areastat6:text",
-     "shape_leng:double",
-     "shape_area:double"
-    ]
-   },
-   {
     "id": "urp-incassi",
     "titolo": "UCP - incassi",
     "modificato": "2025-12-31T11:55:12+00:00",
@@ -215,39 +136,6 @@
     ]
    },
    {
-    "id": "indici-di-fragilita-dal-2021",
-    "titolo": "Indici di fragilità - dal 2021",
-    "modificato": "2023-12-31T10:43:18+00:00",
-    "righe": 270,
-    "campi": [
-     "area_statistica:text",
-     "aree_escl:int",
-     "pop_res:int",
-     "var_5y_pop:double",
-     "saldonat:double",
-     "ultra80:double",
-     "soli_65:double",
-     "imem_italia:double",
-     "imem_stra:double",
-     "stra_0_19:double",
-     "minori1gen:double",
-     "perc_laur:double",
-     "perc_ab_no:text",
-     "perfragsan:double",
-     "peraffit:double",
-     "rmpe_fam:double",
-     "perfam_r60:double",
-     "frag_demo:int",
-     "frag_soc:int",
-     "frag_econ:int",
-     "frag_compl:int",
-     "cluster_an:int",
-     "yyyy:date",
-     "codareast:int",
-     "integrazione:double"
-    ]
-   },
-   {
     "id": "farmacie",
     "titolo": "Farmacie",
     "modificato": "2025-09-17T11:13:54+00:00",
@@ -260,35 +148,6 @@
      "zona_pross:text",
      "geo_point_2d:geo_point_2d",
      "geo_shape:geo_shape"
-    ]
-   },
-   {
-    "id": "navile-solidale",
-    "titolo": "Navile Solidale",
-    "modificato": "2020-07-14T13:41:58+00:00",
-    "righe": 18,
-    "campi": [
-     "negozio:text",
-     "via:text"
-    ]
-   },
-   {
-    "id": "elezioni-politiche-2006-voti-liste-camera-dei-deputati",
-    "titolo": "Elezioni politiche 2006 - Voti liste Camera dei Deputati",
-    "modificato": "2021-12-15T11:58:18.833000+00:00",
-    "righe": 7168,
-    "campi": [
-     "sezione:int",
-     "numero_lista:int",
-     "nome_lista:text",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "quartiere:int",
-     "nome_quartiere:text",
-     "zona:text",
-     "nome_zona:text",
-     "collegio:int"
     ]
    },
    {
@@ -306,74 +165,6 @@
      "latitude:text",
      "longitude:text",
      "geopoint:geo_point_2d"
-    ]
-   },
-   {
-    "id": "elezioni-politiche-2006-voti-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2006 - Voti liste Senato della Repubblica",
-    "modificato": "2021-12-15T11:59:38.041000+00:00",
-    "righe": 8064,
-    "campi": [
-     "sezione:int",
-     "numero_lista:int",
-     "nome_lista:text",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "quartiere:int",
-     "nome_quartiere:text",
-     "zona:text",
-     "nome_zona:text",
-     "collegio:int"
-    ]
-   },
-   {
-    "id": "performance-delle-biblioteche-comunali",
-    "titolo": "Performance delle Biblioteche comunali di Bologna",
-    "modificato": "2025-12-31T16:37:05+00:00",
-    "righe": 18,
-    "campi": [
-     "biblioteca:text",
-     "tipologia:text",
-     "descrizione:text",
-     "indirizzo:text",
-     "quartiere:text",
-     "utenti_attivi_nel_2020:int",
-     "utenti_attivi_nel_2021:int",
-     "utenti_attivi_nel_2022:int",
-     "utenti_attivi_nel_2023:int",
-     "utenti_attivi_nel_2024:int",
-     "utenti_attivi_nel_2025:int",
-     "documenti_posseduti_al_31_12_2020:int",
-     "documenti_posseduti_al_31_12_2021:int",
-     "documenti_posseduti_al_31_12_2022:int",
-     "documenti_posseduti_al_31_12_2023:int",
-     "documenti_posseduti_al_31_12_2024:int",
-     "documenti_posseduti_al_31_12_2025:int",
-     "ingressi_2015:int",
-     "ingressi_2016:int",
-     "ingressi_2017:int",
-     "ingressi_2018:int",
-     "ingressi_2019:int",
-     "ingressi_2020:int",
-     "ingressi_2021:int",
-     "ingressi_2022:int"
-    ]
-   },
-   {
-    "id": "aree-statistiche",
-    "titolo": "Aree statistiche di Bologna",
-    "modificato": "2026-06-30T22:01:44.949000+00:00",
-    "righe": 90,
-    "campi": [
-     "codice_area_statistica:int",
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "area_statistica:text",
-     "cod_quar:int",
-     "quartiere:text",
-     "cod_zona:text",
-     "zona:text"
     ]
    },
    {
@@ -410,128 +201,300 @@
     ]
    },
    {
-    "id": "workshop-bcn-mappatura-poi-completa-approfondimento-zone-di-interesse",
-    "titolo": "Workshop BCN - Mappatura POI Completa - Approfondimento Zone di Interesse",
-    "modificato": "2024-06-26T14:10:36+00:00",
-    "righe": 4750,
+    "id": "scuole-di-quartiere-attivita",
+    "titolo": "Scuole di quartiere - Attività",
+    "modificato": "2024-09-23T13:04:31+00:00",
+    "righe": 35,
     "campi": [
-     "nome_area:text",
-     "tipologia_punto_di_interesse:text",
-     "nome_punto_di_interesse:text",
-     "5_min:text",
-     "10_min:text",
-     "15_min:text",
-     "geo_point_2d:geo_point_2d"
+     "codice_progetto_pon:text",
+     "codice_intervento:text",
+     "titolo_intervento:text",
+     "codice_attivita:text",
+     "titolo_attivita:text",
+     "ente_referente:text",
+     "tipologia_di_attivita:text",
+     "link:text",
+     "inizio_effettivo:date",
+     "fine_effettiva:date",
+     "numero_di_eventi:int",
+     "numero_di_classi_o_gruppi_coinvolti:int",
+     "numero_di_scuole_musei_teatri_o_organizzazioni_coinvolte:int",
+     "numero_complessivo_partecipanti_agli_eventi:int",
+     "numero_di_eventi_in_presenza:int",
+     "numero_di_eventi_online:int",
+     "numero_di_operatori_coinvolti:int",
+     "ore_di_attivita_complessive:int",
+     "note:text"
     ]
    },
    {
-    "id": "elezioni-politiche-2013-voti-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2013 - Voti liste Senato della Repubblica",
-    "modificato": "2021-03-19T11:09:52.828000+00:00",
-    "righe": 446,
+    "id": "scuole-di-quartiere-interventi-puntuali",
+    "titolo": "Scuole di quartiere - interventi puntuali",
+    "modificato": "2021-01-06T10:05:59.243000+00:00",
+    "righe": 36,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "fid:text",
+     "codice_intervento:text",
+     "codice_progetto_pon:text",
+     "cup:text",
+     "titolo_breve_progetto_pon:text",
+     "titolo_intervento:text",
+     "quartieri_o_distretti:text",
+     "aree_bersaglio:text",
+     "ente_capofila:text",
+     "partenariato:text",
+     "risorse_assegnate:text",
+     "link_scuole_di_quartiere:text"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-2001-voti-liste-camera-dei-deputati-uninominale",
+    "titolo": "Elezioni politiche 2001 - Voti liste Camera dei Deputati - uninominale",
+    "modificato": "2021-12-14T14:34:20.699000+00:00",
+    "righe": 450,
     "campi": [
      "sezione:int",
      "quartiere:text",
      "zona:text",
-     "forza_nuova:int",
+     "collegio_camera:int",
+     "l_ulivo_per_rutelli:int",
      "percentuale:double",
-     "lista_monti:int",
+     "lista_di_pietro:int",
      "percentuale0:double",
-     "lista_giannino:int",
+     "casa_delle_liberta:int",
      "percentuale1:double",
-     "p_d:int",
+     "lista_pannella_bonino:int",
      "percentuale2:double",
-     "centro_democratico:int",
+     "democrazia_europea:int",
+     "percentuale3:double"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-2008-voti-liste-camera-dei-deputati",
+    "titolo": "Elezioni politiche 2008 - Voti liste Camera dei Deputati",
+    "modificato": "2021-12-07T16:46:50.161000+00:00",
+    "righe": 449,
+    "campi": [
+     "sezione:int",
+     "quartiere:int",
+     "zona:text",
+     "italia_dei_valori:int",
+     "percentuale:double",
+     "partito_democratico:int",
+     "percentuale0:double",
+     "la_destra_fiamma_tricolore:int",
+     "percentuale1:double",
+     "u_d_c_e_democratici_di_centro:int",
+     "percentuale2:double",
+     "partito_comunista_lavoratori:int",
      "percentuale3:double",
-     "s_e_l:int",
+     "sinistra_critica:int",
      "percentuale4:double",
-     "la_destra:int",
+     "associazione_difesa_vita:int",
      "percentuale5:double",
      "lega_nord:int",
      "percentuale6:double",
-     "fratelli_d_italia:int",
+     "il_popolo_della_liberta:int",
      "percentuale7:double",
-     "p_d_l:int",
+     "partito_liberale_italiano:int",
      "percentuale8:double",
-     "rosa_tricolore:int",
+     "unione_democratica_consumatori:int",
      "percentuale9:double"
     ]
    },
    {
-    "id": "zone-30kmh-bologna",
-    "titolo": "Zone limitazione velocità (30, 20, 10, 5 km/h)",
-    "modificato": "2023-04-20T14:55:28.506000+00:00",
-    "righe": 166,
+    "id": "atti-di-quartiere",
+    "titolo": "Atti di quartiere",
+    "modificato": "2026-09-30T07:59:03+00:00",
+    "righe": 3906,
+    "campi": [
+     "tipologia_atto:text",
+     "data_seduta:date",
+     "oggetto_atto:text",
+     "num_pg:int",
+     "anno_pg:date",
+     "data_pubblicazione:date",
+     "data_esecutivita:date",
+     "ufficio:text",
+     "testo:text"
+    ]
+   },
+   {
+    "id": "elenco-elette-ed-eletti",
+    "titolo": "Elenco elette ed eletti",
+    "modificato": "2026-09-30T16:26:43+00:00",
+    "righe": 2496,
+    "campi": [
+     "cognome:text",
+     "nome:text",
+     "data_nascita:date",
+     "comune_stato_estero_di_nascita:text",
+     "ruolo:text",
+     "anno:date",
+     "quartiere:text",
+     "note:text",
+     "genere:text",
+     "mandato:text"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-savena",
+    "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Savena",
+    "modificato": "2021-10-05T11:31:30+00:00",
+    "righe": 71,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "forza_italia_balboni_giovanni_detto_gianni:int",
+     "forza_italia_bartolomei_sara:int",
+     "forza_italia_basile_antonio:int",
+     "forza_italia_bossio_andres:int",
+     "forza_italia_carmina_giuseppe_detto_pippo:int",
+     "forza_italia_d_amato_davide:int",
+     "forza_italia_d_ambrosio_elisa:int",
+     "forza_italia_de_luca_luigi:int",
+     "forza_italia_del_barone_giuseppe:int",
+     "forza_italia_falco_erika:int",
+     "forza_italia_maccheroni_gioia:int",
+     "forza_italia_pistorozzi_carla:int",
+     "forza_italia_prestopino_bruno:int",
+     "forza_italia_testa_giandomenico:int",
+     "forza_italia_vincenzi_alessio:int",
+     "sinistra_unita_per_bologna_cucchiara_cosimo:int",
+     "sinistra_unita_per_bologna_farneti_lorenzo:int",
+     "sinistra_unita_per_bologna_fincardi_marco:int",
+     "sinistra_unita_per_bologna_fiormarino_francesco:int",
+     "sinistra_unita_per_bologna_garruto_clemente:int",
+     "sinistra_unita_per_bologna_grassi_gianni:int"
+    ]
+   },
+   {
+    "id": "elezioni-regionali-26-gennaio-2020-voti-ai-presidenti-candidati",
+    "titolo": "Elezioni regionali 26 gennaio 2020 - Voti ai Presidenti candidati",
+    "modificato": "2020-01-27T13:33:06+00:00",
+    "righe": 445,
+    "campi": [
+     "ni_sez:int",
+     "quartiere:text",
+     "zona:text",
+     "battaglia:int",
+     "di_cui_battaglia:int",
+     "benini:int",
+     "di_cui_benini:int",
+     "bergamini:int",
+     "di_cui_bergamini:int",
+     "bonaccini:int",
+     "di_cui_bonaccini:int",
+     "borgonzoni:int",
+     "di_cui_borgonzoni:int",
+     "collot:int",
+     "di_cui_collot:int",
+     "lugli:int",
+     "di_cui_lugli:int",
+     "contestate_e_non_attribuite:int",
+     "bianche:int",
+     "nulle:int",
+     "totale_votanti:int",
+     "totale_iscritti:int",
+     "percentuale_votanti:double"
+    ]
+   },
+   {
+    "id": "occupazione_istruzione",
+    "titolo": "Occupazione e istruzione a Bologna",
+    "modificato": "2023-12-31T09:46:12+00:00",
+    "righe": 182,
+    "campi": [
+     "anno_di_riferimento:date",
+     "quartiere:text",
+     "zona_statistica:text",
+     "area_statistica:text",
+     "popolazione_totale_eta_15_64_rif_occupazione:int",
+     "popolazione_maschile_eta_15_64_rif_occupazione:int",
+     "popolazione_femminile_eta_15_64_rif_occupazione:int",
+     "popolazione_totale_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_maschile_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_femminile_eta_maggiore_9_anni_rif_istruzione:int",
+     "popolazione_totale_senza_titolo_di_studio:int",
+     "popolazione_totale_con_licenza_elementare:int",
+     "popolazione_totale_con_licenza_scuola_media:int",
+     "popolazione_totale_con_diploma_o_qualifica_professionale:int",
+     "popolazione_totale_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
+     "popolazione_maschile_senza_titolo:int",
+     "popolazione_maschile_con_licenza_elementare:int",
+     "popolazione_maschile_con_licenza_scuola_media:int",
+     "popolazione_maschile_con_diploma_o_qualifica_professionale:int",
+     "popolazione_maschile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int",
+     "popolazione_femminile_senza_titolo:int",
+     "popolazione_femminile_con_licenza_elementare:int",
+     "popolazione_femminile_con_licenza_scuola_media:int",
+     "popolazione_femminile_con_diploma_o_qualifica_professionale:int",
+     "popolazione_femminile_con_titoli_terziari_di_primo_o_secondo_livello_inclusi_i_dottori_di_ricerca:int"
+    ]
+   },
+   {
+    "id": "patrimonio-abitativo",
+    "titolo": "Intero patrimonio abitativo esistente",
+    "modificato": "2025-12-31T07:18:06+00:00",
+    "righe": 100,
     "campi": [
      "geo_point_2d:geo_point_2d",
      "geo_shape:geo_shape",
-     "nome:text",
-     "tipo:text",
-     "limite:int",
-     "anno:text",
-     "ordinanza:text",
-     "stato:text"
+     "zona_fiu:text",
+     "numquart:double",
+     "nomequart:text",
+     "shape_area:double",
+     "uiu_abitaz:int",
+     "data_ril:date"
+    ]
+   },
+   {
+    "id": "aree-ortive",
+    "titolo": "Aree ortive",
+    "modificato": "2024-11-07T14:38:50.809000+00:00",
+    "righe": 21,
+    "campi": [
+     "denominazione_orto:text",
+     "indirizzo_orto:text",
+     "gestore_orto:text",
+     "indirizzo_gestore_orto:text",
+     "numero_orti:int",
+     "telefono_gestore:text",
+     "fax_gestore:text",
+     "mail_gestore:text",
+     "quartiere:text",
+     "lon:text",
+     "lat:text",
+     "geopoint:geo_point_2d",
+     "nomezona:text",
+     "area_stati:text"
+    ]
+   },
+   {
+    "id": "elezioni-europee-1999-preferenze-alle-liste",
+    "titolo": "Elezioni europee 1999 - Preferenze alle liste",
+    "modificato": "1999-06-14T08:29:28+00:00",
+    "righe": 9944,
+    "campi": [
+     "sezione:int",
+     "numero_lista:int",
+     "descrizione_lista:text",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text",
+     "collegio:text"
     ]
    }
   ],
   "popolazione": [
-   {
-    "id": "sconti-bologna-welfare",
-    "titolo": "Sconti Bologna Welfare",
-    "modificato": "2020-07-03T15:51:24+00:00",
-    "righe": 228,
-    "campi": [
-     "creation_date:date",
-     "last_modified_date:date",
-     "state:text",
-     "convention_description:text",
-     "wherehow_name:text",
-     "categoria:text"
-    ]
-   },
-   {
-    "id": "indici-di-fragilita-dal-2021",
-    "titolo": "Indici di fragilità - dal 2021",
-    "modificato": "2023-12-31T10:43:18+00:00",
-    "righe": 270,
-    "campi": [
-     "area_statistica:text",
-     "aree_escl:int",
-     "pop_res:int",
-     "var_5y_pop:double",
-     "saldonat:double",
-     "ultra80:double",
-     "soli_65:double",
-     "imem_italia:double",
-     "imem_stra:double",
-     "stra_0_19:double",
-     "minori1gen:double",
-     "perc_laur:double",
-     "perc_ab_no:text",
-     "perfragsan:double",
-     "peraffit:double",
-     "rmpe_fam:double",
-     "perfam_r60:double",
-     "frag_demo:int",
-     "frag_soc:int",
-     "frag_econ:int",
-     "frag_compl:int",
-     "cluster_an:int",
-     "yyyy:date",
-     "codareast:int",
-     "integrazione:double"
-    ]
-   },
-   {
-    "id": "navile-solidale",
-    "titolo": "Navile Solidale",
-    "modificato": "2020-07-14T13:41:58+00:00",
-    "righe": 18,
-    "campi": [
-     "negozio:text",
-     "via:text"
-    ]
-   },
    {
     "id": "popolazione-universitaria",
     "titolo": "Popolazione residente, popolazione universitaria (valori assoluti) e quartili delle distanze tra luogo di residenza e comune sede di Ateneo",
@@ -551,97 +514,6 @@
      "mobilita_in_entrata_da_altro_comune_quartili_delle_distanze_tra_origine_e_destinazione_in_km_q3:double",
      "studenti_universitari_con_mobilita_in_uscita_dal_proprio_comune:int",
      "nota_metodologica:text"
-    ]
-   },
-   {
-    "id": "combined_bologna-daily-duration-distribution",
-    "titolo": "Visitatori Bologna: tempi di permanenza",
-    "modificato": "2023-01-31T08:25:34+00:00",
-    "righe": 50640,
-    "campi": [
-     "date:date",
-     "region:text",
-     "duration:text",
-     "visitors:int"
-    ]
-   },
-   {
-    "id": "bologna-daily-mobility",
-    "titolo": "Mobilità giornaliera Bologna",
-    "modificato": "2022-12-15T23:00:58.031000+00:00",
-    "righe": 43740,
-    "campi": [
-     "date:date",
-     "start_region:text",
-     "end_region:text",
-     "amount_of_visitors:int"
-    ]
-   },
-   {
-    "id": "daily-returning-visitors",
-    "titolo": "Visitatori Bologna: Nuovi e Ricorrenti",
-    "modificato": "2022-12-15T23:00:37.357000+00:00",
-    "righe": 4690,
-    "campi": [
-     "date:date",
-     "region:text",
-     "new_visitors:int",
-     "returning_visitors:int"
-    ]
-   },
-   {
-    "id": "sezioni-di-censimento-anno-2001",
-    "titolo": "Sezioni di censimento - anno 2001",
-    "modificato": "2001-12-31T22:59:59+00:00",
-    "righe": 2322,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "area:text",
-     "perimeter:text",
-     "numsez01:text",
-     "codzona:text",
-     "nomequart:text",
-     "codiso:text"
-    ]
-   },
-   {
-    "id": "visitatori-giornalieri-bologna",
-    "titolo": "Visitatori Giornalieri Bologna",
-    "modificato": "2022-12-15T23:00:37.162000+00:00",
-    "righe": 10042,
-    "campi": [
-     "date:date",
-     "region:text",
-     "visitors:int"
-    ]
-   },
-   {
-    "id": "le-aree-verdi-e-le-vie-di-bologna-dedicate-alle-donne",
-    "titolo": "Le aree verdi, piazze e vie di Bologna dedicate alle donne",
-    "modificato": "2026-02-19T08:39:10+00:00",
-    "righe": 157,
-    "campi": [
-     "quartiere:text",
-     "tipologia:text",
-     "nome:text",
-     "anno:text",
-     "tipo:text",
-     "indirizzo:text",
-     "id:text",
-     "delibera:text",
-     "label1:text",
-     "label2:text",
-     "classific:text",
-     "nome_compl:text",
-     "faldone:text",
-     "sed_comm:text",
-     "nome_label:text",
-     "dati_anagr:text",
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "istituz:text",
-     "ist_anno:text"
     ]
    },
    {
@@ -689,36 +561,151 @@
     ]
    },
    {
-    "id": "idise-2021-per-area-statistica",
-    "titolo": "IDISE per area statistica",
-    "modificato": "2023-12-31T11:11:17+00:00",
-    "righe": 182,
+    "id": "combined_bologna-daily-duration-distribution",
+    "titolo": "Visitatori Bologna: tempi di permanenza",
+    "modificato": "2023-01-31T08:25:34+00:00",
+    "righe": 50640,
     "campi": [
-     "anno:date",
-     "codice_area_statistica:int",
+     "date:date",
+     "region:text",
+     "duration:text",
+     "visitors:int"
+    ]
+   },
+   {
+    "id": "bologna-daily-mobility",
+    "titolo": "Mobilità giornaliera Bologna",
+    "modificato": "2022-12-15T23:00:58.031000+00:00",
+    "righe": 43740,
+    "campi": [
+     "date:date",
+     "start_region:text",
+     "end_region:text",
+     "amount_of_visitors:int"
+    ]
+   },
+   {
+    "id": "sconti-bologna-welfare",
+    "titolo": "Sconti Bologna Welfare",
+    "modificato": "2020-07-03T15:51:24+00:00",
+    "righe": 228,
+    "campi": [
+     "creation_date:date",
+     "last_modified_date:date",
+     "state:text",
+     "convention_description:text",
+     "wherehow_name:text",
+     "categoria:text"
+    ]
+   },
+   {
+    "id": "daily-returning-visitors",
+    "titolo": "Visitatori Bologna: Nuovi e Ricorrenti",
+    "modificato": "2022-12-15T23:00:37.357000+00:00",
+    "righe": 4690,
+    "campi": [
+     "date:date",
+     "region:text",
+     "new_visitors:int",
+     "returning_visitors:int"
+    ]
+   },
+   {
+    "id": "indici-di-fragilita-dal-2021",
+    "titolo": "Indici di fragilità - dal 2021",
+    "modificato": "2023-12-31T10:43:18+00:00",
+    "righe": 270,
+    "campi": [
      "area_statistica:text",
-     "dis1:double",
-     "dis2:double",
-     "dis3:double",
-     "dis4:double",
-     "dis5:double",
-     "dis6:double",
-     "dis7:double",
-     "dis8:double",
-     "dis9:double",
-     "idise:double",
-     "pop_tot:int",
-     "pop_fam:int",
-     "fam:int",
-     "sup:double",
-     "pop_fam_dis:int",
-     "fam_dis:int",
-     "con1:double",
-     "con2:double",
-     "con3:double",
-     "con4:double",
-     "con5:double",
-     "con6:double"
+     "aree_escl:int",
+     "pop_res:int",
+     "var_5y_pop:double",
+     "saldonat:double",
+     "ultra80:double",
+     "soli_65:double",
+     "imem_italia:double",
+     "imem_stra:double",
+     "stra_0_19:double",
+     "minori1gen:double",
+     "perc_laur:double",
+     "perc_ab_no:text",
+     "perfragsan:double",
+     "peraffit:double",
+     "rmpe_fam:double",
+     "perfam_r60:double",
+     "frag_demo:int",
+     "frag_soc:int",
+     "frag_econ:int",
+     "frag_compl:int",
+     "cluster_an:int",
+     "yyyy:date",
+     "codareast:int",
+     "integrazione:double"
+    ]
+   },
+   {
+    "id": "sezioni-di-censimento-anno-2001",
+    "titolo": "Sezioni di censimento - anno 2001",
+    "modificato": "2001-12-31T22:59:59+00:00",
+    "righe": 2322,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "area:text",
+     "perimeter:text",
+     "numsez01:text",
+     "codzona:text",
+     "nomequart:text",
+     "codiso:text"
+    ]
+   },
+   {
+    "id": "navile-solidale",
+    "titolo": "Navile Solidale",
+    "modificato": "2020-07-14T13:41:58+00:00",
+    "righe": 18,
+    "campi": [
+     "negozio:text",
+     "via:text"
+    ]
+   },
+   {
+    "id": "visitatori-giornalieri-bologna",
+    "titolo": "Visitatori Giornalieri Bologna",
+    "modificato": "2022-12-15T23:00:37.162000+00:00",
+    "righe": 10042,
+    "campi": [
+     "date:date",
+     "region:text",
+     "visitors:int"
+    ]
+   },
+   {
+    "id": "le-aree-verdi-e-le-vie-di-bologna-dedicate-alle-donne",
+    "titolo": "Le aree verdi, piazze e vie di Bologna dedicate alle donne",
+    "modificato": "2026-02-19T08:39:10+00:00",
+    "righe": 157,
+    "campi": [
+     "quartiere:text",
+     "tipologia:text",
+     "nome:text",
+     "anno:text",
+     "tipo:text",
+     "indirizzo:text",
+     "id:text",
+     "delibera:text",
+     "label1:text",
+     "label2:text",
+     "classific:text",
+     "nome_compl:text",
+     "faldone:text",
+     "sed_comm:text",
+     "nome_label:text",
+     "dati_anagr:text",
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "istituz:text",
+     "ist_anno:text"
     ]
    },
    {
@@ -752,39 +739,6 @@
      "yyyy:date",
      "geo_shape:geo_shape",
      "codareast:int"
-    ]
-   },
-   {
-    "id": "quartieri-statistiche-socio-demografiche",
-    "titolo": "Quartieri - Statistiche Socio Demografiche",
-    "modificato": "2019-12-31T15:28:21+00:00",
-    "righe": 7,
-    "campi": [
-     "quartiere:text",
-     "anno:text",
-     "superficie_kmq:double",
-     "superficie_su_bo:double",
-     "densita_di_popolazione_abitanti_kmq:text",
-     "popolazione_residente:int",
-     "popolazione_residente_su_bo:double",
-     "variazione_assoluta_popolazione_2018_2019:int",
-     "variazione_popolazione_2018_2019:double",
-     "saldo_naturale:int",
-     "saldo_migratorio:int",
-     "popolazione_straniera_residente_v_a:double",
-     "popolazione_straniera_residente:double",
-     "popolazione_straniera_sui_residenti:double",
-     "nr_nazionalita_residenti_stranieri:int",
-     "eta_media:double",
-     "popolazione_residente_0_14:int",
-     "popolazione_residente_0_14_sui_residenti_del_quartiere:double",
-     "popolazione_residente_15_29:int",
-     "popolazione_residente_15_29_sui_residenti_del_quartiere:double",
-     "popolazione_residente_30_44:int",
-     "popolazione_residente_30_44_sui_residenti_del_quartiere:double",
-     "popolazione_residente_45_64:int",
-     "popolazione_residente_45_64_sui_residenti_del_quartiere:double",
-     "popolazione_residente_65_79:int"
     ]
    },
    {
@@ -868,6 +822,52 @@
      "quartiere:text",
      "anno:text"
     ]
+   },
+   {
+    "id": "alloggi_persone_acer",
+    "titolo": "Alloggi pubblici e abitanti per zona di prossimità",
+    "modificato": "2025-12-31T08:16:06+00:00",
+    "righe": 25,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "zona_fiu:text",
+     "cod_zona_f:text",
+     "quartiere:text",
+     "all_acer:int",
+     "per_acer:int",
+     "anno_di_riferimento:date"
+    ]
+   },
+   {
+    "id": "popolazione_insistente",
+    "titolo": "Popolazione residente, popolazione insistente diurna e tipologia di individui, destinazione e motivo (valori assoluti) e indicatori",
+    "modificato": "2023-12-31T11:05:31+00:00",
+    "righe": 8,
+    "campi": [
+     "anno_di_riferimento:date",
+     "codice_istat_grande_comune:text",
+     "denominazione:text",
+     "popolazione_residente_anagrafica_al_01_01_dell_anno_successivo_all_anno_di_riferimento:int",
+     "individui_statici_senza_attivita_di_lavoro_studio:int",
+     "individui_dinamici_con_mobilita_all_interno_del_proprio_comune_per_lavoro_studio:int",
+     "sezione_in_uscita_dal_comune_totale:int",
+     "sezione_in_uscita_dal_comune_di_cui_per_lavoro:int",
+     "sezione_in_uscita_dal_comune_con_destinazione_all_interno_della_provincia:int",
+     "sezione_in_uscita_dal_comune_di_cui_per_lavoro0:int",
+     "sezione_in_entrata_nel_comune_totale:int",
+     "sezione_in_entrata_nel_comune_di_cui_per_lavoro:int",
+     "sezione_in_entrata_nel_comune_con_origine_all_interno_della_provincia:int",
+     "sezione_in_entrata_nel_comune_di_cui_per_lavoro0:int",
+     "totale:int",
+     "lus:double",
+     "indice_di_attrazione_rispetto_a_italia:double",
+     "indice_di_autocontenimento_rispetto_a_italia:double",
+     "indice_di_attrazione_rispetto_ad_area:double",
+     "indice_di_autocontenimento_rispetto_ad_area:double",
+     "indice_di_coesistenza_pop_insistente_pop_residente:double",
+     "nota_metodologica:text"
+    ]
    }
   ],
   "incidenti": [
@@ -917,6 +917,32 @@
   ],
   "redditi": [
    {
+    "id": "reddito-mediano-per-area-statistica",
+    "titolo": "Reddito mediano per area statistica",
+    "modificato": "2024-12-31T16:15:04+00:00",
+    "righe": 817,
+    "campi": [
+     "anno:date",
+     "area_statistica:text",
+     "reddito_imponibile_mediano_dei_contribuenti_residenti:int",
+     "numero_contribuenti_residenti:int"
+    ]
+   },
+   {
+    "id": "redditi-per-area-statistica",
+    "titolo": "Redditi per area statistica",
+    "modificato": "2024-12-31T15:22:44+00:00",
+    "righe": 1472,
+    "campi": [
+     "anno_reddito:date",
+     "area_statistica:text",
+     "n_contribuenti:int",
+     "reddito_imponibile_ai_fini_irpef:int",
+     "reddito_imponibile_ai_fini_dell_addizionale_irpef:int",
+     "reddito_medio_contribuente:double"
+    ]
+   },
+   {
     "id": "idise-2021-per-area-statistica",
     "titolo": "IDISE per area statistica",
     "modificato": "2023-12-31T11:11:17+00:00",
@@ -947,32 +973,6 @@
      "con4:double",
      "con5:double",
      "con6:double"
-    ]
-   },
-   {
-    "id": "redditi-per-area-statistica",
-    "titolo": "Redditi per area statistica",
-    "modificato": "2024-12-31T15:22:44+00:00",
-    "righe": 1472,
-    "campi": [
-     "anno_reddito:date",
-     "area_statistica:text",
-     "n_contribuenti:int",
-     "reddito_imponibile_ai_fini_irpef:int",
-     "reddito_imponibile_ai_fini_dell_addizionale_irpef:int",
-     "reddito_medio_contribuente:double"
-    ]
-   },
-   {
-    "id": "reddito-mediano-per-area-statistica",
-    "titolo": "Reddito mediano per area statistica",
-    "modificato": "2024-12-31T16:15:04+00:00",
-    "righe": 817,
-    "campi": [
-     "anno:date",
-     "area_statistica:text",
-     "reddito_imponibile_mediano_dei_contribuenti_residenti:int",
-     "numero_contribuenti_residenti:int"
     ]
    }
   ],
@@ -1026,39 +1026,6 @@
     ]
    },
    {
-    "id": "idise-2021-per-area-statistica",
-    "titolo": "IDISE per area statistica",
-    "modificato": "2023-12-31T11:11:17+00:00",
-    "righe": 182,
-    "campi": [
-     "anno:date",
-     "codice_area_statistica:int",
-     "area_statistica:text",
-     "dis1:double",
-     "dis2:double",
-     "dis3:double",
-     "dis4:double",
-     "dis5:double",
-     "dis6:double",
-     "dis7:double",
-     "dis8:double",
-     "dis9:double",
-     "idise:double",
-     "pop_tot:int",
-     "pop_fam:int",
-     "fam:int",
-     "sup:double",
-     "pop_fam_dis:int",
-     "fam_dis:int",
-     "con1:double",
-     "con2:double",
-     "con3:double",
-     "con4:double",
-     "con5:double",
-     "con6:double"
-    ]
-   },
-   {
     "id": "secondlife-area-del-riuso-bologna",
     "titolo": "Secondlife: Area del riuso Bologna",
     "modificato": "2025-04-07T08:30:20+00:00",
@@ -1089,6 +1056,26 @@
      "arredi_piccoli:int",
      "arredi_grandi:int",
      "oggettistica_per_la_casa:int"
+    ]
+   },
+   {
+    "id": "popolazione-arborea",
+    "titolo": "Popolazione Arborea",
+    "modificato": "2026-12-10T23:04:09.288000+00:00",
+    "righe": 8990,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "pop_area:double",
+     "classe_popolamento:text",
+     "classe_origine:text",
+     "classe_dimora:text",
+     "classe:text",
+     "data_agg:date",
+     "in_patrim:text",
+     "classe_struttura:text",
+     "classe_circonferenza_diametro:text",
+     "classe_altezza:text"
     ]
    },
    {
@@ -1129,6 +1116,39 @@
     ]
    },
    {
+    "id": "idise-2021-per-area-statistica",
+    "titolo": "IDISE per area statistica",
+    "modificato": "2023-12-31T11:11:17+00:00",
+    "righe": 182,
+    "campi": [
+     "anno:date",
+     "codice_area_statistica:int",
+     "area_statistica:text",
+     "dis1:double",
+     "dis2:double",
+     "dis3:double",
+     "dis4:double",
+     "dis5:double",
+     "dis6:double",
+     "dis7:double",
+     "dis8:double",
+     "dis9:double",
+     "idise:double",
+     "pop_tot:int",
+     "pop_fam:int",
+     "fam:int",
+     "sup:double",
+     "pop_fam_dis:int",
+     "fam_dis:int",
+     "con1:double",
+     "con2:double",
+     "con3:double",
+     "con4:double",
+     "con5:double",
+     "con6:double"
+    ]
+   },
+   {
     "id": "spesa-a-domicilio",
     "titolo": "Spesa a domicilio",
     "modificato": "2020-05-28T12:19:27+00:00",
@@ -1146,34 +1166,54 @@
      "latitudine:double",
      "geopoint:geo_point_2d"
     ]
-   },
-   {
-    "id": "popolazione-arborea",
-    "titolo": "Popolazione Arborea",
-    "modificato": "2026-12-10T23:04:09.288000+00:00",
-    "righe": 8990,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "pop_area:double",
-     "classe_popolamento:text",
-     "classe_origine:text",
-     "classe_dimora:text",
-     "classe:text",
-     "data_agg:date",
-     "in_patrim:text",
-     "classe_struttura:text",
-     "classe_circonferenza_diametro:text",
-     "classe_altezza:text"
-    ]
    }
   ],
   "edilizia": [
    {
-    "id": "autorizzazioni-sismiche",
-    "titolo": "Autorizzazioni sismiche rilasciate",
-    "modificato": "2025-12-31T13:57:08+00:00",
-    "righe": 461,
+    "id": "c_a944ctc_edifici_pl",
+    "titolo": "CARTA TECNICA COMUNALE - Edifici volumetrici",
+    "modificato": "2026-12-22T05:03:50.336000+00:00",
+    "righe": 65711,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "codice_ogg:int",
+     "data_istit:date",
+     "data_varia:date",
+     "noteogg:text",
+     "perimetro:int",
+     "descrizion:text",
+     "quota_gron:double",
+     "quota_pied:double",
+     "altezza_gr:double",
+     "volume:double",
+     "origine:text",
+     "area_ogg:double"
+    ]
+   },
+   {
+    "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
+    "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
+    "modificato": "2025-12-31T10:41:26+00:00",
+    "righe": 10962,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "cila-comunicazioni-inizio-lavori",
+    "titolo": "CILA-comunicazioni inizio lavori",
+    "modificato": "2025-12-31T09:03:43+00:00",
+    "righe": 75148,
     "campi": [
      "richiesta_ndeg_prot:int",
      "richiesta_anno_prot:date",
@@ -1192,6 +1232,24 @@
     "titolo": "Autorizzazioni paesaggistiche",
     "modificato": "2025-12-31T14:40:57+00:00",
     "righe": 4197,
+    "campi": [
+     "richiesta_ndeg_prot:int",
+     "richiesta_anno_prot:date",
+     "richiesta_data:date",
+     "procedimento:text",
+     "esito_pratica:text",
+     "chiusura_pratica_data:date",
+     "codvia:int",
+     "civico:int",
+     "esponenteciv:text",
+     "localizzazioni_lista:text"
+    ]
+   },
+   {
+    "id": "autorizzazioni-sismiche",
+    "titolo": "Autorizzazioni sismiche rilasciate",
+    "modificato": "2025-12-31T13:57:08+00:00",
+    "righe": 461,
     "campi": [
      "richiesta_ndeg_prot:int",
      "richiesta_anno_prot:date",
@@ -1302,64 +1360,6 @@
      "latitudine:double",
      "longitudine:double",
      "geopoint:geo_point_2d"
-    ]
-   },
-   {
-    "id": "c_a944ctc_edifici_pl",
-    "titolo": "CARTA TECNICA COMUNALE - Edifici volumetrici",
-    "modificato": "2026-12-22T05:03:50.336000+00:00",
-    "righe": 65711,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "codice_ogg:int",
-     "data_istit:date",
-     "data_varia:date",
-     "noteogg:text",
-     "perimetro:int",
-     "descrizion:text",
-     "quota_gron:double",
-     "quota_pied:double",
-     "altezza_gr:double",
-     "volume:double",
-     "origine:text",
-     "area_ogg:double"
-    ]
-   },
-   {
-    "id": "depositi-dei-progetti-esecutivi-riguardanti-le-strutture",
-    "titolo": "Depositi dei progetti esecutivi riguardanti le strutture",
-    "modificato": "2025-12-31T10:41:26+00:00",
-    "righe": 10962,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
-    ]
-   },
-   {
-    "id": "cila-comunicazioni-inizio-lavori",
-    "titolo": "CILA-comunicazioni inizio lavori",
-    "modificato": "2025-12-31T09:03:43+00:00",
-    "righe": 75148,
-    "campi": [
-     "richiesta_ndeg_prot:int",
-     "richiesta_anno_prot:date",
-     "richiesta_data:date",
-     "procedimento:text",
-     "esito_pratica:text",
-     "chiusura_pratica_data:date",
-     "codvia:int",
-     "civico:int",
-     "esponenteciv:text",
-     "localizzazioni_lista:text"
     ]
    }
   ],
@@ -1493,20 +1493,6 @@
     ]
    },
    {
-    "id": "stazioniferroviarie_20210401",
-    "titolo": "TPER - Stazioni Ferroviarie",
-    "modificato": "2026-12-28T04:00:28.276000+00:00",
-    "righe": 8,
-    "campi": [
-     "codice:text",
-     "denominazione:text",
-     "ubicazione:text",
-     "comune:text",
-     "geopoint:geo_point_2d",
-     "nomezona:text"
-    ]
-   },
-   {
     "id": "affluenze-referendum-2020",
     "titolo": "Referendum 2020 - Riduzione numero parlamentari - affluenze",
     "modificato": "2020-09-21T17:49:10+00:00",
@@ -1521,24 +1507,6 @@
      "votanti_femmine:int",
      "elettori:int",
      "votanti:int"
-    ]
-   },
-   {
-    "id": "referendum-2000-affluenza-quesito-01",
-    "titolo": "Referendum 2000 - affluenza - Quesito 01",
-    "modificato": "2000-05-23T17:54:14+00:00",
-    "righe": 451,
-    "campi": [
-     "sezione:int",
-     "voti_validi:int",
-     "voti_nulli:int",
-     "voti_contestati:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text"
     ]
    },
    {
@@ -1578,23 +1546,20 @@
     ]
    },
    {
-    "id": "referendum-2009-risultati-quesito-02",
-    "titolo": "Referendum 2009 - risultati - Quesito 02",
-    "modificato": "2009-06-23T17:54:14+00:00",
-    "righe": 449,
+    "id": "quadro_generale_riassuntivo_rendiconto_entrate",
+    "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Entrate",
+    "modificato": "2025-12-31T22:59:59+00:00",
+    "righe": 177,
     "campi": [
-     "sezione:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text",
-     "si:int",
-     "no:int"
+     "anno:date",
+     "entrate:text",
+     "accertamenti:double",
+     "incassi:double"
     ]
    },
    {
-    "id": "referendum-2005-affluenza-quesito-02",
-    "titolo": "Referendum 2005 - affluenza - Quesito 02",
+    "id": "referendum-2005-affluenza-quesito-03",
+    "titolo": "Referendum 2005 - affluenza - Quesito 03",
     "modificato": "2005-06-14T17:54:14+00:00",
     "righe": 448,
     "campi": [
@@ -1611,43 +1576,122 @@
     ]
    },
    {
-    "id": "quadro_generale_riassuntivo_rendiconto_entrate",
-    "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Entrate",
-    "modificato": "2025-12-31T22:59:59+00:00",
-    "righe": 177,
+    "id": "bologna-weekly-nationality",
+    "titolo": "Visitatori Bologna: Nazionalità",
+    "modificato": "2022-12-15T23:00:37.069000+00:00",
+    "righe": 4469,
     "campi": [
-     "anno:date",
-     "entrate:text",
-     "accertamenti:double",
-     "incassi:double"
+     "date:date",
+     "nationality:text",
+     "visitors:int"
     ]
    },
    {
-    "id": "lavori-pubblici",
-    "titolo": "Lavori in corso in città",
-    "modificato": "2026-12-29T06:00:36.664000+00:00",
-    "righe": 30,
+    "id": "referendum-2006-affluenza-quesito-01",
+    "titolo": "Referendum 2006 - affluenza - Quesito 01",
+    "modificato": "2006-06-27T17:54:14+00:00",
+    "righe": 448,
     "campi": [
-     "id:int",
-     "pinpoint:geo_point_2d",
-     "roadway1:text",
-     "roadway2:text",
-     "roadway3:text",
-     "neighborhood1:text",
-     "neighborhood2:text",
-     "neighborhood3:text",
-     "status:text",
-     "address:text",
-     "effectivestartdate:datetime",
-     "effectiveenddate:datetime",
-     "trafficchangesmeasure:text",
-     "year:date",
-     "addressnumberfrom:text",
-     "addressnumberto:text",
-     "description:text",
-     "visualizationnotes:text",
-     "addressnumberfromcoordinate:geo_point_2d",
-     "addressnumbertocoordinate:geo_point_2d"
+     "sezione:int",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_contestati:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text"
+    ]
+   },
+   {
+    "id": "veicoli-circolanti-suddivisi-per-anno-di-immatricolazione",
+    "titolo": "Veicoli circolanti suddivisi per anno di immatricolazione",
+    "modificato": "2024-12-31T10:27:57+00:00",
+    "righe": 679,
+    "campi": [
+     "provincia:text",
+     "comune:text",
+     "1998_2000:int",
+     "1999_2001:int",
+     "2000_2002:int",
+     "2001_2003:int",
+     "2002_2004:int",
+     "2003_2005:int",
+     "2004_2005:int",
+     "2004_2006:int",
+     "2005_2006:int",
+     "2005_2007:int",
+     "2006_2007:int",
+     "2006_2008:int",
+     "2007_2008:int",
+     "2007_2009:int",
+     "2008_2009:int",
+     "2008_2010:int",
+     "2009_2010:int",
+     "2010_2011:int",
+     "2010_2012:int",
+     "2011_2012:int",
+     "2011_2013:text",
+     "2012_2013:int",
+     "2013_2014:int"
+    ]
+   },
+   {
+    "id": "workshop-bcn-mappatura-poi-completa_mobility",
+    "titolo": "Workshop BCN - Mappatura Offerta di Mobilità",
+    "modificato": "2021-06-09T09:46:36+00:00",
+    "righe": 1731,
+    "campi": [
+     "nome_area:text",
+     "tipologia_punto_di_interesse:text",
+     "nome_punto_di_interesse:text",
+     "geo_point_2d:geo_point_2d"
+    ]
+   },
+   {
+    "id": "referendum-2009-affluenza-quesito-01",
+    "titolo": "Referendum 2009 - affluenza - Quesito 01",
+    "modificato": "2009-06-23T17:54:14+00:00",
+    "righe": 449,
+    "campi": [
+     "sezioni:int",
+     "voti_validi:int",
+     "voti_nulli:int",
+     "voti_cont:int",
+     "schede_bianche:int",
+     "schede_nulle:int",
+     "quartiere:int",
+     "column_8:text",
+     "zona:text",
+     "column_10:text"
+    ]
+   },
+   {
+    "id": "bolognawifi-affollamento-storico-2021",
+    "titolo": "BolognaWifi - Affollamento (Storico 2021)",
+    "modificato": "2021-12-31T08:54:28+00:00",
+    "righe": 630111,
+    "campi": [
+     "codice_zona:text",
+     "nome_zona:text",
+     "data:datetime",
+     "affollamento_medio:int",
+     "shape_copertura:geo_shape",
+     "geo_point_2d:geo_point_2d"
+    ]
+   },
+   {
+    "id": "sensori-clima-bologna",
+    "titolo": "Clima - Dati Sensori 2021 (II Sem)",
+    "modificato": "2025-12-02T02:01:19.507000+00:00",
+    "righe": 84420,
+    "campi": [
+     "identifier:text",
+     "avgvalue:double",
+     "receiveddatetime:datetime",
+     "nodeid:int",
+     "name:text"
     ]
    },
    {
@@ -1686,6 +1730,34 @@
     ]
    },
    {
+    "id": "lavori-pubblici",
+    "titolo": "Lavori in corso in città",
+    "modificato": "2026-12-29T06:00:36.664000+00:00",
+    "righe": 30,
+    "campi": [
+     "id:int",
+     "pinpoint:geo_point_2d",
+     "roadway1:text",
+     "roadway2:text",
+     "roadway3:text",
+     "neighborhood1:text",
+     "neighborhood2:text",
+     "neighborhood3:text",
+     "status:text",
+     "address:text",
+     "effectivestartdate:datetime",
+     "effectiveenddate:datetime",
+     "trafficchangesmeasure:text",
+     "year:date",
+     "addressnumberfrom:text",
+     "addressnumberto:text",
+     "description:text",
+     "visualizationnotes:text",
+     "addressnumberfromcoordinate:geo_point_2d",
+     "addressnumbertocoordinate:geo_point_2d"
+    ]
+   },
+   {
     "id": "precipitazioni_bologna",
     "titolo": "Precipitazioni Bologna",
     "modificato": "2026-12-29T11:30:46.791000+00:00",
@@ -1694,42 +1766,6 @@
      "date:date",
      "184_avg_d:double",
      "stagione:text"
-    ]
-   },
-   {
-    "id": "combined_bologna-daily-duration-distribution",
-    "titolo": "Visitatori Bologna: tempi di permanenza",
-    "modificato": "2023-01-31T08:25:34+00:00",
-    "righe": 50640,
-    "campi": [
-     "date:date",
-     "region:text",
-     "duration:text",
-     "visitors:int"
-    ]
-   },
-   {
-    "id": "dati-centraline-bologna-storico",
-    "titolo": "Centraline qualità dell'aria (storico dal 2017)",
-    "modificato": "2025-12-31T09:18:00+00:00",
-    "righe": 696683,
-    "campi": [
-     "cod_staz:text",
-     "agente:text",
-     "data_inizio:datetime",
-     "data_fine:datetime",
-     "valore:double",
-     "um:text"
-    ]
-   },
-   {
-    "id": "bolognawifi-connessioni-giornaliere",
-    "titolo": "BolognaWifi - Connessioni giornaliere",
-    "modificato": "2026-12-29T08:02:04.458000+00:00",
-    "righe": 1456,
-    "campi": [
-     "data:date",
-     "connessioni:int"
     ]
    },
    {
@@ -1769,10 +1805,10 @@
     ]
    },
    {
-    "id": "referendum-2005-affluenza-quesito-04",
-    "titolo": "Referendum 2005 - affluenza - Quesito 04",
-    "modificato": "2005-06-14T17:54:14+00:00",
-    "righe": 448,
+    "id": "referendum-2000-affluenza-quesito-01",
+    "titolo": "Referendum 2000 - affluenza - Quesito 01",
+    "modificato": "2000-05-23T17:54:14+00:00",
+    "righe": 451,
     "campi": [
      "sezione:int",
      "voti_validi:int",
@@ -1785,29 +1821,6 @@
      "zona:text",
      "descrizione_zona:text"
     ]
-   },
-   {
-    "id": "rendiconto-di-gestione-rendiconto-entrate",
-    "titolo": "Rendiconto di Gestione - Rendiconto Entrate",
-    "modificato": "2025-12-31T22:59:59+00:00",
-    "righe": 675,
-    "campi": [
-     "anno:date",
-     "titolo:text",
-     "descrizione_titolo:text",
-     "tipologia:text",
-     "descrizione_tipologia:text",
-     "categoria:text",
-     "descrizione_categoria:text",
-     "residui_attivi_a_inizio_anno:double",
-     "previsioni_definitive_di_competenza:double",
-     "previsioni_definitive_di_cassa:double",
-     "riscossioni_in_c_residui:double",
-     "riscossioni_in_c_competenza:double",
-     "accertamenti:double",
-     "riaccertamenti_residui:double",
-     "column_15:text"
-    ]
    }
   ],
   "turismo": [
@@ -1819,26 +1832,6 @@
     "campi": [
      "geo_point_2d:geo_point_2d",
      "geo_shape:geo_shape"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-torri",
-    "titolo": "Origini di Bologna - torri",
-    "modificato": "2020-07-16T10:48:14+00:00",
-    "righe": 83,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "numeroantico:text",
-     "numeromoderno:text",
-     "stato:text",
-     "botteghe:text",
-     "note:text",
-     "link1:text",
-     "link2:text",
-     "link3:text"
     ]
    },
    {
@@ -1908,6 +1901,110 @@
     ]
    },
    {
+    "id": "presenze-musei",
+    "titolo": "Performance dei Musei Civici di Bologna",
+    "modificato": "2025-12-31T09:49:19+00:00",
+    "righe": 132,
+    "campi": [
+     "anno:date",
+     "museo:text",
+     "area:text",
+     "quartiere:text",
+     "visitatori:int",
+     "partecipanti_alle_attivita:int",
+     "latitude:text",
+     "longitude:text",
+     "geopoint:geo_point_2d"
+    ]
+   },
+   {
+    "id": "musei_gallerie_luoghi_e_teatri_storici",
+    "titolo": "Luoghi di interesse",
+    "modificato": "2024-05-28T11:11:03.834000+00:00",
+    "righe": 761,
+    "campi": [
+     "titolo:text",
+     "indirizzo:text",
+     "latitudine:text",
+     "longitudine:text",
+     "id_scheda:int",
+     "descbreve:text",
+     "desclunga:text",
+     "macrozona:text",
+     "zona:text",
+     "subcategoria:text",
+     "civico:text",
+     "cap:text",
+     "citta:text",
+     "provincia:text",
+     "note:text",
+     "accessibilita:text",
+     "telefono:text",
+     "email:text",
+     "sito:text",
+     "orarigenerici:text",
+     "orarilunedi:text",
+     "orarimartedi:text",
+     "orarimercoledi:text",
+     "orarigiovedi:text",
+     "orarivenerdi:text"
+    ]
+   },
+   {
+    "id": "database_rockalmambo_vgtu",
+    "titolo": "ROCK - MAMbo Julian Charrière",
+    "modificato": "2021-03-21T11:42:39+00:00",
+    "righe": 115,
+    "campi": [
+     "id:double",
+     "felicita_tra_poco_entrerai_alla_mostra_qual_e_il_tuo_stato_d_animo:text",
+     "tristezza:text",
+     "rabbia:text",
+     "stupore:text",
+     "spavento:text",
+     "confusione:text",
+     "interesse:text",
+     "noia:text",
+     "eccitazione:text",
+     "qualita_dell_emozione:text",
+     "titolo_di_studio_piu_elevato_conseguito:text",
+     "professione:text",
+     "genere:text",
+     "anno_di_nascita:date",
+     "altra_professione_specificare:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-orti-e-prati",
+    "titolo": "Origini di Bologna - orti e prati",
+    "modificato": "2020-07-16T10:45:48+00:00",
+    "righe": 2839,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "notetesto:text",
+     "link1:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-condotti-coperti",
+    "titolo": "Origini di Bologna - condotti coperti",
+    "modificato": "2020-07-16T10:34:15+00:00",
+    "righe": 513,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "link1:text",
+     "link2:text",
+     "stato:text",
+     "notetesto:text"
+    ]
+   },
+   {
     "id": "bologna-rilevazione-airbnb",
     "titolo": "Bologna - rilevazione Airbnb",
     "modificato": "2026-12-29T00:01:30.331000+00:00",
@@ -1962,23 +2059,6 @@
      "from:text",
      "from_ar:text",
      "highway:text"
-    ]
-   },
-   {
-    "id": "presenze-musei",
-    "titolo": "Performance dei Musei Civici di Bologna",
-    "modificato": "2025-12-31T09:49:19+00:00",
-    "righe": 132,
-    "campi": [
-     "anno:date",
-     "museo:text",
-     "area:text",
-     "quartiere:text",
-     "visitatori:int",
-     "partecipanti_alle_attivita:int",
-     "latitude:text",
-     "longitude:text",
-     "geopoint:geo_point_2d"
     ]
    },
    {
@@ -2048,63 +2128,6 @@
     ]
    },
    {
-    "id": "musei_gallerie_luoghi_e_teatri_storici",
-    "titolo": "Luoghi di interesse",
-    "modificato": "2024-05-28T11:11:03.834000+00:00",
-    "righe": 761,
-    "campi": [
-     "titolo:text",
-     "indirizzo:text",
-     "latitudine:text",
-     "longitudine:text",
-     "id_scheda:int",
-     "descbreve:text",
-     "desclunga:text",
-     "macrozona:text",
-     "zona:text",
-     "subcategoria:text",
-     "civico:text",
-     "cap:text",
-     "citta:text",
-     "provincia:text",
-     "note:text",
-     "accessibilita:text",
-     "telefono:text",
-     "email:text",
-     "sito:text",
-     "orarigenerici:text",
-     "orarilunedi:text",
-     "orarimartedi:text",
-     "orarimercoledi:text",
-     "orarigiovedi:text",
-     "orarivenerdi:text"
-    ]
-   },
-   {
-    "id": "database_rockalmambo_vgtu",
-    "titolo": "ROCK - MAMbo Julian Charrière",
-    "modificato": "2021-03-21T11:42:39+00:00",
-    "righe": 115,
-    "campi": [
-     "id:double",
-     "felicita_tra_poco_entrerai_alla_mostra_qual_e_il_tuo_stato_d_animo:text",
-     "tristezza:text",
-     "rabbia:text",
-     "stupore:text",
-     "spavento:text",
-     "confusione:text",
-     "interesse:text",
-     "noia:text",
-     "eccitazione:text",
-     "qualita_dell_emozione:text",
-     "titolo_di_studio_piu_elevato_conseguito:text",
-     "professione:text",
-     "genere:text",
-     "anno_di_nascita:date",
-     "altra_professione_specificare:text"
-    ]
-   },
-   {
     "id": "origini-di-bologna",
     "titolo": "Origini di Bologna - case del centro storico",
     "modificato": "2020-07-16T10:09:38+00:00",
@@ -2135,6 +2158,26 @@
      "attivita_commerciali_produttive_2:text",
      "attivita_commerciali_produttive_3:text",
      "attivita_commerciali_produttive_4:text"
+    ]
+   },
+   {
+    "id": "origini-di-bologna-torri",
+    "titolo": "Origini di Bologna - torri",
+    "modificato": "2020-07-16T10:48:14+00:00",
+    "righe": 83,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "numeroantico:text",
+     "numeromoderno:text",
+     "stato:text",
+     "botteghe:text",
+     "note:text",
+     "link1:text",
+     "link2:text",
+     "link3:text"
     ]
    },
    {
@@ -2194,51 +2237,6 @@
      "area_metropolitana:text",
      "zona_di_prossimita:text",
      "area_statistica:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-orti-e-prati",
-    "titolo": "Origini di Bologna - orti e prati",
-    "modificato": "2020-07-16T10:45:48+00:00",
-    "righe": 2839,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "notetesto:text",
-     "link1:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-condotti-coperti",
-    "titolo": "Origini di Bologna - condotti coperti",
-    "modificato": "2020-07-16T10:34:15+00:00",
-    "righe": 513,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "link1:text",
-     "link2:text",
-     "stato:text",
-     "notetesto:text"
-    ]
-   },
-   {
-    "id": "origini-di-bologna-condotti-scoperti",
-    "titolo": "Origini di Bologna - condotti scoperti",
-    "modificato": "2021-02-24T11:35:07+00:00",
-    "righe": 527,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "name:text",
-     "etichetta:text",
-     "link1:text",
-     "link2:text",
-     "stato:text"
     ]
    },
    {
@@ -2321,57 +2319,24 @@
      "link1:text",
      "stato:text"
     ]
+   },
+   {
+    "id": "origini-di-bologna-condotti-scoperti",
+    "titolo": "Origini di Bologna - condotti scoperti",
+    "modificato": "2021-02-24T11:35:07+00:00",
+    "righe": 527,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "name:text",
+     "etichetta:text",
+     "link1:text",
+     "link2:text",
+     "stato:text"
+    ]
    }
   ],
   "elezioni": [
-   {
-    "id": "elezioni-regionali-26-gennaio-2020-votanti-maschi-e-femmine",
-    "titolo": "Elezioni regionali 26 gennaio 2020 - Votanti maschi e femmine",
-    "modificato": "2020-01-27T16:42:28+00:00",
-    "righe": 445,
-    "campi": [
-     "ni_sez:int",
-     "quartiere:text",
-     "zona:text",
-     "ni_iscr_m:int",
-     "ni_iscr_f:int",
-     "ni_votan_m:int",
-     "ni_votan_f:int"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-santo-stefano",
-    "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Santo Stefano",
-    "modificato": "2021-10-05T11:31:30+00:00",
-    "righe": 79,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "lega_salvini_premier_altieri_donatella:int",
-     "lega_salvini_premier_bassi_pietro:int",
-     "lega_salvini_premier_bragaglia_luisa:int",
-     "lega_salvini_premier_catelli_letizia:int",
-     "lega_salvini_premier_de_lorenzi_vittorio:int",
-     "lega_salvini_premier_di_graci_sara_maria:int",
-     "lega_salvini_premier_di_nunzio_gianmarco:int",
-     "lega_salvini_premier_elia_aldo:int",
-     "lega_salvini_premier_giugni_andrea:int",
-     "lega_salvini_premier_luppi_manuele:int",
-     "lega_salvini_premier_mancino_annalisa:int",
-     "lega_salvini_premier_minarelli_fabrizio:int",
-     "lega_salvini_premier_perucca_carlo_angelo:int",
-     "lega_salvini_premier_sinardi_brunello_victoria_detta_brunello:int",
-     "lega_salvini_premier_venturi_giulio:int",
-     "centro_sinistra_amorevole_rosa_maria:int",
-     "centro_sinistra_cavalieri_paolo:int",
-     "centro_sinistra_costantini_cristiana:int",
-     "centro_sinistra_d_altri_marina:int",
-     "centro_sinistra_gentilini_francesco:int",
-     "centro_sinistra_malena_bruno_antonio:int"
-    ]
-   },
    {
     "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-porto-saragozza",
     "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Porto - Saragozza",
@@ -2436,39 +2401,6 @@
      "centro_destra_giulio_favalini:int",
      "centro_destra_valentina_lucia:int",
      "centro_destra_davide_lugli:int"
-    ]
-   },
-   {
-    "id": "elezioni-politiche-2018-voti-alle-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2018 - Voti alle liste - Senato della Repubblica",
-    "modificato": "2021-03-19T11:08:07.312000+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione_elettorale:int",
-     "iscritti_al_voto:int",
-     "destre_unite_forconi_235:int",
-     "il_popolo_della_famiglia_965:int",
-     "p_r_i_ala_347:int",
-     "potere_al_popolo_4905:int",
-     "civica_popolare_lorenzin_1433:int",
-     "italia_europa_insieme_2371:int",
-     "piu_europa_10296:int",
-     "partito_democratico_53312:int",
-     "sinistra_rivoluzionaria_491:int",
-     "partito_comunista_1366:int",
-     "casapound_896:int",
-     "liberi_e_uguali_18117:int",
-     "italia_agli_italiani_611:int",
-     "movimento_5_stelle_41598:int",
-     "forza_italia_18467:int",
-     "udc_831:int",
-     "lega_26492:int",
-     "fratelli_d_italia_6601:int",
-     "totale_votanti:int",
-     "totale_voti_di_cui:int",
-     "totale_voti_validi:int",
-     "totale_voti_non_validi:int",
-     "totale_schede_nulle:int"
     ]
    },
    {
@@ -2557,30 +2489,6 @@
     ]
    },
    {
-    "id": "elezioni-politiche-2001-voti-liste-senato-della-repubblica",
-    "titolo": "Elezioni politiche 2001 - Voti liste Senato della Repubblica",
-    "modificato": "2021-12-14T14:37:50.516000+00:00",
-    "righe": 450,
-    "campi": [
-     "sezioni:int",
-     "quartiere:text",
-     "zona:text",
-     "collegio_senato:int",
-     "rifondazione_comunista:int",
-     "percentuale:double",
-     "democrazia_europea:int",
-     "percentuale0:double",
-     "lista_pannella_bonino:int",
-     "percentuale1:double",
-     "casa_delle_liberta:int",
-     "percentuale2:double",
-     "l_ulivo_per_rutelli:int",
-     "percentuale3:double",
-     "lista_di_pietro:int",
-     "percentuale4:double"
-    ]
-   },
-   {
     "id": "referendum-2025-quesito-1-voti",
     "titolo": "Referendum 2025 - Quesito 1 - Stop ai licenziamenti illegittimi - voti",
     "modificato": "2025-06-11T14:02:42+00:00",
@@ -2597,69 +2505,6 @@
     ]
    },
    {
-    "id": "elezioni-amministrative-2016-risultati-votazioni-candidati-sindaci",
-    "titolo": "Elezioni amministrative 2016 - Risultati votazioni candidati Sindaci",
-    "modificato": "2016-06-20T10:05:58+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "vecchia_denominazione_quartiere:text",
-     "bugani:int",
-     "celloni:int",
-     "de_carli:int",
-     "bernardini:int",
-     "borgonzoni:int",
-     "badiali:int",
-     "martelloni:int",
-     "lorenzoni:int",
-     "merola:int",
-     "bianche:int",
-     "nulle:int",
-     "contest:int",
-     "solo_sindaco:int",
-     "totale_votanti:int",
-     "totale_voti_validi:int",
-     "totale_voti_non_validi:int",
-     "differenza:int"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-preferenze-lista-psi-volt",
-    "titolo": "Elezioni amministrative 2021 - Preferenze lista PSI VOLT",
-    "modificato": "2021-10-05T10:27:47+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "nome_lista:text",
-     "albarello_caterina:int",
-     "anobile_pietro_detto_piero:int",
-     "bacci_emma:int",
-     "baldazzi_giacomo:int",
-     "baldi_francesco:int",
-     "barattini_michela:int",
-     "barbieri_donatella:int",
-     "bernardi_stefano:int",
-     "bersani_fabio:int",
-     "bianconi_aybar_ivo:int",
-     "bianconi_davide:int",
-     "boulaares_giulia:int",
-     "canavesio_eliana:int",
-     "capurso_federico_michele:int",
-     "carnevale_carmela:int",
-     "cocilova_alessandro:int",
-     "corraini_fabio:int",
-     "dondi_dalila:int",
-     "drudi_alessandro:int",
-     "facchini_carla:int"
-    ]
-   },
-   {
     "id": "referendum-2020-affluenza",
     "titolo": "Referendum 2020 - Affluenza",
     "modificato": "2020-09-22T14:02:42+00:00",
@@ -2670,140 +2515,6 @@
      "votanti_maschi:int",
      "elettori_femmine:int",
      "votanti_femmine:int"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-preferenze-lista-potere-al-popolo",
-    "titolo": "Elezioni amministrative 2021 - Preferenze lista POTERE AL POPOLO",
-    "modificato": "2021-10-05T10:27:47+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "nome_lista:text",
-     "balboni_alessandro:int",
-     "bernardi_alessandro:int",
-     "bianco_saverio:int",
-     "bolelli_andrea_detto_bole:int",
-     "cacioppo_leonardo:int",
-     "castaldelli_lara:int",
-     "cicirello_gioconda:int",
-     "curione_noemi:int",
-     "evangelisti_valerio:int",
-     "faggion_marco:int",
-     "ferrari_eleonora:int",
-     "ferronato_chiara:int",
-     "feudale_filomena_detta_nuccia:int",
-     "fortuzzi_francesca:int",
-     "gallizioli_giulia:int",
-     "gandolfi_simone:int",
-     "ghermandi_barbara:int",
-     "maccentelli_gian_domenico_detto_nico:int",
-     "mandolino_giovanni:int",
-     "marino_patrizia:int"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-risultati-votazioni-candidati-sindaci",
-    "titolo": "Elezioni amministrative 2021 - Risultati votazioni candidati Sindaci",
-    "modificato": "2021-10-05T10:00:00+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione:int",
-     "quartiere:text",
-     "zona:text",
-     "addolorata_palumbo_detta_dora:int",
-     "andrea_tosatto:int",
-     "fabio_battistini:int",
-     "federico_bacchiocchi:int",
-     "luca_labanti:int",
-     "marta_collot:int",
-     "matteo_lepore:int",
-     "stefano_sermenghi:int",
-     "bianche:int",
-     "nulle:int",
-     "contest:int",
-     "solo_sindaco:int",
-     "totale_votanti:int",
-     "totale_voti_validi:int",
-     "totale_voti_non_validi:int",
-     "differenza:int"
-    ]
-   },
-   {
-    "id": "elezioni-amministrative-2021-preferenze-lista-lista-civica-per-bologna-italexit",
-    "titolo": "Elezioni amministrative 2021 - Preferenze lista LISTA CIVICA PER BOLOGNA-ITALEXIT",
-    "modificato": "2021-10-05T10:27:47+00:00",
-    "righe": 445,
-    "campi": [
-     "sezione:int",
-     "iscritti:int",
-     "quartiere:text",
-     "zona:text",
-     "lista:text",
-     "bellettini_nadia:int",
-     "bergnach_sabrina:int",
-     "borettini_alessandra:int",
-     "campari_michele:int",
-     "canella_daria:int",
-     "cavallaro_fabrizio:int",
-     "chiappe_stefania:int",
-     "de_simone_vincenzo:int",
-     "dolzani_annalisa:int",
-     "donnianni_salvatore:int",
-     "farolfi_emanuele:int",
-     "gaglio_angelina:int",
-     "gandini_lucia:int",
-     "giacometti_luigi:int",
-     "giangiorgi_fulvia:int",
-     "gnani_clara:int",
-     "greco_stefano:int",
-     "levi_roberto:int",
-     "lolli_luca:int",
-     "maccaferri_manuela:int"
-    ]
-   },
-   {
-    "id": "elezioni-politiche-2008-affluenza-votanti-camera-dei-deputati",
-    "titolo": "Elezioni politiche 2008 - Affluenza votanti Camera dei Deputati",
-    "modificato": "2021-12-07T16:11:40.280000+00:00",
-    "righe": 449,
-    "campi": [
-     "sezione:int",
-     "cod_quartiere:int",
-     "quartiere:text",
-     "cod_zona:text",
-     "zona:text",
-     "votanti_maschi:int",
-     "votanti_femmine:int",
-     "voti_validi:int",
-     "voti_contestati:int",
-     "schede_bianche:int",
-     "schede_nulle:int",
-     "voti_nulli:int",
-     "elettori_maschi_25:int",
-     "elettori_femmine_25:int",
-     "elettori_maschi_250:int",
-     "elettori_femmine_250:int",
-     "elettori:int",
-     "votanti:double"
-    ]
-   },
-   {
-    "id": "referendum-2009-risultati-quesito-02",
-    "titolo": "Referendum 2009 - risultati - Quesito 02",
-    "modificato": "2009-06-23T17:54:14+00:00",
-    "righe": 449,
-    "campi": [
-     "sezione:int",
-     "quartiere:int",
-     "descrizione_quartiere:text",
-     "zona:text",
-     "descrizione_zona:text",
-     "si:int",
-     "no:int"
     ]
    },
    {
@@ -2859,6 +2570,291 @@
      "elettori_maschi_25:int",
      "elettori_femmine_25:int"
     ]
+   },
+   {
+    "id": "elezioni-amministrative-2021-consigli-circoscrizionali-quartiere-navile",
+    "titolo": "Elezioni amministrative 2021. Consigli Circoscrizionali - Quartiere Navile",
+    "modificato": "2021-10-05T11:31:30+00:00",
+    "righe": 72,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "bfc_bologna_forum_civico_insieme_per_bologna_andalo_raffaello:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_angiolini_paolo:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_arseni_magdalena:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_ballocchi_silvia:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_battaglia_davide:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_bentivogli_simona:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_casaburo_raffaela:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_ferri_olindo:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_kotbi_rachid:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_montagnini_barbara:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_morbitelli_raimondo:int",
+     "bfc_bologna_forum_civico_insieme_per_bologna_psik_pietro_edward:int",
+     "lega_salvini_premier_aldrovandi_lisa:int",
+     "lega_salvini_premier_barattini_simone:int",
+     "lega_salvini_premier_chiusoli_massimo:int",
+     "lega_salvini_premier_colangiuolo_francesco:int",
+     "lega_salvini_premier_crosali_claudio:int",
+     "lega_salvini_premier_de_rosa_paolo:int",
+     "lega_salvini_premier_gal_cristian_florin:int",
+     "lega_salvini_premier_menna_vincenzo:int",
+     "lega_salvini_premier_minarelli_fabrizio:int"
+    ]
+   },
+   {
+    "id": "elezioni-europee-2019-dati-affluenza",
+    "titolo": "Elezioni europee 2019 - Dati affluenza",
+    "modificato": "2019-05-27T12:22:03+00:00",
+    "righe": 445,
+    "campi": [
+     "ni_sez:int",
+     "quartiere:text",
+     "zona:text",
+     "ni_iscr_m:int",
+     "ni_iscr_f:int",
+     "totale_iscr:int",
+     "ni_votan_m:int",
+     "ni_votan_f:int",
+     "totale_votan:int",
+     "id:double"
+    ]
+   },
+   {
+    "id": "elezioni-politiche-2018-voti-ai-candidati-del-collegio-n-6-camera-dei-deputati",
+    "titolo": "Elezioni politiche 2018 - Voti ai candidati del collegio n. 6 - Camera dei Deputati",
+    "modificato": "2021-03-19T17:21:36.884000+00:00",
+    "righe": 316,
+    "campi": [
+     "sezione_elettorale:int",
+     "iscritti:int",
+     "carbonaro_31636:int",
+     "di_cui_carbonaro_1928:int",
+     "spaccapaniccia_766:int",
+     "di_cui_spaccapaniccia_66:int",
+     "minadeo_354:int",
+     "di_cui_minadeo_35:int",
+     "cirinesi_958:int",
+     "di_cui_cirinesi_60:int",
+     "de_maria_54713:int",
+     "di_cui_de_maria_1751:int",
+     "scarano_40039:int",
+     "di_cui_scarano_891:int",
+     "baschieri_478:int",
+     "di_cui_baschieri_43:int",
+     "memmo_281:int",
+     "di_cui_memmo_31:int",
+     "oladejo_4183:int",
+     "di_cui_oladejo_336:int",
+     "falcone_12746:int",
+     "di_cui_falcone_1289:int",
+     "berselli_834:int",
+     "di_cui_berselli_76:int",
+     "bianche_1201:int"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2011-consiglio",
+    "titolo": "Elezioni amministrative 2011 - Voti alle liste per il Consiglio Comunale",
+    "modificato": "2011-05-31T10:27:47+00:00",
+    "righe": 449,
+    "campi": [
+     "sezione:int",
+     "qua:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text",
+     "partito_comunista_dei_lavoratori:int",
+     "la_destra_storace:int",
+     "forza_nuova:int",
+     "bologna_capitale:int",
+     "agire_insieme_civicamente_a_bologna:int",
+     "popolari_d_italia_domani:int",
+     "partito_repubblicano_italiano:int",
+     "lista_nettuno:int",
+     "stefano_aldrovandi_sindaco:int",
+     "movimento_cinque_stelle:int",
+     "popolo_della_liberta:int",
+     "lega_nord:int",
+     "italia_dei_valori:int",
+     "sinistra_per_bologna:int",
+     "con_amelia_per_bologna:int",
+     "partito_democratico:int",
+     "laici_socialisti_riformisti:int"
+    ]
+   },
+   {
+    "id": "referendum-2025-affluenza-q2",
+    "titolo": "Referendum 2025 - Quesito 2 - Più tutele per le lavoratrici e i lavoratori - affluenza",
+    "modificato": "2025-06-11T14:02:42+00:00",
+    "righe": 454,
+    "campi": [
+     "quartiere:text",
+     "zona:text",
+     "sezione:int",
+     "elettori_maschi:int",
+     "votanti_maschi:int",
+     "elettori_femmine:int",
+     "votanti_femmine:int",
+     "elettori:int",
+     "votanti:int"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2016-preferenze-lista-fratelli-ditalia-alleanza-nazional",
+    "titolo": "Elezioni amministrative 2016 - Preferenze lista FRATELLI D'ITALIA - ALLEANZA NAZIONALE",
+    "modificato": "2016-06-20T10:27:47+00:00",
+    "righe": 445,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "vecchia_denominazione_quartiere:text",
+     "lista:text",
+     "fabio_garagnani:int",
+     "felice_caracciolo:int",
+     "lisa_agati:int",
+     "michela_autiero:int",
+     "maria_cristina_baglio:int",
+     "corrado_bartolomei:int",
+     "angelo_bergo:int",
+     "pietro_berti:int",
+     "letizia_bizzoca:int",
+     "silvia_boninsegni:int",
+     "riccardo_bonzi:int",
+     "carmine_campitelli:int",
+     "eleonora_carestini:int",
+     "alessandro_cerrone:int",
+     "miriam_corrente:int",
+     "barbara_festi:int",
+     "gabriele_giordani:int",
+     "alessandra_govoni:int",
+     "lorenza_lapenna:int"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2011-risultati-votazioni-candidati-sindaci",
+    "titolo": "Elezioni amministrative 2011 - Risultati votazioni candidati Sindaci",
+    "modificato": "2011-05-31T10:05:58+00:00",
+    "righe": 449,
+    "campi": [
+     "sezione:int",
+     "quartiere:int",
+     "descrizione_quartiere:text",
+     "zona:text",
+     "descrizione_zona:text",
+     "c:int",
+     "michele_terra:int",
+     "anna_montella:int",
+     "elisabetta_avanzi:int",
+     "daniele_corticelli:int",
+     "angelo_maria_carcano:int",
+     "stefano_aldrovandi:int",
+     "massimo_bugani:int",
+     "manes_bernardini:int",
+     "virginio_merola:int"
+    ]
+   },
+   {
+    "id": "elezioni-europee-2014-dati-affluenza",
+    "titolo": "Elezioni europee 2014 - Dati affluenza",
+    "modificato": "2014-05-26T08:29:28+00:00",
+    "righe": 439,
+    "campi": [
+     "nr_sez:int",
+     "iscr_m:int",
+     "iscr_f:int",
+     "iscr_tot:int",
+     "vot_m:int",
+     "vot_f:int",
+     "vot_tot:int",
+     "m:double",
+     "f:double",
+     "tot:double"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2016-voti-alle-liste-per-il-consiglio-comunale",
+    "titolo": "Elezioni amministrative 2016 - Voti alle liste per il Consiglio Comunale",
+    "modificato": "2016-06-20T10:27:47+00:00",
+    "righe": 445,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "vecchia_denominazione_quartiere:text",
+     "movimento_5_stelle_beppegrillo_it:int",
+     "giustizia_onore_liberta:int",
+     "il_popolo_della_famiglia:int",
+     "insieme_bologna:int",
+     "forza_italia:int",
+     "riprendiamoci_bologna:int",
+     "fratelli_d_italia_alleanza_nazionale:int",
+     "uniti_si_vince:int",
+     "lega_nord:int",
+     "verdi_europei_green_italia:int",
+     "coalizione_civica:int",
+     "partito_comunista_dei_lavoratori:int",
+     "partito_democratico:int",
+     "cittadini_per_bologna:int",
+     "bologna_viva_futuro_adesso:int",
+     "bologna_metropolitana_fa_centro:int",
+     "citta_comune_con_amelia:int",
+     "totale_votanti:int",
+     "totale_voti_di_cui:int",
+     "totale_voti_validi:int"
+    ]
+   },
+   {
+    "id": "elezioni-amministrative-2016-preferenze-lista-citta-comune-con-amelia",
+    "titolo": "Elezioni amministrative 2016 - Preferenze lista CITTA' COMUNE CON AMELIA",
+    "modificato": "2016-06-20T10:27:47+00:00",
+    "righe": 445,
+    "campi": [
+     "sezione:int",
+     "iscritti:int",
+     "quartiere:text",
+     "zona:text",
+     "vecchia_denominazione_quartiere:text",
+     "lista:text",
+     "davide_conte:int",
+     "amelia_frascaroli:int",
+     "dominic_nello_akwoj_joseph:int",
+     "alessia_branchi:int",
+     "guido_armellini:int",
+     "annalisa_brega:int",
+     "alessandro_belluzzi:int",
+     "marinela_livia_constantin:int",
+     "giacomo_bergamini:int",
+     "hayat_el_youssoufi:int",
+     "enrico_brighi:int",
+     "elisa_rosso:int",
+     "michele_fasano:int",
+     "morena_imparato:int",
+     "abdelaziz_fattah:int",
+     "flora_iones:int",
+     "matteo_festi:int",
+     "milena_naldi:int",
+     "giuseppe_fiorelli:int"
+    ]
+   },
+   {
+    "id": "elezioni-europee-1999-preferenze-ai-candidati",
+    "titolo": "Elezioni europee 1999 - Preferenze ai candidati",
+    "modificato": "1999-06-14T08:29:28+00:00",
+    "righe": 152324,
+    "campi": [
+     "sezione:int",
+     "numero_lista:int",
+     "descrizione_lista:text",
+     "numero_candidato:int",
+     "candidato:text",
+     "preferenze:int"
+    ]
    }
   ],
   "bilancio": [
@@ -2901,20 +2897,6 @@
     ]
    },
    {
-    "id": "bilancio-preivisionale-quadro-generale-entrate",
-    "titolo": "Bilancio di Previsione - Quadro Generale Entrate",
-    "modificato": "2026-12-23T14:30:00+00:00",
-    "righe": 158,
-    "campi": [
-     "anno_di_riferimento:date",
-     "entrate:text",
-     "cassa_anno_corrente:double",
-     "competenze_anno_corrente:double",
-     "competenze_primo_anno_successivo:double",
-     "competenze_secondo_anno_successivo:double"
-    ]
-   },
-   {
     "id": "quadro_generale_riassuntivo_rendiconto_entrate",
     "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Entrate",
     "modificato": "2025-12-31T22:59:59+00:00",
@@ -2950,6 +2932,20 @@
     ]
    },
    {
+    "id": "bilancio-preivisionale-quadro-generale-entrate",
+    "titolo": "Bilancio di Previsione - Quadro Generale Entrate",
+    "modificato": "2026-12-23T14:30:00+00:00",
+    "righe": 158,
+    "campi": [
+     "anno_di_riferimento:date",
+     "entrate:text",
+     "cassa_anno_corrente:double",
+     "competenze_anno_corrente:double",
+     "competenze_primo_anno_successivo:double",
+     "competenze_secondo_anno_successivo:double"
+    ]
+   },
+   {
     "id": "quadro-generale-complessivo-uscite",
     "titolo": "Bilancio di Previsione - Quadro Generale Uscite",
     "modificato": "2026-12-23T14:30:00+00:00",
@@ -2961,18 +2957,6 @@
      "compentenza_primo_anno:double",
      "competenze_secondo_anno:double",
      "competenze_terzo_anno:double"
-    ]
-   },
-   {
-    "id": "rendiconto-di-gestione-quadro-generale-riassuntivo-rendiconto-uscite",
-    "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Uscite",
-    "modificato": "2025-12-31T22:59:59+00:00",
-    "righe": 143,
-    "campi": [
-     "anno:date",
-     "spese:text",
-     "impegni:double",
-     "pagamenti:double"
     ]
    },
    {
@@ -2988,28 +2972,6 @@
      "voti_totali:double",
      "quartiere:text",
      "anno:text"
-    ]
-   },
-   {
-    "id": "bilancio-partecipativo",
-    "titolo": "Bilancio partecipativo",
-    "modificato": "2024-12-05T15:13:40.852000+00:00",
-    "righe": 207,
-    "campi": [
-     "geo_point_2d:geo_point_2d",
-     "geo_shape:geo_shape",
-     "edizionebp:text",
-     "progetto:text",
-     "quartiere:text",
-     "luogo:text",
-     "attuazione:text",
-     "stato:text",
-     "descrizion:text",
-     "beneficiar:text",
-     "importo:double",
-     "link:text",
-     "area_stati:text",
-     "zona_pross:text"
     ]
    },
    {
@@ -3043,26 +3005,6 @@
      "lat:double",
      "lon:double",
      "coordinate:geo_point_2d"
-    ]
-   },
-   {
-    "id": "bilancio-di-previsione-previsione-uscite",
-    "titolo": "Bilancio di Previsione - Previsione Uscite",
-    "modificato": "2026-12-23T14:20:00+00:00",
-    "righe": 3145,
-    "campi": [
-     "anno_di_riferimento:date",
-     "missione:double",
-     "missione0:text",
-     "programma:double",
-     "programma0:text",
-     "titolo:double",
-     "titolo0:text",
-     "macroaggregato:double",
-     "macroaggregato0:text",
-     "previsioni_di_competenza_primo_anno:double",
-     "previsioni_di_competenza_secondo_anno:double",
-     "previsioni_di_competenza_terzo_anno:double"
     ]
    },
    {
@@ -3106,6 +3048,60 @@
      "previsioni_di_competenza_primo_anno:double",
      "previsioni_di_competenza_secondo_anno:double",
      "previsioni_di_competenza_terzo_anno:double"
+    ]
+   },
+   {
+    "id": "bilancio-di-previsione-previsione-uscite",
+    "titolo": "Bilancio di Previsione - Previsione Uscite",
+    "modificato": "2026-12-23T14:20:00+00:00",
+    "righe": 3145,
+    "campi": [
+     "anno_di_riferimento:date",
+     "missione:double",
+     "missione0:text",
+     "programma:double",
+     "programma0:text",
+     "titolo:double",
+     "titolo0:text",
+     "macroaggregato:double",
+     "macroaggregato0:text",
+     "previsioni_di_competenza_primo_anno:double",
+     "previsioni_di_competenza_secondo_anno:double",
+     "previsioni_di_competenza_terzo_anno:double"
+    ]
+   },
+   {
+    "id": "rendiconto-di-gestione-quadro-generale-riassuntivo-rendiconto-uscite",
+    "titolo": "Rendiconto di Gestione - Quadro generale riassuntivo Rendiconto Uscite",
+    "modificato": "2025-12-31T22:59:59+00:00",
+    "righe": 143,
+    "campi": [
+     "anno:date",
+     "spese:text",
+     "impegni:double",
+     "pagamenti:double"
+    ]
+   },
+   {
+    "id": "bilancio-partecipativo",
+    "titolo": "Bilancio partecipativo",
+    "modificato": "2024-12-05T15:13:40.852000+00:00",
+    "righe": 207,
+    "campi": [
+     "geo_point_2d:geo_point_2d",
+     "geo_shape:geo_shape",
+     "edizionebp:text",
+     "progetto:text",
+     "quartiere:text",
+     "luogo:text",
+     "attuazione:text",
+     "stato:text",
+     "descrizion:text",
+     "beneficiar:text",
+     "importo:double",
+     "link:text",
+     "area_stati:text",
+     "zona_pross:text"
     ]
    }
   ],

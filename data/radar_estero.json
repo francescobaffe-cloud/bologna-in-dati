@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-29T20:24:06.266704+00:00",
+ "generato": "2026-12-29T20:32:19.395573+00:00",
  "testate": {
   "Euronews (italiano)": {
    "stato": "ok",
@@ -19,12 +19,13 @@
    "errori": []
   },
   "Eunews": {
-   "stato": "ok",
-   "feed": [
-    "https://www.eunews.it/feed/"
-   ],
-   "titoli": 10,
-   "errori": []
+   "stato": "errore",
+   "feed": [],
+   "titoli": 0,
+   "errori": [
+    "https://www.eunews.it/feed/: URLError <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
+    "ricerca nella home: URLError <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi"
+   ]
   },
   "Politico Europe": {
    "stato": "errore",
@@ -175,7 +176,7 @@
    "titolo": "Queenslanders end 2026 sweltering through severe heatwave",
    "link": "https://www.abc.net.au/news/2026-12-30/severe-weather-warning-for-large-parts-of-queensland-wednesday/107543864",
    "data": "2026-12-29T20:19:57+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "ambiente"
@@ -195,7 +196,7 @@
    "titolo": "After sweeping victories, Serbia's Student List must now get to work",
    "link": "https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128?maca=en-rss-en-eu-2092-rdf",
    "data": "2026-12-29T20:04:00+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "societa"
@@ -215,7 +216,7 @@
    "titolo": "Wildlife hospital treating up to 300 animals a day as demand surges",
    "link": "https://www.abc.net.au/news/2026-12-30/wildlife-hospital-wacol-demand-rise-injured-animals/107474822",
    "data": "2026-12-29T19:47:50+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "sanita"
    ],
@@ -235,7 +236,7 @@
    "titolo": "School graduation marks milestone in Canberra family's fight for inclusion",
    "link": "https://www.abc.net.au/news/2026-12-30/how-schools-can-support-accessible-pathways-to-employment/107508140",
    "data": "2026-12-29T19:40:36+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "societa"
@@ -259,7 +260,7 @@
    "titolo": "UN Security Council members spar over US strike on Cuba, international law",
    "link": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
    "data": "2026-12-29T19:15:05+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -279,7 +280,7 @@
    "titolo": "Three killed as nor’easter hits US east coast while powerful storms target west",
    "link": "https://www.theguardian.com/us-news/2026/dec/29/east-coast-severe-storm-weather-deaths",
    "data": "2026-12-29T18:57:36+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "ambiente"
@@ -299,7 +300,7 @@
    "titolo": "Mine worker says safety warnings ignored before deadly explosion",
    "link": "https://www.abc.net.au/news/2026-12-30/west-bengal-coal-mine-disaster-operator-ignored-warnings-india/104104838",
    "data": "2026-12-29T18:55:54+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -319,7 +320,7 @@
    "titolo": "Top conservative personalities criticize ‘lack of clarity’ in Trump’s Cuba strikes",
    "link": "https://www.theguardian.com/us-news/2026/dec/29/us-cuba-strikes-conservative-media-response",
    "data": "2026-12-29T18:55:49+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -339,7 +340,7 @@
    "titolo": "Was 2026 the year the energy transition went mainstream?",
    "link": "https://www.abc.net.au/news/2026-12-30/extreme-weather-heatwaves-iran-war-evs-batteries-2026/107531676",
    "data": "2026-12-29T18:47:14+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "energia"
    ],
@@ -359,7 +360,7 @@
    "titolo": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
    "link": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
    "data": "2026-12-29T18:43:30+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "sanita"
    ],
@@ -379,7 +380,7 @@
    "titolo": "Three dead after storms in US northeast as West Coast braces for more severe weather",
    "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
    "data": "2026-12-29T18:33:55+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "ambiente"
@@ -399,7 +400,7 @@
    "titolo": "'Like the Jetsons': Inside the farms using AI to count berries and slash power bills",
    "link": "https://www.abc.net.au/news/2026-12-30/tasmanian-farmers-using-ai-to-save-money-time/107543648",
    "data": "2026-12-29T18:31:56+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "energia"
    ],
@@ -419,7 +420,7 @@
    "titolo": "Doctor Tash Tile ran 800km unsupported so communities could access laundries",
    "link": "https://www.abc.net.au/news/2026-12-30/tash-tile-running-800km-to-raise-funds-for-preventable-disease/107480694",
    "data": "2026-12-29T18:30:00+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "sanita"
    ],
@@ -439,7 +440,7 @@
    "titolo": "28 people killed by strike in Yemeni port: Health Ministry",
    "link": "https://www.thehindu.com/news/international/28-people-killed-by-strike-in-yemeni-port-health-ministry/article71870148.ece",
    "data": "2026-12-29T18:12:27+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro",
     "sanita"
@@ -464,7 +465,7 @@
    "titolo": "Militant attacks surged in Pakistan in 2026 as drone use rose sharply, report says",
    "link": "https://www.thehindu.com/news/international/militant-attacks-surged-in-pakistan-in-2026-as-drone-use-rose-sharply-report-says/article71870131.ece",
    "data": "2026-12-29T17:56:35+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi"
    ],
@@ -484,7 +485,7 @@
    "titolo": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
    "link": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
    "data": "2026-12-29T17:22:00+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi",
     "lavoro"
@@ -509,7 +510,7 @@
    "titolo": "Danny Boyle, filmmaker: ‘Young people will rise up against the tech giants and free us from this nightmare’",
    "link": "https://english.elpais.com/culture/2026-12-29/danny-boyle-filmmaker-young-people-will-rise-up-against-the-tech-giants-and-free-us-from-this-nightmare.html",
    "data": "2026-12-29T17:08:11+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "societa"
@@ -529,7 +530,7 @@
    "titolo": "Why the US strikes on Cuba matter to France's territories in the Caribbean",
    "link": "https://www.rfi.fr/en/international/20261229-why-the-us-strikes-on-cuba-matter-to-france-s-territories-in-the-caribbean",
    "data": "2026-12-29T17:00:35+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -549,7 +550,7 @@
    "titolo": "Finland's president tells BBC how Putin apologised for downed Russian missile",
    "link": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
    "data": "2026-12-29T16:44:33+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi"
    ],
@@ -569,7 +570,7 @@
    "titolo": "Zelensky: la Russia prepara un massiccio attacco missilistico prima della tregua",
    "link": "https://it.euronews.com/2026/12/29/zelensky-la-russia-prepara-un-massiccio-attacco-missilistico-prima-della-tregua",
    "data": "2026-12-29T16:19:36+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi"
    ],
@@ -584,7 +585,7 @@
    "titolo": "‘Those jobs and services are never coming back’: fury in Nottingham over city bankruptcy that never happened",
    "link": "https://www.theguardian.com/uk-news/2026/dec/29/nottingham-council-city-bankruptcy-cuts",
    "data": "2026-12-29T16:00:02+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -606,7 +607,7 @@
    "titolo": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
    "link": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations",
    "data": "2026-12-29T15:54:55+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi"
    ],
@@ -619,23 +620,6 @@
    ]
   },
   {
-   "testata": "Eunews",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Cresce il surplus commerciale agroalimentare UE nei primi dieci mesi del 2026",
-   "link": "https://www.eunews.it/2026/12/29/cresce-il-surplus-commerciale-agroalimentare-ue-nei-primi-dieci-mesi-del-2026/",
-   "data": "2026-12-29T15:54:42+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
-   "caldi": [
-    "ue"
-   ],
-   "argomenti": [
-    "economia"
-   ],
-   "parole": []
-  },
-  {
    "testata": "Al Jazeera English",
    "area": "europa",
    "area_testata": "mondo",
@@ -643,7 +627,7 @@
    "titolo": "Finland boosts air defences after shooting down Russian missile",
    "link": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
    "data": "2026-12-29T15:53:32+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi"
    ],
@@ -660,21 +644,6 @@
    ]
   },
   {
-   "testata": "Eunews",
-   "area": "europa",
-   "area_testata": "europa",
-   "lingua": "it",
-   "titolo": "Eurodeputati PD: “Da von der Leyen e Kallas parole inadeguate sull’attacco USA a Cuba”",
-   "link": "https://www.eunews.it/2026/12/29/eurodeputati-pd-da-von-der-leyen-e-kallas-parole-inadeguate-sullattacco-usa-a-cuba/",
-   "data": "2026-12-29T15:47:50+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
-   "caldi": [
-    "ue"
-   ],
-   "argomenti": [],
-   "parole": []
-  },
-  {
    "testata": "Euractiv",
    "area": "europa",
    "area_testata": "europa",
@@ -682,7 +651,7 @@
    "titolo": "Surge in deaths as migrants try ever longer sea routes to Spain",
    "link": "https://www.rapporteur.com/news/surge-in-deaths-as-migrants-try-ever-longer-sea-routes-to-spain/",
    "data": "2026-12-29T15:46:23+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "migranti"
    ],
@@ -702,7 +671,7 @@
    "titolo": "Europe needs cohesion and courage to tackle China’s economic threat and avoid further tilt to right | George Magnus",
    "link": "https://www.theguardian.com/business/2026/dec/29/europe-needs-cohesion-and-courage-to-tackle-chinas-economic-threat-and-avoid-further-tilt-to-right",
    "data": "2026-12-29T15:00:02+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "economia"
@@ -722,7 +691,7 @@
    "titolo": "Russian strikes on Ukraine's Zaporizhzhia kill several ahead of second holiday ceasefire",
    "link": "https://www.france24.com/en/europe/20261229-russian-drone-strikes-ukraine-zaporizhzhia-kill-3-ahead-planned-holiday-ceasefire",
    "data": "2026-12-29T14:43:12+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -742,7 +711,7 @@
    "titolo": "What’s driving Marco Rubio, mastermind behind US strike on Cuba?",
    "link": "https://www.aljazeera.com/news/2026/12/29/whats-driving-marco-rubio-mastermind-behind-us-strike-on-cuba?traffic_source=rss",
    "data": "2026-12-29T14:41:51+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -762,7 +731,7 @@
    "titolo": "Europe’s gas stockpile dwindles as Russian import ban looms",
    "link": "https://www.rapporteur.com/news/europes-gas-stockpile-dwindles-as-russian-import-ban-looms/",
    "data": "2026-12-29T14:32:33+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "energia"
    ],
@@ -782,7 +751,7 @@
    "titolo": "Sudan’s army should choose dialogue over confrontation with Ethiopia",
    "link": "https://www.aljazeera.com/opinions/2026/12/29/sudans-army-should-choose-dialogue-over-confrontation-with-ethiopia?traffic_source=rss",
    "data": "2026-12-29T14:24:30+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "armi"
    ],
@@ -802,7 +771,7 @@
    "titolo": "Otre 5.700 migranti sono morti cercando di raggiungere la Spagna nel 2026",
    "link": "https://it.euronews.com/2026/12/29/otre-5700-migranti-sono-morti-cercando-di-raggiungere-la-spagna-nel-2026",
    "data": "2026-12-29T14:12:43+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "migranti"
    ],
@@ -817,7 +786,7 @@
    "titolo": "Spain’s Vox backs US strike on Cuba, complicating coalition talks",
    "link": "https://www.rapporteur.com/news/spains-vox-backs-us-strike-on-cuba-complicating-coalition-talks/",
    "data": "2026-12-29T13:48:46+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -837,7 +806,7 @@
    "titolo": "US strike on Havana in maps and images",
    "link": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
    "data": "2026-12-29T13:34:52+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -857,7 +826,7 @@
    "titolo": "Trump warns of further action against Cuba as New Yorkers protest US strikes",
    "link": "http://www.africanews.com/2026/12/29/trump-warns-of-further-action-against-cuba-as-new-yorkers-protest-us-strikes/",
    "data": "2026-12-29T13:32:14+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -877,7 +846,7 @@
    "titolo": "From the Himalayan avalanche to wildfires in Spain and extreme global heat: Climate change shapes 2026",
    "link": "https://english.elpais.com/climate/2026-12-29/from-the-himalayan-avalanche-to-wildfires-in-spain-and-extreme-global-heat-climate-change-shapes-2026.html",
    "data": "2026-12-29T13:03:11+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [],
    "argomenti": [
     "ambiente"
@@ -901,7 +870,7 @@
    "titolo": "Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’",
    "link": "https://www.aljazeera.com/news/2026/12/29/israeli-former-pm-bennett-submits-bill-to-designate-qatar-as-enemy-state?traffic_source=rss",
    "data": "2026-12-29T13:03:00+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "energia"
    ],
@@ -921,7 +890,7 @@
    "titolo": "Legge di Bilancio 2027 approvata in Senato: ci sono il taglio Irpef, le pensioni a 64 anni e i bonus sociali",
    "link": "https://it.euronews.com/2026/12/29/legge-di-bilancio-2027-approvata-in-senato-ci-sono-il-taglio-irpef-le-pensioni-a-64-anni-e",
    "data": "2026-12-29T12:58:01+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "manovra",
     "pensioni"
@@ -939,7 +908,7 @@
    "titolo": "Batterie formato zaino aiutano imprese di New York a tagliare bollette e alleggerire la rete",
    "link": "https://it.euronews.com/2026/12/29/batterie-formato-zaino-aiutano-imprese-di-new-york-a-tagliare-bollette-e-alleggerire-la-re",
    "data": "2026-12-29T12:53:02+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "energia"
    ],
@@ -1158,7 +1127,7 @@
    "titolo": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
    "link": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
    "data": "2026-12-29T11:20:54+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -1569,7 +1538,7 @@
    "titolo": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
    "link": "https://www.lemonde.fr/en/international/article/2026/12/29/europe-reacts-carefully-to-cuba-strikes-as-russia-and-china-seize-the-moment_6815305_4.html",
    "data": "2026-12-29T09:43:25+00:00",
-   "visto": "2026-12-29T20:24:06.266704+00:00",
+   "visto": "2026-12-29T20:32:19.395573+00:00",
    "caldi": [
     "lavoro"
    ],
@@ -16058,6 +16027,38 @@
      "difesa"
     ]
    ]
+  },
+  {
+   "testata": "Eunews",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "CESE: “La Commissione europea ritiri il Piano casa e lo sostituisca con un quadro più articolato”",
+   "link": "https://www.eunews.it/2026/12/21/cese-la-commissione-europea-ritiri-il-piano-casa-e-lo-sostituisca-con-un-quadro-piu-articolato/",
+   "data": "2026-12-21T11:38:54+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [
+    "economia"
+   ],
+   "parole": []
+  },
+  {
+   "testata": "Euronews (italiano)",
+   "area": "europa",
+   "area_testata": "europa",
+   "lingua": "it",
+   "titolo": "La Brexit non ha mantenuto le promesse: il premier britannico riapre la porta all'Ue",
+   "link": "https://it.euronews.com/2026/12/21/la-brexit-non-ha-mantenuto-le-promesse-il-premier-britannico-riapre-la-porta-allue",
+   "data": "2026-12-21T11:32:55+00:00",
+   "visto": "2026-12-21T12:32:44.730577+00:00",
+   "caldi": [
+    "ue"
+   ],
+   "argomenti": [],
+   "parole": []
   }
  ],
  "regole": "Solo titolo, link e data. Area = sede della testata, salvo titoli che nominano solo luoghi dell'altra area. Titoli in lingua originale; per quelli in inglese, la parola trovata e la sua traduzione."
