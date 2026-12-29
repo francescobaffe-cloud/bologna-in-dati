@@ -950,7 +950,7 @@
       ["Chi decide cosa", [["Comune, Regione, Stato, UE", "chi-decide.html"]]]] },
     { nome: "Stampa", url: "verifica.html", icona: "giornale", pagine: ["verifica"], gruppi: [
       ["In evidenza oggi", [["Il treno dei titoli", "verifica.html#in-evidenza"]]],
-      ["Bologna", [["Per argomento", "verifica.html#bologna", "capo"], ["Società", "verifica.html#bo-arg-societa"], ["Economia e casa", "verifica.html#bo-arg-economia-e-casa"], ["Trasporti", "verifica.html#bo-arg-trasporti"], ["Ambiente", "verifica.html#bo-arg-ambiente"], ["Comunali 2027", "verifica.html#bo-arg-comunali-2027"], ["Chi parla", "verifica.html#bologna-chi-parla", "capo"], ["Matteo Lepore", "verifica.html#bo-chi-matteo-lepore"], ["Elisabetta Gualmini", "verifica.html#bo-chi-elisabetta-gualmini"], ["Giovanni Favia", "verifica.html#bo-chi-giovanni-favia"], ["Alberto Zanni", "verifica.html#bo-chi-alberto-zanni"], ["Elena Ugolini", "verifica.html#bo-chi-elena-ugolini"], ["Temi caldi", "verifica.html#bologna-temi-caldi", "capo"], ["Tram", "verifica.html#bo-caldi-tram"], ["Traffico", "verifica.html#bo-caldi-traffico"], ["Cantieri", "verifica.html#bo-caldi-cantieri"], ["Bus e Tper", "verifica.html#bo-caldi-bus-e-tper"], ["Parcheggi", "verifica.html#bo-caldi-parcheggi"], ["Bici e pedoni", "verifica.html#bo-caldi-bici-e-pedoni"], ["Treni e stazione", "verifica.html#bo-caldi-treni-e-stazione"], ["Sicurezza", "verifica.html#bo-caldi-sicurezza"], ["Casa e affitti", "verifica.html#bo-caldi-casa-e-affitti"], ["Rifiuti e pulizia", "verifica.html#bo-caldi-rifiuti-e-pulizia"], ["Aria e clima", "verifica.html#bo-caldi-aria-e-clima"], ["Scuole e nidi", "verifica.html#bo-caldi-scuole-e-nidi"]]],
+      ["Bologna", [["Per argomento", "verifica.html#bologna", "capo"], ["Società", "verifica.html#bo-arg-societa"], ["Economia e casa", "verifica.html#bo-arg-economia-e-casa"], ["Trasporti", "verifica.html#bo-arg-trasporti"], ["Ambiente", "verifica.html#bo-arg-ambiente"], ["Comunali 2027", "verifica.html#bo-arg-comunali-2027"], ["Chi parla", "verifica.html#bologna-chi-parla", "capo"], ["Matteo Lepore", "verifica.html#bo-chi-matteo-lepore"], ["Elisabetta Gualmini", "verifica.html#bo-chi-elisabetta-gualmini"], ["Giovanni Favia", "verifica.html#bo-chi-giovanni-favia"], ["Alberto Zanni", "verifica.html#bo-chi-alberto-zanni"], ["Luca Prodi", "verifica.html#bo-chi-luca-prodi"], ["Elena Ugolini", "verifica.html#bo-chi-elena-ugolini"], ["Temi caldi", "verifica.html#bologna-temi-caldi", "capo"], ["Tram", "verifica.html#bo-caldi-tram"], ["Traffico", "verifica.html#bo-caldi-traffico"], ["Cantieri", "verifica.html#bo-caldi-cantieri"], ["Bus e Tper", "verifica.html#bo-caldi-bus-e-tper"], ["Parcheggi", "verifica.html#bo-caldi-parcheggi"], ["Bici e pedoni", "verifica.html#bo-caldi-bici-e-pedoni"], ["Treni e stazione", "verifica.html#bo-caldi-treni-e-stazione"], ["Sicurezza", "verifica.html#bo-caldi-sicurezza"], ["Casa e affitti", "verifica.html#bo-caldi-casa-e-affitti"], ["Rifiuti e pulizia", "verifica.html#bo-caldi-rifiuti-e-pulizia"], ["Aria e clima", "verifica.html#bo-caldi-aria-e-clima"], ["Scuole e nidi", "verifica.html#bo-caldi-scuole-e-nidi"]]],
       ["Italia ed Europa", [["Italia", "verifica.html#italia-argomento", "capo"], ["Per argomento", "verifica.html#italia-argomento", "capo2"], ["Società", "verifica.html#it-arg-societa"], ["Economia e casa", "verifica.html#it-arg-economia-e-casa"], ["Trasporti", "verifica.html#it-arg-trasporti"], ["Ambiente", "verifica.html#it-arg-ambiente"], ["Elezioni Gov. 2027", "verifica.html#it-arg-elezioni-gov-2027"], ["Temi caldi", "verifica.html#italia-temi-caldi", "capo2"], ["Armi e difesa", "verifica.html#it-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#it-caldi-energia-e-bollette"], ["Manovra e tasse", "verifica.html#it-caldi-manovra-e-tasse"], ["Prezzi e carrello", "verifica.html#it-caldi-prezzi-e-carrello"], ["Lavoro e salari", "verifica.html#it-caldi-lavoro-e-salari"], ["Pensioni", "verifica.html#it-caldi-pensioni"], ["Sanità", "verifica.html#it-caldi-sanita"], ["Migranti", "verifica.html#it-caldi-migranti"], ["Tassi e BCE", "verifica.html#it-caldi-tassi-e-bce"], ["Europa", "verifica.html#europa-argomento", "capo"], ["Per argomento", "verifica.html#europa-argomento", "capo2"], ["Società", "verifica.html#eu-arg-societa"], ["Economia e casa", "verifica.html#eu-arg-economia-e-casa"], ["Trasporti", "verifica.html#eu-arg-trasporti"], ["Ambiente", "verifica.html#eu-arg-ambiente"], ["Temi caldi", "verifica.html#europa-temi-caldi", "capo2"], ["Bruxelles e Strasburgo", "verifica.html#eu-caldi-bruxelles-e-strasburgo"], ["Armi e difesa", "verifica.html#eu-caldi-armi-e-difesa"], ["Energia e bollette", "verifica.html#eu-caldi-energia-e-bollette"], ["Migranti", "verifica.html#eu-caldi-migranti"], ["Tassi e BCE", "verifica.html#eu-caldi-tassi-e-bce"], ["Prezzi e carrello", "verifica.html#eu-caldi-prezzi-e-carrello"], ["Lavoro e salari", "verifica.html#eu-caldi-lavoro-e-salari"], ["Sanità", "verifica.html#eu-caldi-sanita"]]],
       ["Mondo", [["Per argomento", "verifica.html#mondo", "capo"], ["Società", "verifica.html#mo-arg-societa"], ["Economia e casa", "verifica.html#mo-arg-economia-e-casa"], ["Trasporti", "verifica.html#mo-arg-trasporti"], ["Ambiente", "verifica.html#mo-arg-ambiente"], ["Temi caldi", "verifica.html#mondo-temi-caldi", "capo"]].concat(MO_CALDI.map(function (n) { return [n, "verifica.html#mo-caldi-" + slug(n)]; }))]] }
   ];
@@ -1313,7 +1313,7 @@
       { k: "S", nome: "Sindaco Bo. 2027", url: "elezioni.html#candidati", icona: "voto", f: [["Candidati", "elezioni.html#candidati"], ["Partiti e liste", "elezioni.html#partiti"], ["Voto 2021", "elezioni.html#dati-2021"],
         ["Programmi", "elezioni.html#programmi", !(E.programmi || []).length], ["Confronto dei programmi", "elezioni.html#confronto", !(E.proposte || []).length]] },
       { k: "G", nome: "Elezioni Gov. 2027", url: "governo.html", icona: "palazzo", f: [["Candidati premier", "governo.html#candidati-premier", true], ["Coalizioni e partiti", "governo.html#coalizioni", true],
-        ["Voto 2022", "governo.html#voto-2022"], ["Programmi", "governo.html#programmi", true], ["Confronto dei programmi", "governo.html#confronto", true]] }];
+        ["Voto 2022", "governo.html#voto-2022"], ["Programmi", "governo.html#programmi", !(((DATI && DATI.manuale && DATI.manuale.politiche_2027) || {}).programmi || []).length], ["Confronto dei programmi", "governo.html#confronto", true]] }];
     var bin = box.querySelector(".m4-bin"), velo = document.querySelector(".m4-velo"), tend = document.querySelector(".m4-tendina"), ff = tend.querySelector(".m4-ff");
     document.body.appendChild(velo); document.body.appendChild(tend);
     tend.style.setProperty("--c", box.style.getPropertyValue("--c"));   // fuori dalla testata il colore della linea va ripassato
@@ -2089,7 +2089,7 @@
   }
   // M6 Stampa, fermata Bologna: un titolo entra in un gruppo SOLO se nel titolo compare una delle parole del gruppo (o il tema del sito)
   var BO_CANDIDATI = [["Matteo Lepore", /lepore/i, "candidato dichiarato"], ["Elisabetta Gualmini", /gualmini/i, "candidata dichiarata"], ["Giovanni Favia", /favia/i, "candidato dichiarato"],
-    ["Alberto Zanni", /zanni/i, "candidato dichiarato"], ["Elena Ugolini", /ugolini/i, "nome in discussione nel centrodestra"]];
+    ["Alberto Zanni", /zanni/i, "candidato dichiarato"], ["Luca Prodi", /luca prodi/i, "candidato dichiarato"], ["Elena Ugolini", /ugolini/i, "nome in discussione nel centrodestra"]];
   var BO_CALDI = [
     ["Tram", /\btram\b|tranvi/i, "bus"], ["Traffico", /traffic|ingorg|tangenziale|città 30|autovelox/i, "bus"], ["Cantieri", /cantier|lavori in corso|deviazion/i, "chiave"],
     ["Bus e Tper", /\bbus\b|autobus|\btper\b|filobus|navett/i, "bus"], ["Parcheggi", /parchegg|strisce blu/i, "mappa"], ["Bici e pedoni", /\bbici|ciclabil|monopattin|pedon/i, "mappa"],
@@ -3156,15 +3156,8 @@
     // programmi e confronto
     var progr = E.programmi || [], prop = E.proposte || [];
     var nomiCand = (E.candidati || []).map(function (c) { return c.nome; });
-    html += '<section class="sezione" id="programmi">' + intestazione("I programmi", "Il documento ufficiale di ogni candidato, appena viene pubblicato.", "lente");
-    html += '<div class="tabella-scorre"><table class="tabella"><thead><tr><th>Candidato</th><th>Programma</th><th>Pubblicato il</th><th>Proposte schedate</th></tr></thead><tbody>' +
-      nomiCand.map(function (n) {
-        var pr = progr.filter(function (x) { return x.candidato === n; })[0];
-        var np = prop.filter(function (x) { return x.candidato === n; }).length;
-        return "<tr><td><b>" + esc(n) + "</b></td><td>" + (pr ? '<a href="' + esc(pr.url) + '" target="_blank" rel="noopener">' + esc(pr.titolo || "Programma") + "</a>" + (pr.archivio ? ' · <a href="' + esc(pr.archivio) + '" target="_blank" rel="noopener">copia archiviata</a>' : "") + (pr.pagine ? " · " + pr.pagine + " pagine" : "") : '<span class="tipo">non ancora pubblicato</span>') +
-          "</td><td>" + (pr && pr.pubblicato ? esc(dataIt(pr.pubblicato)) : "—") + "</td><td>" + (np || "—") + "</td></tr>";
-      }).join("") + "</tbody></table></div>" +
-      '<p class="periodo">Per ogni programma teniamo il link alla fonte originale e una copia archiviata (Internet Archive), così si può controllare anche se il testo cambia dopo la pubblicazione.</p></section>';
+    html += sezioneProgrammi(progr, "Il documento di ogni candidato o coalizione, appena viene pubblicato. Prima di allora, i punti già descritti dai giornali.",
+      nomiCand.filter(function (n) { return !progr.some(function (x) { return x.candidato === n; }); }));
     // confronto
     var TEMI = ["Casa", "Mobilità e trasporti", "Sicurezza", "Ambiente e verde", "Scuola e servizi per l'infanzia", "Lavoro ed economia", "Sociale e salute", "Tasse locali e bilancio", "Cultura, turismo e università"];
     var CRITERI = [["misurabile", "Misurabile", "Dice un numero o un risultato che si può controllare dopo (es. «1.000 posti nei nidi»), non solo un'intenzione."],
@@ -3373,8 +3366,35 @@
     document.querySelectorAll(".sottomenu a").forEach(function (a) { a.classList.toggle("attivo", a.getAttribute("href") === "#" + (scelta && scelta.id)); });
   }
 
+  // ---- programmi: documento ufficiale se c'è, altrimenti i punti riportati dalla stampa (sempre con le fonti).
+  // Mosaico: il nome su un cartello di stazione, una tessera per ogni punto, colore fisso per tema.
+  var TEMI_COL = [["casa", /casa|urbanistic|abitar/i], ["sicurezza", /sicurezz|decoro/i], ["mobilita", /mobilit|trasport|traffic/i], ["ambiente", /ambient|verde|clima/i],
+    ["economia", /economi|lavoro|tasse|fisco|turismo|aeroport/i], ["istituzioni", /giunta|nomine|appalti|giustizia|opere/i], ["quartieri", /quartier|cultura/i],
+    ["welfare", /sanit|scuola|welfare/i], ["mondo", /immigra|cittadinanza|esteri|difesa/i]];
+  var LEGENDA_TEMI = [["casa", "Casa"], ["sicurezza", "Sicurezza"], ["mobilita", "Mobilità"], ["ambiente", "Ambiente"], ["economia", "Economia e lavoro"], ["istituzioni", "Istituzioni"], ["quartieri", "Quartieri e cultura"], ["welfare", "Sanità e scuola"], ["mondo", "Esteri e immigrazione"], ["altro", "Altro"]];
+  function colTema(t) { for (var i = 0; i < TEMI_COL.length; i++) if (TEMI_COL[i][1].test(t || "")) return TEMI_COL[i][0]; return "altro"; }
+  function statoProgr(p) { return p.stato === "documento" ? "UFFICIALE" : p.stato === "preparazione" ? "IN PREPARAZIONE" : "DA CONFERMARE"; }
+  function puntiProgr(p) { return (p.punti || []).length ? p.punti : [{ tema: "In preparazione", testo: p.descrizione || "" }]; }
+  function fontiProgr(p) { return (p.fonti || []).length ? '<p class="pm-fonti">Fonti: ' + p.fonti.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.testata) + (f.data ? ", " + esc(dataIt(f.data)) : "") + "</a>"; }).join(" · ") + "</p>" : ""; }
+  function corpoProgrammi(lista, mancanti) {
+    var usati = {}; lista.forEach(function (p) { puntiProgr(p).forEach(function (x) { usati[colTema(x.tema)] = 1; }); });
+    return '<div class="pm-leg">' + LEGENDA_TEMI.filter(function (l) { return usati[l[0]]; }).map(function (l) { return '<span class="t-' + l[0] + '">' + l[1] + "</span>"; }).join("") + '</div><div class="pm">' +
+      lista.map(function (p) {
+        return '<div class="pm-g"><div class="pm-cart"><b>' + esc(p.chi) + "</b><small>" + esc(statoProgr(p)) + (p.data ? " · " + esc(dataIt(p.data)) : "") + "</small></div>" +
+          (p.url ? '<p class="pm-doc"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.titolo || "Leggi il programma") + "</a></p>" : "") +
+          '<div class="pm-t">' + puntiProgr(p).map(function (x) { return '<div class="pm-c t-' + colTema(x.tema) + '"><b>' + esc(x.tema || "") + "</b><span>" + esc(x.testo) + "</span></div>"; }).join("") + "</div>" +
+          (p.nota ? '<p class="pm-nota">' + esc(p.nota) + "</p>" : "") + fontiProgr(p) + "</div>";
+      }).join("") +
+      (mancanti || []).map(function (n) { return '<div class="pm-g manca"><div class="pm-cart cant"><b>' + esc(n) + '</b><small>IN COSTRUZIONE</small></div><div class="pm-t"><div class="pm-c cant"><b>Lavori in corso</b><span>Programma non ancora presentato.</span></div></div></div>'; }).join("") + "</div>";
+  }
+  function sezioneProgrammi(lista, sotto, mancanti) {
+    return '<section class="sezione" id="programmi">' + intestazione("I programmi", sotto, "lente") + corpoProgrammi(lista, mancanti) +
+      '<p class="periodo">Il sito non dà voti alle proposte. Finché un programma non è pubblicato per intero riportiamo solo i punti descritti dalla stampa, ciascuno con la fonte, e li aggiorniamo quando escono altri dettagli o il testo ufficiale.</p></section>';
+  }
+
   function paginaGoverno() {
     var nomiCoal = ["Centrodestra", "Centrosinistra", "Movimento 5 Stelle", "Altre liste"];
+    var progG = ((DATI && DATI.manuale && DATI.manuale.politiche_2027) || {}).programmi || [];
     return '<h1 class="titolo-pagina">Elezioni politiche 2027</h1>' +
       '<nav class="sottomenu" aria-label="Sezioni della pagina"><a href="#candidati-premier">Candidati premier</a><a href="#coalizioni">Coalizioni e partiti</a><a href="#voto-2022">Voto 2022</a><a href="#programmi">Programmi</a><a href="#confronto">Confronto</a></nav>' +
       bannerVoto("G", "Si eleggono Camera e Senato. Il presidente del Consiglio lo nomina poi il presidente della Repubblica e deve avere la fiducia delle Camere. La riforma per l'elezione diretta del presidente del Consiglio («premierato») non è in vigore: se cambiasse prima del voto, questa pagina lo dirà con la fonte.") +
@@ -3384,7 +3404,9 @@
       '<div id="coal-2022" class="griglia el-griglia"><p class="caricamento">Caricamento…</p></div></section>' +
       '<section class="sezione" id="voto-2022">' + intestazione("Voto 2022", "Risultati ufficiali delle ultime politiche (25 settembre 2022): Camera dal riepilogo della Camera dei deputati, Senato dall'Archivio storico del Ministero dell'Interno.", "palazzo") +
       '<div id="pol-2022" class="griglia el-griglia"><p class="caricamento">Caricamento…</p></div></section>' +
-      cantiere("programmi", "I programmi", "lente", "Qui i programmi ufficiali delle coalizioni e dei partiti, con il link alla fonte e una copia archiviata. Apre quando vengono depositati.", ["Coalizione", "Programma", "Pubblicato il", "Copia archiviata"], nomiCoal) +
+      (progG.length ? sezioneProgrammi(progG, "I programmi delle coalizioni e dei partiti. Prima del testo ufficiale, i punti già descritti dai giornali.",
+        nomiCoal.filter(function (n) { return n !== "Movimento 5 Stelle" && !progG.some(function (x) { return x.coalizione === n; }); })) :
+      cantiere("programmi", "I programmi", "lente", "Qui i programmi ufficiali delle coalizioni e dei partiti, con il link alla fonte e una copia archiviata. Apre quando vengono depositati.", ["Coalizione", "Programma", "Pubblicato il", "Copia archiviata"], nomiCoal)) +
       cantiere("confronto", "Confronto dei programmi", "bilancia", "Qui le proposte messe a confronto tema per tema, con gli stessi criteri per tutti. Apre quando ci saranno almeno due programmi.", ["Tema"].concat(nomiCoal.slice(0, 3)), ["Lavoro", "Tasse", "Sanità", "Casa", "Energia"]);
   }
   // coalizioni 2022: composizione e cifra dal file della Camera; le liste da sole insieme in una scheda
