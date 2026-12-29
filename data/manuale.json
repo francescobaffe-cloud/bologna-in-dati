@@ -123,7 +123,7 @@
  ],
  "promesse": [],
  "elezioni_2027": {
-  "aggiornato": "2026-12-29",
+  "aggiornato": "2026-12-11",
   "data_voto": "Primavera 2027 (turno ordinario delle comunali, tra il 15 aprile e il 15 giugno). La data esatta la fissa il Ministro dell'Interno con un decreto, di solito un paio di mesi prima.",
   "candidati": [
    {
@@ -321,52 +321,6 @@
       "url": "https://e-tv.it/bologna/comunali-2027-socialisti-in-movimento-aderiscono-a-una-nuova-bologna/"
      }
     ]
-   },
-   {
-    "nome": "Luca Prodi",
-    "stato": "dichiarato",
-    "chi": "Docente di chimica all'Università di Bologna, nipote dell'ex presidente del Consiglio Romano Prodi. Si candida contro il sindaco Lepore e il PD con un'alleanza di tre liste civiche nate da associazioni, non da partiti.",
-    "dal": "dicembre 2026",
-    "sostegni": [
-     {
-      "nome": "Prospettiva Comune per Bologna",
-      "tipo": "lista civica",
-      "stato": "annunciato",
-      "nota": "dell'ex PD Andrea De Pasquale"
-     },
-     {
-      "nome": "Bologna Respira",
-      "tipo": "lista civica",
-      "stato": "annunciato",
-      "nota": "movimento ecologista di ex Verdi"
-     },
-     {
-      "nome": "L'Altra Bologna",
-      "tipo": "lista civica",
-      "stato": "annunciato",
-      "nota": "guidata da Danilo Gruppi (ex segretario CGIL) e Pier Giorgio Ardeni"
-     }
-    ],
-    "nota": "Candidatura presentata il 22 dicembre 2026 alla Casa di Quartiere Giorgio Costa.",
-    "fonti": [
-     {
-      "testata": "ANSA",
-      "data": "2026-12-22",
-      "titolo": "A Bologna corre Luca Prodi per le comunali, si candida contro Lepore e il Pd",
-      "url": "https://www.ansa.it/emiliaromagna/notizie/2026/12/22/a-bologna-corre-luca-prodi-per-le-comunali-si-candida-contro-lepore-e-il-pd_84f071ef-5ce6-4bd9-975b-ce82526ca929.html"
-     },
-     {
-      "testata": "il Resto del Carlino",
-      "data": "2026-12-23",
-      "titolo": "Comunali, si amplia la lista. Ecco Luca Prodi: «Lepore non ascolta i cittadini»",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/comunali-si-amplia-la-21be3140"
-     },
-     {
-      "testata": "èTV Rete 7",
-      "titolo": "Amministrative 2027, per l'alleanza civica il candidato sindaco è Luca Prodi",
-      "url": "https://e-tv.it/bologna/amministrative-2027-per-lalleanza-civica-il-candidato-sindaco-e-luca-prodi/"
-     }
-    ]
    }
   ],
   "in_discussione": [
@@ -378,14 +332,14 @@
      "Forza Italia",
      "Noi Moderati"
     ],
-    "testo": "I quattro partiti dicono di voler correre uniti con un candidato unico. Tavolo sul programma il 14 dicembre 2026, vertice sul candidato il 21 dicembre. Secondo la stampa sono emersi sei nomi (quattro di partito, due civici). Il 3 dicembre la consigliera regionale Valentina Castaldini (Forza Italia) si è ritirata e ha indicato il nome di Elena Ugolini (consigliera regionale di Rete Civica, candidata del centrodestra alla presidenza della Regione nel 2024). Castaldini ha detto che Forza Italia sosterrà Ugolini «se sarà lei la scelta» della coalizione. Il 5 dicembre due esponenti di Forza Italia (Erika Seta e Giulio Venturi) hanno criticato pubblicamente il modo in cui è stato proposto il nome. Il 14 dicembre il tavolo della coalizione ha parlato solo del programma, senza nomi. Secondo la stampa (13 dicembre), FdI preferisce un civico ma è pronta a proporre Marco Lisei o Manuela Zuntini; Lega e Forza Italia chiedono un candidato politico; si sono fatti avanti Matteo Di Benedetto (Lega) e Giulio Venturi (Forza Italia). Un nuovo incontro è previsto per il 21 dicembre. Al 21 dicembre (ore 14) non risultano notizie di una scelta: Ugolini non ha annunciato alcuna candidatura.",
+    "testo": "I quattro partiti dicono di voler correre uniti con un candidato unico. Tavolo sul programma il 14 dicembre 2026, vertice sul candidato il 21 dicembre. Secondo la stampa sono emersi sei nomi (quattro di partito, due civici). Il 3 dicembre la consigliera regionale Valentina Castaldini (Forza Italia) si è ritirata e ha indicato il nome di Elena Ugolini (consigliera regionale di Rete Civica, candidata del centrodestra alla presidenza della Regione nel 2024). Castaldini ha detto che Forza Italia sosterrà Ugolini «se sarà lei la scelta» della coalizione. Il 5 dicembre due esponenti di Forza Italia (Erika Seta e Giulio Venturi) hanno criticato pubblicamente il modo in cui è stato proposto il nome. Al 9 dicembre Ugolini non ha annunciato alcuna candidatura e la coalizione non ha deciso.",
     "nomi": [
      {
       "nome": "Elena Ugolini",
       "nota": "nome indicato da Forza Italia (Castaldini), nessuna candidatura annunciata",
       "chi": "Consigliera regionale dell'Emilia-Romagna con Rete Civica. Nel 2024 è stata la candidata del centrodestra alla presidenza della Regione.",
       "stato": "nome in discussione",
-      "dettaglio": "Il 3 dicembre Valentina Castaldini (Forza Italia) ha fatto il suo nome; il 5 dicembre due esponenti di Forza Italia hanno criticato il modo in cui è stato proposto. Il 14 dicembre la coalizione (FdI, Lega, FI, Noi Moderati) ha discusso solo il programma. Un nuovo incontro è previsto per il 21 dicembre: al 21 dicembre (ore 14) non risulta ancora una decisione.",
+      "dettaglio": "Il 3 dicembre Valentina Castaldini (Forza Italia) ha fatto il suo nome; il 5 dicembre due esponenti di Forza Italia hanno criticato il modo in cui è stato proposto. La coalizione di centrodestra (FdI, Lega, FI, Noi Moderati) non ha ancora deciso: il vertice sul candidato è previsto per il 21 dicembre.",
       "fonti": [
        {
         "testata": "BolognaToday",
@@ -404,12 +358,6 @@
         "data": "2026-12-05",
         "titolo": "Ugolini, il nome divide Forza Italia",
         "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/ugolini-il-nome-divide-forza-6677e4b2"
-       },
-       {
-        "testata": "il Resto del Carlino",
-        "data": "2026-12-13",
-        "titolo": "Summit di FdI, Lega e FI: «Sui temi, non sui nomi»",
-        "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/summit-di-fdi-lega-e-d1c99a9d"
        }
       ]
      }
@@ -470,267 +418,7 @@
    }
   ],
   "regole": "Candidati in ordine alfabetico. «Dichiarato» = ha annunciato pubblicamente la candidatura. Per i sostegni: «annunciato» = il partito o la lista l'ha detto pubblicamente; «probabile» = la stampa lo riporta ma non è formalizzato. I nomi «in discussione» non sono candidati. Le candidature ufficiali esisteranno solo con il deposito delle liste, circa un mese prima del voto.",
-  "programmi": [
-   {
-    "chi": "Alberto Zanni · Una Nuova Bologna",
-    "candidato": "Alberto Zanni",
-    "stato": "sintesi",
-    "data": "2026-11-05",
-    "descrizione": "Programma di 90 pagine presentato a novembre 2026 con la squadra di assessori designati. Slogan: «Né di destra né di sinistra, ma bolognesi».",
-    "punti": [
-     {
-      "tema": "Casa",
-      "testo": "azzerare l'IMU sugli affitti a canone concordato"
-     },
-     {
-      "tema": "Sicurezza",
-      "testo": "più agenti e più mezzi per la Polizia locale"
-     },
-     {
-      "tema": "Mobilità",
-      "testo": "abolire la Città 30"
-     },
-     {
-      "tema": "Giunta",
-      "testo": "un assessore alle tradizioni e alla cultura bolognese (indicato Roberto Corinaldesi)"
-     }
-    ],
-    "nota": "Il testo completo non è online: i punti sono quelli riportati dal Carlino.",
-    "fonti": [
-     {
-      "testata": "il Resto del Carlino",
-      "data": "2026-11-03",
-      "titolo": "Zanni, programma e giunta: «Nominerò un assessore alle tradizioni bolognesi»",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/zanni-programma-e-giunta-nominero-41fc0f27"
-     }
-    ]
-   },
-   {
-    "chi": "Giovanni Favia · Uniti per Bologna",
-    "candidato": "Giovanni Favia",
-    "stato": "sintesi",
-    "data": "2026-11-27",
-    "descrizione": "Programma presentato in un incontro pubblico alla Sala Centofiori di Corticella. Il testo scritto non risulta online.",
-    "punti": [
-     {
-      "tema": "Nomine e appalti",
-      "testo": "un regolamento per le nomine non politiche basato sulle competenze; più controlli sugli appalti, anche antimafia, e più trasparenza"
-     },
-     {
-      "tema": "Quartieri",
-      "testo": "tornare ai 18 quartieri del 1966, con il centro storico come quartiere unico"
-     },
-     {
-      "tema": "Ambiente",
-      "testo": "stop al consumo di suolo; il Comune compra terreni per corridoi ecologici tra Appennino e Delta del Po; cinque grandi parchi lungo tangenziale e autostrada"
-     },
-     {
-      "tema": "Sicurezza",
-      "testo": "più servizi per adolescenti e sociali, nuclei di Polizia locale nei quartieri, taser ai reparti formati"
-     },
-     {
-      "tema": "Turismo e aeroporto",
-      "testo": "un tetto al turismo in prospettiva; contrari all'espansione dell'aeroporto"
-     },
-     {
-      "tema": "Trasporti",
-      "testo": "puntare sul Servizio ferroviario metropolitano (fermate, frequenze, biglietto unico) e più mezzi notturni"
-     },
-     {
-      "tema": "Cultura",
-      "testo": "accordo con la SIAE a forfait annuo; contributo fino all'80% per insonorizzare i locali di musica dal vivo"
-     }
-    ],
-    "nota": "Punti raccolti da un'intervista a Favia: da confermare sul testo ufficiale.",
-    "fonti": [
-     {
-      "testata": "Radio Città Fujiko",
-      "data": "2026-11-27",
-      "titolo": "Regolamento sulle nomine, sicurezza e creatività: le priorità di Uniti per Bologna",
-      "url": "https://www.radiocittafujiko.it/regolamento-sulle-nomine-sicurezza-e-creativita-le-priorita-di-uniti-per-bologna/"
-     }
-    ]
-   },
-   {
-    "chi": "Elisabetta Gualmini · Azione",
-    "candidato": "Elisabetta Gualmini",
-    "stato": "sintesi",
-    "data": "2026-11-28",
-    "descrizione": "Nessun programma scritto ancora: solo le linee indicate dalla candidata, che parla di un «patto civico per la Bologna del 2050».",
-    "punti": [
-     {
-      "tema": "Casa",
-      "testo": "nuovi alloggi per studenti e lavoratori, anche costruendo in altezza"
-     },
-     {
-      "tema": "Sicurezza e decoro",
-      "testo": "contrasto al degrado urbano"
-     },
-     {
-      "tema": "Economia",
-      "testo": "tempi certi per chi investe e apertura a capitali internazionali"
-     },
-     {
-      "tema": "Mobilità",
-      "testo": "parcheggi scambiatori e una mobilità «meno ideologica», che tenga conto anche dell'auto"
-     }
-    ],
-    "nota": "Linee generali, senza misure o numeri: da confermare quando uscirà il programma.",
-    "fonti": [
-     {
-      "testata": "Azione (sito del partito)",
-      "data": "2026-11-28",
-      "titolo": "Intervista a Elisabetta Gualmini su candidatura sindaca di Bologna",
-      "url": "https://www.azione.it/intervista-a-elisabetta-gualmini-su-candidatura-sindaca-di-bologna/"
-     }
-    ]
-   },
-   {
-    "chi": "Centrodestra (FdI, Lega, Forza Italia, Noi Moderati)",
-    "stato": "sintesi",
-    "data": "2026-12-14",
-    "descrizione": "Programma in 10 macro aree approvato al vertice del 14 dicembre 2026. Il candidato sindaco non è ancora stato scelto.",
-    "punti": [
-     {
-      "tema": "Sicurezza e decoro",
-      "testo": "più organico per la Polizia locale, un reparto per presidiare i quartieri, pulizia e riqualificazione"
-     },
-     {
-      "tema": "Mobilità",
-      "testo": "«sblocco della viabilità», nuova gestione dei cantieri, revisione della Città 30 sulla base dei dati"
-     },
-     {
-      "tema": "Casa, urbanistica e ambiente",
-      "testo": "riscrivere da capo il Piano urbanistico generale (PUG) e un piano per le aree verdi contro le isole di calore"
-     }
-    ],
-    "nota": "Le altre 7 macro aree non sono ancora state descritte dalla stampa: le aggiungiamo quando escono.",
-    "fonti": [
-     {
-      "testata": "èTV Rete 7",
-      "data": "2026-12-14",
-      "titolo": "Comunali Bologna 2027, il centrodestra vara il programma: più vigili e revisione della Città 30",
-      "url": "https://e-tv.it/bologna/comunali-bologna-2027-il-centrodestra-vara-il-programma-piu-vigili-e-revisione-della-citta-30"
-     },
-     {
-      "testata": "il Resto del Carlino",
-      "data": "2026-12-13",
-      "titolo": "Summit di FdI, Lega e FI: «Sui temi, non sui nomi»",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/summit-di-fdi-lega-e-d1c99a9d"
-     }
-    ]
-   },
-   {
-    "chi": "Matteo Lepore · centrosinistra",
-    "candidato": "Matteo Lepore",
-    "stato": "preparazione",
-    "data": "2026-12-12",
-    "descrizione": "Il 12 dicembre 2026 è partita la «Fabbrica del programma»: sei mesi di incontri con cittadini e associazioni. Il programma vero e proprio è atteso dopo marzo 2027. Le parole guida indicate da Lepore: coraggiosa, unita, solidale ed europea.",
-    "punti": [],
-    "nota": "Temi annunciati per il confronto: casa, lavoro e salari, disuguaglianze, sicurezza e legalità, ambiente, servizi pubblici, transizione digitale, giovani.",
-    "fonti": [
-     {
-      "testata": "il Resto del Carlino",
-      "data": "2026-12-11",
-      "titolo": "Bis del sindaco Lepore, ecco la grande coalizione",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/bis-del-sindaco-lepore-ecco-183488c6"
-     },
-     {
-      "testata": "il Resto del Carlino",
-      "data": "2026-11-29",
-      "titolo": "Il programma del campo largo inizia a delinearsi",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/il-programma-del-campo-largo-f557546f"
-     }
-    ]
-   },
-   {
-    "chi": "Luca Prodi · Bologna Respira, L'Altra Bologna, Prospettiva Comune",
-    "candidato": "Luca Prodi",
-    "stato": "sintesi",
-    "data": "2026-12-22",
-    "descrizione": "Tre liste civiche con programma e candidato comuni. Il programma dettagliato sarà presentato dopo le feste di Natale, con incontri a tema a partire dall'emergenza casa.",
-    "punti": [
-     {
-      "tema": "Le otto priorità annunciate",
-      "testo": "diritto alla casa; più trasporto pubblico; più controllo sulle società partecipate dal Comune; transizione energetica; più verde urbano; sicurezza; investimenti su scuola e cultura; un legame più forte tra città e università"
-     }
-    ],
-    "nota": "Sono priorità, non ancora proposte con misure e tempi.",
-    "fonti": [
-     {
-      "testata": "ANSA",
-      "data": "2026-12-22",
-      "titolo": "A Bologna corre Luca Prodi per le comunali",
-      "url": "https://www.ansa.it/emiliaromagna/notizie/2026/12/22/a-bologna-corre-luca-prodi-per-le-comunali-si-candida-contro-lepore-e-il-pd_84f071ef-5ce6-4bd9-975b-ce82526ca929.html"
-     },
-     {
-      "testata": "il Resto del Carlino",
-      "data": "2026-12-23",
-      "titolo": "Comunali, si amplia la lista. Ecco Luca Prodi: «Lepore non ascolta i cittadini»",
-      "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/comunali-si-amplia-la-21be3140"
-     }
-    ]
-   }
-  ],
+  "programmi": [],
   "proposte": []
- },
- "politiche_2027": {
-  "aggiornato": "2026-12-29",
-  "programmi": [
-   {
-    "chi": "Centrosinistra (PD, M5S, AVS, Italia Viva e altri)",
-    "stato": "sintesi",
-    "data": "2026-12-22",
-    "descrizione": "Intesa sul programma comune annunciata il 21-22 dicembre 2026. Secondo l'ANSA il testo non è ancora impaginato né diffuso: i punti qui sotto sono quelli riportati dai giornali. +Europa non ha condiviso la formula sull'Ucraina. Il candidato premier si sceglierà con le primarie (regole e data non ancora fissate).",
-    "punti": [
-     {
-      "tema": "Lavoro",
-      "testo": "salario minimo legale (si parla di 10 euro l'ora, aggiornato ogni anno), riduzione dell'orario a parità di stipendio, congedi parentali paritari, reddito minimo garantito gestito dai Comuni"
-     },
-     {
-      "tema": "Tasse",
-      "testo": "un «contributo degli ultraricchi» dell'1,5% sui patrimoni oltre 30 milioni e del 2% oltre 100 milioni, esclusi i beni delle imprese, per un fondo che riduca le tasse su lavoro e imprese; riforma progressiva dell'IRPEF al posto della flat tax"
-     },
-     {
-      "tema": "Sanità e scuola",
-      "testo": "più spesa sanitaria, superamento del tetto di spesa sul personale, assunzioni e meno liste d'attesa; più fondi a scuola pubblica e università, nidi gratuiti, tempo pieno"
-     },
-     {
-      "tema": "Immigrazione e cittadinanza",
-      "testo": "superare la legge Bossi-Fini; cittadinanza ai bambini nati in Italia se un genitore vi risiede da almeno 3 anni (ius soli temperato) e ius scholae"
-     },
-     {
-      "tema": "Esteri e difesa",
-      "testo": "no all'obiettivo NATO del 5% del PIL e a riarmi nazionali, sì a una difesa comune europea; riconoscimento dello Stato di Palestina; sull'Ucraina «sostegno al popolo ucraino e impegno per una pace negoziata»"
-     },
-     {
-      "tema": "Opere e giustizia",
-      "testo": "no al Ponte sullo Stretto; ripristino del reato di abuso d'ufficio"
-     }
-    ],
-    "nota": "Sintesi dei giornali, non citazioni del testo ufficiale (non ancora pubblicato).",
-    "fonti": [
-     {
-      "testata": "ANSA",
-      "data": "2026-12-22",
-      "titolo": "Dalle armi alle tasse, il puzzle del programma del centrosinistra",
-      "url": "https://www.ansa.it/sito/notizie/politica/2026/12/22/dalle-armi-alle-tasse-il-puzzle-del-programma-del-centrosinistra_c676af9d-1403-4cae-b0e3-916363dfb04a.html"
-     },
-     {
-      "testata": "L'Espresso",
-      "data": "2026-12-22",
-      "titolo": "Cosa prevede il programma del centrosinistra",
-      "url": "https://lespresso.it/c/politica/2026/12/22/programma-centrosinistra-cosa-prevede-ucraina-patrimoniale/66578"
-     },
-     {
-      "testata": "Agenparl (intervista a Bonelli, la Repubblica)",
-      "data": "2026-12-29",
-      "titolo": "Bonelli: il centrosinistra porti il programma comune nel Paese",
-      "url": "https://agenparl.eu/2026/12/29/bonelli-avs-il-centrosinistra-porti-il-programma-comune-nel-paese-salario-minimo-fisco-piu-equo-e-stop-al-riarmo/"
-     }
-    ],
-    "coalizione": "Centrosinistra"
-   }
-  ]
  }
 }
