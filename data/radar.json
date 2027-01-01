@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-31T12:32:03.686582+00:00",
+ "generato": "2027-01-01T05:10:30.357341+00:00",
  "testate": {
   "ANSA": {
    "stato": "ok",
@@ -9,7 +9,7 @@
     "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
     "https://www.ansa.it/emiliaromagna/notizie/emiliaromagna_rss.xml"
    ],
-   "titoli": 108,
+   "titoli": 107,
    "errori": []
   },
   "Corriere della Sera": {
@@ -49,7 +49,7 @@
    "feed": [
     "https://www.lastampa.it/rss/copertina.xml"
    ],
-   "titoli": 58,
+   "titoli": 59,
    "errori": [
     "https://www.lastampa.it/rss/economia.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss",
     "https://www.lastampa.it/rss/politica.xml: URLError <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ss"
@@ -100,7 +100,7 @@
    "nome": "Inflazione e prezzi",
    "pagina": "italia.html#prezzi",
    "ultimi_7": 12,
-   "precedenti_7": 6
+   "precedenti_7": 5
   },
   {
    "id": "stipendi",
@@ -113,7 +113,7 @@
    "id": "comunali_bo",
    "nome": "Comunali di Bologna 2027",
    "pagina": "elezioni.html",
-   "ultimi_7": 9,
+   "ultimi_7": 10,
    "precedenti_7": 3
   },
   {
@@ -121,7 +121,7 @@
    "nome": "Spread e BTP",
    "pagina": "italia.html#conti-pubblici-e-finanza",
    "ultimi_7": 9,
-   "precedenti_7": 2
+   "precedenti_7": 1
   },
   {
    "id": "affitti",
@@ -176,6 +176,256 @@
  "titoli": [
   {
    "testata": "Il Messaggero",
+   "titolo": "Mattarella: «No a cannoniere e neocolonialismo. La pace è il primo diritto dei popoli, va difesa». Il ricordo di Crans, il monito su IA e odio social",
+   "link": "https://www.ilmessaggero.it/politica/mattarella_cosa_ha_detto_discorso-9980549.html",
+   "data": "2027-01-01T05:10:30.357341+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Mattarella",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ],
+   "testate": [
+    "Il Messaggero"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Pensioni, ecco i tagli della Befana: chi non recupera l’inflazione e chi ha la clausola di garanzia",
+   "link": "https://www.repubblica.it/economia/dossier/manovra-finanziaria-legge-di-bilancio/2027/01/01/news/pensioni_ecco_i_tagli_della_befana_chi_non_recupera_l_inflazione_e_chi_ha_la_clausola_di_garanzia-425838775/",
+   "data": "2027-01-01T04:00:00+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [
+    "inflazione"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Pensioni",
+   "dichiarazione": true,
+   "caldi": [
+    "prezzi",
+    "pensioni"
+   ]
+  },
+  {
+   "testata": "Il Sole 24 Ore",
+   "titolo": "Ucraina, decreto in Gazzetta: prorogata l’assistenza sanitaria per gli sfollati",
+   "link": "https://www.ilsole24ore.com/art/ucraina-decreto-gazzetta-prorogata-l-assistenza-sanitaria-gli-sfollati-AJelEl1C",
+   "data": "2026-12-31T17:10:00+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Ucraina",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Il neonato “Organismo per la parità” dev’essere indipendente, ma il centrodestra se lo spartisce. M5s: “Portiamo il caso in Ue”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/31/organismo-parita-nomine-politiche-centrodestra-notizie/8617077/",
+   "data": "2026-12-31T16:49:50+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "M5s",
+   "dichiarazione": true,
+   "caldi": [
+    "ue"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Lepore e il bilancio dei 5 anni: “Sì, ci sono stati dei disagi, ma abbiamo cambiato la città”",
+   "link": "https://bologna.repubblica.it/cronaca/2026/12/31/news/lepore_bilancio_sindaco_5_anni_disagi_tram_intervista-425838523/?rss",
+   "data": "2026-12-31T16:23:19+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [
+    "comunali_bo"
+   ],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Lepore",
+   "dichiarazione": true
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "Ucraina: “Già violata la tregua di Capodanno, un drone russo ha ucciso un bambino”. Nuovo scambio di prigionieri tra Mosca e Kiev",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/31/tregua-ucraina-drone-russo-kharkiv-notizie/8617085/",
+   "data": "2026-12-31T15:54:20+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Ucraina",
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "“La Rai avrebbe dovuto adottare conseguenze ben più incisive. Diaco ha usato parole che non dimostrano una piena assunzione di responsabilità”: così il Codacons sulla sospensione di BellaMà",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/31/la-rai-avrebbe-dovuto-adottare-conseguenze-ben-piu-incisive-diaco-ha-usato-parole-che-non-dimostrano-una-piena-assunzione-di-responsabilita-cosi-il-codacons-sulla-sospensione-di-bellama/8616976/",
+   "data": "2026-12-31T15:19:11+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "pensioni"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "La Ue chiude i rubinetti del gnl russo: ma nei primi 11 mesi ne ha comprato per oltre 10 miliardi. Washington fiuta l’affare",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/31/ue-stop-gnl-russo-ma-ha-comprato-10-miliardi-usa-fiutano-affare/8616930/",
+   "data": "2026-12-31T14:50:08+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "ue"
+   ]
+  },
+  {
+   "testata": "Il Fatto Quotidiano",
+   "titolo": "All’italo-albanese Uljan Sharka la guida del consorzio italiano per la Gigafactory Ue. Gabrielli: “Chi eserciterà il controllo?”",
+   "link": "https://www.ilfattoquotidiano.it/2026/12/31/allitalo-albanese-uljan-sharka-la-guida-del-consorzio-italiano-per-la-gigafactory-ue-gabrielli-chi-esercitera-il-controllo/8616980/",
+   "data": "2026-12-31T14:41:26+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Gabrielli",
+   "dichiarazione": true,
+   "caldi": [
+    "armi",
+    "ue"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Dalla sanità alle urne: il 2026 della politica in Emilia-Romagna tra scontri e alleanze",
+   "link": "https://www.ilrestodelcarlino.it/emilia-romagna/politica/eventi-2026-politica-d8d701f6",
+   "data": "2026-12-31T13:28:37+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": "Dalla",
+   "dichiarazione": true,
+   "caldi": [
+    "sanita"
+   ]
+  },
+  {
+   "testata": "la Repubblica",
+   "titolo": "Cuba, secondo la Cia i droni cubani non avrebbero mai potuto raggiungere gli Stati Uniti",
+   "link": "https://www.repubblica.it/esteri/2026/12/31/news/cuba_cia_smentisce_trump_droni_cubani_no_natura_offensiva-425838195/",
+   "data": "2026-12-31T13:28:04+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": true,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Prosegue il balzo del greggio e del gas dopo gli incidenti di Hormuz",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/31/prosegue-il-balzo-del-greggio-e-del-gas-dopo-gli-incidenti-di-hormuz_3e38defc-a071-4806-acc9-35bac0dfee46.html",
+   "data": "2026-12-31T13:23:46+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "energia"
+   ]
+  },
+  {
+   "testata": "La Stampa",
+   "titolo": "La “nuova lunga marcia” di Xi tra IA, esercito, Trump e Putin",
+   "link": "https://www.lastampa.it/esteri/2026/12/31/news/la_nuova_lunga_marcia_di_xi_tra_ia_esercito_trump_e_putin-15840137/",
+   "data": "2026-12-31T13:09:00+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": true,
+   "caldi": [
+    "armi"
+   ]
+  },
+  {
+   "testata": "ANSA",
+   "titolo": "Uilm-Fismic, licenziati via email 40 lavoratori della Logitech di Melfi",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/31/uilm-fismic-licenziati-via-email-40-lavoratori-della-logitech-di-melfi_a2168cd9-9e90-4d10-813c-098af87eca2f.html",
+   "data": "2026-12-31T13:02:11+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": false,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "caldi": [
+    "lavoro"
+   ]
+  },
+  {
+   "testata": "il Resto del Carlino",
+   "titolo": "Incidente tra un bus Tper e uno scooter in piazza dei Martiri: 2 feriti gravi finiscono al Maggiore, traffico in tilt",
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/incidente-bus-scooter-piazza-dei-martiri-feriti-bologna-bjomtklc",
+   "data": "2026-12-31T12:45:03+00:00",
+   "visto": "2027-01-01T05:10:30.357341+00:00",
+   "temi": [],
+   "bologna": true,
+   "confronto": null,
+   "altro_paese": false,
+   "chi": null,
+   "dichiarazione": false,
+   "citta": [
+    "traffico",
+    "bus"
+   ],
+   "testate": [
+    "il Resto del Carlino"
+   ]
+  },
+  {
+   "testata": "Il Messaggero",
    "titolo": "Sondaggi politici, Campo largo avanti di 3 punti. Vannacci al 6,2%, avanza il M5s",
    "link": "https://www.ilmessaggero.it/politica/sondaggi_politici_campo_largo_avanti_destra_vannacci_meloni_youtrend-9980140.html",
    "data": "2026-12-31T12:32:03.686582+00:00",
@@ -207,6 +457,9 @@
    "dichiarazione": false,
    "caldi": [
     "prezzi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -239,6 +492,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -271,6 +527,9 @@
    "dichiarazione": false,
    "caldi": [
     "sanita"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -287,6 +546,9 @@
    "dichiarazione": false,
    "caldi": [
     "elezioni_gov"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -320,6 +582,9 @@
    "caldi": [
     "armi",
     "bce"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -336,6 +601,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -352,6 +620,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -368,6 +639,9 @@
    "dichiarazione": false,
    "caldi": [
     "energia"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -384,6 +658,9 @@
    "dichiarazione": false,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "la Repubblica"
    ]
   },
   {
@@ -419,6 +696,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -435,6 +715,9 @@
    "dichiarazione": false,
    "caldi": [
     "prezzi"
+   ],
+   "testate": [
+    "ANSA"
    ]
   },
   {
@@ -451,6 +734,9 @@
    "dichiarazione": true,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -467,6 +753,9 @@
    "dichiarazione": false,
    "caldi": [
     "armi"
+   ],
+   "testate": [
+    "il Resto del Carlino"
    ]
   },
   {
@@ -1069,6 +1358,9 @@
    "dichiarazione": true,
    "caldi": [
     "manovra"
+   ],
+   "testate": [
+    "La Stampa"
    ]
   },
   {
@@ -10868,279 +11160,6 @@
    "dichiarazione": false,
    "caldi": [
     "elezioni_gov"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Tangente da 30mila euro al ristorante di Gallarate, video incastra due militari della Finanza",
-   "link": "https://www.lastampa.it/cronaca/2026/12/23/news/tangente_30mila_euro_gallarate_video_incastra_militari_gdf-15835400/",
-   "data": "2026-12-23T09:14:00+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "armi"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Ex vertici della sanità trentina indagati per falsa testimonianza sull'ex primario",
-   "link": "https://www.ansa.it/emiliaromagna/notizie/2026/12/23/ex-vertici-della-sanita-trentina-indagati-per-falsa-testimonianza-sullex-primario_c0f3bfaf-4651-446e-8a7f-95c1ecdfb33d.html",
-   "data": "2026-12-23T08:44:09+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "sanita"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Prezzo petrolio in ribasso, Wti scambiato a 83,55 dollari",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/23/prezzo-petrolio-in-ribasso-wti-scambiato-a-8355-dollari_aa7652ca-3fe1-4cba-9ade-1472bdd895d1.html",
-   "data": "2026-12-23T08:42:24+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "energia",
-    "prezzi"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Lo spread Btp-Bund a 104,7 punti",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/23/lo-spread-btp-bund-a-1047-punti_6fde088e-ac1a-4944-8f82-b20b51f00c2a.html",
-   "data": "2026-12-23T08:30:34+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [
-    "spread"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "I futures su gas a 70 euro, seduta volatile",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/23/i-futures-su-gas-a-70-euro-seduta-volatile_dfab6c73-8249-4485-b1ab-9849fbd33b39.html",
-   "data": "2026-12-23T08:00:01+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "energia"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Intermarine e Leonardo vendono il sesto 'cacciamine' alla Marina Militare",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/23/intermarine-e-leonardo-vendono-il-sesto-cacciamine-alla-marina-militare_39bf31dc-1e68-467c-bb97-6105e13e1a34.html",
-   "data": "2026-12-23T07:55:14+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "armi"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Trump: \"Nessun piano immediato per l'Iran\". Eisenkot: \"Teheran pagherà un prezzo 'molto alto' se userà armi chimiche\"",
-   "link": "https://www.ansa.it/sito/notizie/mondo/mediooriente/2026/12/23/trump-nessun-piano-immediato-per-liran.-eisenkot-teheran-paghera-un-prezzo_8301934b-7474-4f34-adf1-7d593891bbc6.html",
-   "data": "2026-12-23T07:37:15+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Trump",
-   "dichiarazione": true,
-   "caldi": [
-    "armi",
-    "prezzi"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Krav Maga. Academy, corsi di difesa al femminile",
-   "link": "https://www.ilrestodelcarlino.it/ferrara/cronaca/krav-maga-academy-corsi-di-82a3c4ea",
-   "data": "2026-12-23T07:31:20+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "armi"
-   ]
-  },
-  {
-   "testata": "il Resto del Carlino",
-   "titolo": "Il gotha del mezzofondo sbarcherà in città per i Tricolori su strada",
-   "link": "https://www.ilrestodelcarlino.it/reggio-emilia/cronaca/il-gotha-del-mezzofondo-5911005d",
-   "data": "2026-12-23T07:28:09+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "migranti"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "PRIME PAGINE | La Camera approva la manovra con 210 sì, il testo passa al Senato",
-   "link": "https://www.ansa.it/sito/podcast/ansa_voice_daily/2026/12/23/prime-pagine-la-camera-approva-la-manovra-con-210-si-il-testo-passa-al-senato_5ce8d171-2d35-4005-8e9f-4d20511f1fd1.html",
-   "data": "2026-12-23T07:19:38+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "manovra"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Prezzo dell'oro poco mosso, Spot scambiato a 3.595 dollari",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/23/prezzo-delloro-poco-mosso-spot-scambiato-a-3.595-dollari_d597de3f-2f75-403b-bfde-7dd24a55558c.html",
-   "data": "2026-12-23T07:13:07+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "prezzi"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "La Stampa",
-   "titolo": "Ex Carrefour, oggi lo sciopero nazionale: quali sono i motivi della protesta",
-   "link": "https://www.lastampa.it/cronaca/2026/12/23/news/ex_carrefour_gs_sciopero_23_dicembre_negozi_aperti-15835335/",
-   "data": "2026-12-23T07:07:00+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Ex Carrefour",
-   "dichiarazione": true,
-   "caldi": [
-    "lavoro"
-   ]
-  },
-  {
-   "testata": "Il Sole 24 Ore",
-   "titolo": "Pensioni: sei novità in arrivo con il 2027. Da quota 64 all’inflazione, tutto quello che c’è da sapere",
-   "link": "https://www.ilsole24ore.com/art/pensioni-sei-novita-arrivo-il-2027-quota-64-all-inflazione-tutto-quello-che-c-e-sapere-AJg0oKtC",
-   "data": "2026-12-23T06:41:09+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [
-    "inflazione"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": "Pensioni",
-   "dichiarazione": true,
-   "caldi": [
-    "prezzi",
-    "pensioni"
-   ],
-   "testate": [
-    "Il Sole 24 Ore"
-   ]
-  },
-  {
-   "testata": "ANSA",
-   "titolo": "Gli animalisti della Peta chiedono di mandare in pensione le renne di Babbo Natale",
-   "link": "https://www.ansa.it/sito/notizie/mondo/2026/12/23/gli-animalisti-della-peta-chiedono-di-mandare-in-pensione-le-renne-di-babbo-natale_8a6376b2-00bd-4d1c-ae6b-ab820db0d38b.html",
-   "data": "2026-12-23T06:40:59+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "pensioni"
-   ],
-   "testate": [
-    "ANSA"
-   ]
-  },
-  {
-   "testata": "Il Sole 24 Ore",
-   "titolo": "Borse, l'Europa consolida il rally di Natale. Occhi sull'inflazione Usa",
-   "link": "https://www.ilsole24ore.com/art/borse-asiatiche-calo-le-nuove-regole-usa-sull-export-chip-AJ97nzuC",
-   "data": "2026-12-23T06:26:00+00:00",
-   "visto": "2026-12-23T12:29:01.826671+00:00",
-   "temi": [
-    "inflazione"
-   ],
-   "bologna": false,
-   "confronto": null,
-   "altro_paese": false,
-   "chi": null,
-   "dichiarazione": false,
-   "caldi": [
-    "prezzi"
-   ],
-   "testate": [
-    "Il Sole 24 Ore"
    ]
   }
  ],
